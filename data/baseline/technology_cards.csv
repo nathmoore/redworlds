@@ -1,0 +1,237 @@
+technology,market_status,metric,unit,year,scenario,value,precision,page,note
+# Technology cards: where each clean-energy technology stands today and how far three
+# published scenarios deploy it. One row per technology, metric, year and scenario.
+#
+# Adapted from IEA (2026), Energy Technology Perspectives 2026, IEA, Paris, chapter 3
+# ("Technology deployment dashboards"), licence CC BY 4.0. This is a work derived by Red
+# Worlds from IEA material and Red Worlds is solely liable for it; it is not endorsed by
+# the IEA. Figures come from the report's text and its dashboard charts only, never from
+# its data annex or any IEA data file.
+#
+# scenario: observed (history or the IEA's estimate for the year), or one of the IEA's
+#   scenarios: CPS (Current Policies), STEPS (Stated Policies), NZE (Net Zero Emissions by
+#   2050). The baseline walk follows CPS unless a ledger row states an exception.
+# precision: exact = printed as a number in the report's text or as a label on the chart;
+#   approximate = read off the position of a marker on a dashboard chart, good to a few
+#   percentage points or about 5% of the axis; derived = computed here from exact figures
+#   in the report, with the arithmetic in the note.
+# market_status: the IEA's five categories (pre-commercial, awaiting adoption, building
+#   momentum, strong growth, consolidation). Two values separated by a slash mean the
+#   dashboard gives different parts of the technology different statuses; the note says which.
+# page: page of the report the figure is on.
+#
+# Not transcribed: the recycling dashboard (shares by material) and the charts of air
+# conditioner ownership by country.
+#
+# Written by hand; there is no job that rebuilds it. To check a row, open the page.
+electric cars,strong growth,sales share,percent of new car sales,2020,observed,4,exact,124,
+electric cars,strong growth,sales share,percent of new car sales,2025,observed,25,exact,124,IEA estimate for 2025
+electric cars,strong growth,sales share,percent of new car sales,2035,CPS,40,approximate,124,
+electric cars,strong growth,sales share,percent of new car sales,2035,STEPS,53,approximate,124,
+electric cars,strong growth,sales share,percent of new car sales,2035,NZE,100,approximate,124,
+electric cars,strong growth,sales share,percent of new car sales,2050,CPS,35,approximate,124,The marker sits lower in 2050 than in 2035
+electric cars,strong growth,sales share,percent of new car sales,2050,STEPS,59,approximate,124,
+electric cars,strong growth,sales share,percent of new car sales,2050,NZE,100,approximate,124,
+electric cars,strong growth,market size,billion USD,2025,observed,800,exact,124,IEA estimate for 2025
+electric cars,strong growth,market size,billion USD,2035,CPS,1600,exact,124,
+electric cars,strong growth,market size,billion USD,2035,STEPS,2200,exact,124,
+electric cars,strong growth,market size,billion USD,2035,NZE,4000,exact,124,
+electric cars,strong growth,market size,billion USD,2050,CPS,1700,exact,124,
+electric cars,strong growth,market size,billion USD,2050,STEPS,2600,exact,124,
+electric cars,strong growth,market size,billion USD,2050,NZE,3700,exact,124,
+zero-emission trucks,awaiting adoption / building momentum,sales share,percent of new truck sales,2025,observed,4,exact,126,Fuel cell: awaiting adoption. Battery electric: building momentum. IEA estimate for 2025
+zero-emission trucks,awaiting adoption / building momentum,sales share,percent of new truck sales,2035,CPS,15,exact,127,"Text: ""around 15%"""
+zero-emission trucks,awaiting adoption / building momentum,sales share,percent of new truck sales,2035,STEPS,20,exact,127,"Text: ""over 20%"""
+zero-emission trucks,awaiting adoption / building momentum,sales share,percent of new truck sales,2035,NZE,60,exact,127,"Text: ""close to 60%"""
+zero-emission trucks,awaiting adoption / building momentum,sales share,percent of new truck sales,2050,CPS,20,approximate,126,
+zero-emission trucks,awaiting adoption / building momentum,sales share,percent of new truck sales,2050,STEPS,30,approximate,126,
+zero-emission trucks,awaiting adoption / building momentum,sales share,percent of new truck sales,2050,NZE,100,approximate,126,
+zero-emission trucks,awaiting adoption / building momentum,market size,billion USD,2025,observed,16,exact,126,IEA estimate for 2025
+zero-emission trucks,awaiting adoption / building momentum,market size,billion USD,2035,CPS,160,exact,126,
+zero-emission trucks,awaiting adoption / building momentum,market size,billion USD,2035,STEPS,200,exact,126,
+zero-emission trucks,awaiting adoption / building momentum,market size,billion USD,2035,NZE,490,exact,126,
+zero-emission trucks,awaiting adoption / building momentum,market size,billion USD,2050,CPS,230,exact,126,
+zero-emission trucks,awaiting adoption / building momentum,market size,billion USD,2050,STEPS,350,exact,126,
+zero-emission trucks,awaiting adoption / building momentum,market size,billion USD,2050,NZE,970,exact,126,
+ammonia and methanol ships,pre-commercial / building momentum,fleet share,percent of the shipping fleet,2035,CPS,9,approximate,128,Ammonia: pre-commercial. Methanol: building momentum
+ammonia and methanol ships,pre-commercial / building momentum,fleet share,percent of the shipping fleet,2035,STEPS,10,approximate,128,
+ammonia and methanol ships,pre-commercial / building momentum,fleet share,percent of the shipping fleet,2035,NZE,43,approximate,128,
+ammonia and methanol ships,pre-commercial / building momentum,fleet share,percent of the shipping fleet,2050,CPS,19,approximate,128,
+ammonia and methanol ships,pre-commercial / building momentum,fleet share,percent of the shipping fleet,2050,STEPS,21,approximate,128,
+ammonia and methanol ships,pre-commercial / building momentum,fleet share,percent of the shipping fleet,2050,NZE,75,approximate,128,
+ammonia and methanol ships,pre-commercial / building momentum,sales share,percent of gross tonnage sold,2035,CPS,33,exact,129,"Text: ""more than one-third"" in STEPS and CPS"
+ammonia and methanol ships,pre-commercial / building momentum,sales share,percent of gross tonnage sold,2035,STEPS,33,exact,129,"Text: ""more than one-third"" in STEPS and CPS"
+ammonia and methanol ships,pre-commercial / building momentum,sales share,percent of gross tonnage sold,2035,NZE,80,exact,129,
+ammonia and methanol ships,pre-commercial / building momentum,market size,billion USD,2025,observed,6,exact,128,IEA estimate for 2025
+ammonia and methanol ships,pre-commercial / building momentum,market size,billion USD,2035,CPS,67,exact,128,
+ammonia and methanol ships,pre-commercial / building momentum,market size,billion USD,2035,STEPS,73,exact,128,
+ammonia and methanol ships,pre-commercial / building momentum,market size,billion USD,2035,NZE,95,exact,128,
+ammonia and methanol ships,pre-commercial / building momentum,market size,billion USD,2050,CPS,44,exact,128,
+ammonia and methanol ships,pre-commercial / building momentum,market size,billion USD,2050,STEPS,46,exact,128,
+ammonia and methanol ships,pre-commercial / building momentum,market size,billion USD,2050,NZE,153,exact,128,
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2020,observed,83,exact,130,
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2025,observed,108,exact,130,IEA estimate for 2025
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2035,CPS,200,derived,131,"Text: sales rise 85% on today; 108 x 1.85"
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2035,STEPS,216,derived,131,"Text: sales double on today; 108 x 2"
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2035,NZE,430,derived,131,"Text: almost double STEPS; 216 x 2, an upper reading"
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2050,CPS,240,approximate,130,
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2050,STEPS,350,approximate,130,
+heat pumps for buildings,strong growth,annual sales,GW of heating capacity,2050,NZE,585,approximate,130,
+heat pumps for buildings,strong growth,market size,billion USD,2025,observed,50,exact,130,IEA estimate for 2025
+heat pumps for buildings,strong growth,market size,billion USD,2035,CPS,95,exact,130,
+heat pumps for buildings,strong growth,market size,billion USD,2035,STEPS,120,exact,130,
+heat pumps for buildings,strong growth,market size,billion USD,2035,NZE,225,exact,130,
+heat pumps for buildings,strong growth,market size,billion USD,2050,CPS,115,exact,130,
+heat pumps for buildings,strong growth,market size,billion USD,2050,STEPS,165,exact,130,
+heat pumps for buildings,strong growth,market size,billion USD,2050,NZE,260,exact,130,
+air conditioning,strong growth,market size,billion USD,2024,observed,120,exact,132,The dashboard charts ownership by country and not by scenario
+air conditioning,strong growth,market size,billion USD,2035,CPS,140,exact,132,
+air conditioning,strong growth,market size,billion USD,2035,STEPS,150,exact,132,
+air conditioning,strong growth,market size,billion USD,2035,NZE,165,exact,132,
+air conditioning,strong growth,market size,billion USD,2050,CPS,180,exact,132,
+air conditioning,strong growth,market size,billion USD,2050,STEPS,200,exact,132,
+air conditioning,strong growth,market size,billion USD,2050,NZE,230,exact,132,
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2015,observed,3.8,exact,134,
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2024,observed,5.6,exact,134,
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2035,CPS,5,approximate,134,Markers for CPS and STEPS overlap near today's level
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2035,STEPS,5,approximate,134,Markers for CPS and STEPS overlap near today's level
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2035,NZE,20,approximate,134,
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2050,CPS,8,approximate,134,
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2050,STEPS,8,approximate,134,
+zero-carbon-ready building envelopes,building momentum,share of floor area built,percent,2050,NZE,55,approximate,134,
+zero-carbon-ready building envelopes,building momentum,market size,billion USD,2024,observed,700,exact,134,
+zero-carbon-ready building envelopes,building momentum,market size,billion USD,2035,CPS,600,exact,134,
+zero-carbon-ready building envelopes,building momentum,market size,billion USD,2035,STEPS,800,exact,134,
+zero-carbon-ready building envelopes,building momentum,market size,billion USD,2035,NZE,5200,exact,134,
+zero-carbon-ready building envelopes,building momentum,market size,billion USD,2050,CPS,500,exact,134,
+zero-carbon-ready building envelopes,building momentum,market size,billion USD,2050,STEPS,700,exact,134,
+zero-carbon-ready building envelopes,building momentum,market size,billion USD,2050,NZE,4700,exact,134,
+industrial heat pumps,building momentum,share of heat in light industry,percent,2025,observed,1,exact,136,"Chart label: ""<1%"". IEA estimate for 2025"
+industrial heat pumps,building momentum,share of heat in light industry,percent,2035,STEPS,8,exact,137,"Text: 80 GW of heating capacity, around 8% of thermal needs in light industry. CPS is described as more muted and is not charted"
+industrial heat pumps,building momentum,share of heat in light industry,percent,2035,NZE,20,approximate,136,Text: nearly triple the STEPS capacity
+industrial heat pumps,building momentum,share of heat in light industry,percent,2050,STEPS,15,approximate,136,
+industrial heat pumps,building momentum,share of heat in light industry,percent,2050,NZE,36,approximate,136,
+industrial heat pumps,building momentum,market size,billion USD,2035,STEPS,8,exact,136,Today and CPS are both printed as under 1 billion
+industrial heat pumps,building momentum,market size,billion USD,2035,NZE,19,exact,136,
+industrial heat pumps,building momentum,market size,billion USD,2050,STEPS,6,exact,136,
+industrial heat pumps,building momentum,market size,billion USD,2050,NZE,25,exact,136,
+near-zero emissions steel,pre-commercial,production,Mt of steel per year,2035,announced,115,exact,139,"Planned capacity at the end of 2025: about 5% of today's steel production"
+near-zero emissions steel,pre-commercial,production,Mt of steel per year,2050,STEPS,35,exact,138,Chart label
+near-zero emissions steel,pre-commercial,production,Mt of steel per year,2050,NZE,1900,exact,138,Chart label; close to all production
+near-zero emissions steel,pre-commercial,share of steel production,percent,2035,STEPS,1,approximate,138,
+near-zero emissions steel,pre-commercial,share of steel production,percent,2035,NZE,27,approximate,138,"Text gives 30% of the steel market by value"
+near-zero emissions steel,pre-commercial,market size,billion USD,2025,observed,1,exact,138,IEA estimate for 2025
+near-zero emissions steel,pre-commercial,market size,billion USD,2035,CPS,5,exact,138,
+near-zero emissions steel,pre-commercial,market size,billion USD,2035,STEPS,15,exact,138,
+near-zero emissions steel,pre-commercial,market size,billion USD,2035,NZE,380,exact,138,
+near-zero emissions steel,pre-commercial,market size,billion USD,2050,CPS,5,exact,138,
+near-zero emissions steel,pre-commercial,market size,billion USD,2050,STEPS,20,exact,138,
+near-zero emissions steel,pre-commercial,market size,billion USD,2050,NZE,1350,exact,138,
+near-zero emissions cement,pre-commercial,production,Mt of cement per year,2035,announced,55,exact,140,Chart label
+near-zero emissions cement,pre-commercial,production,Mt of cement per year,2035,NZE,700,derived,141,"Text: announced capacity is 10% of the NZE level, a gap of roughly 640 Mt"
+near-zero emissions cement,pre-commercial,production,Mt of cement per year,2050,STEPS,35,exact,140,Chart label
+near-zero emissions cement,pre-commercial,production,Mt of cement per year,2050,NZE,3000,exact,140,Chart label
+near-zero emissions cement,pre-commercial,market size,billion USD,2035,STEPS,1,exact,140,Today and CPS are both printed as under 1 billion
+near-zero emissions cement,pre-commercial,market size,billion USD,2035,NZE,70,exact,140,
+near-zero emissions cement,pre-commercial,market size,billion USD,2050,STEPS,3,exact,140,
+near-zero emissions cement,pre-commercial,market size,billion USD,2050,NZE,430,exact,140,
+solar PV,strong growth,share of installed capacity,percent of world generating capacity,2035,CPS,38,approximate,144,
+solar PV,strong growth,share of installed capacity,percent of world generating capacity,2035,STEPS,38,approximate,144,
+solar PV,strong growth,share of installed capacity,percent of world generating capacity,2035,NZE,45,approximate,144,
+solar PV,strong growth,share of installed capacity,percent of world generating capacity,2050,CPS,50,approximate,144,
+solar PV,strong growth,share of installed capacity,percent of world generating capacity,2050,STEPS,51,approximate,144,
+solar PV,strong growth,share of installed capacity,percent of world generating capacity,2050,NZE,56,approximate,144,
+solar PV,strong growth,installed capacity,multiple of 2025,2035,CPS,3,exact,101,"Text: capacity triples from 2025 to 2035"
+solar PV,strong growth,installed capacity,multiple of 2025,2035,STEPS,3.75,derived,218,"Text: deployment 25% higher than CPS by 2035; 3 x 1.25"
+solar PV,strong growth,installed capacity,multiple of 2025,2035,NZE,6,exact,145,"Text: ""nearly sixfold"""
+solar PV,strong growth,market size,billion USD,2025,observed,56,exact,144,IEA estimate for 2025
+solar PV,strong growth,market size,billion USD,2035,CPS,36,exact,144,The market shrinks while capacity triples: modules get cheaper and yearly additions level off
+solar PV,strong growth,market size,billion USD,2035,STEPS,46,exact,144,
+solar PV,strong growth,market size,billion USD,2035,NZE,86,exact,144,
+solar PV,strong growth,market size,billion USD,2050,CPS,36,exact,144,
+solar PV,strong growth,market size,billion USD,2050,STEPS,40,exact,144,
+solar PV,strong growth,market size,billion USD,2050,NZE,49,exact,144,
+wind,strong growth,share of installed capacity,percent of world generating capacity,2035,CPS,12,approximate,144,
+wind,strong growth,share of installed capacity,percent of world generating capacity,2035,STEPS,12,approximate,144,
+wind,strong growth,share of installed capacity,percent of world generating capacity,2035,NZE,13,approximate,144,
+wind,strong growth,share of installed capacity,percent of world generating capacity,2050,CPS,13,approximate,144,
+wind,strong growth,share of installed capacity,percent of world generating capacity,2050,STEPS,14,approximate,144,
+wind,strong growth,share of installed capacity,percent of world generating capacity,2050,NZE,19,approximate,144,
+wind,strong growth,installed capacity,multiple of 2025,2035,CPS,2,exact,145,"Text: capacity doubles by 2035 in STEPS and CPS"
+wind,strong growth,installed capacity,multiple of 2025,2035,STEPS,2.3,derived,218,"Text: deployment 15% higher than CPS by 2035; 2 x 1.15"
+wind,strong growth,installed capacity,multiple of 2025,2035,NZE,4,exact,145,"Text: ""nearly fourfold"""
+wind,strong growth,market size,billion USD,2025,observed,75,exact,144,IEA estimate for 2025
+wind,strong growth,market size,billion USD,2035,CPS,91,exact,144,
+wind,strong growth,market size,billion USD,2035,STEPS,103,exact,144,
+wind,strong growth,market size,billion USD,2035,NZE,272,exact,144,
+wind,strong growth,market size,billion USD,2050,CPS,96,exact,144,
+wind,strong growth,market size,billion USD,2050,STEPS,106,exact,144,
+wind,strong growth,market size,billion USD,2050,NZE,198,exact,144,
+nuclear,pre-commercial / consolidation,installed capacity,GW,2025,observed,415,approximate,146,Small modular reactors: pre-commercial. Large reactors: consolidation. IEA estimate for 2025
+nuclear,pre-commercial / consolidation,installed capacity,GW,2035,CPS,560,derived,147,"Text: capacity grows by around 35% by 2035 in STEPS and CPS; 415 x 1.35"
+nuclear,pre-commercial / consolidation,installed capacity,GW,2035,STEPS,560,derived,147,"Text: capacity grows by around 35% by 2035 in STEPS and CPS; 415 x 1.35"
+nuclear,pre-commercial / consolidation,installed capacity,GW,2035,NZE,705,derived,147,"Text: grows 70% by 2035; 415 x 1.7"
+nuclear,pre-commercial / consolidation,installed capacity,GW,2050,CPS,720,approximate,146,
+nuclear,pre-commercial / consolidation,installed capacity,GW,2050,STEPS,755,approximate,146,
+nuclear,pre-commercial / consolidation,installed capacity,GW,2050,NZE,1090,approximate,146,
+nuclear,pre-commercial / consolidation,annual investment,billion USD,2024,observed,72,exact,146,
+nuclear,pre-commercial / consolidation,annual investment,billion USD,2035,CPS,93,exact,146,
+nuclear,pre-commercial / consolidation,annual investment,billion USD,2035,STEPS,102,exact,146,
+nuclear,pre-commercial / consolidation,annual investment,billion USD,2035,NZE,157,exact,146,
+nuclear,pre-commercial / consolidation,annual investment,billion USD,2050,CPS,66,exact,146,
+nuclear,pre-commercial / consolidation,annual investment,billion USD,2050,STEPS,77,exact,146,
+nuclear,pre-commercial / consolidation,annual investment,billion USD,2050,NZE,94,exact,146,
+geothermal,pre-commercial / building momentum,installed capacity,GW,2020,observed,14,exact,148,Next-generation: pre-commercial. Conventional: building momentum
+geothermal,pre-commercial / building momentum,installed capacity,GW,2025,observed,16,exact,148,IEA estimate for 2025
+geothermal,pre-commercial / building momentum,installed capacity,GW,2035,CPS,30,exact,149,
+geothermal,pre-commercial / building momentum,installed capacity,GW,2035,STEPS,32,exact,149,
+geothermal,pre-commercial / building momentum,installed capacity,GW,2035,NZE,55,exact,149,"Text: ""more than 55 GW"""
+geothermal,pre-commercial / building momentum,installed capacity,GW,2050,CPS,58,approximate,148,
+geothermal,pre-commercial / building momentum,installed capacity,GW,2050,STEPS,62,approximate,148,
+geothermal,pre-commercial / building momentum,installed capacity,GW,2050,NZE,122,approximate,148,
+geothermal,pre-commercial / building momentum,market size,billion USD,2025,observed,1,exact,148,IEA estimate for 2025
+geothermal,pre-commercial / building momentum,market size,billion USD,2035,CPS,4,exact,148,
+geothermal,pre-commercial / building momentum,market size,billion USD,2035,STEPS,4,exact,148,
+geothermal,pre-commercial / building momentum,market size,billion USD,2035,NZE,7,exact,148,
+geothermal,pre-commercial / building momentum,market size,billion USD,2050,CPS,3,exact,148,
+geothermal,pre-commercial / building momentum,market size,billion USD,2050,STEPS,4,exact,148,
+geothermal,pre-commercial / building momentum,market size,billion USD,2050,NZE,6,exact,148,
+stationary energy storage,building momentum,battery storage capacity,GW,2035,CPS,1400,exact,151,"With 4,200 GWh of energy capacity"
+stationary energy storage,building momentum,battery storage capacity,GW,2035,STEPS,1700,exact,151,"With 4,900 GWh of energy capacity"
+stationary energy storage,building momentum,battery storage capacity,GW,2035,NZE,2900,exact,151,"With 8,500 GWh of energy capacity"
+stationary energy storage,building momentum,all storage capacity,GW,2050,CPS,1900,approximate,150,"Chart of all stationary storage, which includes pumped hydro"
+stationary energy storage,building momentum,all storage capacity,GW,2050,STEPS,2800,approximate,150,
+stationary energy storage,building momentum,all storage capacity,GW,2050,NZE,4500,approximate,150,
+stationary energy storage,building momentum,market size,billion USD,2025,observed,29,exact,150,IEA estimate for 2025
+stationary energy storage,building momentum,market size,billion USD,2035,CPS,41,exact,150,
+stationary energy storage,building momentum,market size,billion USD,2035,STEPS,51,exact,150,
+stationary energy storage,building momentum,market size,billion USD,2035,NZE,89,exact,150,
+stationary energy storage,building momentum,market size,billion USD,2050,CPS,65,exact,150,
+stationary energy storage,building momentum,market size,billion USD,2050,STEPS,85,exact,150,
+stationary energy storage,building momentum,market size,billion USD,2050,NZE,131,exact,150,
+low-emissions hydrogen,awaiting adoption,production,Mt of hydrogen per year,2035,CPS,11,exact,153,
+low-emissions hydrogen,awaiting adoption,production,Mt of hydrogen per year,2035,STEPS,13,exact,153,
+low-emissions hydrogen,awaiting adoption,production,Mt of hydrogen per year,2035,NZE,120,exact,153,"Text: ""more than 120 Mt"""
+low-emissions hydrogen,awaiting adoption,production,Mt of hydrogen per year,2050,CPS,45,approximate,152,
+low-emissions hydrogen,awaiting adoption,production,Mt of hydrogen per year,2050,STEPS,50,approximate,152,
+low-emissions hydrogen,awaiting adoption,production,Mt of hydrogen per year,2050,NZE,380,approximate,152,
+sustainable aviation fuels,pre-commercial / building momentum,share of aviation fuel,percent,2025,observed,0.5,exact,154,Emerging pathways: pre-commercial. Fuel from fats and oils (HEFA): building momentum. IEA estimate for 2025
+sustainable aviation fuels,pre-commercial / building momentum,share of aviation fuel,percent,2035,CPS,4,exact,155,"Text: output grows tenfold by 2035 in STEPS and CPS, to 4% of jet fuel demand"
+sustainable aviation fuels,pre-commercial / building momentum,share of aviation fuel,percent,2035,STEPS,4,exact,155,
+sustainable aviation fuels,pre-commercial / building momentum,share of aviation fuel,percent,2035,NZE,16,derived,155,"Text: needs are four times higher than in STEPS; 4 x 4"
+sustainable aviation fuels,pre-commercial / building momentum,share of aviation fuel,percent,2050,CPS,7,approximate,154,
+sustainable aviation fuels,pre-commercial / building momentum,share of aviation fuel,percent,2050,STEPS,9,approximate,154,
+sustainable aviation fuels,pre-commercial / building momentum,share of aviation fuel,percent,2050,NZE,72,approximate,154,
+sustainable aviation fuels,pre-commercial / building momentum,market size,billion USD,2025,observed,2.4,exact,154,IEA estimate for 2025
+sustainable aviation fuels,pre-commercial / building momentum,market size,billion USD,2035,CPS,36,exact,154,
+sustainable aviation fuels,pre-commercial / building momentum,market size,billion USD,2035,STEPS,39,exact,154,
+sustainable aviation fuels,pre-commercial / building momentum,market size,billion USD,2035,NZE,174,exact,154,
+sustainable aviation fuels,pre-commercial / building momentum,market size,billion USD,2050,CPS,120,exact,154,
+sustainable aviation fuels,pre-commercial / building momentum,market size,billion USD,2050,STEPS,130,exact,154,
+sustainable aviation fuels,pre-commercial / building momentum,market size,billion USD,2050,NZE,650,exact,154,
+carbon dioxide removal,pre-commercial / awaiting adoption,removal,Mt of CO2 per year,2025,observed,1,exact,157,"Direct air capture and most bioenergy with capture: pre-commercial. Bioethanol and biogas with capture: awaiting adoption. Text: ""around 1 Mt"""
+carbon dioxide removal,pre-commercial / awaiting adoption,removal,Mt of CO2 per year,2035,CPS,5,exact,157,
+carbon dioxide removal,pre-commercial / awaiting adoption,removal,Mt of CO2 per year,2035,STEPS,7,exact,157,
+carbon dioxide removal,pre-commercial / awaiting adoption,removal,Mt of CO2 per year,2035,NZE,660,exact,157,
+carbon dioxide removal,pre-commercial / awaiting adoption,removal,Mt of CO2 per year,2035,announced,80,derived,157,"Text: announced projects would grow capacity around 80-fold from about 1 Mt"
+nuclear fusion,pre-commercial,generation,TWh,2050,CPS,0,exact,66,"No dashboard and no deployment in any scenario. Text: viability ""remains unproven""; a grid-connected demonstration plant following ITER around 2050 at the earliest"
