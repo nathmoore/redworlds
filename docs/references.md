@@ -343,4 +343,38 @@ Used for the warming thresholds named in the description of the 2050 world.
   non-commercial). CC BY 4.0. https://zenodo.org/records/13752654
 - JRC baseline projection by MR-GRAS. https://publications.jrc.ec.europa.eu/repository/handle/JRC120513
 - IEA (2025), *Energy and AI*. Cited for figures only. https://www.iea.org/reports/energy-and-ai
+- IEA (2026), *Global EV Outlook 2026*, IEA, Paris. Report: CC BY 4.0. Its data file is
+  under the IEA's terms for non-CC material; the 2025 edition's data file is CC BY 4.0
+  (both read 2026-11-14). https://www.iea.org/reports/global-ev-outlook-2026
 
+**Sources found by the survey of 2026-11-14** (plan 03, *Variable inventory*). Licences as
+read on each publisher's page that day; author lists still to be completed from the
+records.
+
+- ScenarioMIP-CMIP7 marker scenarios, harmonised and infilled emissions and climate
+  outcomes, v0.2 (2026). https://doi.org/10.5281/zenodo.19825038. The full scenario data,
+  v0.1: https://doi.org/10.5281/zenodo.22296051. IIASA's licence adapted from CC BY 4.0:
+  figures are cited, the data is not reproduced. The source of Medium's yearly CO₂.
+- OECD (2025), *Economic Outlook 117*, long-term scenarios (dataflow
+  `DSD_EO_LTB@DF_EO_LTB`): GDP, population and energy to 2100 for 48 countries and seven
+  world regions. Candidate source for GDP after 2025; licence not yet read.
+- Hoesly, R., Smith, S. J., et al., Community Emissions Data System (CEDS), release
+  v_2025_03_18. CC BY 4.0. https://zenodo.org/records/15059443
+- Climate TRACE emissions inventory. CC BY 4.0 for its own estimates.
+  https://climatetrace.org
+- Friedlingstein, P., et al. (2026), Global Carbon Budget 2026, supplemental data.
+  CC BY 4.0 under the ICOS data licence. https://doi.org/10.18160/gcp-2026
+- Andrew, R. M., & Peters, G. P., The Global Carbon Project's fossil CO₂ emissions
+  dataset. CC BY 4.0. https://zenodo.org/records/7215364
+- Andrew, R. M., Global CO₂ emissions from cement production. CC BY 4.0.
+  https://zenodo.org/records/20397304
+- US Geological Survey, *Minerals Yearbook*: iron and steel, and cement, world production
+  by country. US public domain.
+  https://www.usgs.gov/centers/national-minerals-information-center
+- US Environmental Protection Agency (2025), *Global Non-CO₂ Greenhouse Gas Emission
+  Projections & Mitigation Potential* (EPA 430-R-25-002). Terms to be settled before any
+  use beyond citation.
+- Schulte et al. (2024), *Earth System Science Data*, 16, 2669.
+  https://doi.org/10.5194/essd-16-2669-2024. CC BY 4.0. On the uncertainty of EXIOBASE's
+  greenhouse-gas accounts, methane and nitrous oxide in particular. Title and author list
+  to be taken from the record.

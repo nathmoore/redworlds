@@ -76,8 +76,9 @@ allowed to improve on its own trend, so solar panels and batteries keep getting 
 
 Three things make this the right world to measure an intervention against:
 
-- **It contains no intervention.** Emissions level off and drift down, from about 40 Gt of
-  CO₂ a year today to about 34 Gt in 2100. They never turn toward net zero. Any turn is
+- **It contains no intervention.** Fossil and industrial emissions level off and drift
+  down, from about 40 Gt of CO₂ a year today to about 33 Gt in 2100. They never turn
+  toward net zero. Any turn is
   something a tape does.
 - **It gives credit for what has happened.** The older scenario sets included worlds with
   no climate policy at all and a very high emissions case. CMIP7 dropped both, because
@@ -93,7 +94,7 @@ might respond (Carbon Brief's
 
 | | Medium |
 |---|---|
-| CO₂ emitted, 2024 to 2100 | about 2,800 Gt |
+| CO₂ emitted, 2024 to 2100 | about 2,800 Gt, of which about 2,650 Gt fossil and industrial and the rest from land use |
 | Warming passes 2 °C | around 2050 |
 | Warming in 2100 | 2.9 °C, with a range of 2.2 to 3.9 |
 | After 2100 | still rising; settles near 4 °C if emissions reach net zero during the 2100s (Van Vuuren et al. 2026, §4) |
@@ -215,8 +216,8 @@ What stands out:
   two curves cross between 2011 and 2015.
 
 What published work leads us to expect once the walk runs forward: under Medium, CO₂
-emissions stay near today's level through the middle of the century and decline slowly,
-to about 34 Gt a year in 2100, without approaching net zero (Van Vuuren et al. 2026;
+fossil and industrial emissions fall slowly to about 34 Gt a year in 2050 and then stay
+near 33 Gt to 2100, without approaching net zero (Van Vuuren et al. 2026;
 Carbon Brief 2026). Our own curve is not drawn yet and may differ; when it is, it goes here
 beside that one.
 
@@ -249,8 +250,8 @@ Three things follow:
   of 8.5 Gt a year, if it were carried unchanged to 2100, would overstate warming by about
   0.3 °C. This is the reason the hindcast gap must be closed before the walk is run forward.
 
-**A check this line will face.** Medium emits about 2,800 Gt of CO₂ from 2024 to 2100. The
-line turns that into about 1.3 °C of further warming, where the published figure for
+**A check this line will face.** Medium emits about 2,800 Gt of CO₂ from 2024 to 2100,
+land use included. The line turns that into about 1.3 °C of further warming, where the published figure for
 Medium in 2100 implies rather more. Most of the difference is the other gases, described
 next. When the walk reaches 2100, its temperature should be compared with Medium's on a
 CO₂-only basis, or the other gases added.

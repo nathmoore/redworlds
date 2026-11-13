@@ -432,8 +432,8 @@ one. What is compared, at 2030, 2050 and 2100 and for the century total:
 |---|---|---|---|
 | Population, world and by region | Step 1 input | Published | Should match closely: both are SSP2, 2024/25 update |
 | GDP, world and by region | Step 1 input | Published | Depends on the open GDP route chosen (plan 03) |
-| Fossil and industrial CO₂ per year | Result | Published | The headline comparison. Medium: about 40 Gt today, about 34 Gt in 2100 |
-| Cumulative CO₂, 2024–2100 | Result | About 2,800 Gt | Fixes the temperature comparison |
+| Fossil and industrial CO₂ per year | Result | Published | The headline comparison. Medium's marker run: 40.0 Gt in 2025, 33.9 Gt in 2050, 32.9 Gt in 2100. All of the fall is before 2050 |
+| Cumulative CO₂, 2024–2100 | Result | About 2,650 Gt fossil and industrial; about 2,800 Gt with land use | Fixes the temperature comparison. The walk's table excludes land use, so the first figure is the like-for-like one |
 | Methane and nitrous oxide | Step 10 | Published | Needed before a like-for-like temperature |
 | Electricity by source | Step 5 result | Published by the scenario's model, if released | Otherwise the IEA Current Policies figures |
 | Land-use CO₂ and carbon removal | Not in the table | Published | Borrowed and labelled |
@@ -441,15 +441,18 @@ one. What is compared, at 2030, 2050 and 2100 and for the century total:
 
 Three things to settle before the comparison can be drawn:
 
-1. **Regions.** The SSP population and GDP projections are published for the world and for
-   standard aggregates of five, nine and ten regions; confirm the Medium release uses the
-   same. None is the game's seven. Compare at world level first; a mapping from the
-   ten-region set to the seven is a concordance to write.
-2. **Which variables the release carries.** The explorer's definitions list was not readable
-   when this was written. Check it for energy and electricity detail before relying on the
-   rows above.
-3. **Which numbers.** Medium has one marker run (the IMAGE model's) and a wider set from
-   other models. Use the marker, and quote the range across models where it is published.
+1. **Regions.** The release reports the world, standard aggregates of five, nine and ten
+   regions, and each model's own regions. None is the game's seven. Compare at world level
+   first; a mapping from the ten-region set to the seven is a concordance to write.
+   International aviation and shipping are in the world total only.
+2. **Which variables the release carries.** The scenario database holds electricity by
+   source, final energy by sector, CO₂ by sector, steel and cement output and vehicle
+   stocks, five-yearly to 2050 and ten-yearly after. The open workbook for the marker runs
+   holds world emissions and temperature only, yearly. Emissions are harmonised to 2023.
+3. **Which numbers.** Medium has one marker run (the IMAGE model's) and six other models'
+   runs; in 2050 they span 29 to 38 Gt. Use the marker's harmonised series for the
+   comparison with the walk's total, and quote the range. A model's own unharmonised
+   output differs from it by up to 1.4 Gt, so say which is used.
 
 Medium's own definition gives two further checks on the walk's assumptions. A ledger row
 that assumes a policy not in force in 2025 departs from Medium and must say so. And where
@@ -480,23 +483,23 @@ Full citations, each checked against its DOI record, are in
 in the ledger only if it allows redistribution and share-alike (public domain, CC0, CC BY,
 CC BY-SA). Any other source can be cited for a figure but cannot be a ledger input.
 
-Licence column: **✔** checked on the publisher's page 2026-11-11; **?** not yet checked;
-**✘** checked and fails.
+Licence column: **✔** checked on the publisher's page (2026-11-11 unless a date is given);
+**?** not yet checked; **✘** checked and fails.
 
 ### Proposed
 
 | Step | Observed 2011–2025 | Evidence for 2026–2100 | Licence |
 |---|---|---|---|
-| 1 | World Bank WDI (✔ CC BY 4.0, committed); UN World Population Prospects 2024 as a check | Population: [KC 2025-rebased SSP projections](https://doi.org/10.5281/zenodo.21738149), SSP2, countries, five-year steps, 2025–2100. GDP: no open source yet; the OECD projections in the SSP basic elements v3.2 are citation only (see below) | ✔ ; ? ; ✔ CC BY 4.0 ; ✘ |
+| 1 | World Bank WDI (✔ CC BY 4.0, committed); UN World Population Prospects 2024 as a check | Population: [KC 2025-rebased SSP projections](https://doi.org/10.5281/zenodo.21738149), SSP2, countries, five-year steps, 2025–2100. GDP: the OECD's long-term scenarios (Economic Outlook 117: 48 countries and seven regions, yearly to 2100) are the candidate, licence line not yet read; the regional growth rates in IEA *World Energy Outlook 2025*, Table 2.2, are the fallback to 2050 (CC BY 4.0 ✔). The OECD projections in the SSP basic elements v3.2 are citation only (see below) | ✔ ; ? ; ✔ CC BY 4.0 ; ? ; ✘ |
 | 2 | Household expenditure by purpose (Eurostat, OECD); Wittgenstein Centre population by age; [Chen et al. 2022](https://doi.org/10.1038/s41597-022-01209-5) urban share | [Bjelle et al. 2021](https://doi.org/10.1016/j.eneco.2021.105114) elasticities (CC BY 4.0 ✔, committed); [Rao et al. 2019](https://doi.org/10.1016/j.futures.2018.07.001) income distribution | ? for the rest |
 | 3 | FAO food balances; [Poore & Nemecek 2018](https://doi.org/10.1126/science.aaq0216) for the food chain total (about 13.7 Gt CO₂e, 26% of emissions) as a check | Reference regions; [Springmann et al. 2018](https://doi.org/10.1038/s41586-018-0594-0) baseline | ? |
-| 4, 8 | EDGAR sector emissions (CO₂ as a local check only); [PRIMAP-hist **v2.6**](https://zenodo.org/records/13752654) | CMIP7 *Medium* (comparison only); AR6 scenario database, current-policy runs | ✘ for CO₂ ; ✔ CC BY 4.0 ; ✘ ; ? |
+| 4, 8 | CO₂ by sector: [CEDS](https://zenodo.org/records/15059443) (to 2023) and Climate TRACE (from 2015), both ✔ CC BY 4.0 (2026-11-14); [PRIMAP-hist **v2.6**](https://zenodo.org/records/13752654), which has no transport or buildings split; EDGAR's CO₂ as a local check only. Steel and cement tonnes by country: US Geological Survey Minerals Yearbook (✔ public domain, 2026-11-14); cement process CO₂: [Andrew](https://zenodo.org/records/20397304) (✔ CC BY 4.0, 2026-11-14) | IEA *World Energy Outlook 2025*, report body (CC BY 4.0 ✔); CMIP7 *Medium* (comparison only); AR6 scenario database, current-policy runs | ✔ ; ✔ CC BY 4.0 ; ✘ for EDGAR CO₂ ; ✔ ; ✘ ; ? |
 | 5 | [Ember yearly electricity data](https://ember-energy.org/data/electricity-data-explorer/) by country and source | IRENA capacity statistics; IEA World Energy Outlook (cite) | ✔ CC BY 4.0 ; ? |
-| 6 | IEA Global EV Outlook; fleet statistics | same, by scenario | ? |
+| 6 | IEA *Global EV Outlook*: the report, and the 2025 edition's data file (✔ CC BY 4.0, 2026-11-14). The 2026 edition's data file is under the IEA's terms for non-CC material (✘) | same, by scenario; IEA *World Energy Outlook 2025*, report body | ✔ ; ✘ for the 2026 data file |
 | 7 | Eurostat energy balances; heat-pump sales | — | ? |
 | 11 | IEA *Energy and AI* (2025) cases | same, extended as a range | figures from the report, CC BY 4.0 ✔ |
 | 12 | IRENA installed costs (a few cited figures, committed); capacity by year (Ember, committed) | [Way et al. 2022](https://doi.org/10.1016/j.joule.2022.08.009) learning rates (CC BY ✔); IEA *Energy Technology Perspectives 2026* dashboards (CC BY 4.0 ✔, committed as `technology_cards.csv`) | IRENA: see below |
-| check | Global Carbon Budget; EXIOBASE 3.8.2 tables for 2015 and 2019 | CMIP7 *Medium* (comparison only); AR6 database | ? ; ✔ CC BY-SA 4.0 ; ✘ ; ? |
+| check | Global Carbon Budget 2026 (✔ CC BY 4.0 under the ICOS data licence, 2026-11-14) and the Global Carbon Project's fossil CO₂ by country and fuel (✔ CC BY 4.0 on Zenodo, 2026-11-14); EXIOBASE 3.8.2 tables for 2015 and 2019 | CMIP7 *Medium* (comparison only); AR6 database | ✔ ; ✔ CC BY-SA 4.0 ; ✘ ; ? |
 | all | IPCC Emission Factor Database | — | ? |
 
 EXIOBASE 3.8.2 ([Zenodo 5589597](https://zenodo.org/records/5589597)) carries tables to 2022 under CC BY-SA. Its observed series
@@ -529,6 +532,9 @@ Two licences read on 2026-11-13:
 | PRIMAP-hist v2.7 and later | Licence changed to CC BY-NC-SA | ✘ |
 | IEA datasets, data explorers and report data annexes | Not under the reports' CC BY licence: insubstantial amounts only, no redistribution. Figures in the reports themselves are CC BY 4.0 and citable | ✘ |
 | IMAGE 3.2 data package (Cap et al.'s source) | Licence unchecked; the AR6 database is the open route to similar series | ? |
+| World Steel Association statistics | Copyright, quotable with acknowledgement; not an open licence (read 2026-11-14). The US Geological Survey is the open route | ✘ as input; citable |
+| IEA World Energy Balances; Energy End-uses and Efficiency Indicators; ODYSSEE; the UN Energy Statistics Database; JODI | Paid, non-profit only, or all rights reserved (read 2026-11-14). No open source of energy use by sector and country has been found | ✘ |
+| FAOSTAT | CC BY 4.0 with added terms: no use in promoting a commercial enterprise, and some third-party data restricted (FAO terms, read 2026-11-14). Whether that passes the test is open (plan 03, Q6) | ? |
 | OECD Environmental Outlook 2012; WIOD trends (De Koning's sources) | Superseded | — |
 
 ### Precedents
