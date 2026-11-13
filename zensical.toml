@@ -9,6 +9,7 @@ nav = [
   { "Installation" = "installation.md" },
   { "Usage" = "usage.md" },
   { "Explore with an AI" = "ai-guide.md" },
+  { "Calibrating corrections" = "calibrating-corrections.md" },
   { "Design" = [
     { "Architecture" = "design/architecture.md" },
     { "Assumptions" = "design/assumptions.md" },

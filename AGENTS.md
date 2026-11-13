@@ -223,6 +223,11 @@ change as a refactor. Four rules:
    boxes as open work; `docs/backlog.md` and GitHub issues are the only places that say what
    is actually outstanding.
 
+   **An open plan is workings, and it is run as a task list.** It keeps the history of the
+   thinking and is added to, not condensed. Sessions take tasks from the top of its list;
+   open questions carry a default and do not block. Both conventions are in
+   `docs/plans/README.md`.
+
    Closing a plan is three steps, in order: harvest its decisions into
    `docs/design/assumptions.md`, migrate its still-open questions into `docs/backlog.md` or
    an issue, then stamp the header and drop it from the `zensical.toml` nav. **Migrate
@@ -320,6 +325,32 @@ written down. When you ask, first say what you think the existing structure does
 you would assume, which files you expect to touch, and what you are unsure of.
 
 For small, obvious, reversible edits, just make the minimal diff.
+
+---
+
+## Calibrating corrections
+
+When a correction or a back-and-forth produces a rule that later sessions will re-read,
+write it so it does not overshoot. A correction tends to get applied harder and wider than
+it was meant, and once written down every later session repeats it. Six rules:
+
+1. **State what to aim for, at its real weight.** Lead with what to do, not with the mistake.
+2. **Write the general lesson**, which is often not the mirror image of the mistake.
+3. **Give the rule its scope.** Say what it covers and name the nearest thing it does not.
+   Reader-facing documents (`docs/design/`, the README) are settled and measured; workings
+   (`docs/plans/`) keep the history of the thinking; rules are stated once with their reason.
+4. **Make it stand alone, with a way to return "leave it as it is".** Prefer a test over a
+   one-way instruction.
+5. **Write reader-facing documents for someone who was not in the room.** No
+   self-justification, no account of how the document was made. Keep only the provenance a
+   reader acts on.
+6. **Rules live in the repository.** A working rule goes here or on a page this file points
+   to, where the maintainer and every tool can see it. A tool's private memory may hold a
+   pointer to a rule, never the rule.
+
+The reasoning, worked examples and how to revise a rule are in
+[`docs/calibrating-corrections.md`](docs/calibrating-corrections.md). The guidance is still
+being tuned: when a rule misfires, sharpen it there and add the example.
 
 ---
 

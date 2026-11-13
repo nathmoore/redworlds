@@ -25,6 +25,49 @@ answer; "are all the boxes ticked?" does not, because an assistant can always ad
 Nathan calls it. An assistant's job is to say, specifically, if the intent is *not* yet met —
 not to defend the document's scope against him.
 
+## A plan is workings
+
+A plan records thinking in progress, so it keeps its history. Each session adds a dated
+entry: what it set out to do, what it found, and what changed in the plan as a result.
+Earlier results and ideas that were dropped stay where they are, marked as superseded, with
+a pointer to what replaced them. A plan growing while it runs is normal.
+
+The test for whether an entry is enough: could a later session see how the thinking got to
+where it is, and why the order of work changed? The settled, measured account for a reader
+who was not there belongs in `docs/design/`; a plan does not need to be that. See
+[Calibrating corrections](../calibrating-corrections.md), rule 3.
+
+## How a plan runs
+
+**One task list, taken from the top.** The plan holds a single ordered list of tasks. A
+session starts at the top and works down as far as it gets; no session is planned in
+advance. The prompt can be as short as "continue plan 03".
+
+**A task has a finish line.** One or two lines saying what done looks like, so a session
+knows when to move to the next task and does not keep deepening the current one.
+
+**A surprise becomes a task.** When work turns up something unexpected, the session writes
+it into the list at the place its importance earns, says why in its dated entry, and
+carries on with whatever is now at the top. It does not stop to re-plan, and it does not
+follow the surprise just because it is fresh.
+
+**The order follows the intent.** Tasks are ranked by how much they move the plan toward
+its designer intent, and the list is re-ranked when evidence changes that. Tasks still
+unranked or untouched when the intent is met are migrated or cut at closure; that is
+expected.
+
+**Open questions carry a default.** Each question for the designer is listed with the
+default the work will proceed on, what would change if the answer were different, and how
+hard it would be to undo. Work goes ahead on the default. A question is raised to stop work
+only if it blocks the task at the top of the list and a wrong guess would be expensive to
+reverse. The rest sit in the list; some will still be there when the plan closes, and that
+is fine.
+
+**A wide look before a long list.** For a plan the size of an epic, one early session
+surveys everything the intent needs (every variable, every source, every blocker) before
+the list is ordered, so depth goes where it matters and blockers surface early. After that
+the list is the plan.
+
 ## Deferred topics
 
 A closed plan keeps a short bulleted list of what it did not resolve, one line each, written
