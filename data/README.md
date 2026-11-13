@@ -33,6 +33,7 @@ share at that tape's four-year ceiling.
 | `worldbank/` | Raw World Bank GDP and population downloads. A small derived table is committed in `baseline/`. |
 | `bjelle2021/` | Two workbooks from the supplement to Bjelle et al. 2021. Small derived tables are committed in `baseline/` and `concordances/`. |
 | `owid/` | Observed CO₂ by country (Our World in Data's distribution of the Global Carbon Budget). Read as a check only; nothing derived from it is committed. |
+| `edgar/` | EDGAR's emissions by sector and country. Its CO₂ series is CC BY-NC-ND 4.0. Read as a check only; nothing derived from it is committed. |
 | `worlds/` | The cached 2050 baseline and (phase 2) per-player IO tables. Generated from EXIOBASE. |
 
 ---
@@ -142,6 +143,25 @@ countries into game regions by what their households spend.
 Our World in Data publishes its own work under CC BY 4.0; the fossil CO₂ figures in this
 file come from the Global Carbon Budget, whose own terms have not been checked here, so the
 file is read locally and nothing derived from it is committed.
+
+### How to get the observed CO₂ by sector
+
+`just hindcast-sectors` shows which sectors the walk's gap sits in. Download
+`EDGAR_2025_GHG_booklet_2025.xlsx` from https://edgar.jrc.ec.europa.eu/report_2025 into
+`data/edgar/` (gitignored). The European Commission's own material is CC BY 4.0, but the
+CO₂ series in this file is built on International Energy Agency data and is licensed
+CC BY-NC-ND 4.0. So the file is read locally and nothing derived from it is committed.
+
+### The technology tables
+
+Three hand-entered or derived tables in `baseline/` describe technologies:
+
+- `technology_cards.csv` — market status and deployment by scenario, from the IEA's
+  *Energy Technology Perspectives 2026* (CC BY 4.0). Entered by hand; each row names its page.
+- `technology_costs.csv` — cost, lifetime and spending split for wind and solar. A few
+  cited figures from IRENA and Wiebe et al. 2018, entered by hand.
+- `electricity_capacity.csv` — installed wind and solar capacity from 2000, rebuilt by
+  `just prepare-electricity` from the same Ember download as the generation tables.
 
 ### Citation
 

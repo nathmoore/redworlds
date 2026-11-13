@@ -308,30 +308,118 @@ al.'s finding that the effect on the total is small.
 It does not yet feed any tape number.*
 
 The walk changes a region's generation mix by changing which of EXIOBASE's electricity
-products everybody buys from it (`engine/electricity.py`). Four simplifications:
+products everybody buys from it (`engine/electricity.py`). The simplifications:
 
 - **Kilowatt-hours are conserved, not money.** Each buyer keeps the electricity it bought and
   takes it from different sources. The table's money per kWh differs several-fold between
   technologies in one region, so a money-for-money swap would change the kWh delivered.
   Purchases are converted at each technology's own 2011 price, reallocated and converted
   back. A buyer's spend on electricity changes as a result.
-- **Each technology stays as the 2011 table describes it** — the same inputs and the same
-  emissions per kWh. Efficiency gains within a technology, and the fall in the cost of wind
-  and solar since 2011, are not in this step.
-- **A technology the table cannot describe is represented by a stand-in.** Where a region's
-  2011 table holds under 1 TWh of a technology, or under 0.1% of its generation, or prices it
-  more than four times above or below the regional average per kWh, that technology's
-  observed share is given to the region's other technologies of the same class (clean or
-  fossil). The fossil share, which drives direct emissions, comes out right; the supply
-  chain behind the substituted share is the stand-in's. The thresholds are judgements.
-  In 2025 the stand-in share is about a fifth of generation in Mainland East Asia, where
-  both wind and solar fail the price test, and under a tenth in Europe.
+- **Each source moves by its observed change, from the table's own starting point**
+  (2026-11-13). The table's 2011 mix is not the observed 2011 mix: in Russia the table's
+  electricity products show 36% of observed generation and in Poland 8%, because
+  combined heat-and-power plants are booked under *Steam and hot water supply services*.
+  Imposing the observed mix on the electricity products added that coal and gas a second
+  time, which is why Europe's emissions rose under the first version of this step. Now
+  coal generation that fell by half in the record falls by half in the table, whatever
+  share of it the table shows. This is the change-ratio method the walk is built on
+  ([De Koning et al. 2016](https://doi.org/10.1080/14693062.2014.999224)). Walking to 2011
+  leaves the table as it stands.
+- **The steam product is left at 2011.** Its heat-and-power plants are not walked, so
+  their emissions follow the size of the economy. In Europe and Central Asia this
+  overstates power-sector emissions; see the backlog item on Region 3's power sector.
+- **A new source enters at its observed amount, scaled to what the table shows.** A source
+  with under 1 TWh in the 2011 table or record has no ratio to move by. It takes its
+  observed TWh times the share of the region's 2011 generation that the table's
+  electricity products hold (66% in Europe and Central Asia, 97% or more in USA and
+  Canada and Mainland East Asia).
+- **Wind and solar follow a recipe from outside the table** (2026-11-13). The table prices
+  solar PV between under 1 and 194 million EUR per TWh by region and gives it up to 214 g
+  of direct CO₂ per kWh, so its columns cannot be scaled. Each region's wind and solar
+  column is replaced: no direct emissions, and purchases worked out from what the fleet
+  cost to build and run (next section). The column's other accounts — labour, land,
+  water, materials used directly — are set to zero and should not be read.
+- **Other technologies stay as the 2011 table describes them** — the same inputs and the
+  same emissions per kWh. Efficiency gains within coal or gas plant are not in this step.
+- **A technology the table cannot describe, and that has no recipe, is represented by a
+  stand-in.** Where a region's 2011 table holds under 1 TWh of a technology, or under 0.1%
+  of its generation, or prices it more than four times above or below the regional average
+  per kWh, its share is given to the region's other technologies of the same class (clean
+  or fossil). With recipes for wind and solar this now covers bioenergy and geothermal in
+  some regions: under 2% of generation in every region in 2025, down from a fifth in
+  Mainland East Asia.
 - **Three small products are left alone**: solar thermal, tide and wave, and "electricity
   n.e.c.", together under half a per cent of 2011 generation.
 
 Observed generation is Ember's yearly electricity data (CC BY 4.0), summed from countries to
 game regions. Countries outside EXIOBASE's 44 are assigned to its rest-of-world blocks by
 continent, which is an assumption about those blocks' membership.
+
+### The baseline walk: wind and solar recipes
+
+*Provisional, as above.*
+
+A wind or solar kilowatt-hour is described by what its fleet costs (`engine/technology.py`,
+`jobs/technology_recipes.py`, inputs in `data/baseline/technology_costs.csv`). The
+simplifications:
+
+- **A fleet, not a vintage.** The plant generating in a given year was built over many
+  years at different costs. Each year the fleet uses up one twenty-fifth of what each unit
+  cost (a 25-year life, straight-line), and that is what it buys from the industries that
+  make it. This matches how the baseline holds all other capital
+  ([Södersten et al. 2018](https://doi.org/10.1021/acs.est.8b02791): the consumption of
+  fixed capital, not investment). A unit counts for half of the year it was built in.
+- **One world cost per build year.** IRENA's world average installed cost for 2010 and for
+  2024 (solar PV USD 5,283 and 691 per kW; onshore wind USD 2,324 and 1,041, in 2024
+  dollars) are joined by an experience curve on world installed capacity. Between those
+  years the two figures imply a cost fall of 31% per doubling of capacity for solar and
+  26% for wind. Before 2010 cost is held at its 2010 level. Regions differ in when they
+  built and how much their fleets generate, not in what a kilowatt cost: China's cheaper
+  plant and Europe's dearer plant are averaged away.
+- **Onshore costs for all wind, utility-scale costs for all solar.** Offshore wind and
+  rooftop solar cost more.
+- **Which products the money buys** follows
+  [Wiebe et al. 2018](https://doi.org/10.1186/s40008-018-0118-y) (SI Table SI1) for
+  capital. For running costs it is our own assumption, marked `placeholder` in the ledger:
+  60% is bought (business services, insurance, parts) and 40% is the operator's own labour
+  and rents.
+- **Inputs are sourced as the region sources them.** A recipe says how much electrical
+  machinery a kWh needs, not where from. Each input is split between supplying regions in
+  the shares in which the generating region bought that product in 2011, all buyers
+  together.
+- **The price of a kWh is its cost with a return on capital**: depreciation, running costs
+  and a 5% real return on the money tied up (IRENA's assumption for OECD countries and
+  China). The return is value added. The price decides what buyers spend on electricity
+  and has no effect on emissions.
+- **Money is brought to 2011 euros** by the US consumer price index and the 2011 exchange
+  rate, the same route as every other conversion here.
+
+What comes out: the world's solar fleet delivers at about 175 EUR per MWh in 2011 and 39 in
+2025; its wind fleet at 48 and 33. Costs after 2024 are not yet set. The decision recorded
+in plan 03 is that forward costs follow the learning rates of
+[Way et al. 2022](https://doi.org/10.1016/j.joule.2022.08.009), which are lower than the
+2010–2024 rates above.
+
+### The baseline walk: electricity use
+
+*Provisional, as above.*
+
+The economy-size step leaves every buyer using as much electricity per unit of output as
+in 2011, so modelled generation grows with GDP. This step multiplies every purchase of a
+region's electricity by one factor, so that the region's generation changes as Ember
+records it (`engine.electricity.scale_electricity_use`). In 2025 the factor is 0.78 in
+Europe and Central Asia and in USA and Canada, 0.95 to 1.02 in South Asia, South East Asia
+and Latin America, and 1.08 in Mainland East Asia and in Africa and Middle East, where
+electricity use grew faster than the economy.
+
+- **One factor per region, for every buyer.** Households, steelworks and offices all move
+  together. The step cannot say who became more efficient or who electrified.
+- **The saving is not re-spent.** A buyer that needs less electricity is treated as more
+  efficient, and its money is not moved to other purchases.
+- **It is set from the record, so it explains nothing.** This is the hindcast's stand-in
+  for the design's rule that electricity demand is a result of other steps (electric
+  vehicles, heat pumps, industry). It measures how much those steps, once built, have to
+  add up to. It cannot be run forward without an assumption in its place.
 
 ## IO / pymrio model
 

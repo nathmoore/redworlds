@@ -294,8 +294,19 @@ Used for the warming thresholds named in the description of the 2050 world.
 - IAEA (2025), *World Fusion Outlook 2025*, including global deployment modelling by the MIT
   Energy Initiative. Cited for ranges only; figures quoted in the design doc are from
   summaries and are to be confirmed in the report. https://doi.org/10.61092/iaea.agh6-zpih
-- IRENA (2025), *Renewable Power Generation Costs in 2024*. Cited for figures only; reuse
-  terms not yet checked. https://www.irena.org/Publications/2025/Jun/Renewable-Power-Generation-Costs-in-2024
+- IRENA (2025), *Renewable power generation costs in 2024*, International Renewable Energy
+  Agency, Abu Dhabi. The source of the installed costs, running costs, lifetime and cost of
+  capital behind the wind and solar recipes (`data/baseline/technology_costs.csv`). Reuse
+  terms, read in the report 2026-11-13: material "may be freely used, shared, copied,
+  reproduced, printed and/or stored, provided that appropriate acknowledgement is given of
+  IRENA as the source and copyright holder"; third-party material in it is excluded. Not a
+  Creative Commons licence, so only a few cited figures are entered, by hand.
+  https://www.irena.org/Publications/2025/Jun/Renewable-Power-Generation-Costs-in-2024
+- EDGAR (2025), *Community GHG database*, version EDGAR_2025_GHG, European Commission, Joint
+  Research Centre. Fossil CO₂ by sector and country, used as a local check on the walk by
+  sector. The EU's own material is CC BY 4.0; the CO₂ series (IEA-EDGAR CO₂) is built on
+  IEA data and is CC BY-NC-ND 4.0, so it is never committed (terms read 2026-11-13).
+  https://edgar.jrc.ec.europa.eu/report_2025
 
 **Demographics and households**
 

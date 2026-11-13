@@ -8,7 +8,9 @@ so far and the decisions still open; each simplification, once made, is recorded
 [`assumptions.md`](assumptions.md).
 
 **Status, 2026-11-13.** Three steps exist and have been run as a hindcast to 2025: economy
-size, spending mix and electricity. Every other step is designed here and not yet built.
+size, spending mix and electricity, the last with recipes for wind and solar. A temporary
+fourth sets electricity use from the record. `jobs/walk_baseline.py` applies them in order
+and caches each snapshot. Every other step is designed here and not yet built.
 Nothing in this document feeds a tape number yet: the tapes still use the two scalars in
 `engine/intensity.py`. What the built steps read and assume is kept on one page,
 [`how_we_predict_the_future.md`](how_we_predict_the_future.md).
@@ -28,18 +30,21 @@ files in `jobs/`, player actions in `actions/` (the walk adds nothing there).
 
 | Kind | Where | Today |
 |---|---|---|
-| A step: world in, world out, no file access | `src/redworlds/engine/` | `economy.py`, `spending.py`, `electricity.py` |
-| Data preparation: raw download → small committed table | `src/redworlds/jobs/` | `prepare_economy.py`, `prepare_spending.py`, `prepare_electricity.py` |
-| A run: load the cached world, apply steps, report | `src/redworlds/jobs/` | `hindcast_electricity.py`, `hindcast_walk.py`, `diagnose_intensities.py`; later `walk_baseline.py` |
-| Inputs: the driver ledger | `data/baseline/` | `economy.csv`, `income_elasticities.csv`, `electricity_generation.csv`, `electricity_observed.csv`; diagnostic: `intensity_outliers.csv` |
-| Concordances: outside categories → EXIOBASE | `data/concordances/` | `ember_to_exiobase.csv`, `country_to_exiobase.csv`, `exiobase_to_consumption_category.csv` |
-| Raw downloads | `data/<source>/`, gitignored | `data/ember/`, `data/worldbank/`, `data/bjelle2021/`, `data/owid/` |
+| A step: world in, world out, no file access | `src/redworlds/engine/` | `economy.py`, `spending.py`, `electricity.py`; `technology.py` for the cost arithmetic behind a recipe |
+| Data preparation: raw download → small committed table | `src/redworlds/jobs/` | `prepare_economy.py`, `prepare_spending.py`, `prepare_electricity.py`; `technology_recipes.py` builds recipes from the tables |
+| The walk: apply the steps in order, cache each snapshot | `src/redworlds/jobs/` | `walk_baseline.py` |
+| A run: build years with the walk and report | `src/redworlds/jobs/` | `hindcast_walk.py`, `hindcast_sectors.py`, `hindcast_electricity.py`, `diagnose_intensities.py` |
+| Inputs: the driver ledger | `data/baseline/` | `economy.csv`, `income_elasticities.csv`, `electricity_generation.csv`, `electricity_capacity.csv`, `technology_costs.csv`, `electricity_observed.csv`; reference: `technology_cards.csv`; diagnostic: `intensity_outliers.csv` |
+| Concordances: outside categories → EXIOBASE | `data/concordances/` | `ember_to_exiobase.csv`, `country_to_exiobase.csv`, `exiobase_to_consumption_category.csv`, `exiobase_to_emission_sector.csv` |
+| Raw downloads | `data/<source>/`, gitignored | `data/ember/`, `data/worldbank/`, `data/bjelle2021/`, `data/owid/`, `data/edgar/` |
 | Tests, mirroring the source tree | `tests/engine/`, `tests/jobs/` | one file per module |
 
 Commands: `just prepare-economy`, `just prepare-spending` and `just prepare-electricity`
-rebuild the committed tables from the raw downloads; `just hindcast-electricity` runs the
-electricity-only walk and `just hindcast-walk` runs all built steps against observed CO₂
-(ten minutes or more at seven regions on an 8 GB laptop).
+rebuild the committed tables from the raw downloads; `just walk-baseline` builds and caches
+the checkpoint years; `just hindcast-walk` runs all built steps against observed CO₂ and
+`just hindcast-sectors` shows which sectors the gap sits in; `just hindcast-electricity`
+runs the electricity-only walk (each under a minute at seven regions on a 16 GB machine;
+ten minutes or more on 8 GB).
 
 ## What to read for which task
 
@@ -389,9 +394,11 @@ replaced between game campaigns.
 - **One step, one pure function** in `engine/`, with its own test on `pymrio.load_test()`.
 - **One ledger**, a committed CSV: step, region, year, value, source, licence, IPCC variable
   name, and a status of `placeholder`, `provisional` or `ready`.
-- **One job** applies the steps in order and caches each snapshot, so re-running from 2030
-  does not rebuild 2015.
-- **A version stamp** on the baseline, carried in the tape export.
+- **One job** (`jobs/walk_baseline.py`) applies the steps in order and caches each
+  snapshot. Each snapshot is built from the 2011 table, since every step built so far
+  reads a level for its year; chaining snapshots starts when a step needs the one before.
+- **A version stamp**: a fingerprint of the steps applied and the contents of every input
+  table, written beside each snapshot. Not yet carried in the tape export.
 
 Changing an assumption is: edit a ledger row, rebuild the baseline, re-export the tapes. A
 placeholder is acceptable where a wrong value costs accuracy but cannot tilt one wing or tape
@@ -483,18 +490,33 @@ Licence column: **✔** checked on the publisher's page 2026-11-11; **?** not ye
 | 1 | World Bank WDI (✔ CC BY 4.0, committed); UN World Population Prospects 2024 as a check | Population: [KC 2025-rebased SSP projections](https://doi.org/10.5281/zenodo.21738149), SSP2, countries, five-year steps, 2025–2100. GDP: no open source yet; the OECD projections in the SSP basic elements v3.2 are citation only (see below) | ✔ ; ? ; ✔ CC BY 4.0 ; ✘ |
 | 2 | Household expenditure by purpose (Eurostat, OECD); Wittgenstein Centre population by age; [Chen et al. 2022](https://doi.org/10.1038/s41597-022-01209-5) urban share | [Bjelle et al. 2021](https://doi.org/10.1016/j.eneco.2021.105114) elasticities (CC BY 4.0 ✔, committed); [Rao et al. 2019](https://doi.org/10.1016/j.futures.2018.07.001) income distribution | ? for the rest |
 | 3 | FAO food balances; [Poore & Nemecek 2018](https://doi.org/10.1126/science.aaq0216) for the food chain total (about 13.7 Gt CO₂e, 26% of emissions) as a check | Reference regions; [Springmann et al. 2018](https://doi.org/10.1038/s41586-018-0594-0) baseline | ? |
-| 4, 8 | EDGAR sector emissions; [PRIMAP-hist **v2.6**](https://zenodo.org/records/13752654) | CMIP7 *Medium* (comparison only); AR6 scenario database, current-policy runs | ? ; ✔ CC BY 4.0 ; ✘ ; ? |
+| 4, 8 | EDGAR sector emissions (CO₂ as a local check only); [PRIMAP-hist **v2.6**](https://zenodo.org/records/13752654) | CMIP7 *Medium* (comparison only); AR6 scenario database, current-policy runs | ✘ for CO₂ ; ✔ CC BY 4.0 ; ✘ ; ? |
 | 5 | [Ember yearly electricity data](https://ember-energy.org/data/electricity-data-explorer/) by country and source | IRENA capacity statistics; IEA World Energy Outlook (cite) | ✔ CC BY 4.0 ; ? |
 | 6 | IEA Global EV Outlook; fleet statistics | same, by scenario | ? |
 | 7 | Eurostat energy balances; heat-pump sales | — | ? |
 | 11 | IEA *Energy and AI* (2025) cases | same, extended as a range | figures from the report, CC BY 4.0 ✔ |
-| 12 | IRENA installed costs; capacity added by year (Ember, IRENA) | [Way et al. 2022](https://doi.org/10.1016/j.joule.2022.08.009) learning rates (CC BY ✔); IEA *Energy Technology Perspectives 2026* dashboards (CC BY 4.0 ✔) | ? for IRENA |
+| 12 | IRENA installed costs (a few cited figures, committed); capacity by year (Ember, committed) | [Way et al. 2022](https://doi.org/10.1016/j.joule.2022.08.009) learning rates (CC BY ✔); IEA *Energy Technology Perspectives 2026* dashboards (CC BY 4.0 ✔, committed as `technology_cards.csv`) | IRENA: see below |
 | check | Global Carbon Budget; EXIOBASE 3.8.2 tables for 2015 and 2019 | CMIP7 *Medium* (comparison only); AR6 database | ? ; ✔ CC BY-SA 4.0 ; ✘ ; ? |
 | all | IPCC Emission Factor Database | — | ? |
 
 EXIOBASE 3.8.2 ([Zenodo 5589597](https://zenodo.org/records/5589597)) carries tables to 2022 under CC BY-SA. Its observed series
 ends in 2011; later years are estimates from trade and macro data, described there as "only
 partially suitable for analyzing trends". They serve as checkpoints.
+
+Two licences read on 2026-11-13:
+
+- **IRENA, *Renewable power generation costs in 2024*.** Not a Creative Commons licence.
+  The report states that its material "may be freely used, shared, copied, reproduced,
+  printed and/or stored, provided that appropriate acknowledgement is given of IRENA as
+  the source and copyright holder", and excludes material attributed to third parties.
+  That permits what the licence test asks for in substance, but it is not one of the four
+  licences the test names. So IRENA is used as a cited source: a few figures entered by
+  hand with attribution, no bulk series. Whether to add terms of this kind to the test is
+  open (plan 03).
+- **EDGAR 2025.** The European Commission's material is CC BY 4.0, and that covers
+  methane, nitrous oxide and F-gases. The CO₂ series is built on IEA data and is
+  CC BY-NC-ND 4.0, which fails the test. It is read locally as a check on the walk by
+  sector, and nothing derived from it is committed.
 
 ### Ruled out, or citation only
 

@@ -567,7 +567,19 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
         concordances and mixes. To do: measure how much of the region's fossil power the
         current list reaches, then set the list per tape, with the heat-and-power share of
         the steam product as the candidate addition.
-      *Confirm first* at the 49-region level which countries carry the steam product.
+      *Confirmed 2026-11-13* on the 49-region table. The table's electricity products show
+      36% of Russia's observed 2011 generation, 8% of Poland's, 48% of the Netherlands',
+      61% of Germany's and 65% of Italy's; seventeen of the 49 regions are under 70%.
+      Russia's steam product emits 437 Mt and Poland's 121 Mt, against 21 and 9 Mt for
+      their electricity products. Its largest buyers are the electricity distribution and
+      transmission services, which is where the generation goes. China's steam product
+      (381 Mt) is district heat: its electricity products match observed generation.
+      *The walk half is resolved* by moving each source by its observed change
+      (`assumptions.md`, "The baseline walk: electricity"). *Still open:* the steam
+      product itself is not walked, so heat-and-power emissions follow GDP. In the sector
+      hindcast, power and heat in Europe and Central Asia falls 8% from 2011 to 2024
+      against about a third observed. Candidate: move the steam product's fuel use by the
+      region's observed change in fossil generation.
 - [ ] **Does a built TWh displace a fossil TWh?** Raised 2026-11-11 while generalising the
       BUILD operating phase for the baseline walk. `apply_build_operation` values the built
       generation at the built technology's own price and moves that much *money* out of

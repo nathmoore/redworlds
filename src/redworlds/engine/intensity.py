@@ -15,8 +15,8 @@ The two halves are different kinds of claim and deserve different amounts of tru
   collapsed, European coal generation fell sharply, and the carbon intensity of world output
   fell by about 2% a year throughout. This half is checkable against published series, and it
   can be improved without anyone agreeing about the future.
-- **2026 → 2050 is a scenario.** Nobody knows. CMIP7 Medium (current policies continued) is the defensible choice and is what the
-  game's baseline assumes, but it is a choice.
+- **2026 → 2050 is a scenario.** Nobody knows. CMIP7 Medium (current policies continued) is the
+  defensible choice and is what the game's baseline assumes, but it is a choice.
 
 A note on vintage, since the pivot is the year we are in: complete annual energy and
 emissions statistics lag by a year or more, so "observed to 2026" rests on series that run to

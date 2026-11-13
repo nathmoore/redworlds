@@ -16,7 +16,9 @@ an input table or a default. A step that exists in code and not in the tables be
 bug in this page.
 
 **Status, 2026-11-13.** Three of thirteen steps are built and run as a hindcast from 2011
-to 2025: economy size, spending mix and electricity. The walk does not yet run past 2025,
+to 2025: economy size, spending mix and electricity. Electricity now includes recipes for
+wind and solar, and a fourth, temporary step sets electricity use from the record. The
+walk does not yet run past 2025,
 so there is no curve to 2050 or 2100 to show. Nothing here feeds a tape number yet, with
 one exception: the income elasticities also weight the re-spend in SWAP tapes (see
 [Rebound](#rebound-where-re-spent-money-goes)).
@@ -167,12 +169,12 @@ The model reports fossil and industrial CO₂ here, which is what the observed r
 measures best. Other gases (CO₂e) are carried in the table and join the comparison when
 step 10 is built.
 
-| Year | Growth only | All three built steps | Observed |
+| Year | Growth only | All built steps | Observed |
 |---|---|---|---|
 | 2011 | 32.5 Gt | 32.5 Gt | 34.5 Gt |
-| 2015 | 37.6 | 37.4 | 35.5 |
-| 2019 | 43.5 | 42.1 | 37.1 |
-| 2025 | 52.0 | 48.5 | 39.0 |
+| 2015 | 37.6 | 36.4 | 35.5 |
+| 2019 | 43.5 | 41.0 | 37.1 |
+| 2025 | 52.0 | 47.5 | 39.0 |
 
 What stands out:
 
@@ -187,18 +189,28 @@ What stands out:
   is what "cleaner, leaner production" has amounted to in fourteen years.
 - **Changing tastes barely move the total.** As people get richer they spend relatively
   less on food and more on travel and eating out. That is worth 0.07 Gt in 2025.
-- **Cleaner electricity explains about a quarter of the gap** (3.4 Gt). Wind, solar and
+- **Cleaner electricity explains about a third of the gap** (4.3 Gt). Wind, solar and
   the retreat of coal in some regions are visible in the result.
-- **The remaining 9.5 Gt is the unbuilt steps:** productivity, industry, and
+- **Electricity use moved in opposite directions.** In Europe and North America each
+  unit of output needs about a fifth less electricity than in 2011. In Mainland East
+  Asia and in Africa and the Middle East it needs 8% more: those economies electrified
+  faster than they grew. The two nearly cancel in the world total (0.15 Gt).
+- **Power is now close; the rest is fuel burnt outside power stations.** Set beside a
+  sector inventory, the model's power sector follows the record within a few points in six
+  of seven regions. Everything else — industry, transport, buildings — grows with the
+  economy in the model and barely grew in the record. About 5 Gt of the gap is industry,
+  3.5 Gt of it in Mainland East Asia, where industrial CO₂ was flat while the economy more
+  than doubled. About 3 Gt is transport, buildings and households' own fuel.
+- **The remaining 8.5 Gt is the unbuilt steps:** productivity, industry, and
   electrification of transport and heat.
-- **Three regions hold most of the overshoot.** In 2025 the walk is 4.6 Gt high in
-  Mainland East Asia, 3.0 Gt in Europe and Central Asia and 1.7 Gt in USA and Canada:
-  about 85% of the regional total. These are the regions where the economy changed most
+- **Three regions hold most of the overshoot.** In 2025 the walk is 5.1 Gt high in
+  Mainland East Asia, 2.3 Gt in Europe and Central Asia and 1.1 Gt in USA and Canada:
+  about 90% of the regional total. These are the regions where the economy changed most
   in ways the walk does not yet describe. East Asia's economy more than doubled while its
   emissions rose 26%. Europe's and North America's economies grew while their emissions
   fell, by 16% and 8%.
 - **Where little but growth happened, growth alone nearly fits.** Africa and Middle East
-  lands on its observed figure, and South Asia is 14% high.
+  lands within 1% of its observed figure, and South Asia is 10% high.
 - **The model starts 6% low.** The 2011 table holds 32.5 Gt against 34.5 observed, so the
   two curves cross between 2011 and 2015.
 
@@ -234,7 +246,7 @@ Three things follow:
   is why the game scores cumulative tonnes abated: a tonne not emitted is a fixed sliver of
   warming avoided, wherever and whenever it happens.
 - **An error in the baseline becomes an error in degrees.** The walk's present overshoot
-  of 9.5 Gt a year, if it were carried unchanged to 2100, would overstate warming by about
+  of 8.5 Gt a year, if it were carried unchanged to 2100, would overstate warming by about
   0.3 °C. This is the reason the hindcast gap must be closed before the walk is run forward.
 
 **A check this line will face.** Medium emits about 2,800 Gt of CO₂ from 2024 to 2100. The
@@ -347,13 +359,51 @@ A check on the input: a household's budget shares times their elasticities must 
 
 | | |
 |---|---|
-| **Says** | Each region generates its electricity from the sources it was observed to use |
-| **Lands in** | `A` and `Y`: which electricity products every buyer in the region takes its kWh from |
-| **Input** | Observed generation by region, year and source: `data/baseline/electricity_generation.csv` |
-| **Source** | Ember yearly electricity data (CC BY 4.0) |
-| **Code** | `engine/electricity.py`, `jobs/prepare_electricity.py` |
-| **Assumes** | Kilowatt-hours are conserved, not money. Each technology is as the 2011 table describes it. A technology the table describes badly in a region is replaced by a stand-in of the same class |
-| **Bias** | Europe's result cannot be read yet: the table books much of its power sector under steam and hot water. Wind and solar carry 2011 supply chains, or a stand-in's |
+| **Says** | Each source of a region's electricity has grown or shrunk as it was observed to |
+| **Lands in** | `A` and `Y`: which electricity products every buyer in the region takes its kWh from. For wind and solar also `A` and `S` of the product itself: what it buys and emits |
+| **Inputs** | Observed generation by region, year and source: `data/baseline/electricity_generation.csv`. Installed wind and solar capacity from 2000: `electricity_capacity.csv`. Cost and performance of wind and solar: `technology_costs.csv` |
+| **Source** | Ember yearly electricity data (CC BY 4.0). IRENA, *Renewable power generation costs in 2024* (a few cited figures). Wiebe et al. 2018, SI Table SI1 (CC BY 4.0) |
+| **Code** | `engine/electricity.py`, `engine/technology.py`, `jobs/prepare_electricity.py`, `jobs/technology_recipes.py` |
+| **Formula** | For a source the table holds: its 2011 TWh in the table × observed TWh in the year ÷ observed TWh in 2011. For a new source, and for wind and solar: observed TWh × the share of 2011 generation the table shows. Shares of the total are then applied to every buyer's kWh |
+
+What it assumes, and which way each assumption leans:
+
+- **Kilowatt-hours are conserved, not money.** A buyer keeps its kWh and changes its sources.
+- **Change is taken from the record; the starting point from the table.** The table shows
+  only two-thirds of Europe and Central Asia's 2011 generation, because heat-and-power
+  plants are booked under steam. Each source moves by its observed ratio from whatever the
+  table holds. So the hidden plants are not double-counted, and they are not walked
+  either: their emissions follow GDP. Leans high for Europe.
+- **Coal, gas, nuclear and hydro are as the 2011 table describes them.** No efficiency
+  gain within a technology.
+- **Wind and solar follow a fleet recipe.** No direct emissions. Purchases per kWh are one
+  twenty-fifth a year of what each unit in the fleet cost to build, plus running costs,
+  spent on the products Wiebe et al. 2018 name. One world cost per build year: IRENA's
+  2010 and 2024 averages joined by an experience curve on world capacity (31% cheaper
+  per doubling for solar, 26% for wind). Regional cost differences are averaged away;
+  offshore wind and rooftop solar are costed as onshore and utility-scale. Leans low on
+  their supply-chain emissions where plant was dearer than average.
+- **The few technologies still without a usable column** (bioenergy and geothermal in some
+  regions) are represented by a stand-in of the same class: under 2% of generation.
+
+The world's solar fleet comes out at about 175 EUR per MWh in 2011 and 39 in 2025; wind at
+48 and 33 (2011 euros). `just technology-recipes` prints them by region.
+
+### Electricity use (temporary; stands in for parts of steps 4, 6, 7, 8 and 11)
+
+| | |
+|---|---|
+| **Says** | Each region generates as much more, or less, electricity than in 2011 as was observed |
+| **Lands in** | `A` and `Y`: every purchase of the region's electricity, by one factor |
+| **Input** | The same observed generation table, summed over sources |
+| **Code** | `engine.electricity.scale_electricity_use`, `jobs.walk_baseline.set_electricity_use` |
+| **Formula** | factor = (table's 2011 TWh × observed change) ÷ TWh the walk gives before this step |
+
+- **One factor for every buyer in a region.** It cannot say whose use changed.
+- **It is read from the record, so it explains nothing.** In the design, electricity demand
+  is a result of other steps. Until those exist this step measures what they must add up
+  to: 0.78 in Europe and North America in 2025, 1.08 in Mainland East Asia.
+- **It has no forward version.** Running past 2025 needs the real steps, or an assumption.
 
 Steps 3, 4 and 6 to 13 are designed in [`baseline_walk.md`](baseline_walk.md#the-steps)
 and not built.
@@ -367,8 +417,13 @@ and not built.
 | `data/concordances/exiobase_to_consumption_category.csv` | EXIOBASE product → consumption category | Bjelle et al. 2021 supplement | CC BY 4.0 | `just prepare-spending` |
 | `data/baseline/electricity_generation.csv` | Observed TWh by source | Ember | CC BY 4.0 | `just prepare-electricity` |
 | `data/baseline/electricity_observed.csv` | Observed power-sector totals, the check | Ember | CC BY 4.0 | `just prepare-electricity` |
+| `data/baseline/electricity_capacity.csv` | Installed wind and solar GW from 2000 | Ember | CC BY 4.0 | `just prepare-electricity` |
+| `data/baseline/technology_costs.csv` | Installed cost, running cost, life, cost of capital and spending split for wind and solar | IRENA 2025; Wiebe et al. 2018 | IRENA's terms (free use with attribution), a few figures; CC BY 4.0 | by hand |
+| `data/baseline/technology_cards.csv` | Market status and deployment in three IEA scenarios, eighteen technologies. Not yet read by any step | IEA, *Energy Technology Perspectives 2026*, chapter 3 | CC BY 4.0 | by hand |
+| `data/concordances/exiobase_to_emission_sector.csv` | EXIOBASE product → emitting sector, for the sector check | Written here | CC BY-SA 4.0 | by hand |
 | `data/concordances/ember_to_exiobase.csv`, `country_to_exiobase.csv` | Source and country maps | Written here | CC BY-SA 4.0 | by hand |
 | Observed CO₂ (not committed) | The world and regional check | Global Carbon Budget via Our World in Data | to verify | downloaded |
+| Observed CO₂ by sector (not committed) | The sector check | EDGAR 2025, whose CO₂ series rests on IEA data | CC BY-NC-ND 4.0: fails the test | downloaded |
 
 ## Rebound: where re-spent money goes
 
@@ -442,14 +497,14 @@ has lost energy somewhere.
 World CO₂ in Gt, each column adding one step. Observed is the Global Carbon Budget's fossil
 and industrial series.
 
-| Year | Economy size | + spending mix | + electricity mix | Observed | Over observed |
-|---|---|---|---|---|---|
-| 2011 (table as it stands) | 32.5 | 32.5 | 32.5 | 34.5 | −6% |
-| 2015 | 37.63 | 37.62 | 37.4 | 35.5 | +5% |
-| 2019 | 43.45 | 43.41 | 42.1 | 37.1 | +14% |
-| 2025 | 51.95 | 51.88 | 48.5 | 39.0 | +24% |
+| Year | Economy size | + spending mix | + electricity mix | + electricity use | Observed | Over observed |
+|---|---|---|---|---|---|---|
+| 2011 (table as it stands) | 32.5 | 32.5 | 32.5 | 32.5 | 34.5 | −6% |
+| 2015 | 37.63 | 37.62 | 36.9 | 36.4 | 35.5 | +3% |
+| 2019 | 43.45 | 43.41 | 41.5 | 41.0 | 37.1 | +11% |
+| 2025 | 51.95 | 51.88 | 47.6 | 47.5 | 39.0 | +22% |
 
-Run 2026-11-12 with `just hindcast-walk`.
+Run 2026-11-13 with `just hindcast-walk`.
 
 - **Growth alone overshoots by a third.** That is the size of what the other steps must
   explain.
@@ -459,15 +514,51 @@ Run 2026-11-12 with `just hindcast-walk`.
   elsewhere. Bjelle et al. 2021 found the same: a small effect on the world total, larger
   by region and product. The step matters for *what* is bought in 2050 more than for the
   total.
-- **The electricity mix is worth 3.4 Gt**, a quarter of the gap.
-- **9.5 Gt remains**, for the steps not built: productivity and efficiency, industry,
-  electrification of transport and heat.
+- **The electricity mix is worth 4.3 Gt**, a third of the gap. The first version of this
+  step gave 3.4 Gt; the difference is Europe, where it no longer adds heat-and-power
+  plants twice.
+- **Electricity use is worth 0.15 Gt net**: −0.4 Gt in USA and Canada and −0.2 Gt in
+  Europe, +0.5 Gt in Mainland East Asia.
+- **8.5 Gt remains**, for the steps not built.
+
+**Where the 8.5 Gt is.** `just hindcast-sectors` groups the model's CO₂ by emitting sector
+and compares each sector's change from 2011 to 2024 with a sector inventory (EDGAR 2025;
+a local check, see the inputs table). The last column is how far the model's 2024 figure
+is above where it would be had it changed as the record did.
+
+| Sector | Model, 2011 → 2024 | Record, 2011 → 2024 | Model above its observed change |
+|---|---|---|---|
+| Power and heat | +26% | +18% | 0.6 Gt |
+| Industry | +62% | +8% | 4.9 Gt |
+| Transport, buildings and households' own fuel | +43% | +11% | 2.8 Gt |
+| Fuel supply | +48% | +16% | 1.0 Gt |
+
+- **Power and heat fits in six regions.** The model's change is within four points of the
+  record everywhere except South Asia (17 points high) and Europe and Central Asia, where
+  it falls 8% against a third in the record. That is the unwalked steam product.
+- **Industry is half the gap, and Mainland East Asia is most of that** (3.5 Gt). Its
+  industrial CO₂ was flat over thirteen years in which the model, scaling everything by
+  GDP, nearly doubles it. The economy-size step grows investment, and the steel and cement
+  behind it, as fast as everything else. That is the assumption to replace first.
+- **Transport and buildings barely grew in rich regions** (close to zero in Europe and in
+  USA and Canada) while the model adds a quarter to a third.
+- **Levels are not compared.** The table and an inventory draw sector boundaries
+  differently, so only each side's change against its own 2011 is read.
 
 On the tapes, switching the re-spend from flat to income elasticity changes the two
 consumer SWAP tapes on the 2011 table by −2.2% (electric vehicles: less abatement, because
 freed money leans toward transport and eating out) and +0.2% (the household gas ban).
 
 ## Open, and what would close it
+
+- **Growth that is not the same for every product.** The economy-size step scales
+  households, government and investment by one factor. The sector check says investment
+  goods and heavy materials grew far more slowly than GDP where growth was fastest.
+  Candidates: scale investment by observed capital formation instead of GDP; set steel and
+  cement by tonnes produced. Both need an open data source.
+- **The steam product** in Europe and Central Asia: walk its heat-and-power plants.
+- **Costs of wind and solar after 2024**, from Way et al. 2022's learning rates and a
+  stated capacity path.
 
 - **A saturation rule for elasticities** before step 2 is used past 2050: the
   reference-region method of Chen et al. 2022 (a region takes the elasticities of regions
