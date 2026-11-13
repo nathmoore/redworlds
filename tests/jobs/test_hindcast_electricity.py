@@ -7,7 +7,7 @@ cover the piece that turns ledger rows into the shares the step is walked to.
 import pandas as pd
 import pytest
 
-from redworlds.jobs.hindcast_electricity import target_shares
+from redworlds.jobs.hindcast_electricity import generation_twh, target_shares
 
 GENERATION = pd.DataFrame(
     {
@@ -30,3 +30,10 @@ def test_target_shares_for_an_unknown_year_is_an_error() -> None:
     """A year with no rows must not quietly become an empty mix."""
     with pytest.raises(ValueError, match="no generation targets"):
         target_shares(GENERATION, "North", 1999)
+
+
+def test_generation_twh_returns_the_regions_rows() -> None:
+    """Observed TWh by product for one region and year; an unknown year is an error."""
+    assert generation_twh(GENERATION, "North", 2020) == {"Electricity by coal": 30.0, "Electricity by wind": 10.0}
+    with pytest.raises(ValueError, match="no generation targets"):
+        generation_twh(GENERATION, "North", 1999)

@@ -19,6 +19,13 @@ table's picture of a small technology can be badly wrong, and where it is, the t
 cannot be scaled up from it. ``reliable_technologies`` decides which ones can be trusted
 and ``substitute_unreliable`` says what happens to the rest.
 
+Wind and solar are the case that matters. The 2011 table prices solar PV anywhere from
+under 1 to 194 million EUR per TWh and gives it up to 214 g of direct CO2 per kWh, so its
+columns describe neither the money nor the physics. ``install_recipe`` replaces such a
+column with one built from outside the table (``engine/technology.py``): stated purchases
+per kWh, a stated price, and no direct emissions. A technology with a recipe is reliable
+by construction and needs no stand-in.
+
 Nothing here re-solves the system. Apply the step to as many regions as needed, then call
 ``engine.io_tables.recalculate_from_technical_coefficients`` once.
 
@@ -34,6 +41,8 @@ from collections.abc import Mapping
 import numpy as np
 import pandas as pd
 import pymrio
+
+from redworlds.engine.technology import TechnologyRecipe
 
 # EXIOBASE-specific: the extension and row holding physical energy supplied, in TJ.
 ENERGY_EXTENSION: str = "satellite"
@@ -107,6 +116,64 @@ def reliable_technologies(
     return reliable
 
 
+def mix_from_change_ratios(
+    base_supply: Mapping[str, float],
+    observed_base: Mapping[str, float],
+    observed_target: Mapping[str, float],
+    absolute: set[str] | frozenset[str] = frozenset(),
+    min_twh: float = MIN_SUPPLY_TWH,
+) -> dict[str, float]:
+    """Return target shares in which each source has moved by its observed change.
+
+    The table's base-year mix is not the observed base-year mix. In several countries most
+    fossil generation is booked under another product (combined heat-and-power plants under
+    *Steam and hot water*), so the table's electricity products show too little coal and
+    gas. Imposing the observed mix on them would add that generation a second time. So
+    each source the table holds keeps its own base-year amount and moves by the ratio of
+    observed generation in the target year to the base year: the change-ratio method of
+    De Koning et al. 2016.
+
+    A source has no usable ratio when it is new (little or none in the base year, in the
+    table or in the record) or is listed in ``absolute``. It then enters at its observed
+    amount, scaled by the share of the region's base-year generation that the table's
+    products show, so a new source is not weighed against a system the table shows only
+    part of.
+
+    Args:
+        base_supply: {product: TWh in the table's base year}.
+        observed_base: {product: TWh observed in the base year}.
+        observed_target: {product: TWh observed in the target year}.
+        absolute: Products to enter at their observed amount whatever their base.
+        min_twh: Below this, in the table or the record, a base is too small for a ratio.
+
+    Returns:
+        {product: share of generation}, over the products of ``observed_target``, summing
+        to one.
+
+    Raises:
+        ValueError: If the base year or the target has no generation.
+    """
+    products = list(observed_target)
+    table_total = sum(base_supply.get(product, 0.0) for product in products)
+    observed_total = sum(observed_base.get(product, 0.0) for product in products)
+    if table_total <= 0.0 or observed_total <= 0.0:
+        raise ValueError("a change-ratio mix needs base-year generation in the table and in the record")
+    coverage = table_total / observed_total
+
+    twh: dict[str, float] = {}
+    for product in products:
+        in_table = base_supply.get(product, 0.0)
+        in_record = observed_base.get(product, 0.0)
+        if product not in absolute and in_table >= min_twh and in_record >= min_twh:
+            twh[product] = in_table * observed_target[product] / in_record
+        else:
+            twh[product] = coverage * observed_target[product]
+    total = sum(twh.values())
+    if total <= 0.0:
+        raise ValueError("a change-ratio mix needs generation in the target year")
+    return {product: amount / total for product, amount in twh.items()}
+
+
 def substitute_unreliable(
     target_shares: Mapping[str, float],
     reliable: set[str],
@@ -156,6 +223,7 @@ def shift_electricity_mix(
     region: str,
     target_shares: Mapping[str, float],
     prices: Mapping[str, float],
+    prices_after: Mapping[str, float] | None = None,
 ) -> pymrio.IOSystem:
     """Return a copy of ``mrio`` in which ``region`` generates electricity in new shares.
 
@@ -172,7 +240,11 @@ def shift_electricity_mix(
         region: The generating region.
         target_shares: {product: share of the listed products' combined kWh}. Sums to one.
         prices: {product: money per kWh, in any consistent unit}, covering every listed
-            product. Normally :func:`implied_prices` on the base-year table.
+            product. Normally :func:`implied_prices` on the base-year table. These are the
+            prices existing purchases are read at.
+        prices_after: Prices the reallocated purchases are written at, where they differ
+            for some products because :func:`install_recipe` has given them a new one.
+            Products absent from it keep their price in ``prices``.
 
     Returns:
         An uncalculated copy with new ``A`` and ``Y``.
@@ -191,6 +263,10 @@ def shift_electricity_mix(
     if missing:
         raise ValueError(f"no positive price for {missing}")
     price = np.array([prices[product] for product in products], dtype=float)
+    written = {**prices, **(prices_after or {})}
+    price_after = np.array([written[product] for product in products], dtype=float)
+    if (price_after <= 0.0).any():
+        raise ValueError("prices_after must be positive")
 
     rows = [(region, product) for product in products]
     result = mrio.copy()
@@ -198,6 +274,154 @@ def shift_electricity_mix(
     for frame in (result.A, result.Y):
         purchases = frame.loc[rows, :]
         kwh_per_column = purchases.div(price, axis="index").sum(axis="index")
-        reallocated = np.outer(share * price, kwh_per_column.to_numpy())
+        reallocated = np.outer(share * price_after, kwh_per_column.to_numpy())
         frame.loc[rows, :] = pd.DataFrame(reallocated, index=purchases.index, columns=purchases.columns)
+    return result
+
+
+def sourcing_shares(mrio: pymrio.IOSystem, region: str, products: list[str]) -> dict[str, pd.Series]:
+    """Return, for each product, the shares in which ``region`` buys it from each region.
+
+    A recipe says what a technology buys (so much electrical machinery per kWh) but not
+    from where. This answers with the region's own habit: every purchase of the product by
+    any industry or final consumer in ``region``, split by the region that supplied it.
+
+    Args:
+        mrio: A calculated system with ``Z`` and ``Y``.
+        region: The buying region.
+        products: Products to report.
+
+    Returns:
+        {product: shares indexed by supplying region, summing to one}.
+
+    Raises:
+        ValueError: If the region buys none of a product, so it has no habit to follow.
+    """
+    if mrio.Z is None or mrio.Y is None:
+        raise ValueError("sourcing_shares needs a system with Z and Y")
+    shares: dict[str, pd.Series] = {}
+    for product in products:
+        rows = (slice(None), product)
+        bought = mrio.Z.loc[rows, region].sum(axis="columns") + mrio.Y.loc[rows, region].sum(axis="columns")
+        by_supplier = bought.groupby(level=0).sum().clip(lower=0.0)
+        total = float(by_supplier.sum())
+        if total <= 0.0:
+            raise ValueError(f"{region!r} buys no {product!r}, so there is no sourcing pattern to follow")
+        shares[product] = by_supplier / total
+    return shares
+
+
+def install_recipe(
+    mrio: pymrio.IOSystem,
+    region: str,
+    product: str,
+    recipe: TechnologyRecipe,
+    sourcing: Mapping[str, pd.Series],
+    energy_extension: str = ENERGY_EXTENSION,
+    energy_stressor: str | tuple[str, ...] = ENERGY_SUPPLY_STRESSOR,
+) -> pymrio.IOSystem:
+    """Return a copy of ``mrio`` in which one region's electricity product follows a recipe.
+
+    The product's column of ``A`` is replaced outright: it buys what the recipe says, from
+    the regions ``sourcing`` names, and nothing else. Every account of what the product
+    emits or uses directly is set to zero, which is right for wind and solar generation.
+    The one exception is the physical energy it supplies, which is set so that a euro of
+    output is exactly ``1 / recipe.price`` of electricity. So the column's footprint in
+    labour, land, water and materials is no longer described, and should not be read.
+
+    Only coefficients change. The caller re-solves, after any mix shift that uses the new
+    price.
+
+    Args:
+        mrio: A calculated system. Not mutated.
+        region: The generating region.
+        product: The electricity product to replace.
+        recipe: Purchases and price in million EUR per TWh.
+        sourcing: {input product: shares by supplying region}, from :func:`sourcing_shares`.
+        energy_extension: Extension holding physical energy supplied.
+        energy_stressor: Its row, in TJ.
+
+    Returns:
+        An uncalculated copy with new ``A`` and ``S``.
+
+    Raises:
+        ValueError: If the price does not cover the purchases, or sourcing is missing.
+    """
+    if mrio.A is None:
+        raise ValueError("install_recipe needs a system with A")
+    bought = sum(recipe.inputs.values())
+    if recipe.price <= 0.0 or bought > recipe.price * (1.0 + SHARE_TOLERANCE):
+        raise ValueError(f"recipe price {recipe.price:g} does not cover its purchases of {bought:g}")
+    missing = sorted(set(recipe.inputs) - set(sourcing))
+    if missing:
+        raise ValueError(f"no sourcing shares for {missing}")
+
+    result = mrio.copy()
+    assert result.A is not None
+    column = (region, product)
+    result.A[column] = 0.0
+    for input_product, per_twh in recipe.inputs.items():
+        for supplier, share in sourcing[input_product].items():
+            result.A.loc[(supplier, input_product), column] = per_twh / recipe.price * float(share)
+
+    for extension in result.get_extensions(data=True):
+        if extension.S is not None:
+            extension.S[column] = 0.0
+    getattr(result, energy_extension).S.loc[energy_stressor, column] = TJ_PER_TWH / recipe.price
+    return result
+
+
+def electricity_use_factor(model_twh: float, base_twh: float, observed_base: float, observed_target: float) -> float:
+    """Return the factor that brings a region's modelled generation to its observed change.
+
+    The economy-size step makes every buyer larger without changing how much electricity
+    it uses per unit of output, so modelled generation grows with GDP. Observed generation
+    grew more slowly in most regions: output became less electricity-hungry. The target is
+    the table's own base-year generation moved by the observed change (not the observed
+    level, which the table's electricity products only partly show), and the factor is
+    that target over what the model generates before this step.
+
+    Args:
+        model_twh: Generation the walk gives for the target year before this step.
+        base_twh: Generation in the table's base year.
+        observed_base: Observed generation in the base year.
+        observed_target: Observed generation in the target year.
+    """
+    if min(model_twh, base_twh, observed_base) <= 0.0 or observed_target < 0.0:
+        raise ValueError("electricity_use_factor needs positive generation in the model, the table and the record")
+    return base_twh * observed_target / observed_base / model_twh
+
+
+def scale_electricity_use(
+    mrio: pymrio.IOSystem,
+    region: str,
+    products: list[str],
+    factor: float,
+) -> pymrio.IOSystem:
+    """Return a copy in which every buyer takes ``factor`` times the electricity from ``region``.
+
+    Each purchase of the listed products from ``region``, by any industry (``A``) or final
+    consumer (``Y``) anywhere, is multiplied by ``factor``. The mix is untouched. A factor
+    below one says the same output is made, and the same household is run, with less
+    electricity. The money a buyer no longer spends is not re-spent: the saving is treated
+    as efficiency, not as a change in what is bought.
+
+    Args:
+        mrio: A system with ``A`` and ``Y``. Not mutated.
+        region: The generating region.
+        products: Its electricity products.
+        factor: Multiplier on electricity bought. Must not be negative.
+
+    Returns:
+        An uncalculated copy with new ``A`` and ``Y``.
+    """
+    if mrio.A is None or mrio.Y is None:
+        raise ValueError("scale_electricity_use needs a system with A and Y")
+    if factor < 0.0:
+        raise ValueError("factor must be non-negative")
+    rows = [(region, product) for product in products]
+    result = mrio.copy()
+    assert result.A is not None and result.Y is not None
+    result.A.loc[rows, :] = result.A.loc[rows, :] * factor
+    result.Y.loc[rows, :] = result.Y.loc[rows, :] * factor
     return result

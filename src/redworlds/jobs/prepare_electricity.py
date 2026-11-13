@@ -36,6 +36,15 @@ FIRST_YEAR: int = 2011
 LAST_YEAR: int = 2025
 CARRY_FORWARD_YEARS: int = 2
 
+# Installed capacity is kept only for the technologies that get a recipe from outside the
+# table (engine/technology.py), and from the first year Ember reports it.
+RECIPE_SOURCES: tuple[str, ...] = ("Wind", "Solar")
+CAPACITY_FIRST_YEAR: int = 2000
+CAPACITY_IPCC_VARIABLE: dict[str, str] = {
+    "Electricity by wind": "Capacity|Electricity|Wind",
+    "Electricity by solar photovoltaic": "Capacity|Electricity|Solar",
+}
+
 SOURCE_NOTE: str = "Ember yearly electricity data"
 LICENCE: str = "CC BY 4.0"
 
@@ -115,6 +124,60 @@ def regional_generation(
     return summed.rename_axis(index={"Year": "year"}).reindex(every_row, fill_value=0.0).reset_index()
 
 
+def regional_capacity(
+    ember: pd.DataFrame,
+    country_regions: dict[str, str],
+    sources: pd.DataFrame,
+    ember_sources: tuple[str, ...] = RECIPE_SOURCES,
+    first_year: int = CAPACITY_FIRST_YEAR,
+    last_year: int = LAST_YEAR,
+    carry_forward_years: int = CARRY_FORWARD_YEARS,
+) -> pd.DataFrame:
+    """Sum Ember's installed capacity into game regions, for the technologies with a recipe.
+
+    The fleet standing in any year is a mix of build years, so this reaches back before the
+    walk's first year: capacity added in 2005 is still generating in 2025.
+
+    Returns:
+        One row per region, year and EXIOBASE product, with ``gw``.
+    """
+    rows = ember[ember["ISO 3 code"].isin(country_regions) & ember["Electricity source"].isin(ember_sources)]
+    wide = rows.pivot_table(index=["ISO 3 code", "Electricity source"], columns="Year", values="Capacity (GW)")
+    wide = wide.reindex(columns=range(first_year, last_year + 1))
+    filled, _ = carry_forward(wide, carry_forward_years)
+    table = filled.stack().rename("gw").reset_index()
+    table["region"] = table["ISO 3 code"].map(country_regions)
+    table["product"] = table["Electricity source"].map(sources["exiobase_product"])
+    summed = table.groupby(["region", "Year", "product"])["gw"].sum()
+    every_row = pd.MultiIndex.from_product(
+        [
+            sorted(set(country_regions.values())),
+            range(first_year, last_year + 1),
+            [sources.loc[source, "exiobase_product"] for source in ember_sources],
+        ],
+        names=["region", "year", "product"],
+    )
+    return summed.rename_axis(index={"Year": "year"}).reindex(every_row, fill_value=0.0).reset_index()
+
+
+def capacity_ledger(capacity: pd.DataFrame) -> pd.DataFrame:
+    """Shape regional capacity as driver-ledger rows for the technology recipes."""
+    return pd.DataFrame(
+        {
+            "step": "electricity",
+            "region": capacity["region"],
+            "year": capacity["year"],
+            "variable": capacity["product"],
+            "value": capacity["gw"].round(4),
+            "unit": "GW",
+            "ipcc_variable": capacity["product"].map(CAPACITY_IPCC_VARIABLE),
+            "status": "ready",
+            "source": SOURCE_NOTE,
+            "licence": LICENCE,
+        }
+    )
+
+
 def generation_ledger(generation: pd.DataFrame, sources: pd.DataFrame) -> pd.DataFrame:
     """Shape regional generation as driver-ledger rows for the electricity step."""
     ipcc = sources.set_index("exiobase_product")["ipcc_variable"]
@@ -180,8 +243,17 @@ def main() -> None:
         "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
         "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.",
     )
+    write_with_header(
+        capacity_ledger(regional_capacity(ember, load_country_regions(), sources)),
+        BASELINE_DATA / "electricity_capacity.csv",
+        "Installed wind and solar capacity by game region and year, from 2000.\n"
+        "What was built when: the input to the fleet recipes for wind and solar\n"
+        "(engine/technology.py). Ember's solar capacity includes a little solar thermal.\n"
+        "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
+        "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.",
+    )
     world = generation.groupby("year")["twh"].sum()
-    print(f"Wrote {BASELINE_DATA}/electricity_generation.csv and electricity_observed.csv")
+    print(f"Wrote {BASELINE_DATA}/electricity_generation.csv, electricity_observed.csv and electricity_capacity.csv")
     first, last = world.loc[FIRST_YEAR], world.loc[LAST_YEAR]
     print(f"World generation: {first:,.0f} TWh in {FIRST_YEAR}, {last:,.0f} TWh in {LAST_YEAR}")
 

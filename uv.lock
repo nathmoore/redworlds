@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -812,14 +812,14 @@ wheels = [
 
 [[package]]
 name = "openpyxl"
-version = "3.1.0"
+version = "3.1.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "et-xmlfile" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/73/bb87810cdde809f69fef11d31e77297894e58710d47626dc5e5b3ff8f92a/openpyxl-3.1.0.tar.gz", hash = "sha256:eccedbe1cdd8b2494057e73959b496821141038dbb7eb9266ea59e3f34208231", size = 186306, upload-time = "2023-01-31T14:40:31.549Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz", hash = "sha256:cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050", size = 186464, upload-time = "2024-06-28T14:03:44.161Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0d/89/f78a9a895e221ec8b13ae7f9495f340a0fb43563b13e2891b5df134f20ea/openpyxl-3.1.0-py2.py3-none-any.whl", hash = "sha256:24d7d361025d186ba91eff58135d50855cf035a84371b891e58fb6eb5125660f", size = 250043, upload-time = "2023-01-31T14:40:28.586Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl", hash = "sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2", size = 250910, upload-time = "2024-06-28T14:03:41.161Z" },
 ]
 
 [[package]]
@@ -1046,7 +1046,7 @@ wheels = [
 
 [[package]]
 name = "pymrio"
-version = "0.6.3"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
@@ -1059,9 +1059,9 @@ dependencies = [
     { name = "requests" },
     { name = "xlrd" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/13/a4/47e093416a1a999612880b1096b25876bb9d83866845b64d147b2ef6aa53/pymrio-0.6.3.tar.gz", hash = "sha256:4ed12fe68388ee33a04f32ef1d59f044ac767c5b2b2e064932adfa7d3a00de4c", size = 215149, upload-time = "2025-12-19T15:54:05.673Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/27/2f/f9a592cc9bf5ffdf4b61558f072002f9127b7775b9708602af67f3725881/pymrio-0.7.0.tar.gz", hash = "sha256:470e6e7b1e310e78fc8a25748a2e3bb264f22ad1f85fb52b2d6c70b022c7c833", size = 227076, upload-time = "2026-10-19T06:15:48.926Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/58/e3/1813a19fdd571f3df7c8c6c7a0c05d08b0ab10184e561899e6bd8a68e64f/pymrio-0.6.3-py3-none-any.whl", hash = "sha256:a5947a05b93518055da78e09dfb2cd027b86dcfbdc60e7a13b9ec2cfb5a3bd6b", size = 247066, upload-time = "2025-12-19T15:54:04.323Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/a0/9e711e8a024c9e723469ccb6b29f297c4a6814f841679893c24b74dd2e0d/pymrio-0.7.0-py3-none-any.whl", hash = "sha256:4f23008364d09eaef2beace6ea20232f102e763977e973442a889fece9296ce6", size = 261215, upload-time = "2026-10-19T06:15:46.962Z" },
 ]
 
 [[package]]
@@ -1200,7 +1200,7 @@ typecheck = [
 requires-dist = [
     { name = "country-converter", specifier = ">=1.3.2" },
     { name = "numpy" },
-    { name = "openpyxl", specifier = ">=3.1.0" },
+    { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pandas" },
     { name = "pymrio" },
     { name = "rich" },

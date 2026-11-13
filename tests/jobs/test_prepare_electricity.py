@@ -9,10 +9,12 @@ import pandas as pd
 import pytest
 
 from redworlds.jobs.prepare_electricity import (
+    capacity_ledger,
     generation_ledger,
     load_country_regions,
     load_source_concordance,
     observed_totals,
+    regional_capacity,
     regional_generation,
 )
 
@@ -123,3 +125,31 @@ def test_committed_country_concordance_reaches_every_game_region() -> None:
 
     assert len(regions) > 200
     assert len(set(regions.values())) == 7
+
+
+def test_capacity_is_summed_by_region_for_the_recipe_technologies() -> None:
+    """Capacity is kept for the named sources only, summed by region, with zeros filled in."""
+    ember = pd.DataFrame(
+        [
+            ("AAA", 2020, "Wind", 4.0),
+            ("BBB", 2020, "Wind", 6.0),
+            ("AAA", 2021, "Wind", 5.0),
+            ("AAA", 2020, "Coal", 9.0),
+        ],
+        columns=["ISO 3 code", "Year", "Electricity source", "Capacity (GW)"],
+    )
+
+    capacity = regional_capacity(
+        ember, COUNTRY_REGIONS, SOURCES, ember_sources=("Wind",), first_year=2020, last_year=2021
+    )
+
+    by = capacity.set_index(["region", "year", "product"])["gw"]
+    assert by["North", 2020, "Electricity by wind"] == pytest.approx(10.0)
+    # BBB has no 2021 figure, so its 2020 value is carried forward.
+    assert by["North", 2021, "Electricity by wind"] == pytest.approx(11.0)
+    assert by["South", 2020, "Electricity by wind"] == 0.0
+    assert set(capacity["product"]) == {"Electricity by wind"}
+
+    ledger = capacity_ledger(capacity)
+    assert set(ledger["unit"]) == {"GW"}
+    assert set(ledger["ipcc_variable"]) == {"Capacity|Electricity|Wind"}

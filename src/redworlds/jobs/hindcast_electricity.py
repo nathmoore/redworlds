@@ -1,10 +1,10 @@
 """Milestone A of the baseline walk: an electricity-only hindcast.
 
-Walks every region's electricity mix from the 2011 table to the observed mix of each
-checkpoint year, changing nothing else, and compares the carbon intensity of generation
-that comes out with what was observed. Demand, recipes and every other product stay as
-2011 has them, so this is a test of one step and of the machinery around it — not yet a
-picture of any later year.
+Moves each source of every region's electricity from the 2011 table by its observed change
+to each checkpoint year, with wind and solar described by recipes and nothing else changed,
+and compares the carbon intensity of generation that comes out with what was observed.
+Demand, recipes and every other product stay as 2011 has them, so this is a test of one
+step and of the machinery around it — not yet a picture of any later year.
 
 What it reports:
 
@@ -29,6 +29,7 @@ References:
   - engine/electricity.py — the step itself
 """
 
+from collections.abc import Mapping
 from pathlib import Path
 
 import pandas as pd
@@ -38,15 +39,21 @@ from redworlds.config import load_config
 from redworlds.engine.electricity import (
     electricity_supply_twh,
     implied_prices,
+    install_recipe,
+    mix_from_change_ratios,
     reliable_technologies,
     shift_electricity_mix,
+    sourcing_shares,
     substitute_unreliable,
 )
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION, recalculate_from_technical_coefficients
+from redworlds.engine.technology import TechnologyRecipe
 from redworlds.jobs.build_baseline import BASELINE_NAME
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, load_source_concordance
+from redworlds.jobs.technology_recipes import build_recipes, load_capacity, load_technology_costs, with_world
 
 CHECKPOINT_YEARS: tuple[int, ...] = (2011, 2015, 2019, 2025)
+BASE_YEAR: int = 2011
 
 # The CO2 row is in Gg and generation in TWh: one Gg per TWh is one gram per kWh.
 GRAMS_PER_KWH_PER_GG_PER_TWH: float = 1.0
@@ -65,6 +72,14 @@ def target_shares(generation: pd.DataFrame, region: str, year: int) -> dict[str,
         raise ValueError(f"no generation targets for {region!r} in {year}")
     twh = rows.set_index("variable")["value"]
     return (twh / twh.sum()).to_dict()
+
+
+def generation_twh(generation: pd.DataFrame, region: str, year: int) -> dict[str, float]:
+    """Return {product: observed TWh} for one region and year."""
+    rows = generation[(generation["region"] == region) & (generation["year"] == year)]
+    if rows.empty:
+        raise ValueError(f"no generation targets for {region!r} in {year}")
+    return rows.set_index("variable")["value"].astype(float).to_dict()
 
 
 def all_electricity_products(mrio: pymrio.IOSystem) -> list[str]:
@@ -100,12 +115,29 @@ def shift_all_regions(
     generation: pd.DataFrame,
     technology_class: dict[str, str],
     year: int,
+    recipes: Mapping[str, Mapping[str, TechnologyRecipe]] | None = None,
+    base_year: int | None = None,
 ) -> tuple[pymrio.IOSystem, dict[str, float]]:
     """Shift every region's mix to the observed mix of ``year``, without re-solving.
 
     Prices and reliability are read from ``base`` (the 2011 table), not from the system
     being changed, so every checkpoint is walked from the same description of each
     technology.
+
+    Args:
+        base: The calculated base-year system.
+        generation: Observed generation, from :func:`load_generation_targets`.
+        technology_class: {product: "clean" or "fossil"}.
+        year: The year whose mix to walk to.
+        recipes: {region: {product: recipe}} for technologies described from outside the
+            table (``jobs/technology_recipes.py``). Such a technology has its column
+            replaced, is sold at the recipe's price, and never needs a stand-in.
+        base_year: The table's year. When given, each source moves from the table's own
+            amount by its observed change since this year
+            (``engine.electricity.mix_from_change_ratios``), and technologies with a
+            recipe enter at their observed amount. When ``None`` the observed shares of
+            ``year`` are imposed outright, which double-counts generation the table books
+            outside its electricity products.
 
     Returns:
         The uncalculated system, and {region: share of generation represented by a stand-in}.
@@ -117,10 +149,26 @@ def shift_all_regions(
         supply = electricity_supply_twh(base, region, products)
         prices = implied_prices(base, region, supply)
         reliable = reliable_technologies(supply, prices)
-        shares, substituted[region] = substitute_unreliable(
-            target_shares(generation, region, year), reliable, technology_class
-        )
-        shifted = shift_electricity_mix(shifted, region, shares, prices)
+        region_recipes = dict(recipes.get(region, {})) if recipes else {}
+        if region_recipes:
+            inputs = sorted({product for recipe in region_recipes.values() for product in recipe.inputs})
+            sourcing = sourcing_shares(base, region, inputs)
+            for product, recipe in region_recipes.items():
+                shifted = install_recipe(shifted, region, product, recipe, sourcing)
+        recipe_prices = {product: recipe.price for product, recipe in region_recipes.items()}
+        if base_year is None:
+            targets = target_shares(generation, region, year)
+        else:
+            targets = mix_from_change_ratios(
+                supply,
+                generation_twh(generation, region, base_year),
+                generation_twh(generation, region, year),
+                absolute=set(region_recipes),
+            )
+        shares, substituted[region] = substitute_unreliable(targets, reliable | set(region_recipes), technology_class)
+        # A product the 2011 table holds none of has no price to read purchases at, and no
+        # purchases to read; the recipe's price stands in so the lookup succeeds.
+        shifted = shift_electricity_mix(shifted, region, shares, recipe_prices | prices, recipe_prices)
     return shifted, substituted
 
 
@@ -129,9 +177,11 @@ def walk_electricity(
     generation: pd.DataFrame,
     technology_class: dict[str, str],
     year: int,
+    recipes: Mapping[str, Mapping[str, TechnologyRecipe]] | None = None,
+    base_year: int | None = None,
 ) -> tuple[pymrio.IOSystem, dict[str, float]]:
     """Shift every region's mix to the observed mix of ``year`` and re-solve once."""
-    shifted, substituted = shift_all_regions(base, generation, technology_class, year)
+    shifted, substituted = shift_all_regions(base, generation, technology_class, year, recipes, base_year)
     return recalculate_from_technical_coefficients(shifted), substituted
 
 
@@ -156,9 +206,11 @@ def hindcast(base: pymrio.IOSystem, generation: pd.DataFrame, observed: pd.DataF
     products = all_electricity_products(base)
     observed_intensity = observed.set_index(["region", "year"])["intensity_gco2e_per_kwh"]
 
+    costs, capacity = load_technology_costs(), load_capacity()
     rows = []
     for year in CHECKPOINT_YEARS:
-        world, substituted = walk_electricity(base, generation, technology_class, year)
+        recipes = build_recipes(costs, capacity, with_world(generation), list(base.get_regions()), year)
+        world, substituted = walk_electricity(base, generation, technology_class, year, recipes, BASE_YEAR)
         for region in world.get_regions():
             twh, intensity = generation_intensity(world, region, products)
             rows.append(

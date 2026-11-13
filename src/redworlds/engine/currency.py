@@ -87,3 +87,18 @@ def convert_mrio_currency(mrio: pymrio.IOSystem) -> pymrio.IOSystem:
         if matrix is not None:
             setattr(result, attr, matrix * CONVERSION_FACTOR)
     return result
+
+
+# --- Bringing later-year dollars back to the table's own money ---
+
+CPI_2011_OVER_2024: float = 224.9 / 313.7
+"""US BLS CPI-U annual averages, 2011 over 2024. Used to state a cost published in 2024
+dollars (IRENA's installed costs, for one) in the 2011 prices the table is in."""
+
+
+def usd_2024_to_eur_2011(value: float) -> float:
+    """Convert a scalar from 2024 US dollars to 2011 euros: deflate, then exchange.
+
+    # EXIOBASE-specific: the target is EXIOBASE 3.8.2's base year and currency.
+    """
+    return value * CPI_2011_OVER_2024 / EUR_USD_2011

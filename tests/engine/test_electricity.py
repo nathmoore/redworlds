@@ -11,12 +11,18 @@ import pymrio
 import pytest
 
 from redworlds.engine.electricity import (
+    electricity_use_factor,
     implied_prices,
+    install_recipe,
+    mix_from_change_ratios,
     reliable_technologies,
+    scale_electricity_use,
     shift_electricity_mix,
+    sourcing_shares,
     substitute_unreliable,
 )
 from redworlds.engine.io_tables import recalculate_from_technical_coefficients
+from redworlds.engine.technology import TechnologyRecipe
 
 REGION = "reg1"
 PRICES = {"electricity": 2.0, "mining": 0.5}
@@ -128,3 +134,147 @@ def test_substitute_unreliable_needs_a_host_in_the_class() -> None:
 
     with pytest.raises(ValueError, match="no reliable 'clean' technology"):
         substitute_unreliable(targets, {"coal"}, classes)
+
+
+# --- Recipes from outside the table -------------------------------------------------------
+
+# pymrio's test world has no energy account, so its Value Added row stands in for "physical
+# energy supplied": the test only needs a row the function can write a quantity into.
+ENERGY = {"energy_extension": "factor_inputs", "energy_stressor": "Value Added"}
+RECIPE = TechnologyRecipe(inputs={"manufactoring": 30.0, "construction": 10.0}, price=80.0)
+
+
+def test_sourcing_shares_follow_the_regions_own_purchases(test_mrio: pymrio.IOSystem) -> None:
+    """Shares are the region's purchases of a product by supplier, and sum to one."""
+    assert test_mrio.Z is not None and test_mrio.Y is not None
+    shares = sourcing_shares(test_mrio, REGION, ["manufactoring"])["manufactoring"]
+
+    rows = (slice(None), "manufactoring")
+    bought = test_mrio.Z.loc[rows, REGION].sum(axis="columns") + test_mrio.Y.loc[rows, REGION].sum(axis="columns")
+    assert shares.sum() == pytest.approx(1.0)
+    assert shares["reg2"] == pytest.approx(float(bought.loc["reg2"].sum()) / float(bought.sum()))
+
+
+def test_install_recipe_replaces_the_column_and_its_emissions(test_mrio: pymrio.IOSystem) -> None:
+    """The column buys what the recipe says per euro, emits nothing, and supplies 1/price."""
+    sourcing = sourcing_shares(test_mrio, REGION, list(RECIPE.inputs))
+
+    result = install_recipe(test_mrio, REGION, "electricity", RECIPE, sourcing, **ENERGY)
+
+    assert result.A is not None
+    column = result.A[(REGION, "electricity")]
+    by_product = column.groupby(level=1).sum()
+    assert by_product["manufactoring"] == pytest.approx(30.0 / 80.0)
+    assert by_product["construction"] == pytest.approx(10.0 / 80.0)
+    assert column.sum() == pytest.approx(40.0 / 80.0)
+    extensions = {extension.name: extension for extension in result.get_extensions(data=True)}
+    assert (extensions["Emissions"].S[(REGION, "electricity")] == 0.0).all()
+    supplied = extensions["Factor Inputs"].S.loc["Value Added", (REGION, "electricity")]
+    assert supplied == pytest.approx(3_600.0 / 80.0)
+
+
+def test_install_recipe_leaves_other_columns_and_the_original_alone(test_mrio: pymrio.IOSystem) -> None:
+    """Only the one column changes, and the input system is not mutated."""
+    assert test_mrio.A is not None
+    original = test_mrio.A.copy()
+    sourcing = sourcing_shares(test_mrio, REGION, list(RECIPE.inputs))
+
+    result = install_recipe(test_mrio, REGION, "electricity", RECIPE, sourcing, **ENERGY)
+
+    assert result.A is not None
+    np.testing.assert_allclose(test_mrio.A.to_numpy(), original.to_numpy())
+    others = [column for column in original.columns if column != (REGION, "electricity")]
+    np.testing.assert_allclose(result.A[others].to_numpy(), original[others].to_numpy())
+
+
+def test_install_recipe_rejects_a_price_below_its_purchases(test_mrio: pymrio.IOSystem) -> None:
+    """A technology cannot buy more than it earns, and every input needs sourcing."""
+    sourcing = sourcing_shares(test_mrio, REGION, list(RECIPE.inputs))
+
+    with pytest.raises(ValueError, match="does not cover"):
+        install_recipe(test_mrio, REGION, "electricity", TechnologyRecipe(RECIPE.inputs, 30.0), sourcing, **ENERGY)
+    with pytest.raises(ValueError, match="no sourcing shares"):
+        install_recipe(test_mrio, REGION, "electricity", RECIPE, {}, **ENERGY)
+
+
+def test_shift_writes_purchases_at_the_new_price(test_mrio: pymrio.IOSystem) -> None:
+    """With a new price for one technology, buyers keep their kWh and pay the new price."""
+    after = {"mining": 4.0}
+    shifted = shift_electricity_mix(test_mrio, REGION, {"electricity": 0.3, "mining": 0.7}, PRICES, after)
+
+    assert shifted.A is not None
+    kwh_before = _kwh_bought(test_mrio)
+    mining_kwh = shifted.A.loc[(REGION, "mining"), :].to_numpy() / 4.0
+    electricity_kwh = shifted.A.loc[(REGION, "electricity"), :].to_numpy() / PRICES["electricity"]
+    np.testing.assert_allclose(mining_kwh, 0.7 * kwh_before)
+    np.testing.assert_allclose(electricity_kwh, 0.3 * kwh_before)
+
+
+# --- Change ratios, and electricity use ---------------------------------------------------
+
+
+def test_change_ratio_mix_moves_each_source_from_the_tables_own_base() -> None:
+    """A source the table shows half of still halves when the record halves."""
+    table = {"coal": 50.0, "hydro": 100.0}
+    record_base = {"coal": 100.0, "hydro": 100.0}
+    record_target = {"coal": 50.0, "hydro": 100.0}
+
+    shares = mix_from_change_ratios(table, record_base, record_target)
+
+    # Coal goes from 50 to 25 in the table's terms; hydro stays at 100.
+    assert shares["coal"] == pytest.approx(25.0 / 125.0)
+    assert shares["hydro"] == pytest.approx(100.0 / 125.0)
+
+
+def test_change_ratio_mix_with_no_change_returns_the_tables_mix() -> None:
+    """Walking to the base year leaves the table as it is, whatever the record's mix."""
+    table = {"coal": 50.0, "hydro": 100.0}
+    record = {"coal": 100.0, "hydro": 100.0}
+
+    shares = mix_from_change_ratios(table, record, record)
+
+    assert shares == {"coal": pytest.approx(1 / 3), "hydro": pytest.approx(2 / 3)}
+
+
+def test_new_sources_enter_at_the_tables_coverage_of_the_record() -> None:
+    """A source with no base, or named as absolute, enters scaled by what the table shows."""
+    table = {"coal": 50.0, "hydro": 100.0, "solar": 0.0, "wind": 10.0}
+    record_base = {"coal": 100.0, "hydro": 100.0, "solar": 0.0, "wind": 10.0}
+    record_target = {"coal": 100.0, "hydro": 100.0, "solar": 42.0, "wind": 21.0}
+
+    shares = mix_from_change_ratios(table, record_base, record_target, absolute={"wind"})
+
+    coverage = 160.0 / 210.0
+    total = 50.0 + 100.0 + coverage * 42.0 + coverage * 21.0
+    assert shares["solar"] == pytest.approx(coverage * 42.0 / total)
+    assert shares["wind"] == pytest.approx(coverage * 21.0 / total)
+    assert sum(shares.values()) == pytest.approx(1.0)
+
+
+def test_change_ratio_mix_needs_a_base() -> None:
+    """With nothing generated in the base year there is no ratio to take."""
+    with pytest.raises(ValueError, match="base-year generation"):
+        mix_from_change_ratios({"coal": 0.0}, {"coal": 0.0}, {"coal": 5.0})
+
+
+def test_electricity_use_factor_is_target_over_model() -> None:
+    """The target is the table's base moved by the observed change; the factor reaches it."""
+    # The record grew 10%; the table's 80 TWh should become 88; the model says 110.
+    assert electricity_use_factor(110.0, 80.0, 100.0, 110.0) == pytest.approx(0.8)
+    with pytest.raises(ValueError, match="positive generation"):
+        electricity_use_factor(0.0, 80.0, 100.0, 110.0)
+
+
+def test_scale_electricity_use_scales_every_buyers_purchases(test_mrio: pymrio.IOSystem) -> None:
+    """Purchases of the listed products fall by the factor in A and Y; nothing else moves."""
+    assert test_mrio.A is not None and test_mrio.Y is not None
+    scaled = scale_electricity_use(test_mrio, REGION, ["electricity"], 0.8)
+
+    assert scaled.A is not None and scaled.Y is not None
+    row = (REGION, "electricity")
+    np.testing.assert_allclose(scaled.A.loc[row].to_numpy(), 0.8 * test_mrio.A.loc[row].to_numpy())
+    np.testing.assert_allclose(scaled.Y.loc[row].to_numpy(), 0.8 * test_mrio.Y.loc[row].to_numpy())
+    others = [index for index in test_mrio.A.index if index != row]
+    np.testing.assert_allclose(scaled.A.loc[others].to_numpy(), test_mrio.A.loc[others].to_numpy())
+    with pytest.raises(ValueError, match="non-negative"):
+        scale_electricity_use(test_mrio, REGION, ["electricity"], -1.0)

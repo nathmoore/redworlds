@@ -70,9 +70,21 @@ prepare-economy:
 prepare-spending:
     uv run --python=3.13 python -m redworlds.jobs.prepare_spending
 
-# Baseline walk: economy size, then spending mix, then electricity, against observed CO2
+# Baseline walk: every built step, one at a time, against observed CO2
 hindcast-walk:
     uv run --python=3.13 python -m redworlds.jobs.hindcast_walk
+
+# Baseline walk: where the hindcast's gap sits, by sector and region (needs the EDGAR download)
+hindcast-sectors:
+    uv run --python=3.13 python -m redworlds.jobs.hindcast_sectors
+
+# Baseline walk: build and cache the checkpoint years with every built step
+walk-baseline:
+    uv run --python=3.13 python -m redworlds.jobs.walk_baseline
+
+# Print the wind and solar fleet recipes by region and year
+technology-recipes:
+    uv run --python=3.13 python -m redworlds.jobs.technology_recipes
 
 # Baseline walk, Milestone A: walk only the electricity mix to each checkpoint year
 hindcast-electricity:
