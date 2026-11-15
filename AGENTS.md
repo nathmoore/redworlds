@@ -360,6 +360,12 @@ Conventional commits: `type(scope): short imperative summary (≤72 chars)`
 
 Types: `feat` · `fix` · `docs` · `refactor` · `test` · `data` · `chore`
 
+**Branches.** While the maintainer is the only person working on the repo, commit straight
+to `main`: a branch then adds a merge and nothing else. Use a branch when someone else is
+working at the same time, when a change is risky enough that it may be thrown away whole,
+or when it is going up for review as a pull request. Pushing is a separate step and is
+done when the maintainer asks. (Nathan, 2026-11-15.)
+
 **Body rules:**
 
 1. A body is required whenever a decision could be misread or a scientific assumption is
