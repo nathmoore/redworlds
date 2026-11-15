@@ -65,7 +65,7 @@ seconds. Check whether a cached world already exists before rebuilding one.
 redworlds/
 ├── src/redworlds/
 │   ├── actions/         ← one tape's shock: build.py, swap.py, reduce.py
-│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, technology_recipes.py, walk_baseline.py, hindcast_walk.py, hindcast_sectors.py, …
+│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, technology_recipes.py, walk_baseline.py, hindcast_walk.py, hindcast_sectors.py, scoreboard.py, …
 │   ├── engine/          ← pure functions: io_tables.py, balancing.py, capital.py, scoring.py, economy.py, spending.py, electricity.py, technology.py, currency.py, prices.py, regions.py
 │   ├── cli.py           ← thin typer entry point
 │   └── config.py        ← loads config/config.toml
@@ -108,7 +108,8 @@ just prepare-spending      # rebuild the income-elasticity table from the Bjelle
 just hindcast-electricity  # baseline walk: electricity-only run against the cached world
 just hindcast-walk         # baseline walk: every built step, against observed CO2
 just hindcast-sectors      # baseline walk: where the remaining gap sits, by sector and region
-just walk-baseline         # baseline walk: build and cache the checkpoint years
+just walk-baseline         # baseline walk to 2100: the CO2 curve of both GDP runs, five cached snapshots
+just scoreboard            # baseline walk: the curve beside CMIP7 Medium and the IEA (after walk-baseline)
 just technology-recipes    # print the wind and solar fleet recipes by region and year
 just diagnose-intensities  # list region-product cells whose emission intensity looks unreliable
 just docs-serve            # live docs at http://localhost:8000

@@ -35,16 +35,17 @@ import pandas as pd
 import pymrio
 
 from redworlds.config import load_config
-from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.build_baseline import BASELINE_NAME
 from redworlds.jobs.prepare_electricity import REPO_ROOT, load_country_regions
 from redworlds.jobs.walk_baseline import (
     BASE_YEAR,
     CHECKPOINT_YEARS,
     STEPS,
+    WORLD,
     WalkInputs,
     income_changes,
     load_walk_inputs,
+    production_co2_gt,
     shift_all_spending,
     walk_to,
 )
@@ -52,17 +53,7 @@ from redworlds.jobs.walk_baseline import (
 __all__ = ["hindcast", "income_changes", "observed_co2_gt", "production_co2_gt", "shift_all_spending"]
 
 OBSERVED_CO2_RAW = REPO_ROOT / "data" / "owid" / "owid-co2-data.csv"
-GT_PER_GG: float = 1e-6
 GT_PER_MT: float = 1e-3
-WORLD: str = "World"
-
-
-def production_co2_gt(mrio: pymrio.IOSystem) -> dict[str, float]:
-    """Return {region: CO2 emitted in the region, in Gt}: its industries plus its households."""
-    account = getattr(mrio, GHG_EXTENSION)
-    industry = account.F.loc[CO2_STRESSOR].groupby(level=0).sum()
-    households = account.F_Y.loc[CO2_STRESSOR].groupby(level=0).sum()
-    return ((industry + households) * GT_PER_GG).to_dict()
 
 
 def observed_co2_gt(raw: pd.DataFrame, country_regions: dict[str, str]) -> pd.DataFrame:

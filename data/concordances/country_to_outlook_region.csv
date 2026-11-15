@@ -1,0 +1,232 @@
+iso3,country,iea_region,iea_named_row,oecd_region,basis
+# Maps countries (ISO 3166-1 alpha-3) to the regions of the two published GDP outlooks the
+# economy-size step reads after 2025 (redworlds.jobs.prepare_economy).
+#
+# iea_region: the region rows of IEA World Energy Outlook 2025, Table 2.2 (p. 107).
+# iea_named_row: the country or group shown inside that region in the same table, where
+#   there is one (United States, Brazil, European Union, South Africa, Russia, China with
+#   Hong Kong, India, Japan, Southeast Asia = the ten ASEAN members). A country with no
+#   named row takes the growth of its region less the named rows.
+#   The IEA's North America includes Mexico; its Europe includes Turkiye, Cyprus and Israel;
+#   its Eurasia is Russia, the Caucasus and Central Asia; its Asia Pacific spans three game
+#   regions. Compositions follow the IEA's usual regional definitions (WEO Annex C); Annex
+#   C itself was not read for the 2025 edition.
+# oecd_region: the seven World Bank-style regions of the OECD's long-term scenarios (EO117):
+#   A2 Northern America, A9 Latin America and Caribbean, E_S4 Europe and Central Asia,
+#   F6 Sub-Saharan Africa, F98 Middle East and North Africa (with Malta, as the World Bank
+#   classes it), S7 Southern Asia, O_S2_S8 East and South-east Asia and Oceania. Checked
+#   against the OECD file's own regional population for 2023: each region's assigned
+#   countries come within 1% of it, except where the file models fewer countries than the
+#   region holds (A9, F6, F98, S7: 2 to 11% over).
+# basis: how each assignment was made. "list": named in a rule list; "continent" and
+#   "UN region": from country_converter's continent and UN subregion columns; "territory":
+#   a small territory with no row in either outlook, placed by geography or sovereign.
+ABW,Aruba,Central and South America,,A9,IEA continent; OECD continent
+AFG,Afghanistan,Asia Pacific,,S7,IEA continent; OECD list
+AGO,Angola,Africa,,F6,IEA continent; OECD continent
+ALB,Albania,Europe,,E_S4,IEA continent; OECD continent
+ARE,United Arab Emirates,Middle East,,F98,IEA UN region; OECD UN region
+ARG,Argentina,Central and South America,,A9,IEA continent; OECD continent
+ARM,Armenia,Eurasia,,E_S4,IEA list; OECD list
+ASM,American Samoa,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+ATG,Antigua and Barbuda,Central and South America,,A9,IEA continent; OECD continent
+AUS,Australia,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+AUT,Austria,Europe,European Union,E_S4,IEA continent; OECD continent
+AZE,Azerbaijan,Eurasia,,E_S4,IEA list; OECD list
+BDI,Burundi,Africa,,F6,IEA continent; OECD continent
+BEL,Belgium,Europe,European Union,E_S4,IEA continent; OECD continent
+BEN,Benin,Africa,,F6,IEA continent; OECD continent
+BFA,Burkina Faso,Africa,,F6,IEA continent; OECD continent
+BGD,Bangladesh,Asia Pacific,,S7,IEA continent; OECD list
+BGR,Bulgaria,Europe,European Union,E_S4,IEA continent; OECD continent
+BHR,Bahrain,Middle East,,F98,IEA UN region; OECD UN region
+BHS,Bahamas,Central and South America,,A9,IEA continent; OECD continent
+BIH,Bosnia Herzegovina,Europe,,E_S4,IEA continent; OECD continent
+BLR,Belarus,Europe,,E_S4,IEA continent; OECD continent
+BLZ,Belize,Central and South America,,A9,IEA continent; OECD continent
+BOL,Bolivia,Central and South America,,A9,IEA continent; OECD continent
+BRA,Brazil,Central and South America,Brazil,A9,IEA continent; OECD continent
+BRB,Barbados,Central and South America,,A9,IEA continent; OECD continent
+BRN,Brunei Darussalam,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+BTN,Bhutan,Asia Pacific,,S7,IEA continent; OECD list
+BWA,Botswana,Africa,,F6,IEA continent; OECD continent
+CAF,Central African Republic,Africa,,F6,IEA continent; OECD continent
+CAN,Canada,North America,,A2,IEA list; OECD list
+CHE,Switzerland,Europe,,E_S4,IEA continent; OECD continent
+CHL,Chile,Central and South America,,A9,IEA continent; OECD continent
+CHN,China,Asia Pacific,China,O_S2_S8,IEA continent; OECD continent
+CIV,Cote d'Ivoire,Africa,,F6,IEA continent; OECD continent
+CMR,Cameroon,Africa,,F6,IEA continent; OECD continent
+COD,Congo (DRC),Africa,,F6,IEA continent; OECD continent
+COG,Congo,Africa,,F6,IEA continent; OECD continent
+COK,Cook Islands (the),Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+COL,Colombia,Central and South America,,A9,IEA continent; OECD continent
+COM,Comoros,Africa,,F6,IEA continent; OECD continent
+CPV,Cabo Verde,Africa,,F6,IEA continent; OECD continent
+CRI,Costa Rica,Central and South America,,A9,IEA continent; OECD continent
+CUB,Cuba,Central and South America,,A9,IEA continent; OECD continent
+CYM,Cayman Islands,Central and South America,,A9,IEA continent; OECD continent
+CYP,Cyprus,Europe,European Union,E_S4,IEA list; OECD list
+CZE,Czechia,Europe,European Union,E_S4,IEA continent; OECD continent
+DEU,Germany,Europe,European Union,E_S4,IEA continent; OECD continent
+DJI,Djibouti,Africa,,F98,IEA continent; OECD list
+DMA,Dominica,Central and South America,,A9,IEA continent; OECD continent
+DNK,Denmark,Europe,European Union,E_S4,IEA continent; OECD continent
+DOM,Dominican Republic,Central and South America,,A9,IEA continent; OECD continent
+DZA,Algeria,Africa,,F98,IEA continent; OECD list
+ECU,Ecuador,Central and South America,,A9,IEA continent; OECD continent
+EGY,Egypt,Africa,,F98,IEA continent; OECD list
+ERI,Eritrea,Africa,,F6,IEA continent; OECD continent
+ESP,Spain,Europe,European Union,E_S4,IEA continent; OECD continent
+EST,Estonia,Europe,European Union,E_S4,IEA continent; OECD continent
+ETH,Ethiopia,Africa,,F6,IEA continent; OECD continent
+FIN,Finland,Europe,European Union,E_S4,IEA continent; OECD continent
+FJI,Fiji,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+FLK,Falkland Islands (Malvinas),Central and South America,,A9,IEA continent; OECD continent
+FRA,France,Europe,European Union,E_S4,IEA continent; OECD continent
+FRO,Faroe Islands,Europe,,E_S4,IEA continent; OECD continent
+GAB,Gabon,Africa,,F6,IEA continent; OECD continent
+GBR,United Kingdom,Europe,,E_S4,IEA continent; OECD continent
+GEO,Georgia,Eurasia,,E_S4,IEA list; OECD list
+GHA,Ghana,Africa,,F6,IEA continent; OECD continent
+GIN,Guinea,Africa,,F6,IEA continent; OECD continent
+GLP,Guadeloupe,Central and South America,,A9,IEA continent; OECD continent
+GMB,Gambia,Africa,,F6,IEA continent; OECD continent
+GNB,Guinea-Bissau,Africa,,F6,IEA continent; OECD continent
+GNQ,Equatorial Guinea,Africa,,F6,IEA continent; OECD continent
+GRC,Greece,Europe,European Union,E_S4,IEA continent; OECD continent
+GRD,Grenada,Central and South America,,A9,IEA continent; OECD continent
+GRL,Greenland,Europe,,E_S4,"IEA territory, by sovereign; OECD territory, by sovereign"
+GTM,Guatemala,Central and South America,,A9,IEA continent; OECD continent
+GUF,French Guiana,Central and South America,,A9,IEA continent; OECD continent
+GUM,Guam,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+GUY,Guyana,Central and South America,,A9,IEA continent; OECD continent
+HKG,Hong Kong (SAR of China),Asia Pacific,China,O_S2_S8,IEA continent; OECD continent
+HND,Honduras,Central and South America,,A9,IEA continent; OECD continent
+HRV,Croatia,Europe,European Union,E_S4,IEA continent; OECD continent
+HTI,Haiti,Central and South America,,A9,IEA continent; OECD continent
+HUN,Hungary,Europe,European Union,E_S4,IEA continent; OECD continent
+IDN,Indonesia,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+IND,India,Asia Pacific,India,S7,IEA continent; OECD list
+IRL,Ireland,Europe,European Union,E_S4,IEA continent; OECD continent
+IRN,Iran,Middle East,,F98,IEA list; OECD list
+IRQ,Iraq,Middle East,,F98,IEA UN region; OECD UN region
+ISL,Iceland,Europe,,E_S4,IEA continent; OECD continent
+ISR,Israel,Europe,,F98,IEA list; OECD UN region
+ITA,Italy,Europe,European Union,E_S4,IEA continent; OECD continent
+JAM,Jamaica,Central and South America,,A9,IEA continent; OECD continent
+JOR,Jordan,Middle East,,F98,IEA UN region; OECD UN region
+JPN,Japan,Asia Pacific,Japan,O_S2_S8,IEA continent; OECD continent
+KAZ,Kazakhstan,Eurasia,,E_S4,IEA list; OECD list
+KEN,Kenya,Africa,,F6,IEA continent; OECD continent
+KGZ,Kyrgyzstan,Eurasia,,E_S4,IEA list; OECD list
+KHM,Cambodia,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+KIR,Kiribati,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+KNA,Saint Kitts and Nevis,Central and South America,,A9,IEA continent; OECD continent
+KOR,South Korea,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+KWT,Kuwait,Middle East,,F98,IEA UN region; OECD UN region
+LAO,Lao PDR,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+LBN,Lebanon,Middle East,,F98,IEA UN region; OECD UN region
+LBR,Liberia,Africa,,F6,IEA continent; OECD continent
+LBY,Libya,Africa,,F98,IEA continent; OECD list
+LCA,Saint Lucia,Central and South America,,A9,IEA continent; OECD continent
+LKA,Sri Lanka,Asia Pacific,,S7,IEA continent; OECD list
+LSO,Lesotho,Africa,,F6,IEA continent; OECD continent
+LTU,Lithuania,Europe,European Union,E_S4,IEA continent; OECD continent
+LUX,Luxembourg,Europe,European Union,E_S4,IEA continent; OECD continent
+LVA,Latvia,Europe,European Union,E_S4,IEA continent; OECD continent
+MAC,Macao (SAR of China),Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+MAR,Morocco,Africa,,F98,IEA continent; OECD list
+MDA,Moldova,Europe,,E_S4,IEA continent; OECD continent
+MDG,Madagascar,Africa,,F6,IEA continent; OECD continent
+MDV,Maldives,Asia Pacific,,S7,IEA continent; OECD list
+MEX,Mexico,North America,,A9,IEA list; OECD continent
+MKD,North Macedonia,Europe,,E_S4,IEA continent; OECD continent
+MLI,Mali,Africa,,F6,IEA continent; OECD continent
+MLT,Malta,Europe,European Union,F98,IEA continent; OECD list
+MMR,Myanmar,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+MNE,Montenegro,Europe,,E_S4,IEA continent; OECD continent
+MNG,Mongolia,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+MOZ,Mozambique,Africa,,F6,IEA continent; OECD continent
+MRT,Mauritania,Africa,,F6,IEA continent; OECD continent
+MSR,Montserrat,Central and South America,,A9,IEA continent; OECD continent
+MTQ,Martinique,Central and South America,,A9,IEA continent; OECD continent
+MUS,Mauritius,Africa,,F6,IEA continent; OECD continent
+MWI,Malawi,Africa,,F6,IEA continent; OECD continent
+MYS,Malaysia,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+NAM,Namibia,Africa,,F6,IEA continent; OECD continent
+NCL,New Caledonia,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+NER,Niger,Africa,,F6,IEA continent; OECD continent
+NGA,Nigeria,Africa,,F6,IEA continent; OECD continent
+NIC,Nicaragua,Central and South America,,A9,IEA continent; OECD continent
+NLD,Netherlands,Europe,European Union,E_S4,IEA continent; OECD continent
+NOR,Norway,Europe,,E_S4,IEA continent; OECD continent
+NPL,Nepal,Asia Pacific,,S7,IEA continent; OECD list
+NRU,Nauru,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+NZL,New Zealand,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+OMN,Oman,Middle East,,F98,IEA UN region; OECD UN region
+PAK,Pakistan,Asia Pacific,,S7,IEA continent; OECD list
+PAN,Panama,Central and South America,,A9,IEA continent; OECD continent
+PER,Peru,Central and South America,,A9,IEA continent; OECD continent
+PHL,The Philippines,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+PNG,Papua New Guinea,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+POL,Poland,Europe,European Union,E_S4,IEA continent; OECD continent
+PRI,Puerto Rico,Central and South America,,A9,IEA continent; OECD continent
+PRK,North Korea,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+PRT,Portugal,Europe,European Union,E_S4,IEA continent; OECD continent
+PRY,Paraguay,Central and South America,,A9,IEA continent; OECD continent
+PSE,Palestine (State of),Middle East,,F98,IEA UN region; OECD UN region
+PYF,French Polynesia,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+QAT,Qatar,Middle East,,F98,IEA UN region; OECD UN region
+REU,Reunion,Africa,,F6,IEA continent; OECD continent
+ROU,Romania,Europe,European Union,E_S4,IEA continent; OECD continent
+RUS,Russia,Eurasia,Russia,E_S4,IEA list; OECD continent
+RWA,Rwanda,Africa,,F6,IEA continent; OECD continent
+SAU,Saudi Arabia,Middle East,,F98,IEA UN region; OECD UN region
+SDN,Sudan,Africa,,F6,IEA continent; OECD continent
+SEN,Senegal,Africa,,F6,IEA continent; OECD continent
+SGP,Singapore,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+SLB,Solomon Islands,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+SLE,Sierra Leone,Africa,,F6,IEA continent; OECD continent
+SLV,El Salvador,Central and South America,,A9,IEA continent; OECD continent
+SOM,Somalia,Africa,,F6,IEA continent; OECD continent
+SPM,Saint Pierre and Miquelon,North America,,A2,"IEA territory, by geography; OECD territory, by geography"
+SRB,Serbia,Europe,,E_S4,IEA continent; OECD continent
+SSD,South Sudan,Africa,,F6,IEA continent; OECD continent
+STP,Sao Tome and Principe,Africa,,F6,IEA continent; OECD continent
+SUR,Suriname,Central and South America,,A9,IEA continent; OECD continent
+SVK,Slovakia,Europe,European Union,E_S4,IEA continent; OECD continent
+SVN,Slovenia,Europe,European Union,E_S4,IEA continent; OECD continent
+SWE,Sweden,Europe,European Union,E_S4,IEA continent; OECD continent
+SWZ,Eswatini,Africa,,F6,IEA continent; OECD continent
+SYC,Seychelles,Africa,,F6,IEA continent; OECD continent
+SYR,Syria,Middle East,,F98,IEA UN region; OECD UN region
+TCA,Turks and Caicos Islands,Central and South America,,A9,IEA continent; OECD continent
+TCD,Chad,Africa,,F6,IEA continent; OECD continent
+TGO,Togo,Africa,,F6,IEA continent; OECD continent
+THA,Thailand,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+TJK,Tajikistan,Eurasia,,E_S4,IEA list; OECD list
+TKM,Turkmenistan,Eurasia,,E_S4,IEA list; OECD list
+TON,Tonga,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+TTO,Trinidad and Tobago,Central and South America,,A9,IEA continent; OECD continent
+TUN,Tunisia,Africa,,F98,IEA continent; OECD list
+TUR,Türkiye,Europe,,E_S4,IEA list; OECD list
+TWN,Taiwan (China),Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+TZA,Tanzania (the United Republic of),Africa,,F6,IEA continent; OECD continent
+UGA,Uganda,Africa,,F6,IEA continent; OECD continent
+UKR,Ukraine,Europe,,E_S4,IEA continent; OECD continent
+URY,Uruguay,Central and South America,,A9,IEA continent; OECD continent
+USA,United States,North America,United States,A2,IEA list; OECD list
+UZB,Uzbekistan,Eurasia,,E_S4,IEA list; OECD list
+VCT,Saint Vincent and the Grenadines,Central and South America,,A9,IEA continent; OECD continent
+VEN,Venezuela,Central and South America,,A9,IEA continent; OECD continent
+VGB,Virgin Islands (British),Central and South America,,A9,IEA continent; OECD continent
+VIR,Virgin Islands (U.S.),Central and South America,,A9,IEA continent; OECD continent
+VNM,Viet Nam,Asia Pacific,Southeast Asia,O_S2_S8,IEA continent; OECD continent
+VUT,Vanuatu,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+WSM,Samoa,Asia Pacific,,O_S2_S8,IEA continent; OECD continent
+XKX,Kosovo,Europe,,E_S4,IEA continent; OECD continent
+YEM,Yemen,Middle East,,F98,IEA UN region; OECD UN region
+ZAF,South Africa,Africa,South Africa,F6,IEA continent; OECD continent
+ZMB,Zambia,Africa,,F6,IEA continent; OECD continent
+ZWE,Zimbabwe,Africa,,F6,IEA continent; OECD continent

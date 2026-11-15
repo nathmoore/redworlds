@@ -111,7 +111,7 @@ Red Carbon game design by Nathan Moore. The engine design draws on:
 > https://www.ipcc.ch/report/ar6/wg1/
 
 Used for the best estimate and likely range of warming per 1000 Gt CO₂ (0.45 °C, 0.27 to
-0.63).
+0.63), SPM D.1.1: the rule behind the scoreboard's CO₂-only warming.
 
 ## Combustion emission factors
 
@@ -234,6 +234,16 @@ above.
 Van Vuuren et al. 2026 defines the baseline's scenario, *Medium* (§3.3), and its path
 beyond 2100 (§4).
 
+> Van Vuuren, D. P., et al. (2026). *ScenarioMIP-CMIP7 marker scenarios: harmonised and
+> infilled emissions and climate assessment*, marker scenario workbook v0.2 [Data set].
+> Zenodo. https://doi.org/10.5281/zenodo.19825038
+
+Medium's marker run (IMAGE 3.4) in the comparison table (`data/baseline/comparison.csv`):
+world fossil and industrial CO₂, harmonised to 2023, and its cumulative total to 2100. The
+native series, population, GDP and the range of the seven models running Medium are from
+the scenario database, v0.1, https://doi.org/10.5281/zenodo.22296051. IIASA's licence
+allows parts to be quoted with citation; only world figures are entered.
+
 > Hausfather, Z. (2026). Explainer: The CMIP7 emissions scenarios – and how they explore
 > future climate change. *Carbon Brief*.
 > https://www.carbonbrief.org/explainer-the-cmip7-emissions-scenarios-and-how-they-explore-future-climate-change
@@ -247,6 +257,41 @@ year 2 °C is passed), from a simple-climate-model ensemble on the published sce
 
 The population half of SSP2 in its 2024/25 update. Full author list still to be taken from
 the working paper.
+
+> KC, S. (2026). *SSP Population and Human-Capital Projections, 2025-Rebased, 2025-2100
+> (zen2025V01)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21738149
+
+The population after 2025 in `data/baseline/economy.csv` (SSP2 file, summed by country).
+CC BY 4.0.
+
+> OECD (2025). *OECD global long-run economic scenarios: 2025 update.* OECD Economic Policy
+> Papers, No. 36. OECD Publishing, Paris. https://doi.org/10.1787/00353678-en
+
+> OECD (2025). *Economic Outlook 117, long-term scenarios* [Data set], dataflow
+> `OECD.ECO.MAD,DSD_EO_LTB@DF_EO_LTB`. https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_LTB@DF_EO_LTB,1.0
+
+GDP after 2025 when fetched: case `BAU1` (business as usual, median climate damage), measure
+`GDPVTRD` (potential GDP at purchasing power parity). Used under the OECD's terms and
+conditions, which allow reuse with credit and are not one of the licences this repository
+commits data under: the file is fetched, and nothing derived from it is committed.
+
+> IEA (2025). *World Energy Outlook 2025*. IEA, Paris. CC BY 4.0 for the report body and
+> Annex B. https://www.iea.org/reports/world-energy-outlook-2025
+
+Three parts are used. Table 2.2, "GDP average growth assumptions by region", p. 107: the
+committed GDP fallback to 2050 (`data/baseline/gdp_growth_outlook.csv`) and the world GDP
+growth in the comparison table. Table B.1, p. 449 (Annex B): world population. Section
+3.2.2, p. 124: energy-related CO₂ in the Current Policies Scenario, about 39 Gt from the
+early 2030s to 2050, and the power sector's share of it. The 2026 edition is due on
+19 November 2026; the comparison table's IEA rows are marked to be re-read against it.
+
+> NGFS (2024). *NGFS Climate Scenarios for central banks and supervisors, Phase V*, scenario
+> data set v5.1. Network for Greening the Financial System, Paris.
+> https://www.ngfs.net/ngfs-scenarios-portal/
+
+The Current Policies runs of three models, read for the world's rate of fall in CO₂ per
+unit of GDP after 2050 (−1.40 to −1.84% a year): one of the three pathways behind the band
+in the comparison table. Cited; the data is not reproduced.
 
 > Armstrong McKay, D. I., Staal, A., Abrams, J. F., Winkelmann, R., Sakschewski, B.,
 > Loriani, S., Fetzer, I., Cornell, S. E., Rockström, J., & Lenton, T. M. (2022). Exceeding
@@ -356,8 +401,9 @@ records.
   v0.1: https://doi.org/10.5281/zenodo.22296051. IIASA's licence adapted from CC BY 4.0:
   figures are cited, the data is not reproduced. The source of Medium's yearly CO₂.
 - OECD (2025), *Economic Outlook 117*, long-term scenarios (dataflow
-  `DSD_EO_LTB@DF_EO_LTB`): GDP, population and energy to 2100 for 48 countries and seven
-  world regions. Candidate source for GDP after 2025; licence not yet read.
+  `DSD_EO_LTB@DF_EO_LTB`): GDP, population and energy to 2100 for 49 countries and seven
+  world regions. The GDP path after 2025 when fetched (cited in full above); fetched, not
+  committed.
 - Hoesly, R., Smith, S. J., et al., Community Emissions Data System (CEDS), release
   v_2025_03_18. CC BY 4.0. https://zenodo.org/records/15059443
 - Climate TRACE emissions inventory. CC BY 4.0 for its own estimates.

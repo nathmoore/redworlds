@@ -31,6 +31,8 @@ share at that tape's four-year ceiling.
 | `exiobase/` | EXIOBASE files are large (hundreds of MB) and licensed separately. Download — see below. |
 | `ember/` | The raw Ember electricity download (16 MB). Small derived tables are committed in `baseline/`. |
 | `worldbank/` | Raw World Bank GDP and population downloads. A small derived table is committed in `baseline/`. |
+| `kc/` | KC's SSP2 population file (130 MB, CC BY 4.0). Too large for git; a small derived table is committed in `baseline/`. |
+| `oecd/` | The OECD's long-term scenarios, and `economy_gdp.csv` built from them. Not redistributed: nothing derived from the OECD file is committed. |
 | `bjelle2021/` | Two workbooks from the supplement to Bjelle et al. 2021. Small derived tables are committed in `baseline/` and `concordances/`. |
 | `owid/` | Observed CO₂ by country (Our World in Data's distribution of the Global Carbon Budget). Read as a check only; nothing derived from it is committed. |
 | `edgar/` | EDGAR's emissions by sector and country. Its CO₂ series is CC BY-NC-ND 4.0. Read as a check only; nothing derived from it is committed. |
@@ -83,7 +85,10 @@ its data may be committed here.
 |---|---|---|---|
 | `electricity_generation.csv` | Observed TWh by game region, year and EXIOBASE electricity product, 2011–2025 | Ember yearly electricity data, CC BY 4.0 | `just prepare-electricity` |
 | `electricity_observed.csv` | Observed generation, power emissions and emissions intensity by game region and year | same | same |
-| `economy.csv` | Real GDP and population by game region and year, 2011–2025 | World Bank World Development Indicators, CC BY 4.0 | `just prepare-economy` |
+| `economy.csv` | Real GDP and population by country and year: yearly 2011–2025, five-yearly 2030–2100. Summed to game regions when the walk loads it | World Bank World Development Indicators to 2025; KC 2026 SSP2 population after; GDP after 2025 from `gdp_growth_outlook.csv`, then a stated rate. All CC BY 4.0 | `just prepare-economy` |
+| `comparison.csv` | Published headline figures the walk is shown beside: CMIP7 Medium (world; harmonised or native), the IEA's Current Policies Scenario (WEO 2025), the band for CO2 per unit of GDP after 2050. Hand-entered; a comparison, never an input | Van Vuuren et al. 2026 (IIASA licence: parts quoted, cited); IEA, *World Energy Outlook 2025*, CC BY 4.0; the band is this project's reading of cited pathways | by hand |
+| `gdp_growth_outlook.csv` | Real GDP growth by region, 2024–2035 and 2035–2050: the committed GDP path when the OECD file has not been fetched | IEA, *World Energy Outlook 2025*, Table 2.2, p. 107, CC BY 4.0 | by hand |
+| `held_steps.csv` | Steps of the walk with no forward rule yet, each held at a past year's value: the electricity mix and electricity use, held at 2025 from 2026 on | This project's own rows, CC BY-SA 4.0 | by hand |
 | `income_elasticities.csv` | Income elasticity of household spending, and 2011 budget share, by game region and consumption category | Bjelle et al. 2021 supplement, CC BY 4.0; budget shares from EXIOBASE 3.8.2, CC BY-SA 4.0 | `just prepare-spending` |
 | `intensity_outliers.csv` | Region-product cells whose emission intensity is far from the world's: a diagnostic, not an input | EXIOBASE 3.8.2 (the cached baseline), CC BY-SA 4.0 | `just diagnose-intensities` |
 
@@ -118,6 +123,37 @@ Then run `just prepare-economy`.
 
 > World Bank. *World Development Indicators*: GDP (constant 2015 US$), NY.GDP.MKTP.KD, and
 > Population, total, SP.POP.TOTL. https://data.worldbank.org — licensed CC BY 4.0.
+
+### How to get the population projections
+
+`just prepare-economy` also needs KC's SSP2 file, `PROJresult_AGE_SSP2y2025_V01.csv`
+(130 MB), from Zenodo record 21738149, https://doi.org/10.5281/zenodo.21738149 . Save it
+into `data/kc/` (gitignored) under that name. Fetched 2026-11-14.
+
+> KC, S. (2026). *SSP Population and Human-Capital Projections, 2025-Rebased, 2025-2100
+> (zen2025V01)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21738149 — licensed
+> CC BY 4.0.
+
+### How to get the OECD long-term scenarios (optional)
+
+The walk runs without this file: GDP after 2025 then follows the committed fallback
+(`baseline/gdp_growth_outlook.csv`). With it, `just prepare-economy` writes
+`data/oecd/economy_gdp.csv` (gitignored), and the walk reads GDP after 2025 from there.
+One request to the OECD's data service returns the three measures used (31 MB):
+
+```sh
+curl -L -o data/oecd/ltb.csv \
+  "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO_LTB@DF_EO_LTB,1.0/.GDPVTRD+GDPVD+POP..?format=csvfilewithlabels&startPeriod=2020"
+```
+
+Fetched 2026-11-14. The OECD's terms and conditions (read 2026-11-14) allow its data to be
+downloaded, adapted and shared for any purpose with credit to the OECD. That is permission
+in substance and not one of the licences this repository commits data under, so the file
+and anything built from it stay out of the repository.
+
+> OECD (2025). *OECD global long-run economic scenarios: 2025 update.* OECD Economic Policy
+> Papers, No. 36. OECD Publishing, Paris. https://doi.org/10.1787/00353678-en . Data:
+> Economic Outlook 117 long-term scenarios, dataflow `OECD.ECO.MAD,DSD_EO_LTB@DF_EO_LTB`.
 
 ### How to get the income elasticities
 
@@ -233,6 +269,20 @@ Schema:
 | `exiobase_sector` | Exact EXIOBASE sector label |
 | `weight` | Relative weight of this sector within the scenario (default: 1.0) |
 | `notes` | Optional human-readable note or data source reference |
+
+### `concordances/country_to_outlook_region.csv`
+
+Maps each country to the regions of the two published GDP outlooks the economy step reads
+after 2025. Written here, from stated rules; the file's header gives them.
+
+| Column | Description |
+|--------|-------------|
+| `iso3` | ISO 3166-1 alpha-3 code, the same list as `country_to_exiobase.csv` |
+| `country` | Name |
+| `iea_region` | Region row of IEA WEO 2025 Table 2.2 |
+| `iea_named_row` | The country or group row shown inside that region (empty where none) |
+| `oecd_region` | One of the seven World Bank-style regions of the OECD's long-term scenarios |
+| `basis` | How each assignment was made: a named list, the continent, the UN subregion, or a territory placed by geography |
 
 ### `concordances/region_mapping.csv`
 

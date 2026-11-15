@@ -269,7 +269,46 @@ sets the size of each economy; the model does not forecast it. Simplifications:
   used, so the currency does not matter; the choice of market rates over purchasing-power
   parity does, and follows the table, which is itself in market prices.
 - **Taiwan has no World Bank series**, so Mainland East Asia's growth ratio describes the
-  rest of that region.
+  rest of that region. This holds after 2025 too: Taiwan has no rows at all.
+- **The table is held by country and summed to regions when the walk loads it.** A region's
+  growth ratio is like-for-like only where its countries report at both ends; a country
+  with no figure in a year adds nothing to that year.
+
+After 2025 the step needs GDP and population it cannot observe. They follow CMIP7 *Medium*'s
+storyline (SSP2), from published paths:
+
+- **The seam at 2025 keeps the record.** Every figure after 2025 is the country's World
+  Bank level in 2025 grown along its source's path from 2025, so neither series jumps.
+  KC's own 2025 population is 0.8% under the World Bank's for the world (China 1.4% over,
+  India 1.3% under); the rebasing keeps the World Bank's level and KC's growth.
+- **Population is KC's SSP2** (KC 2026, the 2025-rebased projections), summed over age,
+  sex and education. Ten small territories with a World Bank figure and no KC row (Kosovo
+  the largest, at 1.6 million) take the growth of the rest of their game region, marked
+  `provisional`.
+- **GDP is the OECD's long-term path where its file has been fetched** (Economic Outlook
+  117, case `BAU1`, which carries the OECD's median climate damage). The OECD's terms
+  allow reuse with credit but are not one of the licences this repository commits data
+  under, so the file is fetched and the table built from it is not committed. The walk reports which path it used.
+- **Otherwise GDP follows the IEA's printed regional rates to 2050** (WEO 2025, Table 2.2:
+  2024–2035 and 2035–2050, each a constant annual rate). A country takes the rate of the
+  row that names it (the United States, Brazil, the European Union, South Africa, Russia,
+  China, India, Japan, Southeast Asia); every other country takes its region's
+  *remainder*: the region less its named rows, weighted by World Bank GDP in 2024. The
+  IEA's rates are at purchasing power parity and the weights at market rates; the
+  remainder is approximate for that reason. These rows are `provisional`.
+- **The same remainder rule fills the OECD file's gaps.** The file names 49 countries; every
+  other country (Russia, Cyprus, Malta and Taiwan among EXIOBASE's own) takes the growth of
+  its OECD region less the countries named in it. Where the named countries are the whole
+  region, the region's own path is used.
+- **After 2050 the fallback has no source country by country.** Income per head grows 1.6%
+  a year in every country (Medium's world rate after 2050, Van Vuuren et al. 2026), times
+  KC's population. It leans high for slow-growing rich economies and low for fast-growing
+  ones, and its rows are marked `placeholder`.
+- **Growth from a purchasing-power path is applied at market rates.** The OECD and IEA
+  rates describe GDP at purchasing power parity; they are applied to each country's
+  constant-dollar level, and regions are summed at market rates. Summed this way the
+  world grows more slowly than the source's own world total (OECD: a factor of 1.68 against
+  1.80 for 2025–2050), because the slower-growing rich economies weigh more.
 
 Run alone this step is "the 2011 world, bigger", and overshoots observed emissions. The
 overshoot is what the remaining steps have to explain.
@@ -420,6 +459,39 @@ electricity use grew faster than the economy.
   for the design's rule that electricity demand is a result of other steps (electric
   vehicles, heat pumps, industry). It measures how much those steps, once built, have to
   add up to. It cannot be run forward without an assumption in its place.
+
+### The baseline walk past 2025: held steps, snapshots and warming
+
+*Provisional, as above.*
+
+The walk runs to 2100 in snapshots: 2015, 2019, 2025, then every fifth year. The two economy
+steps read GDP and population to 2100. The two electricity steps have no rule for the years
+after 2025 yet. The simplifications:
+
+- **A step with no forward rule is held, and says so in a row.** Each held step has a row in
+  `data/baseline/held_steps.csv` naming the step, the first year it is held and the year it
+  is held at, with a status of `held`. The walk refuses to build a year for which a step has
+  neither an input nor a held row, so nothing is held by omission.
+- **The electricity mix is held at 2025.** Each source moves by its observed change from
+  2011 to 2025, with the 2025 wind and solar recipes, in every year after. Each region keeps
+  its 2025 shares while its demand grows with the economy: no more wind and solar than in
+  2025's shares, no further retreat of coal, no fall in cost after 2024. This leans high,
+  and more so the further from 2025.
+- **Electricity use is held at 2025.** The factor found for 2025 (with the same other steps
+  applied) is applied to every later year, so electricity bought per unit of output stays at
+  its 2025 level. Neither the further efficiency of rich regions nor the electrification of
+  transport and heat is in it. The two pull in opposite directions; with the mix held, more
+  electricity would mostly mean more fossil generation.
+- **Five-year snapshots, straight lines between.** A cumulative total (CO₂ from 2024 to
+  2100) adds a figure for every year, read off a straight line between the snapshots on
+  either side. Where the curve bends, this is off by a fraction of a year's emissions per
+  five-year span.
+- **Warming on a CO₂-only basis.** The scoreboard turns cumulative fossil and industrial CO₂
+  into warming as 1.27 °C in 2023 (the marker workbook's median) plus 0.45 °C per 1,000 Gt
+  emitted from 2024, likely range 0.27 to 0.63 (IPCC AR6 WG1, SPM D.1.1). Methane, nitrous
+  oxide, aerosols and land-use CO₂ are left out, so the figure is below a full-gas
+  temperature for the same path, and is set beside Medium's on the same rule rather than
+  beside Medium's published temperature.
 
 ## IO / pymrio model
 

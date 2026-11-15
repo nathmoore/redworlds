@@ -78,9 +78,13 @@ hindcast-walk:
 hindcast-sectors:
     uv run --python=3.13 python -m redworlds.jobs.hindcast_sectors
 
-# Baseline walk: build and cache the checkpoint years with every built step
+# Baseline walk to 2100 with every built step: write the CO2 curve of both GDP runs, cache five snapshots
 walk-baseline:
     uv run --python=3.13 python -m redworlds.jobs.walk_baseline
+
+# Baseline walk: print the scoreboard, the walk's curve beside the published figures (run walk-baseline first)
+scoreboard:
+    uv run --python=3.13 python -m redworlds.jobs.scoreboard
 
 # Print the wind and solar fleet recipes by region and year
 technology-recipes:
