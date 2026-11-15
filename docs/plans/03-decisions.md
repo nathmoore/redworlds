@@ -17,6 +17,32 @@ open a conversation: "Plan 03 decisions, item N, and the results it names."*
 
 **Nothing is needed from you to start.** Session 1A runs on what is decided.
 
+**Tentatively approved (Nathan, 2026-11-15, evening).** He read this list and the sixth
+session's summary and is comfortable with the defaults for now, to look at again at the
+checkpoints. That covers the four central values under *Before session 1C* (items 1 to
+4), the defaults under *Before round 2*, and the three changes the sixth session made
+(task 4 to round 2, the bench, the four files). "Tentatively approved" means a session
+uses the default without asking and the item stays on this list until he confirms or
+changes it; it is not moved to *Decided*. Not covered, and still his to make when their
+time comes: the order of round 2 (item 5), the pass mark and when the game uses the 2050
+world (item 10), and how the game states its temperature (item 11). Session 1A was run
+the same evening, before the IEA's release of 19 November, so the IEA figures it entered
+are the 2025 edition's and are marked to re-read (R8).
+
+**From session 1A (seventh session, 2026-11-15), to hear and overrule if you disagree:**
+
+- **How many of Medium's figures are committed (Q21).** 28, as decided. To keep to that
+  number, Medium's steel, cement and final energy (nine figures) were left out, and the
+  range across the seven models, the base year and power's CO₂ went in. Task 9 will want
+  the steel and cement figures back, which would make 34. *Default: add them when task 9
+  is built, and say so here.*
+- **Iran, when the blocks are split (task 27).** The UN's regions put it in Southern
+  Asia. *Default: it stays in Africa and Middle East.* The measurement is R32.
+- **The walk's world GDP is summed at market rates,** so it grows more slowly than
+  Medium's and the IEA's, which are at purchasing power: 2.0% a year against 2.5% for
+  2030–2050. This is a property of an input-output table in money and is reported, not
+  corrected. *Default: leave it and say it wherever the two are set side by side.*
+
 **Before session 1C** (task 7 writes each of these as one row; any of them is one line to
 change later):
 
@@ -25,20 +51,21 @@ change later):
    above the IEA's net-zero mix for 2050 and inside the studies of high-renewable
    systems, and that no source states a maximum. It sets power's CO₂ in 2100 at about
    23, 11 or 0 Gt for 60, 75 or 90%. *Default: 75%, with 60 and 90% shown in the
-   sensitivity report.*
+   sensitivity report. Tentatively approved 2026-11-15.*
 2. **The amounts of fusion, capture and removal in 2100 (Q17).** All zero until 2050,
    which you decided. Proposed for 2100: fusion 0.7% of electricity, capture 0.47 Gt a
    year, removal 0.40 Gt a year. That is above Medium's marker run, which carries almost
    none, and inside the range of the models that ran Medium (R28, R30). *Default: as
-   proposed.*
+   proposed. Tentatively approved 2026-11-15.*
 3. **The ceiling on data centres' share of world electricity: 7%?** The ceilings (2.5,
    7 and 12%) are a research agent's proposal, and the ceiling is the assumption: it
-   matters far more than the 2035 figure (R14). Up to about 1 Gt in 2050. *Default: 7%.*
+   matters far more than the 2035 figure (R14). Up to about 1 Gt in 2050. *Default: 7%. Tentatively approved
+   2026-11-15.*
 4. **Cooling.** R31 found a published form for the ceiling: nearly every household in hot
    regions, lower only where it is cool. So what is uncertain in South Asia or Africa is
    how soon people can afford it. One published SSP2 path has about 60% of South Asia
    with air conditioning in 2100. *Default: the published ceiling; the pace and its
-   range are set in task 12 and brought to you then.*
+   range are set in task 12 and brought to you then. Tentatively approved 2026-11-15.*
 
 **At checkpoint 1** (after scoreboard 1):
 
@@ -85,7 +112,7 @@ kept by country (Q1); the crude intensity step as a placeholder in round 1 (Q5);
 Medium's world figures entered by hand as a comparison (Q21); the electricity mix moved
 by change ratios (Q8); the temporary electricity-use step held until task 10 (Q9).
 
-**Changed by the sixth session, for you to overrule if you disagree:** task 4 (growth by
+**Changed by the sixth session, tentatively approved 2026-11-15:** task 4 (growth by
 kind of demand) moved from round 1 to round 2; tasks 16 to 25 put on a bench until a
 scoreboard promotes one; the plan split into four files, with a paragraph added to the
 plans README to allow it.

@@ -164,6 +164,40 @@ The research since has said where most of it is: steel and cement tonnes, which 
 grow with China's economy (R11, R10). Growth alone, carried forward, gives about 75 Gt in
 2050 against Medium's 34.
 
+### The growth-only curve, 2026-11-15
+
+Task 2's finish line: the walk to 2100 with economy size and spending mix moving and the
+two electricity steps held at 2025. Printed by `just scoreboard` (section 2; the other
+sections are task 8's). World fossil and industrial CO₂, Gt:
+
+| | 2025 | 2030 | 2050 | 2100 | Total 2024–2100 |
+|---|---|---|---|---|---|
+| Walk, GDP from the OECD path (fetched) | 47.5 | 55.0 | 84.0 | 154.9 | 7,680 |
+| Walk, GDP from the committed fallback | 47.5 | 55.5 | 94.2 | 177.0 | 8,550 |
+| Medium, marker run, harmonised | | 39.1 | 33.9 | 32.9 | 2,646 |
+| The seven models that ran Medium | | | 29.3 to 38.4 | 25.7 to 43.6 | |
+| The IEA's Current Policies Scenario, energy CO₂ | | about 39 (2035) | about 39 | | |
+
+- **84 Gt in 2050, where the plan expected about 75.** The expectation was the record's
+  39 Gt times a GDP factor of 1.95. The walk starts from its own 2025, 22% over the
+  record, and its CO₂ grows by a factor of 1.77 to 2050 against a GDP factor of 1.68,
+  because growth is fastest where each unit of output emits most (South Asia, Africa
+  and the Middle East).
+- **CO₂ per unit of GDP does not fall after 2050** (−0.02% a year, against the band of
+  1.4 to 1.85%). Nothing in the walk yet makes production cleaner after 2025.
+- **The walk's world GDP grows more slowly than the published figures,** by weighting
+  alone. It sums countries at market exchange rates, where the slow-growing rich
+  economies weigh more; Medium and the IEA weigh at purchasing power. 2030–2050: the walk
+  2.0% a year, Medium 2.5%. 2050–2100: 1.25% against 1.7%. The OECD's own world total at
+  purchasing power is 5.5% under Medium's in 2050 and 18% under in 2100, as R1 found.
+- **Population:** 9.67 billion in 2050 and 10.01 in 2100, against Medium's 9.65 and 9.96.
+- **By region, 2050 and 2100, Gt (OECD path):** Mainland East Asia 30.8 and 37.9; Africa
+  and Middle East 8.5 and 27.5; South Asia 10.2 and 24.4; Europe and Central Asia 11.5
+  and 20.3; South East Asia and Pacific 9.1 and 19.1; USA and Canada 10.3 and 18.8;
+  Latin America and Caribbean 3.6 and 6.8.
+- **On a CO₂-only basis** the curve reads 4.7 °C in 2100 against 2.5 °C for Medium. It is
+  the frame the later steps are measured in, not a projection.
+
 ## One trajectory to 2100, and the assumptions we name
 
 *Added 2026-11-14 (fifth session), from Nathan's note the same day. It says how the rest of
@@ -265,7 +299,8 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
 
 #### Session 1A: inputs and the frame
 
-- [ ] **Task 1 · Population and GDP, by country, to 2100.** Step 1; medium.
+- [x] **Task 1 · Population and GDP, by country, to 2100.** Step 1; medium. *Done
+  2026-11-15, seventh session.*
   - *Does.* `prepare-economy` gains the years after 2025 and keeps countries, which are
     aggregated to regions on load.
   - *Done when* the economy table runs to 2100 with a status on every row, and world GDP
@@ -289,7 +324,9 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
   - *Report to the designer.* The OECD's world GDP against Medium's at 2050 and 2100
     (expected about 6% and 18% under).
 
-- [ ] **Task 2 · The walk past 2025, everything else held.**
+- [x] **Task 2 · The walk past 2025, everything else held.** *Done 2026-11-15, seventh
+  session. The curve came out at 84 Gt in 2050, not 75: see
+  [The growth-only curve](#the-growth-only-curve-2026-11-15).*
   - *Does.* `walk_baseline` takes snapshot years to 2100. Each step with no forward rule
     is held at its 2025 value by an explicit row, the temporary electricity-use step
     included.
@@ -305,7 +342,8 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     loader and fills in the rest.
   - *Leave crude.* Five-year snapshots. The electricity mix stays at 2025 until task 6.
 
-- [ ] **Task 3 · The comparison table.** Medium.
+- [x] **Task 3 · The comparison table.** Medium. *Done 2026-11-15, seventh session, on
+  the 2025 edition of the IEA's outlook; its rows are marked to re-read (R8).*
   - *Does.* A small hand-entered table of Medium's and the IEA's headline figures, each
     with its source, and a report that prints the walk beside them, with warming on a
     CO₂-only basis. The report is the start of the scoreboard job.
@@ -533,6 +571,53 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Seventh session, 2026-11-15: session 1A built
+
+**Set out to do.** Session 1A (tasks 1, 2 and 3), and as much of 1B as one usage window
+allows. Also to learn how a session runs when one model designs and reviews and cheaper
+models build.
+
+**How it went.** The orchestrating model read the plan, fixed the design of each task and
+wrote a brief; each task was built by one subagent (tasks 1 and 2 by a larger model, task
+3 by a smaller one), with tasks 1 and 3 in parallel because they share no files. Each
+came back in 5 to 13 minutes, was reviewed against the diff and the checks, and was
+committed. 1A took about 45 minutes of clock time. All the data it needed was already on
+disk.
+
+**Found.**
+
+1. **The growth-only curve is 84 Gt in 2050 and 155 Gt in 2100,** not about 75: see
+   [The growth-only curve](#the-growth-only-curve-2026-11-15). The walk starts 22% over
+   the record and grows a little faster than world GDP.
+2. **The walk's world GDP grows more slowly than the sources it reads,** because regions
+   are summed at market rates. The OECD path gives a factor of 1.68 for 2025–2050 summed
+   that way and 1.80 at purchasing power. No single region is affected; the world total
+   is. It matters wherever the walk's world GDP is set beside Medium's.
+3. **Mainland East Asia's economy is flat after 2050 on the OECD path** (China's GDP in
+   2100 is 3% under 2050). On the committed fallback it keeps growing, which is most of
+   the 10 Gt between the two runs in 2050.
+4. **Rebasing population to the World Bank's 2025 level puts the world at 9.67 billion
+   in 2050 and 10.01 in 2100,** just above KC's own 9.59 and 9.89 and beside Medium's
+   9.65 and 9.96.
+5. **The rest-of-Asia block is measured (R32):** 1,099 million people, of whom 527
+   million belong in South Asia and 101 million in Europe and Central Asia.
+6. **Medium's comparison figures: 28 are committed.** The first draft held 37. Medium's
+   steel, cement and final energy (nine figures, all in R3's list) were held back to
+   keep to the number decided under Q21; the range across models, the base year and
+   power's CO₂ took their places. Task 9 will want the steel and cement figures.
+
+**Changed in the plan.** Tasks 1 to 3 ticked. The growth-only curve recorded under the
+scoreboard. R32 added. The designer's tentative approvals recorded in
+[`03-decisions.md`](03-decisions.md).
+
+**Not verified.** The IEA's regional membership behind the fallback GDP follows its
+usual definitions; Annex C of the 2025 edition was not read. Three of the IEA rows in the
+comparison table (population) and the band after 2050 rest on research notes and were not
+re-read at the source. The OECD file's regions were checked against its own population
+totals and agree within 1% only where it models every country. The committed economy
+table is 1.5 MB, larger than a "small derived table" suggests; holding it by EXIOBASE
+region in place of by country would shrink it and lose what task 27 needs.
 
 ### Sixth session, 2026-11-15: the plan restructured
 

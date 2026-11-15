@@ -71,6 +71,7 @@ Notes on sources that are not openly licensed stay outside this repo.
 | R29 | Published support for the ceiling on solar and wind's share of electricity: the IEA's technology report and net-zero mix, and studies of high-renewable systems; whether it differs by region (added 2026-11-15) | Standard | 6, 15 |
 | R30 | What Medium itself carries for carbon capture, removal and fusion: a handful of world figures from the scenario database (added 2026-11-15) | Light | 15 |
 | R31 | A published form for the ceiling on household air conditioner ownership, by climate, and what it gives by region (added 2026-11-15, sixth session) | Standard | 7, 12, 15 |
+| R32 | The population and GDP of each member of the rest-of-world blocks, and the game region it belongs in (added 2026-11-15, seventh session; measured inside task 1) | Light | 1, 27 |
 
 **Status, 2026-11-14 (fifth session, two runs).** Done: R2, R3, R4, R6, R7, R10, R11,
 R14, R15, R16, R17, R20, R24, R26, R27, R29, R30 (the last two on 2026-11-15). Partial, with what is missing stated in its
@@ -853,6 +854,30 @@ Partial; a form exists, read at second hand.**
   population-weighted figure per region and the licence of the degree-day database;
   Andrijevic et al.'s coefficients, their 2050 values and the licence of their data; how
   ownership becomes electricity (units per household, hours, efficiency).
+
+**R32 · The rest-of-world blocks, measured (task 1, for task 27; Q20). Done.**
+*Seventh session, 2026-11-15, by the agent that built task 1.* World Bank figures for
+2025; the note is `data/research/notes/R32-rest-of-world-block-measure.md`.
+
+- *Rest of Asia and Pacific (`WA`):* 1,099 million people and 4.66 trillion dollars
+  (constant 2015). By where its members belong:
+
+  | Would go to | People, million | Share of the block's GDP |
+  |---|---|---|
+  | South Asia (Pakistan, Bangladesh and their neighbours) | 527 | 20% |
+  | Europe and Central Asia (the Caucasus and the Central Asian republics) | 101 | 14% |
+  | Mainland East Asia (Hong Kong, Macao, Mongolia, North Korea) | 38 | 9% |
+  | Stays in South East Asia and Pacific | 433 | 57% |
+
+  Moving the first group makes our South Asia, which is India alone today, 36% larger in
+  people and 25% larger in GDP.
+- *The other four blocks* fit the game region each is assigned to. Greenland is the one
+  exception in the Americas block and is negligible.
+- *One judgement to make in task 27:* Iran (92 million, 17% of the Middle East block's
+  GDP) is "Southern Asia" in the UN's regions. Proposed: it stays in Africa and Middle
+  East.
+- *The rule used:* the lists named in Q20 for South Asia and for the Caucasus and Central
+  Asia; UN subregions for the rest.
 
 ## How data is held: four tiers (proposed)
 
