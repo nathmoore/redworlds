@@ -12,13 +12,13 @@ from redworlds.jobs.scoreboard import (
     annual_rate,
     band_lines,
     cumulative_co2_gt,
-    fallback_line,
     growth_lines,
     iea_gdp_rate,
     intensity_rate,
     load_comparison,
     load_walk_curve,
     path_table,
+    run_line,
     run_lines,
     scoreboard_report,
     warming_co2_only,
@@ -43,6 +43,8 @@ FALLBACK = pd.DataFrame(
         "co2_gt": [40.0, 41.0, 50.0, 60.0],
     }
 )
+
+GROWTH = FALLBACK.assign(run="growth_only", co2_gt=[47.0, 55.0, 84.0, 155.0])
 
 # Two regions; world GDP doubles 2030-2050 and again 2050-2100, population is 4 then 5 billion.
 ECONOMY = pd.DataFrame(
@@ -142,7 +144,7 @@ def test_path_table_puts_the_walk_beside_medium_and_the_iea() -> None:
 
 def test_report_has_six_sections_and_labels_the_iea_boundary() -> None:
     """Section 2 is printed, the other five say they are not built yet."""
-    report = scoreboard_report(pd.concat([CURVE, FALLBACK]), load_comparison(), ECONOMY, RECORD)
+    report = scoreboard_report(pd.concat([CURVE, FALLBACK, GROWTH]), load_comparison(), ECONOMY, RECORD)
 
     assert "2. The path" in report
     assert report.count("not built yet (task 8)") == 5
@@ -151,6 +153,7 @@ def test_report_has_six_sections_and_labels_the_iea_boundary() -> None:
     assert "purchasing power parity" in report
     assert "aaa111" in report and "bbb222" in report
     assert "walk_fallback_gdp (committed fallback GDP)" in report
+    assert "Run growth_only (growth alone" in report and "2030 55.0, 2050 84.0, 2100 155.0" in report
 
 
 def test_world_totals_sum_the_regions() -> None:
@@ -190,13 +193,13 @@ def test_band_line_gives_the_walks_rate_of_fall_after_2050() -> None:
     assert "walk: -2.73% a year" in lines[1]
 
 
-def test_run_lines_and_fallback_line() -> None:
-    """Each run's stamp and GDP source; the fallback run's world CO2 at 2030, 2050 and 2100."""
+def test_run_lines_and_the_other_runs_line() -> None:
+    """Each run's stamp and GDP source; another run's world CO2 at 2030, 2050 and 2100."""
     runs = run_lines(RECORD)
 
     assert runs[0] == "  Run walk: stamp aaa111, GDP after 2025 from OECD EO117 BAU1 (fetched)"
     assert "bbb222" in runs[1]
-    assert fallback_line(FALLBACK).endswith("2030 41.0, 2050 50.0, 2100 60.0")
+    assert run_line(FALLBACK, "walk_fallback_gdp").endswith("2030 41.0, 2050 50.0, 2100 60.0")
 
 
 def test_missing_curve_file_gives_a_clear_message(tmp_path) -> None:

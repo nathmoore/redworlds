@@ -12,8 +12,11 @@ import pytest
 
 from redworlds.engine.electricity import (
     electricity_use_factor,
+    electricity_use_path,
+    forward_generation_mix,
     implied_prices,
     install_recipe,
+    logistic_share,
     mix_from_change_ratios,
     reliable_technologies,
     scale_electricity_use,
@@ -278,3 +281,68 @@ def test_scale_electricity_use_scales_every_buyers_purchases(test_mrio: pymrio.I
     np.testing.assert_allclose(scaled.A.loc[others].to_numpy(), test_mrio.A.loc[others].to_numpy())
     with pytest.raises(ValueError, match="non-negative"):
         scale_electricity_use(test_mrio, REGION, ["electricity"], -1.0)
+
+
+def test_logistic_share_starts_at_the_start_and_rises_toward_the_ceiling() -> None:
+    """The S-curve passes through the start, rises every year and never passes the ceiling."""
+    path = [logistic_share(0.17, 0.75, 0.12, years) for years in range(0, 76)]
+
+    assert path[0] == pytest.approx(0.17)
+    assert all(later > earlier for earlier, later in zip(path, path[1:], strict=False))
+    assert max(path) < 0.75
+    assert path[-1] == pytest.approx(0.75, abs=0.001)
+
+
+def test_logistic_share_holds_a_start_it_cannot_move() -> None:
+    """Zero stays zero; a start above the ceiling is held, not pulled down."""
+    assert logistic_share(0.0, 0.75, 0.12, 10) == 0.0
+    assert logistic_share(0.80, 0.75, 0.12, 10) == pytest.approx(0.80)
+    with pytest.raises(ValueError, match="years"):
+        logistic_share(0.2, 0.75, 0.12, -1)
+
+
+START = {"solar": 30.0, "wind": 10.0, "nuclear": 20.0, "hydro": 20.0, "coal": 60.0, "gas": 20.0}
+GROUPS = {"solar_wind": ("solar", "wind"), "fossil": ("coal", "gas")}
+
+
+def test_forward_mix_fills_fossil_with_what_remains() -> None:
+    """Set sources first, solar and wind their share, fossil the rest, each group split as at the start."""
+    mix = forward_generation_mix(START, 200.0, 0.5, {"nuclear": 30.0, "hydro": 20.0}, **GROUPS)
+
+    assert sum(mix.values()) == pytest.approx(200.0)
+    assert mix["solar"] == pytest.approx(75.0) and mix["wind"] == pytest.approx(25.0)
+    assert mix["coal"] == pytest.approx(37.5) and mix["gas"] == pytest.approx(12.5)
+    assert min(mix.values()) >= 0.0
+
+
+def test_forward_mix_solar_and_wind_give_way_when_clean_exceeds_the_total() -> None:
+    """With too little room, fossil goes to zero and solar and wind take only what is left."""
+    mix = forward_generation_mix(START, 100.0, 0.8, {"nuclear": 30.0, "hydro": 20.0}, **GROUPS)
+
+    assert mix["coal"] == 0.0 and mix["gas"] == 0.0
+    assert mix["solar"] + mix["wind"] == pytest.approx(50.0)
+    assert sum(mix.values()) == pytest.approx(100.0)
+
+
+def test_forward_mix_scales_set_sources_down_to_the_total() -> None:
+    """If the set sources alone pass the total they shrink to it; nothing is negative."""
+    mix = forward_generation_mix(START, 40.0, 0.5, {"nuclear": 30.0, "hydro": 20.0}, **GROUPS)
+
+    assert mix["nuclear"] == pytest.approx(24.0) and mix["hydro"] == pytest.approx(16.0)
+    assert min(mix.values()) == 0.0
+    assert sum(mix.values()) == pytest.approx(40.0)
+
+
+def test_forward_mix_needs_a_rule_for_every_source() -> None:
+    """A source in no group is an error, not silently dropped."""
+    with pytest.raises(ValueError, match="no forward rule"):
+        forward_generation_mix(START | {"tidal": 1.0}, 100.0, 0.3, {"nuclear": 20.0, "hydro": 20.0}, **GROUPS)
+
+
+def test_electricity_use_path_continues_the_rate_then_halves_it() -> None:
+    """A factor of 0.81 over 2 years is -10% a year; it continues, then at half the log-rate."""
+    assert electricity_use_path(0.81, 2, 0, 0, 0.5) == pytest.approx(0.81)
+    assert electricity_use_path(0.81, 2, 1, 0, 0.5) == pytest.approx(0.729)
+    assert electricity_use_path(0.81, 2, 1, 2, 0.5) == pytest.approx(0.729 * 0.9)
+    with pytest.raises(ValueError, match="positive factor"):
+        electricity_use_path(0.0, 2, 1, 1, 0.5)

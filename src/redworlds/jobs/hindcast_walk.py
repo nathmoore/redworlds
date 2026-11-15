@@ -11,6 +11,10 @@ time, and compares world and regional CO2 with what was observed:
   moved by its observed change, and wind and solar described by recipes.
 - **With electricity use.** The same again, with electricity bought per unit of output set
   so that each region's generation has changed as observed.
+- **With crude intensity.** The same again, with CO2 per unit of output in each sector
+  group and region moved at the rates of ``data/baseline/intensity_rates.csv``. Those rates
+  are fitted on 2011-2019 (``jobs/fit_intensity.py``), so the 2015 and 2019 rows are not a
+  test of this step; 2025 is.
 
 The gap that remains between the last run and the observed figure is what the steps not
 yet built have to explain. ``jobs/hindcast_sectors.py`` shows which sectors it sits in.

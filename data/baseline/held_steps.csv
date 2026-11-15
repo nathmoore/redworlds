@@ -1,9 +1,9 @@
 step,region,year,variable,value,unit,status,kind,tier,source,licence
-# Steps of the baseline walk that have no forward rule yet, each held at the value of a past year.
-# A held row says: from `year` on, the step named in `step` reads its inputs as they were in the
-# year given in `value`, so what the step governs stays at that year's level while the rest of
-# the walk moves on. `region` World means every game region. A held row is an assumption stated
-# out loud, not a forecast: each is replaced when its step is built forward.
+# Steps of the baseline walk held at the value of a past year. A held row says: from `year` on,
+# the step named in `step` reads its inputs as they were in the year given in `value`, so what
+# the step governs stays at that year's level while the rest of the walk moves on. A held row
+# wins over a step's forward rule. `region` World means every game region. A held row is an
+# assumption stated out loud, not a forecast.
+# No step is held at present: every built step has an input or a forward rule to 2100. The
+# growth-only run of the walk holds both electricity steps at 2025 with rows it makes in code.
 # Read by redworlds.jobs.walk_baseline (load_held_steps). Hand-entered; this project's own rows.
-electricity_mix,World,2026,held_at_year,2025,year,held,background,committed,"No forward rule yet; each region's generation mix held at its 2025 shares until the electricity mix is built forward (plan 03, task 6)",CC BY-SA 4.0
-electricity_use,World,2026,held_at_year,2025,year,held,background,committed,"No forward rule yet; electricity bought per unit of output held at its 2025 level until electricity demand is built forward (plan 03, task 10)",CC BY-SA 4.0

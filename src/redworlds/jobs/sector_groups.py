@@ -1,0 +1,85 @@
+"""The sector groups the walk's CO2 is checked and fitted by, and the crude intensity step's inputs.
+
+The walk's emissions are sorted into a few groups (power and heat, industry, fuel supply,
+transport-buildings-households, agriculture, waste) so they can be set beside the sector
+record and so the crude intensity step can give each group its own rate. This module says
+which EXIOBASE products, and which groups of the record, make each one. It reads two small
+committed tables and imports nothing from the walk, so the walk, the sector check
+(``jobs/hindcast_sectors.py``) and the fit (``jobs/fit_intensity.py``) can all use it.
+
+**Households' own fuel** is one row in the table (``F_Y``), and petrol in cars and gas in
+boilers in the record. It joins transport and buildings in one group, set against the
+record's transport plus buildings, because neither side can be split the way the other is.
+"""
+
+from pathlib import Path
+
+import pandas as pd
+
+from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT
+from redworlds.jobs.prepare_sector_co2 import (
+    AGRICULTURE,
+    BUILDINGS,
+    FUEL_SUPPLY,
+    INDUSTRY_FUEL,
+    INDUSTRY_PROCESSES,
+    POWER_AND_HEAT,
+    TRANSPORT,
+    WASTE,
+)
+
+SECTOR_CONCORDANCE = REPO_ROOT / "data" / "concordances" / "exiobase_to_emission_sector.csv"
+INTENSITY_RATES = BASELINE_DATA / "intensity_rates.csv"
+
+# The crude intensity step's name in the walk.
+CRUDE_INTENSITY: str = "crude_intensity"
+
+HOUSEHOLDS: str = "Households' own fuel"
+POWER: str = POWER_AND_HEAT
+INDUSTRY: str = "Industry"
+END_USE: str = "Transport, buildings and households"
+
+# How the model's sectors and the record's sectors are grouped.
+MODEL_GROUPS: dict[str, str] = {
+    "Power and heat": POWER,
+    "Industry": INDUSTRY,
+    "Fuel supply": FUEL_SUPPLY,
+    "Transport": END_USE,
+    "Buildings and services": END_USE,
+    HOUSEHOLDS: END_USE,
+    "Agriculture": AGRICULTURE,
+    "Waste": WASTE,
+}
+OBSERVED_GROUPS: dict[str, str] = {
+    POWER_AND_HEAT: POWER,
+    INDUSTRY_FUEL: INDUSTRY,
+    INDUSTRY_PROCESSES: INDUSTRY,
+    FUEL_SUPPLY: FUEL_SUPPLY,
+    TRANSPORT: END_USE,
+    BUILDINGS: END_USE,
+    AGRICULTURE: AGRICULTURE,
+    WASTE: WASTE,
+}
+# The group households' own fuel belongs to.
+HOUSEHOLD_GROUP: str = MODEL_GROUPS[HOUSEHOLDS]
+
+
+def load_sector_concordance(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
+    """Return {EXIOBASE product: emitting sector}."""
+    table = pd.read_csv(path, comment="#")
+    return dict(zip(table["exiobase_product"], table["emission_sector"], strict=True))
+
+
+def product_groups(product_sector: dict[str, str]) -> dict[str, str]:
+    """Return {EXIOBASE product: group}, from {product: emitting sector}."""
+    return {product: MODEL_GROUPS[sector] for product, sector in product_sector.items()}
+
+
+def load_product_groups(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
+    """Return {EXIOBASE product: group} from the committed sector concordance."""
+    return product_groups(load_sector_concordance(path))
+
+
+def load_intensity_rates(path: Path = INTENSITY_RATES) -> pd.DataFrame:
+    """Load the committed rates ledger of the crude intensity step (written by ``jobs/fit_intensity.py``)."""
+    return pd.read_csv(path, comment="#")

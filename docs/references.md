@@ -282,8 +282,14 @@ Three parts are used. Table 2.2, "GDP average growth assumptions by region", p. 
 committed GDP fallback to 2050 (`data/baseline/gdp_growth_outlook.csv`) and the world GDP
 growth in the comparison table. Table B.1, p. 449 (Annex B): world population. Section
 3.2.2, p. 124: energy-related CO₂ in the Current Policies Scenario, about 39 Gt from the
-early 2030s to 2050, and the power sector's share of it. The 2026 edition is due on
-19 November 2026; the comparison table's IEA rows are marked to be re-read against it.
+early 2030s to 2050, and the power sector's share of it. Section 3.3, p. 125: end-use energy
+intensity in the Current Policies Scenario (−1.6% a year to 2035, −1.4% from 2035 to 2050),
+the crude intensity step's rate after 2025 (`data/baseline/intensity_rates.csv`). Section
+3.4: world nuclear generation in the Current Policies Scenario (about 35% above 2025 by 2035
+and 80% by 2050), the forward electricity rule's nuclear multipliers
+(`data/baseline/electricity_forward.csv`; the 2050 figure is to be re-read). The 2026
+edition is due on 19 November 2026; the comparison table's IEA rows are marked to be re-read
+against it.
 
 > NGFS (2024). *NGFS Climate Scenarios for central banks and supervisors, Phase V*, scenario
 > data set v5.1. Network for Greening the Financial System, Paris.
@@ -322,6 +328,28 @@ Used for the warming thresholds named in the description of the 2050 world.
 > forecasts and the energy transition. *Joule*, 6(9), 2057–2082.
 > https://doi.org/10.1016/j.joule.2022.08.009
 
+CC BY 4.0. Two uses. Its learning parameters (Document S1: solar PV 0.319, wind 0.194, about
+20% and 13% cheaper per doubling) are the experience exponents for wind and solar installed
+cost after 2024 (`data/baseline/technology_costs.csv`), fitted there on cost against
+cumulative generation and applied here to installed cost against cumulative capacity. Its
+model of deployment, growth by a percentage each year until a cap bends it, is the shape of
+the forward rule for solar and wind's share of generation.
+
+Three sources behind the range of the ceiling on solar and wind's share (60 to 90%) in
+`data/baseline/electricity_forward.csv`. The details below were given from memory and are
+**to be confirmed** against each record:
+
+> Tong, D., Farnham, D. J., Duan, L., et al. (2021). Geophysical constraints on the
+> reliability of solar and wind power worldwide. *Nature Communications*, 12, 6146.
+> https://doi.org/10.1038/s41467-021-26355-z
+
+> Sepulveda, N. A., Jenkins, J. D., de Sisternes, F. J., & Lester, R. K. (2018). The role of
+> firm low-carbon electricity resources in deep decarbonization of power generation.
+> *Joule*, 2(11), 2403–2420. https://doi.org/10.1016/j.joule.2018.08.006
+
+> Denholm, P., et al. (2022). *Examining Supply-Side Options to Achieve 100% Clean
+> Electricity by 2035*. National Renewable Energy Laboratory, NREL/TP-6A40-81644.
+
 - IEA (2026), *Energy Technology Perspectives 2026*, IEA, Paris. Licence: CC BY 4.0. Chapter 3
   holds the technology deployment dashboards; its technical notes define the market status
   categories used in the design doc. https://www.iea.org/reports/energy-technology-perspectives-2026
@@ -348,10 +376,30 @@ Used for the warming thresholds named in the description of the 2050 world.
   Creative Commons licence, so only a few cited figures are entered, by hand.
   https://www.irena.org/Publications/2025/Jun/Renewable-Power-Generation-Costs-in-2024
 - EDGAR (2025), *Community GHG database*, version EDGAR_2025_GHG, European Commission, Joint
-  Research Centre. Fossil CO₂ by sector and country, used as a local check on the walk by
-  sector. The EU's own material is CC BY 4.0; the CO₂ series (IEA-EDGAR CO₂) is built on
-  IEA data and is CC BY-NC-ND 4.0, so it is never committed (terms read 2026-11-13).
-  https://edgar.jrc.ec.europa.eu/report_2025
+  Research Centre. Fossil CO₂ by sector and country: the record of the walk's sector check
+  until November 2026, read locally, when CEDS replaced it. The EU's own material is CC BY
+  4.0; the CO₂ series (IEA-EDGAR CO₂) is built on IEA data and is CC BY-NC-ND 4.0, so it was
+  never committed (terms read 2026-11-13). https://edgar.jrc.ec.europa.eu/report_2025
+
+**Emissions by sector**
+
+> Hoesly, R., Smith, S. J., Ahsan, H., Prime, N., O'Rourke, P., Crippa, M., Klimont, Z.,
+> Guizzardi, D., Feng, L., Harkins, C., McDonald, B., & Wang, S. (2025). *CEDS v_2025_03_18
+> Aggregate Data* [Data set]. Community Emissions Data System. Zenodo.
+> https://doi.org/10.5281/zenodo.15059443 (concept DOI 10.5281/zenodo.15059442)
+
+CC BY 4.0 (the record's licence field, read 2026-11-14). Fossil and industrial CO₂ by
+country and sector, 1750–2023; the file used is
+`CO2_CEDS_estimates_by_country_sector_v_2025_03_18.csv`, fetched 2026-11-14. Summed into
+`data/baseline/sector_co2.csv`: the record of the walk's sector check and the series the
+crude intensity step is fitted on.
+
+> Hoesly, R. M., Smith, S. J., et al. (2018). Historical (1750–2014) anthropogenic emissions of reactive gases and
+> aerosols from the Community Emissions Data System (CEDS). *Geoscientific Model
+> Development*, 11, 369–408. https://doi.org/10.5194/gmd-11-369-2018
+
+The method behind CEDS, to cite alongside the data. Given from memory; **to be confirmed**
+against the record and the CEDS repository (https://github.com/JGCRI/CEDS).
 
 **Demographics and households**
 

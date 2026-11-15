@@ -13,6 +13,7 @@ from redworlds.jobs.technology_recipes import (
     WORLD,
     build_recipe,
     build_recipes,
+    forward_exponent,
     installed_cost_by_build_year,
     load_capacity,
     load_technology_costs,
@@ -66,6 +67,22 @@ def test_installed_cost_passes_through_both_published_years() -> None:
     assert by_year[2020] == pytest.approx(usd_2024_to_eur_2011(1000.0))
     # Two doublings quarter the cost, so one doubling halves it.
     assert by_year[2015] == pytest.approx(usd_2024_to_eur_2011(2000.0))
+
+
+def test_installed_cost_after_the_last_published_year_follows_the_stated_rate() -> None:
+    """After the last published cost, the ledger's exponent replaces the fitted one, from that cost."""
+    capacity = {2010: 10.0, 2015: 20.0, 2020: 40.0, 2025: 80.0}
+    with_rate = pd.concat(
+        [COSTS, pd.DataFrame([("sun", "experience_exponent", None, None, 0.32)], columns=COSTS.columns)]
+    )
+
+    fitted = installed_cost_by_build_year(COSTS, "sun", capacity)
+    stated = installed_cost_by_build_year(with_rate, "sun", capacity)
+
+    assert fitted[2025] == pytest.approx(usd_2024_to_eur_2011(500.0))
+    assert stated[2025] == pytest.approx(usd_2024_to_eur_2011(1000.0) * 2.0**-0.32)
+    for year in (2010, 2015, 2020):
+        assert stated[year] == pytest.approx(fitted[year])
 
 
 def test_running_cost_is_interpolated_and_held_outside_the_published_years() -> None:
@@ -127,3 +144,12 @@ def test_committed_ledger_is_complete_for_each_technology() -> None:
         assert 0.95 <= rows.loc[rows["variable"] == "capital_split", "value"].sum() <= 1.0
         assert rows.loc[rows["variable"] == "running_split", "value"].sum() <= 1.0
     assert set(costs["status"]) <= {"ready", "provisional", "placeholder"}
+
+
+def test_committed_ledger_states_way_et_al_learning_rates() -> None:
+    """Solar falls about 20% and wind about 13% per doubling after 2024 (Way et al. 2022)."""
+    costs = load_technology_costs()
+    solar, wind = forward_exponent(costs, SOLAR), forward_exponent(costs, WIND)
+
+    assert solar is not None and cost_per_doubling(solar) == pytest.approx(0.20, abs=0.01)
+    assert wind is not None and cost_per_doubling(wind) == pytest.approx(0.13, abs=0.01)

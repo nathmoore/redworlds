@@ -74,11 +74,23 @@ prepare-spending:
 hindcast-walk:
     uv run --python=3.13 python -m redworlds.jobs.hindcast_walk
 
-# Baseline walk: where the hindcast's gap sits, by sector and region (needs the EDGAR download)
+# Baseline walk: where the hindcast's gap sits, by sector and region (reads the committed CEDS table)
 hindcast-sectors:
     uv run --python=3.13 python -m redworlds.jobs.hindcast_sectors
 
-# Baseline walk to 2100 with every built step: write the CO2 curve of both GDP runs, cache five snapshots
+# Rebuild data/baseline/sector_co2.csv from the raw CEDS file (CO2 by country and sector)
+prepare-sector-co2:
+    uv run --python=3.13 python -m redworlds.jobs.prepare_sector_co2
+
+# Baseline walk: fit the crude intensity step on 2011-2019, test on 2023, print the path to 2100
+fit-intensity:
+    uv run --python=3.13 python -m redworlds.jobs.fit_intensity
+
+# Baseline walk: the electricity steps forward to 2100 at the three ceilings on solar and wind
+forward-electricity:
+    uv run --python=3.13 python -m redworlds.jobs.forward_electricity
+
+# Baseline walk to 2100: write the CO2 curve of the three runs (walk, fallback GDP, growth only), cache five snapshots
 walk-baseline:
     uv run --python=3.13 python -m redworlds.jobs.walk_baseline
 

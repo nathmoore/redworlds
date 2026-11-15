@@ -1,9 +1,11 @@
 """Tests for the walk skeleton (src/redworlds/jobs/walk_baseline.py).
 
 The electricity steps need EXIOBASE's electricity products and energy account, so on
-pymrio's test world only the two final-demand steps are walked, and the use step only in
-its held form, with factors given. The rest of the file covers the pieces around them:
-step names, held rows, the CO2 curve, the version stamp and the snapshot on disk.
+pymrio's test world only the two final-demand steps are walked, the use step only with
+factors given (held, or the forward rule's), and the intensity step on a copy of the test
+world whose emissions account is relabelled as EXIOBASE's. The rest of the file covers the
+pieces around them: step names, held rows, the runs, the CO2 curve, the version stamp and
+the snapshot on disk.
 """
 
 import json
@@ -13,22 +15,31 @@ import pandas as pd
 import pymrio
 import pytest
 
+from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
+from redworlds.jobs.electricity_forward import FORWARD_LEDGER, ForwardRule
+from redworlds.jobs.sector_groups import CRUDE_INTENSITY, INTENSITY_RATES, SECTOR_CONCORDANCE
 from redworlds.jobs.walk_baseline import (
     ECONOMY_SIZE,
     ELECTRICITY_MIX,
     ELECTRICITY_USE,
+    HELD_COLUMNS,
     HELD_STEPS,
     INPUT_FILES,
+    RUNS,
     SPENDING_MIX,
     STEPS,
     WalkInputs,
     curve_rows,
+    held_rows,
     held_year,
     input_files,
     input_year,
     load_held_steps,
+    run_held_rows,
+    run_inputs,
     save_snapshot,
     snapshot_name,
+    use_factors_for,
     walk_stamp,
     walk_to,
 )
@@ -42,7 +53,16 @@ ECONOMY = pd.DataFrame(
     }
 )
 
-HELD_COLUMNS = ["step", "region", "year", "variable", "value", "unit", "status", "kind", "tier", "source", "licence"]
+NO_HELD = pd.DataFrame(columns=HELD_COLUMNS)
+RULE = ForwardRule(
+    case="central",
+    ceiling=0.75,
+    rate=0.12,
+    nuclear_multipliers={2025: 1.0, 2050: 1.8},
+    use_measured_from=2011,
+    use_full_until=2050,
+    use_fraction_after=0.5,
+)
 
 
 def _held_row(step: str, from_year: int, held_at: int) -> dict:
@@ -68,6 +88,9 @@ def _inputs(
     elasticities: dict[str, dict[str, float]] | None = None,
     generation: pd.DataFrame | None = None,
     technology_class: dict[str, str] | None = None,
+    held: pd.DataFrame = HELD,
+    intensity_rates: pd.DataFrame | None = None,
+    product_groups: dict[str, str] | None = None,
 ) -> WalkInputs:
     empty = pd.DataFrame()
     return WalkInputs(
@@ -77,8 +100,38 @@ def _inputs(
         capacity=empty,
         technology_costs=empty,
         technology_class=technology_class or {},
-        held=HELD,
+        held=held,
+        intensity_rates=intensity_rates if intensity_rates is not None else empty,
+        product_groups=product_groups or {},
     )
+
+
+def _electricity_inputs(held: pd.DataFrame) -> WalkInputs:
+    """Inputs where reg1's "electricity" has a record to 2025 and a forward row for 2030."""
+    generation = pd.DataFrame(
+        {"region": ["reg1"] * 3, "year": [2011, 2025, 2030], "variable": ["electricity"] * 3, "value": [1.0] * 3}
+    )
+    return _inputs(generation=generation, technology_class={"electricity": "clean"}, held=held)
+
+
+def _with_impacts(mrio: pymrio.IOSystem) -> pymrio.IOSystem:
+    """A copy of the test world whose emissions account is named and labelled as EXIOBASE's CO2 row."""
+    world = mrio.copy()
+    account = world.emissions.copy("impacts")
+    labels = pd.Index([CO2_STRESSOR, "other"])
+    for name in list(account.get_DataFrame()):
+        table = getattr(account, name)
+        if len(table.index) == len(labels):
+            table = table.copy()
+            table.index = labels
+            setattr(account, name, table)
+    world.impacts = account
+    return world
+
+
+def _co2_flows(mrio: pymrio.IOSystem) -> pd.DataFrame:
+    """The ``F`` table of the relabelled account; pymrio does not type a dynamic extension."""
+    return getattr(mrio, GHG_EXTENSION).F
 
 
 def test_walk_with_economy_size_scales_the_regions_final_demand(test_mrio: pymrio.IOSystem) -> None:
@@ -160,15 +213,98 @@ def test_walk_names_the_step_and_year_it_has_no_input_for(test_mrio: pymrio.IOSy
         walk_to(test_mrio, 2040, _inputs(), steps=(ECONOMY_SIZE,))
 
 
-def test_committed_held_table_holds_both_electricity_steps_at_2025() -> None:
-    """The committed table has the fixed columns and holds the mix and use steps from 2026."""
+def test_committed_held_table_loads_with_its_columns_and_holds_nothing() -> None:
+    """The committed table keeps its header; with no rows, no step is held in any year."""
     held = load_held_steps(HELD_STEPS)
 
     assert list(held.columns) == HELD_COLUMNS
-    assert set(held["status"]) == {"held"}
+    assert held.empty
+    for step in STEPS:
+        assert held_year(held, step, 2100) is None
+
+
+def test_held_table_with_the_wrong_columns_is_refused(tmp_path: Path) -> None:
+    """A held table must keep the fixed columns."""
+    path = tmp_path / "held_steps.csv"
+    path.write_text("step,year,value\n")
+    with pytest.raises(ValueError, match="must have the columns"):
+        load_held_steps(path)
+
+
+def test_use_step_after_the_record_applies_the_forward_factors_it_is_given(test_mrio: pymrio.IOSystem) -> None:
+    """With nothing held, a forward year applies the factors handed in, not the generation table's estimate."""
+    assert test_mrio.A is not None
+    world = walk_to(
+        test_mrio, 2030, _electricity_inputs(NO_HELD), steps=(ECONOMY_SIZE, ELECTRICITY_USE), use_factors={"reg1": 0.5}
+    )
+
+    assert world.A is not None
+    row = ("reg1", "electricity")
+    assert world.A.loc[row].to_numpy() == pytest.approx(0.5 * test_mrio.A.loc[row].to_numpy())
+
+
+def test_use_step_after_the_record_without_factors_or_a_held_row_is_an_error(test_mrio: pymrio.IOSystem) -> None:
+    """The trap: a forward generation row must not be read as a record of the year."""
+    with pytest.raises(ValueError, match="after the record"):
+        walk_to(test_mrio, 2030, _electricity_inputs(NO_HELD), steps=(ECONOMY_SIZE, ELECTRICITY_USE))
+
+
+def test_use_factors_for_a_year_held_forward_or_in_the_record() -> None:
+    """Held at 2025: the 2025 factors. Not held, after 2025: the forward rule's. In the record: none."""
+    factors_2025 = {"reg1": 0.8}
+    forward = use_factors_for(2050, NO_HELD, RULE, factors_2025)
+
+    assert use_factors_for(2050, HELD, RULE, factors_2025) == factors_2025
+    assert forward is not None and forward["reg1"] == pytest.approx(0.8 * (0.8 ** (1 / 14)) ** 25)
+    assert use_factors_for(2025, NO_HELD, RULE, factors_2025) is None
+    held_2020 = held_rows([ELECTRICITY_USE], held_at=2020)
+    assert use_factors_for(2050, held_2020, RULE, factors_2025) is None
+
+
+def test_a_held_row_wins_over_a_forward_input() -> None:
+    """With forward rows in the table, a held step still reads its held year."""
+    held = held_rows([ELECTRICITY_MIX])
+
+    assert input_year(ELECTRICITY_MIX, 2030, {2011, 2025, 2030}, held) == 2025
+    assert input_year(ELECTRICITY_MIX, 2030, {2011, 2025, 2030}, NO_HELD) == 2030
+
+
+def test_intensity_step_moves_co2_rates_and_leaves_output_alone(test_mrio: pymrio.IOSystem) -> None:
+    """Last in the walk: one group's CO2 per unit of output falls at its rate; output is as without it."""
+    world = _with_impacts(test_mrio)
+    rates = pd.DataFrame(
+        {"region": ["reg1", "reg1"], "variable": ["Industry", "Industry"], "year": [2011, 2025], "value": [-0.1, 0.0]}
+    )
+    inputs = _inputs(intensity_rates=rates, product_groups={"mining": "Industry", "food": "Agriculture"})
+    without = walk_to(world, 2030, inputs, steps=(ECONOMY_SIZE,))
+    with_step = walk_to(world, 2030, inputs, steps=(CRUDE_INTENSITY, ECONOMY_SIZE))
+
+    assert with_step.x is not None and without.x is not None
+    assert with_step.x.to_numpy() == pytest.approx(without.x.to_numpy())
+    flows_with, flows_without = _co2_flows(with_step), _co2_flows(without)
+    co2_with, co2_without = flows_with.loc[CO2_STRESSOR], flows_without.loc[CO2_STRESSOR]
+    assert co2_with[("reg1", "mining")] == pytest.approx(0.9**14 * co2_without[("reg1", "mining")])
+    assert co2_with[("reg1", "food")] == pytest.approx(co2_without[("reg1", "food")])
+    assert co2_with[("reg2", "mining")] == pytest.approx(co2_without[("reg2", "mining")])
+    other_with, other_without = flows_with.loc["other"], flows_without.loc["other"]
+    assert other_with.to_numpy() == pytest.approx(other_without.to_numpy())
+
+
+def test_the_three_runs_and_the_growth_only_runs_held_rows() -> None:
+    """growth_only walks the first four steps with both electricity steps held at 2025; the others hold nothing."""
+    runs = {run.name: run for run in RUNS}
+
+    assert list(runs) == ["walk", "walk_fallback_gdp", "growth_only"]
+    assert runs["walk"].steps == STEPS and CRUDE_INTENSITY in STEPS
+    assert runs["walk_fallback_gdp"].force_fallback_gdp
+    growth = runs["growth_only"]
+    assert CRUDE_INTENSITY not in growth.steps
+    held = run_inputs(growth, _inputs(held=NO_HELD)).held
     for step in (ELECTRICITY_MIX, ELECTRICITY_USE):
         assert held_year(held, step, 2025) is None
         assert held_year(held, step, 2100) == 2025
+    assert run_inputs(runs["walk"], _inputs(held=NO_HELD)).held.empty
+    assert run_held_rows(runs["walk"]).empty
 
 
 def test_curve_rows_give_each_region_and_the_world() -> None:
@@ -183,7 +319,8 @@ def test_curve_rows_give_each_region_and_the_world() -> None:
 
 def test_stamp_covers_the_held_table_and_the_gdp_source(tmp_path: Path) -> None:
     """The held table is an input; a run on the fetched GDP path has a different stamp from the fallback."""
-    assert HELD_STEPS in INPUT_FILES
+    for table in (HELD_STEPS, FORWARD_LEDGER, INTENSITY_RATES, SECTOR_CONCORDANCE):
+        assert table in INPUT_FILES
     fetched = tmp_path / "economy_gdp.csv"
     fetched.write_text("country,year,variable,value\nAAA,2030,GDP,1\n")
 
@@ -196,8 +333,17 @@ def test_stamp_covers_the_held_table_and_the_gdp_source(tmp_path: Path) -> None:
     held = tmp_path / "held_steps.csv"
     held.write_text(HELD_STEPS.read_text())
     before = walk_stamp(STEPS, (held,))
-    held.write_text(HELD_STEPS.read_text().replace(",2025,year,", ",2024,year,", 1))
+    held.write_text(HELD_STEPS.read_text() + "electricity_use,World,2026,held_at_year,2025,year,held,,,,\n")
     assert walk_stamp(STEPS, (held,)) != before
+
+
+def test_stamp_covers_held_rows_made_in_code(tmp_path: Path) -> None:
+    """A run's own held rows change its stamp, as a held row in the file would."""
+    ledger = tmp_path / "ledger.csv"
+    ledger.write_text("a,b\n1,2\n")
+
+    assert walk_stamp(STEPS, (ledger,), NO_HELD) == walk_stamp(STEPS, (ledger,))
+    assert walk_stamp(STEPS, (ledger,), held_rows([ELECTRICITY_MIX])) != walk_stamp(STEPS, (ledger,))
 
 
 def test_stamp_changes_with_an_input_and_with_the_steps(tmp_path: Path) -> None:

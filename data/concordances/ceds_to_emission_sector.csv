@@ -1,0 +1,81 @@
+ceds_sector,sector_group,basis
+# Maps the 62 working sectors of CEDS (release v_2025_03_18; Hoesly, Smith et al. 2025,
+# https://doi.org/10.5281/zenodo.15059443, CC BY 4.0) to the sector groups of the baseline
+# walk's sector check, so that CEDS's CO2 by country and sector can be summed into
+# data/baseline/sector_co2.csv. Read by redworlds.jobs.prepare_sector_co2.
+#
+# The groups follow those of data/concordances/exiobase_to_emission_sector.csv, with two
+# differences. Industry is split into fuel use and processes (the CO2 released by the
+# chemistry of making cement, lime, steel and chemicals rather than by burning fuel), so a
+# later step can fit cement apart from fuel use; the walk's table cannot split them, and the
+# check adds them back together. International aviation and shipping are their own groups:
+# CEDS gives them for the world only, under the country "global".
+#
+# basis = "IPCC category": the CEDS sector is the IPCC 2006 category whose group is plain.
+# basis = "as EXIOBASE": placed where EXIOBASE puts the matching product, which is where the
+#   walk's emissions for it sit, though an inventory might put it elsewhere.
+# basis = "zero": the sector carries no CO2 in this release; it is mapped for completeness.
+# basis = "not counted": left out of every group, with the reason.
+# Written for Red Worlds; CC BY-SA 4.0.
+1A1a_Electricity-autoproducer,Power and heat,IPCC category: power plants run by industry for their own use and to sell
+1A1a_Electricity-public,Power and heat,IPCC category
+1A1a_Heat-production,Power and heat,IPCC category
+1A1bc_Other-transformation,Fuel supply,"as EXIOBASE: refineries, coke ovens and other fuel making are fuel products in EXIOBASE (Coke Oven Coke, Motor Gasoline and the like); 1.75 Gt in 2011"
+1A2a_Ind-Comb-Iron-steel,"Industry, fuel use",IPCC category
+1A2b_Ind-Comb-Non-ferrous-metals,"Industry, fuel use",IPCC category
+1A2c_Ind-Comb-Chemicals,"Industry, fuel use",IPCC category
+1A2d_Ind-Comb-Pulp-paper,"Industry, fuel use",IPCC category
+1A2e_Ind-Comb-Food-tobacco,"Industry, fuel use",IPCC category
+1A2f_Ind-Comb-Non-metalic-minerals,"Industry, fuel use",IPCC category
+1A2g_Ind-Comb-Construction,"Industry, fuel use",as EXIOBASE: construction work is under Industry
+1A2g_Ind-Comb-machinery,"Industry, fuel use",IPCC category
+1A2g_Ind-Comb-mining-quarying,"Industry, fuel use",as EXIOBASE: ores and quarrying are under Industry
+1A2g_Ind-Comb-other,"Industry, fuel use",IPCC category; broad (1.2 Gt in 2011)
+1A2g_Ind-Comb-textile-leather,"Industry, fuel use",IPCC category
+1A2g_Ind-Comb-transpequip,"Industry, fuel use",IPCC category
+1A2g_Ind-Comb-wood-products,"Industry, fuel use",IPCC category
+1A5_Other-unspecified,"Industry, fuel use","fuel use not assigned to a sector, including military; 0.2 Gt in 2011. Placed with industry, the largest user of fuel; small"
+1A3ai_International-aviation,International aviation,IPCC category; world only (country global)
+1A3aii_Domestic-aviation,Transport,IPCC category
+1A3b_Road,Transport,"IPCC category; includes households' own cars, which the walk holds as households' own fuel"
+1A3c_Rail,Transport,IPCC category
+1A3di_International-shipping,International shipping,IPCC category; world only (country global)
+1A3di_Oil_Tanker_Loading,International shipping,zero
+1A3dii_Domestic-navigation,Transport,IPCC category
+1A3eii_Other-transp,Transport,IPCC category: pipelines and off-road transport
+1A4a_Commercial-institutional,Buildings,IPCC category
+1A4b_Residential,Buildings,"IPCC category; households' heating and cooking fuel, which the walk holds as households' own fuel"
+1A4c_Agriculture-forestry-fishing,Agriculture,as EXIOBASE: fuel burnt on farms and in forestry and fishing sits with the agricultural products
+1B1_Fugitive-solid-fuels,Fuel supply,IPCC category
+1B2_Fugitive-petr,Fuel supply,IPCC category; most likely includes flaring (not checked)
+1B2b_Fugitive-NG-distr,Fuel supply,zero
+1B2b_Fugitive-NG-prod,Fuel supply,IPCC category
+1B2d_Fugitive-other-energy,Fuel supply,IPCC category
+2A1_Cement-production,"Industry, processes",IPCC category
+2A2_Lime-production,"Industry, processes",IPCC category
+2Ax_Other-minerals,"Industry, processes",IPCC category
+2B2_Chemicals-Nitric-acid,"Industry, processes",zero
+2B3_Chemicals-Adipic-acid,"Industry, processes",zero
+2B_Chemical-industry,"Industry, processes",IPCC category
+2C1_Iron-steel-alloy-prod,"Industry, processes",IPCC category
+2C3_Aluminum-production,"Industry, processes",IPCC category
+2C4_Non-Ferrous-other-metals,"Industry, processes",zero
+2D_Chemical-products-manufacture-processing,"Industry, processes",IPCC category
+2D_Degreasing-Cleaning,"Industry, processes",IPCC category
+2D_Other-product-use,"Industry, processes",IPCC category
+2D_Paint-application,"Industry, processes",IPCC category
+2H_Pulp-and-paper-food-beverage-wood,"Industry, processes",zero
+2L_Other-process-emissions,"Industry, processes",zero
+3B_Manure-management,Agriculture,zero
+3D_Rice-Cultivation,Agriculture,zero
+3D_Soil-emissions,Agriculture,zero
+3E_Enteric-fermentation,Agriculture,zero
+3I_Agriculture-other,Agriculture,zero
+5A_Solid-waste-disposal,Waste,zero
+5C_Waste-combustion,Waste,IPCC category: fossil carbon in waste burnt
+5D_Wastewater-handling,Waste,zero
+5E_Other-waste-handling,Waste,zero
+6A_Other-in-total,Not counted,zero
+6B_Other-not-in-total,Not counted,zero
+7A_Fossil-fuel-fires,Not counted,"not counted: coal-seam fires, held constant at 0.05 Gt a year by CEDS; no product in the walk emits them"
+7BC_Indirect-N2O-non-agricultural-N,Not counted,zero

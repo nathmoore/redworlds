@@ -1,0 +1,44 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# The electricity steps of the baseline walk after the record (2026 on): the parameters of a
+# crude forward rule, one row each. The forward generation itself is not stored; it is made
+# from these rows and the 2025 record when the walk loads (redworlds.jobs.electricity_forward,
+# arithmetic in redworlds.engine.electricity), so changing the ceiling is one edit here.
+#
+# The rule, per game region and year: solar and wind's combined share of generation follows
+# an S-curve (logistic) from its observed 2025 share toward a ceiling, at a rate; nuclear is
+# its 2025 generation times a multiplier; hydro follows population (held per head); bioenergy
+# and geothermal are held at 2025; fossil generation is what remains, split among coal, gas
+# and oil in their 2025 proportions. If clean sources would pass the total, solar and wind
+# give way. Shares need a total: the region's 2025 generation moved by its GDP growth and by
+# the electricity-use path below, an estimate of a quantity the walk itself produces.
+# Electricity use: the factor found for 2025 implies a yearly rate since 2011; that rate runs
+# to 2050 and at half of itself after.
+#
+# region World means every game region, with one value. year is the year a value applies
+# from, or the year a multiplier is reached (straight line between, level after the last).
+# The ceiling and the rate come in three cases (low, central, high), each ceiling paired with
+# its rate as in R27; the walk uses central. No fusion and no carbon capture before 2050 (plan
+# 03, decided 2026-11-15); nothing here builds either.
+#
+# status: provisional = a published figure or a fit, used as stated; placeholder = this
+# project's own crude assumption, to be replaced in round 2 (plan 03, task 10).
+# kind: background follows a published path; named assumption is this project's own, with a range.
+# tier: committed = fitted on, or computed from, data committed here (Ember, CC BY 4.0);
+# read off = a figure restated from a published report, cited to the page.
+# Hand-entered. Ember yearly electricity data (https://ember-energy.org), CC BY 4.0.
+# Way et al. 2022, Joule 6(9) 2057-2082, https://doi.org/10.1016/j.joule.2022.08.009, CC BY 4.0.
+electricity_mix,World,2026,solar_wind_ceiling_central,0.75,share of generation,provisional,named assumption,read off,"Plan 03 R29: just above the IEA Net Zero Roadmap 2023 update, solar and wind 71% of world generation in 2050; one value for all regions; a judgement on storage and firm power, which the record cannot fit (R27)",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_ceiling_low,0.60,share of generation,provisional,named assumption,read off,"Plan 03 R29: the frozen-policy mix carried on (IEA WEO 2025 Current Policies about 55% in 2050, still rising); low end of the range",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_ceiling_high,0.90,share of generation,provisional,named assumption,read off,"Plan 03 R29: studies of fully renewable systems (NREL 2022: 60-80% of US generation by 2035; Tong et al. 2021, Nature Communications); Way et al. 2022 Fast Transition 90% clean; high end of the range",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_rate_central,0.12,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: chosen, not fitted. A logistic fitted to the world solar and wind share 2011-2025 (Ember) gives 0.157 a year at a 75% ceiling; 0.11 puts 2035 at the IEA WEO 2025 Current Policies level (about 36-39%); 0.12 keeps 2035 near that level while growth continues in Way et al. 2022's form",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_rate_low,0.10,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: paired with the 60% ceiling; 50% of generation in 2050, beside the IEA Current Policies and Medium levels; chosen, not fitted",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_rate_high,0.155,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: the logistic fitted to the world solar and wind share 2011-2025 (Ember) at a 90% ceiling: the observed pace kept up",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_split_held_at,2025,year,placeholder,background,committed,"Solar and wind divide their combined share in each region's 2025 proportions (Ember); R27 proposes no split, though solar has grown about twice as fast as wind since 2015",CC BY-SA 4.0
+electricity_mix,World,2035,nuclear_multiplier,1.35,ratio to 2025 generation,provisional,background,read off,"IEA ETP 2026 p. 147 and WEO 2025 section 3.4, Current Policies: world nuclear grows about 35% by 2035 (data/baseline/technology_cards.csv); capacity growth applied to each region's 2025 generation",CC BY 4.0
+electricity_mix,World,2050,nuclear_multiplier,1.80,ratio to 2025 generation,provisional,background,read off,"IEA WEO 2025 section 3.4, Current Policies: world nuclear about 80% above 2025 by 2050, not re-read here; the ETP 2026 dashboard reads 720 GW against 415 GW (x1.73, approximate, technology_cards.csv); level after 2050",CC BY 4.0
+electricity_mix,World,2026,hydro_per_head_held_at,2025,year,placeholder,background,committed,"Hydro generation per head held at each region's 2025 level (Ember; population from data/baseline/economy.csv): generation follows population",CC BY-SA 4.0
+electricity_mix,World,2026,other_clean_held_at,2025,year,placeholder,background,committed,"Bioenergy and geothermal held at each region's 2025 generation (Ember)",CC BY-SA 4.0
+electricity_mix,World,2026,fossil_split_held_at,2025,year,placeholder,background,committed,"Coal, gas and oil share what remains in each region's 2025 proportions (Ember); no switch from coal to gas",CC BY-SA 4.0
+electricity_use,World,2026,use_rate_measured_from,2011,year,placeholder,background,committed,"The factor on electricity bought found for 2025 (walk against Ember) implies a yearly rate since this year",CC BY-SA 4.0
+electricity_use,World,2026,use_rate_full_until,2050,year,placeholder,background,committed,"The measured rate continues to this year (plan 03: the fallback for a lever with no mechanism)",CC BY-SA 4.0
+electricity_use,World,2051,use_rate_fraction_after,0.5,share of the measured rate,placeholder,background,committed,"After use_rate_full_until the rate is halved (plan 03, 'half the rate after 2050'; Medium's own pace roughly halves after 2050, R3)",CC BY-SA 4.0

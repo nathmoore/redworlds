@@ -16,7 +16,9 @@ tables and three choices, each of which is an assumption:
    fleets generate, not in what a kilowatt cost them.
 2. **Cost between the two published years follows an experience curve** on world installed
    capacity, fitted through them. Before the first published year cost is held at that
-   year's level.
+   year's level. After the last, cost starts from the last published figure and falls
+   with world capacity at the learning rate the ledger states (Way et al. 2022: 20% per
+   doubling for solar PV, 13% for wind), not at the steeper rate the two points imply.
 3. **A region with almost no generation takes the world's recipe.** Below
    ``MIN_REGION_TWH`` a region's own ratio of cost to output is noise.
 
@@ -49,6 +51,8 @@ CAPACITY = BASELINE_DATA / "electricity_capacity.csv"
 # Below this a region's fleet is too small for its own cost per kWh to mean anything.
 MIN_REGION_TWH: float = 1.0
 WORLD: str = "World"
+# The ledger variable holding the learning rate used after the last published cost.
+FORWARD_EXPONENT: str = "experience_exponent"
 
 
 def load_technology_costs(path: Path = TECHNOLOGY_COSTS) -> pd.DataFrame:
@@ -102,6 +106,14 @@ def _split(costs: pd.DataFrame, technology: str, variable: str, rescale: bool) -
     return shares
 
 
+def forward_exponent(costs: pd.DataFrame, technology: str) -> float | None:
+    """Return the experience exponent the ledger states for costs after the last published year, if any."""
+    rows = costs[(costs["technology"] == technology) & (costs["variable"] == FORWARD_EXPONENT)]
+    if rows.empty:
+        return None
+    return _constant(costs, technology, FORWARD_EXPONENT)
+
+
 def installed_cost_by_build_year(
     costs: pd.DataFrame,
     technology: str,
@@ -109,17 +121,23 @@ def installed_cost_by_build_year(
 ) -> dict[int, float]:
     """Return {build year: installed cost in 2011 EUR per kW} for every year with capacity.
 
-    An experience curve through the first and last published costs, read at each year's
-    world installed capacity. Before the first published year the cost is held level.
+    Up to the last published year: an experience curve through the first and last
+    published costs, read at each year's world installed capacity; before the first
+    published year the cost is held level. After the last published year the curve starts
+    from the last published cost and falls at the ledger's ``experience_exponent`` (Way et
+    al. 2022's rates), read on the same world capacity. A technology with no such row
+    continues the fitted curve.
     """
     published = _by_year(costs, technology, "installed_cost")
     first, last = min(published), max(published)
-    exponent = experience_exponent(published[first], published[last], world_capacity[first], world_capacity[last])
+    fitted = experience_exponent(published[first], published[last], world_capacity[first], world_capacity[last])
+    after_last = forward_exponent(costs, technology)
     by_year: dict[int, float] = {}
     for year, built in world_capacity.items():
         if year <= first or built <= 0.0:
             by_year[year] = published[first]
         else:
+            exponent = after_last if year > last and after_last is not None else fitted
             by_year[year] = experience_curve_cost(built, world_capacity[last], published[last], exponent)
     return by_year
 

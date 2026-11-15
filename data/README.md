@@ -35,7 +35,8 @@ share at that tape's four-year ceiling.
 | `oecd/` | The OECD's long-term scenarios, and `economy_gdp.csv` built from them. Not redistributed: nothing derived from the OECD file is committed. |
 | `bjelle2021/` | Two workbooks from the supplement to Bjelle et al. 2021. Small derived tables are committed in `baseline/` and `concordances/`. |
 | `owid/` | Observed CO₂ by country (Our World in Data's distribution of the Global Carbon Budget). Read as a check only; nothing derived from it is committed. |
-| `edgar/` | EDGAR's emissions by sector and country. Its CO₂ series is CC BY-NC-ND 4.0. Read as a check only; nothing derived from it is committed. |
+| `ceds/` | CEDS's CO₂ by country and sector (14.5 MB, CC BY 4.0). A small derived table is committed in `baseline/`. |
+| `edgar/` | EDGAR's emissions by sector and country. No longer read by any job: the sector check moved to CEDS in November 2026. Its CO₂ series is CC BY-NC-ND 4.0, and nothing derived from it was ever committed. A copy left here does no harm. |
 | `worlds/` | The cached 2050 baseline and (phase 2) per-player IO tables. Generated from EXIOBASE. |
 
 ---
@@ -88,9 +89,12 @@ its data may be committed here.
 | `economy.csv` | Real GDP and population by country and year: yearly 2011–2025, five-yearly 2030–2100. Summed to game regions when the walk loads it | World Bank World Development Indicators to 2025; KC 2026 SSP2 population after; GDP after 2025 from `gdp_growth_outlook.csv`, then a stated rate. All CC BY 4.0 | `just prepare-economy` |
 | `comparison.csv` | Published headline figures the walk is shown beside: CMIP7 Medium (world; harmonised or native), the IEA's Current Policies Scenario (WEO 2025), the band for CO2 per unit of GDP after 2050. Hand-entered; a comparison, never an input | Van Vuuren et al. 2026 (IIASA licence: parts quoted, cited); IEA, *World Energy Outlook 2025*, CC BY 4.0; the band is this project's reading of cited pathways | by hand |
 | `gdp_growth_outlook.csv` | Real GDP growth by region, 2024–2035 and 2035–2050: the committed GDP path when the OECD file has not been fetched | IEA, *World Energy Outlook 2025*, Table 2.2, p. 107, CC BY 4.0 | by hand |
-| `held_steps.csv` | Steps of the walk with no forward rule yet, each held at a past year's value: the electricity mix and electricity use, held at 2025 from 2026 on | This project's own rows, CC BY-SA 4.0 | by hand |
+| `electricity_forward.csv` | The forward rule of the two electricity steps after 2025: the ceiling on solar and wind's share of generation (60, 75, 90%) and its S-curve rate, nuclear's multipliers, the hydro, other-clean and fossil-split rules, and the electricity-use trend. Forward generation is made from these and the 2025 record when the walk loads; it is not stored | This project's own rows, CC BY-SA 4.0, resting on Ember (CC BY 4.0), Way et al. 2022 (CC BY 4.0) and the IEA's *World Energy Outlook 2025* and *Energy Technology Perspectives 2026* report bodies (CC BY 4.0) | by hand |
+| `held_steps.csv` | Steps of the walk held at a past year's value; a held row wins over a step's forward rule. No step is held at present: the file keeps its header and comments for the mechanism | This project's own rows, CC BY-SA 4.0 | by hand |
 | `income_elasticities.csv` | Income elasticity of household spending, and 2011 budget share, by game region and consumption category | Bjelle et al. 2021 supplement, CC BY 4.0; budget shares from EXIOBASE 3.8.2, CC BY-SA 4.0 | `just prepare-spending` |
 | `intensity_outliers.csv` | Region-product cells whose emission intensity is far from the world's: a diagnostic, not an input | EXIOBASE 3.8.2 (the cached baseline), CC BY-SA 4.0 | `just diagnose-intensities` |
+| `intensity_rates.csv` | The crude intensity step: annual rate of change in CO₂ per unit of output by game region and sector group, for 2011–2025 (fitted), 2025–2035, 2035–2050 and from 2050. Placeholder | Fitted on `sector_co2.csv` with the walk (EXIOBASE, World Bank, Ember, all open); IEA, *World Energy Outlook 2025*, §3.3, CC BY 4.0 | `just fit-intensity` |
+| `sector_co2.csv` | Fossil and industrial CO₂ by game region, sector group and year, 2011–2023, Mt; international aviation and shipping as world-only rows. The record the sector check and the crude intensity step use | CEDS v_2025_03_18 (Hoesly, Smith et al. 2025), CC BY 4.0 | `just prepare-sector-co2` |
 
 The same job writes `concordances/exiobase_to_consumption_category.csv`, which assigns each
 EXIOBASE product to one of the paper's fifteen consumption categories.
@@ -182,11 +186,22 @@ file is read locally and nothing derived from it is committed.
 
 ### How to get the observed CO₂ by sector
 
-`just hindcast-sectors` shows which sectors the walk's gap sits in. Download
-`EDGAR_2025_GHG_booklet_2025.xlsx` from https://edgar.jrc.ec.europa.eu/report_2025 into
-`data/edgar/` (gitignored). The European Commission's own material is CC BY 4.0, but the
-CO₂ series in this file is built on International Energy Agency data and is licensed
-CC BY-NC-ND 4.0. So the file is read locally and nothing derived from it is committed.
+`just hindcast-sectors` and `just fit-intensity` read the committed `baseline/sector_co2.csv`
+and need no download. To rebuild it, download `CEDS_v_2025_03_18_aggregate.zip` from Zenodo
+record 15059443 (https://doi.org/10.5281/zenodo.15059443), take
+`CO2_CEDS_estimates_by_country_sector_v_2025_03_18.csv` out of it into `data/ceds/`
+(gitignored), and run `just prepare-sector-co2`. Fetched 2026-11-14. The CEDS sectors are
+summed into the walk's sector groups by `concordances/ceds_to_emission_sector.csv`.
+
+> Hoesly, R., Smith, S. J., Ahsan, H., Prime, N., O'Rourke, P., Crippa, M., Klimont, Z.,
+> Guizzardi, D., Feng, L., Harkins, C., McDonald, B., & Wang, S. (2025). *CEDS v_2025_03_18
+> Aggregate Data* [Data set]. Community Emissions Data System. Zenodo.
+> https://doi.org/10.5281/zenodo.15059443 — licensed CC BY 4.0.
+
+Until November 2026 the sector check read EDGAR's 2025 booklet
+(`EDGAR_2025_GHG_booklet_2025.xlsx`, https://edgar.jrc.ec.europa.eu/report_2025). Its CO₂
+series is built on International Energy Agency data and licensed CC BY-NC-ND 4.0, so it was
+read locally and nothing derived from it was committed. No job reads it now.
 
 ### The technology tables
 
@@ -194,8 +209,9 @@ Three hand-entered or derived tables in `baseline/` describe technologies:
 
 - `technology_cards.csv` — market status and deployment by scenario, from the IEA's
   *Energy Technology Perspectives 2026* (CC BY 4.0). Entered by hand; each row names its page.
-- `technology_costs.csv` — cost, lifetime and spending split for wind and solar. A few
-  cited figures from IRENA and Wiebe et al. 2018, entered by hand.
+- `technology_costs.csv` — cost, lifetime and spending split for wind and solar, and the
+  learning rate after 2024 (Way et al. 2022, CC BY 4.0). A few cited figures from IRENA,
+  Wiebe et al. 2018 and Way et al. 2022, entered by hand.
 - `electricity_capacity.csv` — installed wind and solar capacity from 2000, rebuilt by
   `just prepare-electricity` from the same Ember download as the generation tables.
 
@@ -269,6 +285,18 @@ Schema:
 | `exiobase_sector` | Exact EXIOBASE sector label |
 | `weight` | Relative weight of this sector within the scenario (default: 1.0) |
 | `notes` | Optional human-readable note or data source reference |
+
+### `concordances/ceds_to_emission_sector.csv`
+
+Maps each of the 62 working sectors of CEDS to a sector group of the walk's sector check, so
+that `just prepare-sector-co2` can sum CEDS's CO₂ into `baseline/sector_co2.csv`. Written
+here, CC BY-SA 4.0; the file's header gives the rules.
+
+| Column | Description |
+|--------|-------------|
+| `ceds_sector` | CEDS sector code and name, as in the CEDS file |
+| `sector_group` | The group: power and heat, industry (fuel use or processes), fuel supply, transport, buildings, agriculture, waste, or international aviation or shipping |
+| `basis` | Why it sits there: its IPCC category, placed where EXIOBASE puts the matching product, zero in this release, or not counted (with the reason) |
 
 ### `concordances/country_to_outlook_region.csv`
 

@@ -1,41 +1,50 @@
 """The baseline walk: apply the built steps in order and return the world of a given year.
 
 This is the one place that knows the order of the steps and how each is fed. The hindcast
-calls it for the years that have happened; the forward walk will call it for the years
-that have not, with inputs that are assumptions in place of observations.
+calls it for the years that have happened; the forward walk calls it for the years that
+have not, with inputs that are assumptions in place of observations.
 
 The steps, in the order they are named in ``STEPS``:
 
 1. ``economy_size`` — each region's final demand scaled by its real GDP growth.
 2. ``spending_mix`` — each household basket moved by growth in income per head.
-3. ``electricity_mix`` — each region's generation moved, source by source, by the observed
-   change since the base year; wind and solar follow recipes from outside the table.
+3. ``electricity_mix`` — each region's generation moved, source by source, by its change
+   since the base year; wind and solar follow recipes from outside the table.
 4. ``electricity_use`` — electricity bought per unit of output set so that each region's
-   generation has changed as observed.
+   generation has changed as observed (``jobs/electricity_use.py``).
+5. ``crude_intensity`` — CO2 per unit of output in each sector group of each region moved
+   at one rate a year (``engine/emission_rates.py``). A placeholder for the steps not yet
+   built. It lands in emission rates only, on the calculated world, so it comes last and
+   changes no output.
 
 A call may name any subset, which is how the hindcast shows what each step adds and how a
 leave-one-out test is run. Whatever is named is always applied in the order above.
 
 Every snapshot is built from the base-year table, not from the snapshot before it. The
-steps built so far each read a level for the target year (GDP, generation by source), so
-nothing is gained by chaining, and a year can be rebuilt on its own.
+steps built so far each read a level for the target year (GDP, generation by source, a
+rate compounded from 2011), so nothing is gained by chaining, and a year can be rebuilt on
+its own.
 
-**After 2025.** The two economy steps read GDP and population to 2100. The two electricity
-steps have no forward rule yet and are *held*: a row of ``data/baseline/held_steps.csv``
-says which past year each reads in place of the year being built. Held at 2025, the mix
-step moves each source by its observed change from 2011 to 2025 (with the 2025 wind and
-solar recipes), so each region keeps its 2025 mix while its demand follows the economy;
-the use step applies the factor it found for 2025, so electricity bought per unit of
-output stays at its 2025 level. A step with neither an input for the year nor a held row
-is an error.
+**After 2025.** The two economy steps read GDP and population to 2100, and the intensity
+step has a rate for every year. The two electricity steps follow a forward rule
+(``jobs/electricity_forward.py``, parameters in ``data/baseline/electricity_forward.csv``):
+generation and capacity are extended past the record when a run starts
+(:func:`with_forward_electricity`), and the use step is handed the rule's factor for each
+year (:func:`use_factors_for`). A row of ``data/baseline/held_steps.csv`` can still hold a
+step at a past year, and a held row wins over the forward rule. The committed table holds
+nothing at present; run ``growth_only`` holds both electricity steps at 2025 with rows made
+in code.
 
 Run with ``just walk-baseline``. It builds 2015, 2019, 2025 and every fifth year from 2030
-to 2100, twice: run ``walk`` on the default economy inputs (the OECD's GDP path when its
-table has been fetched) and run ``walk_fallback_gdp`` on the committed fallback GDP, which
-is what a fresh clone walks. World and regional CO2 for every year of both runs go to
-``<worlds_path>/walk_co2.csv``, with ``walk_co2.json`` beside it naming each run's stamp
-and GDP source. Full snapshots are saved only for 2015, 2019, 2025, 2050 and 2100 of run
-``walk``: each is about 117 MB, and nothing yet reads the years between.
+to 2100, in three runs (``RUNS``): ``walk``, every step on the default economy inputs (the
+OECD's GDP path when its table has been fetched); ``walk_fallback_gdp``, the same on the
+committed fallback GDP, which is what a fresh clone walks; and ``growth_only``, economy
+size and spending mix alone, with the electricity steps held at 2025 and no intensity
+step, the curve every later step is measured against. World and regional CO2 for every
+year of every run go to ``<worlds_path>/walk_co2.csv``, with ``walk_co2.json`` beside it
+naming each run's stamp, steps and GDP source. Full snapshots are saved only for 2015,
+2019, 2025, 2050 and 2100 of run ``walk``: each is about 117 MB, and nothing yet reads the
+years between.
 
 References:
   - docs/design/baseline_walk.md — the design, and "How the walk is built to be re-run"
@@ -45,7 +54,7 @@ References:
 import hashlib
 import json
 from collections.abc import Collection, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pandas as pd
@@ -53,7 +62,7 @@ import pymrio
 
 from redworlds.config import load_config
 from redworlds.engine.economy import scale_economies
-from redworlds.engine.electricity import electricity_supply_twh, electricity_use_factor, scale_electricity_use
+from redworlds.engine.emission_rates import apply_intensity
 from redworlds.engine.io_tables import (
     CO2_STRESSOR,
     GHG_EXTENSION,
@@ -62,10 +71,28 @@ from redworlds.engine.io_tables import (
 )
 from redworlds.engine.spending import shift_spending_mix
 from redworlds.jobs.build_baseline import BASELINE_NAME, TABLE_FORMAT
-from redworlds.jobs.hindcast_electricity import generation_twh, load_generation_targets, shift_all_regions
+from redworlds.jobs.electricity_forward import (
+    FORWARD_LEDGER,
+    RECORD_LAST_YEAR,
+    ForwardRule,
+    forward_electricity_tables,
+    forward_rule,
+    load_forward_ledger,
+)
+from redworlds.jobs.electricity_forward import use_factors as forward_use_factors
+from redworlds.jobs.electricity_use import apply_electricity_use, electricity_use_factors, set_electricity_use
+from redworlds.jobs.hindcast_electricity import load_generation_targets, shift_all_regions
 from redworlds.jobs.prepare_economy import GDP_SOURCE_FETCHED, OECD_GDP_TABLE, gdp_source, growth_factors, load_economy
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, load_source_concordance
 from redworlds.jobs.prepare_spending import ELASTICITY_LEDGER, product_elasticities
+from redworlds.jobs.sector_groups import (
+    CRUDE_INTENSITY,
+    HOUSEHOLD_GROUP,
+    INTENSITY_RATES,
+    SECTOR_CONCORDANCE,
+    load_intensity_rates,
+    load_product_groups,
+)
 from redworlds.jobs.technology_recipes import (
     CAPACITY,
     TECHNOLOGY_COSTS,
@@ -85,7 +112,7 @@ ECONOMY_SIZE: str = "economy_size"
 SPENDING_MIX: str = "spending_mix"
 ELECTRICITY_MIX: str = "electricity_mix"
 ELECTRICITY_USE: str = "electricity_use"
-STEPS: tuple[str, ...] = (ECONOMY_SIZE, SPENDING_MIX, ELECTRICITY_MIX, ELECTRICITY_USE)
+STEPS: tuple[str, ...] = (ECONOMY_SIZE, SPENDING_MIX, ELECTRICITY_MIX, ELECTRICITY_USE, CRUDE_INTENSITY)
 
 ECONOMY_LEDGER = BASELINE_DATA / "economy.csv"
 GENERATION_LEDGER = BASELINE_DATA / "electricity_generation.csv"
@@ -99,17 +126,57 @@ INPUT_FILES: tuple[Path, ...] = (
     CAPACITY,
     TECHNOLOGY_COSTS,
     HELD_STEPS,
+    FORWARD_LEDGER,
+    INTENSITY_RATES,
+    SECTOR_CONCORDANCE,
 )
 
 HELD_AT_YEAR: str = "held_at_year"
+HELD_COLUMNS: list[str] = [
+    "step",
+    "region",
+    "year",
+    "variable",
+    "value",
+    "unit",
+    "status",
+    "kind",
+    "tier",
+    "source",
+    "licence",
+]
 ALL_REGIONS: str = "World"
 
 GT_PER_GG: float = 1e-6
 WORLD: str = "World"
 CURVE_FILE: str = "walk_co2.csv"
 RECORD_FILE: str = "walk_co2.json"
-# {run name: force the committed fallback GDP}
-RUNS: dict[str, bool] = {"walk": False, "walk_fallback_gdp": True}
+
+
+@dataclass(frozen=True)
+class Run:
+    """One run of the walk to 2100.
+
+    Attributes:
+        name: The run's name in the curve file.
+        force_fallback_gdp: Walk on the committed fallback GDP even if the OECD path is fetched.
+        steps: The steps applied.
+        held_at_2025: Steps held at 2025 from 2026 on in this run, by held rows made in code.
+    """
+
+    name: str
+    force_fallback_gdp: bool = False
+    steps: tuple[str, ...] = STEPS
+    held_at_2025: tuple[str, ...] = ()
+
+
+GROWTH_ONLY_STEPS: tuple[str, ...] = (ECONOMY_SIZE, SPENDING_MIX, ELECTRICITY_MIX, ELECTRICITY_USE)
+RUNS: tuple[Run, ...] = (
+    Run("walk"),
+    Run("walk_fallback_gdp", force_fallback_gdp=True),
+    # The frame every later step is measured against: growth alone, electricity held at 2025.
+    Run("growth_only", steps=GROWTH_ONLY_STEPS, held_at_2025=(ELECTRICITY_MIX, ELECTRICITY_USE)),
+)
 
 
 @dataclass(frozen=True)
@@ -124,6 +191,8 @@ class WalkInputs:
         technology_costs: The cost and performance ledger behind the recipes.
         technology_class: {electricity product: "clean" or "fossil"}.
         held: The held-step rows, from :func:`load_held_steps`.
+        intensity_rates: The crude intensity step's rates by region, group and period.
+        product_groups: {EXIOBASE product: sector group}, which rate each product takes.
     """
 
     economy: pd.DataFrame
@@ -133,11 +202,37 @@ class WalkInputs:
     technology_costs: pd.DataFrame
     technology_class: dict[str, str]
     held: pd.DataFrame
+    intensity_rates: pd.DataFrame
+    product_groups: dict[str, str]
 
 
 def load_held_steps(path: Path = HELD_STEPS) -> pd.DataFrame:
-    """Load the rows that hold a step with no forward rule at a past year's value."""
-    return pd.read_csv(path, comment="#")
+    """Load the rows that hold a step at a past year's value; a table with no rows is allowed."""
+    held = pd.read_csv(path, comment="#")
+    if list(held.columns) != HELD_COLUMNS:
+        raise ValueError(f"{path.name} must have the columns {HELD_COLUMNS}; found {list(held.columns)}")
+    return held
+
+
+def held_rows(steps: Collection[str], held_at: int = RECORD_LAST_YEAR, source: str = "") -> pd.DataFrame:
+    """Return held rows, made in code, that hold each step at ``held_at`` from the year after on."""
+    rows = [
+        {
+            "step": step,
+            "region": ALL_REGIONS,
+            "year": held_at + 1,
+            "variable": HELD_AT_YEAR,
+            "value": held_at,
+            "unit": "year",
+            "status": "held",
+            "kind": "background",
+            "tier": "committed",
+            "source": source,
+            "licence": "CC BY-SA 4.0",
+        }
+        for step in steps
+    ]
+    return pd.DataFrame(rows, columns=HELD_COLUMNS)
 
 
 def load_walk_inputs(force_fallback_gdp: bool = False) -> WalkInputs:
@@ -150,6 +245,8 @@ def load_walk_inputs(force_fallback_gdp: bool = False) -> WalkInputs:
         technology_costs=load_technology_costs(),
         technology_class=load_source_concordance().set_index("exiobase_product")["technology_class"].to_dict(),
         held=load_held_steps(),
+        intensity_rates=load_intensity_rates(),
+        product_groups=load_product_groups(),
     )
 
 
@@ -206,64 +303,6 @@ def shift_all_spending(
     return result
 
 
-def region_generation_twh(mrio: pymrio.IOSystem, products: list[str]) -> dict[str, float]:
-    """Return {region: TWh generated by the listed electricity products} in a calculated system."""
-    return {region: sum(electricity_supply_twh(mrio, region, products).values()) for region in mrio.get_regions()}
-
-
-def electricity_use_factors(
-    world: pymrio.IOSystem,
-    base: pymrio.IOSystem,
-    generation: pd.DataFrame,
-    products: list[str],
-    year: int,
-    base_year: int = BASE_YEAR,
-) -> dict[str, float]:
-    """Return {region: factor on electricity bought} that brings its generation to the observed change.
-
-    Args:
-        world: The calculated world of ``year`` with every other step applied.
-        base: The calculated base-year table.
-        generation: Observed generation by region, year and product.
-        products: The electricity products the record covers.
-        year: The target year.
-        base_year: The table's year.
-    """
-    model = region_generation_twh(world, products)
-    table = region_generation_twh(base, products)
-    factors: dict[str, float] = {}
-    for region in world.get_regions():
-        observed_base = sum(generation_twh(generation, region, base_year).values())
-        observed_target = sum(generation_twh(generation, region, year).values())
-        factors[region] = electricity_use_factor(model[region], table[region], observed_base, observed_target)
-    return factors
-
-
-def apply_electricity_use(world: pymrio.IOSystem, products: list[str], factors: Mapping[str, float]) -> pymrio.IOSystem:
-    """Scale electricity bought from each region by its factor, and re-solve."""
-    scaled = world
-    for region, factor in factors.items():
-        scaled = scale_electricity_use(scaled, region, products, factor)
-    return recalculate_from_technical_coefficients(scaled)
-
-
-def set_electricity_use(
-    world: pymrio.IOSystem,
-    base: pymrio.IOSystem,
-    generation: pd.DataFrame,
-    products: list[str],
-    year: int,
-    base_year: int = BASE_YEAR,
-) -> tuple[pymrio.IOSystem, dict[str, float]]:
-    """Scale each region's electricity use so its generation has changed as observed.
-
-    Returns:
-        The re-solved world, and {region: the factor applied to electricity bought}.
-    """
-    factors = electricity_use_factors(world, base, generation, products, year, base_year)
-    return apply_electricity_use(world, products, factors), factors
-
-
 def held_use_factors(
     base: pymrio.IOSystem,
     held_at: int,
@@ -274,9 +313,10 @@ def held_use_factors(
     """Return the electricity-use factors of ``held_at``, found with the same other steps applied.
 
     Builds the world of ``held_at`` without the use step, which is a full solve: a run
-    finds this once and passes it to :func:`walk_to` for every held year.
+    finds this once and passes it to :func:`walk_to` for every held year. The intensity
+    step is left out too: it changes emission rates, not output, so the factors are the same.
     """
-    other_steps = tuple(step for step in steps if step != ELECTRICITY_USE)
+    other_steps = tuple(step for step in steps if step not in (ELECTRICITY_USE, CRUDE_INTENSITY))
     world = walk_to(base, held_at, inputs, other_steps, base_year)
     products = list(inputs.technology_class)
     return electricity_use_factors(world, base, inputs.generation, products, held_at, base_year)
@@ -299,19 +339,20 @@ def walk_to(
         steps: Which steps to apply. Order in this tuple does not matter; they are applied
             in the order of ``STEPS``.
         base_year: The table's year.
-        use_factors: Where the use step is held, the factors of its held year from
-            :func:`held_use_factors`. Found here if not given, at the cost of a solve.
+        use_factors: The use step's factors for a year after the record: the forward
+            rule's (:func:`use_factors_for`), or, where the step is held, those of its held
+            year (:func:`held_use_factors`; found here if not given, at the cost of a solve).
 
     Raises:
-        ValueError: If a step is named that does not exist, or a step has no input for
-            ``year`` and no held row.
+        ValueError: If a step is named that does not exist, a step has no input for
+            ``year`` and no held row, or the use step is asked for a year after the record
+            with neither factors nor a held row.
     """
     unknown = sorted(set(steps) - set(STEPS))
     if unknown:
         raise ValueError(f"unknown steps {unknown}; the built steps are {list(STEPS)}")
-    products = list(inputs.technology_class)
     economy_years = set(inputs.economy["year"]) if ECONOMY_SIZE in steps or SPENDING_MIX in steps else set()
-    generation_years = set(inputs.generation["year"]) if ELECTRICITY_MIX in steps or ELECTRICITY_USE in steps else set()
+    generation_years = set(inputs.generation["year"]) if ELECTRICITY_MIX in steps else set()
     world = base
     recipes_changed = False
 
@@ -334,13 +375,71 @@ def walk_to(
     elif world is not base:
         world = recalculate_from_final_demand(world)
     if ELECTRICITY_USE in steps:
-        use_year = input_year(ELECTRICITY_USE, year, generation_years, inputs.held)
-        if use_year == year:
-            world, _ = set_electricity_use(world, base, inputs.generation, products, year, base_year)
-        else:
-            factors = use_factors or held_use_factors(base, use_year, inputs, steps, base_year)
-            world = apply_electricity_use(world, products, factors)
+        world = electricity_use_step(world, base, year, inputs, steps, base_year, use_factors)
+    if CRUDE_INTENSITY in steps:
+        world = apply_intensity(world, inputs.intensity_rates, year, inputs.product_groups, HOUSEHOLD_GROUP)
     return world
+
+
+def electricity_use_step(
+    world: pymrio.IOSystem,
+    base: pymrio.IOSystem,
+    year: int,
+    inputs: WalkInputs,
+    steps: tuple[str, ...],
+    base_year: int,
+    use_factors: Mapping[str, float] | None,
+) -> pymrio.IOSystem:
+    """Apply the use step to a calculated world: a held year's factors, the forward rule's, or the record.
+
+    A held row wins. After the record the step does not read generation (whose forward rows
+    are only the rule's estimate), so it must be handed the rule's factors.
+    """
+    products = list(inputs.technology_class)
+    held_at = held_year(inputs.held, ELECTRICITY_USE, year)
+    if held_at is not None:
+        factors = use_factors or held_use_factors(base, held_at, inputs, steps, base_year)
+        return apply_electricity_use(world, products, factors)
+    if year > RECORD_LAST_YEAR:
+        if use_factors is None:
+            raise ValueError(
+                f"electricity use in {year} is after the record: pass the forward rule's factors "
+                "(use_factors_for) or hold the step"
+            )
+        return apply_electricity_use(world, products, use_factors)
+    input_year(ELECTRICITY_USE, year, set(inputs.generation["year"]), inputs.held)
+    world, _ = set_electricity_use(world, base, inputs.generation, products, year, base_year)
+    return world
+
+
+def with_forward_electricity(inputs: WalkInputs, rule: ForwardRule, factors_2025: Mapping[str, float]) -> WalkInputs:
+    """Return the inputs with generation and capacity extended past the record by the forward rule.
+
+    Args:
+        inputs: The driver tables.
+        rule: The forward rule (a case of :func:`electricity_forward.forward_rule`).
+        factors_2025: The use step's factors for 2025, from :func:`held_use_factors`.
+    """
+    generation, capacity = forward_electricity_tables(
+        inputs.generation, inputs.capacity, inputs.economy, inputs.technology_class, rule, factors_2025
+    )
+    return replace(inputs, generation=generation, capacity=capacity)
+
+
+def use_factors_for(
+    year: int, held: pd.DataFrame, rule: ForwardRule, factors_2025: Mapping[str, float]
+) -> dict[str, float] | None:
+    """Return the factors the use step is handed for ``year``, or None where :func:`walk_to` finds them.
+
+    Held at 2025: the 2025 factors. Held at another year: None (found in ``walk_to``).
+    Otherwise, after the record: the forward rule's. In the record: None (read from it).
+    """
+    held_at = held_year(held, ELECTRICITY_USE, year)
+    if held_at == RECORD_LAST_YEAR:
+        return dict(factors_2025)
+    if held_at is None and year > RECORD_LAST_YEAR:
+        return forward_use_factors(rule, factors_2025, year)
+    return None
 
 
 def production_co2_gt(mrio: pymrio.IOSystem) -> dict[str, float]:
@@ -364,20 +463,25 @@ def input_files(force_fallback_gdp: bool = False, fetched: Path = OECD_GDP_TABLE
     return INPUT_FILES
 
 
-def walk_stamp(steps: tuple[str, ...] = STEPS, files: tuple[Path, ...] | None = None) -> str:
-    """Return a short fingerprint of a walk: its steps and the contents of its input tables.
+def walk_stamp(
+    steps: tuple[str, ...] = STEPS, files: tuple[Path, ...] | None = None, held: pd.DataFrame | None = None
+) -> str:
+    """Return a short fingerprint of a walk: its steps, the contents of its input tables, and held rows made in code.
 
     Two worlds with the same stamp were built from the same assumptions. Change a ledger
     row or the list of steps and the stamp changes, so a cached snapshot or an exported
     tape table can say which baseline it belongs to. ``files`` defaults to the tables of
     the default run (:func:`input_files`), so a walk on the fetched GDP path has a
-    different stamp from one on the fallback.
+    different stamp from one on the fallback. ``held`` is for rows a run adds in code
+    (:func:`held_rows`), which no file carries.
     """
     digest = hashlib.sha256()
     digest.update(",".join(step for step in STEPS if step in steps).encode())
     for path in files if files is not None else input_files():
         digest.update(path.name.encode())
         digest.update(path.read_bytes())
+    if held is not None and not held.empty:
+        digest.update(held.to_csv(index=False).encode())
     return digest.hexdigest()[:12]
 
 
@@ -395,44 +499,65 @@ def save_snapshot(world: pymrio.IOSystem, year: int, worlds_path: Path, stamp: s
     return destination
 
 
+def run_held_rows(run: Run) -> pd.DataFrame:
+    """The held rows a run adds in code: each of its ``held_at_2025`` steps held at 2025."""
+    return held_rows(run.held_at_2025, RECORD_LAST_YEAR, f"Run {run.name}: held at 2025 in code (walk_baseline.RUNS)")
+
+
+def run_inputs(run: Run, inputs: WalkInputs) -> WalkInputs:
+    """The inputs of one run: the loaded tables, with the run's own held rows added to the committed ones."""
+    added = run_held_rows(run)
+    if added.empty:
+        return inputs
+    held = added if inputs.held.empty else pd.concat([inputs.held, added], ignore_index=True)
+    return replace(inputs, held=held)
+
+
 def walk_run(
     base: pymrio.IOSystem,
-    run: str,
+    run: Run,
     inputs: WalkInputs,
+    rule: ForwardRule,
     stamp: str,
     worlds_path: Path,
     save_years: tuple[int, ...] = (),
     years: tuple[int, ...] = SNAPSHOT_YEARS,
 ) -> list[dict]:
-    """Build every snapshot year of one run; return its curve rows and save the years asked for."""
-    rows = curve_rows(run, BASE_YEAR, production_co2_gt(base))
-    factors_by_held_year: dict[int, dict[str, float]] = {}
+    """Build every snapshot year of one run; return its curve rows and save the years asked for.
+
+    The electricity tables are extended past the record by ``rule`` once for the run, from
+    its own 2025 use factors (one solve); a held row still wins over them year by year.
+    """
+    factors_2025 = held_use_factors(base, RECORD_LAST_YEAR, inputs, run.steps)
+    ahead = with_forward_electricity(inputs, rule, factors_2025)
+    rows = curve_rows(run.name, BASE_YEAR, production_co2_gt(base))
     for year in years:
-        held_at = held_year(inputs.held, ELECTRICITY_USE, year)
-        if held_at is not None and held_at not in factors_by_held_year:
-            factors_by_held_year[held_at] = held_use_factors(base, held_at, inputs)
-        world = walk_to(base, year, inputs, use_factors=factors_by_held_year.get(held_at) if held_at else None)
+        factors = use_factors_for(year, ahead.held, rule, factors_2025)
+        world = walk_to(base, year, ahead, run.steps, use_factors=factors)
         co2 = production_co2_gt(world)
-        rows += curve_rows(run, year, co2)
+        rows += curve_rows(run.name, year, co2)
         saved = ""
         if year in save_years:
-            saved = f"; saved to {save_snapshot(world, year, worlds_path, stamp, STEPS)}"
-        print(f"{run} {year}: world {sum(co2.values()):.2f} Gt{saved}")
+            saved = f"; saved to {save_snapshot(world, year, worlds_path, stamp, run.steps)}"
+        print(f"{run.name} {year}: world {sum(co2.values()):.2f} Gt{saved}")
     return rows
 
 
 def main() -> None:
-    """Build both runs to 2100, write the CO2 curve, and cache the saved years of run ``walk``."""
+    """Build every run to 2100, write the CO2 curve, and cache the saved years of run ``walk``."""
     worlds_path = Path(load_config()["data"]["worlds_path"])
     base = pymrio.load_all(worlds_path / BASELINE_NAME)
+    rule = forward_rule(load_forward_ledger())
     rows: list[dict] = []
-    record: dict = {"steps": list(STEPS), "runs": {}}
-    for run, force_fallback in RUNS.items():
-        stamp = walk_stamp(STEPS, input_files(force_fallback))
-        record["runs"][run] = {"stamp": stamp, "gdp_source": gdp_source(force_fallback)}
-        print(f"Run {run}: walk {stamp}, GDP after 2025 from {gdp_source(force_fallback)}")
-        save_years = SAVED_YEARS if not force_fallback else ()
-        rows += walk_run(base, run, load_walk_inputs(force_fallback), stamp, worlds_path, save_years)
+    record: dict = {"steps": list(STEPS), "forward_case": rule.case, "runs": {}}
+    for run in RUNS:
+        source = gdp_source(run.force_fallback_gdp)
+        stamp = walk_stamp(run.steps, input_files(run.force_fallback_gdp), run_held_rows(run))
+        record["runs"][run.name] = {"stamp": stamp, "gdp_source": source, "steps": list(run.steps)}
+        print(f"Run {run.name}: walk {stamp}, GDP after 2025 from {source}, steps {list(run.steps)}")
+        inputs = run_inputs(run, load_walk_inputs(run.force_fallback_gdp))
+        save_years = SAVED_YEARS if run.name == RUNS[0].name else ()
+        rows += walk_run(base, run, inputs, rule, stamp, worlds_path, save_years)
     pd.DataFrame(rows).to_csv(worlds_path / CURVE_FILE, index=False)
     (worlds_path / RECORD_FILE).write_text(json.dumps(record, indent=2))
     print(f"Wrote {worlds_path / CURVE_FILE} and {RECORD_FILE}")

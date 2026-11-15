@@ -7,11 +7,12 @@ built yet".
 Reads:
 
 - ``<worlds_path>/walk_co2.csv``, written by the walk job: columns ``run, year, region,
-  co2_gt``. ``run`` is ``walk`` for the full walk on the default economy inputs and
-  ``walk_fallback_gdp`` for the same walk on the committed fallback GDP; ``region`` is a
-  game region or ``World``. Years are the snapshot years (2011, 2015, 2019, 2025, then
-  every five years to 2100). Beside it, ``walk_co2.json`` gives each run's stamp and GDP
-  source.
+  co2_gt``. ``run`` is ``walk`` for the full walk on the default economy inputs,
+  ``walk_fallback_gdp`` for the same walk on the committed fallback GDP, and
+  ``growth_only`` for growth alone with electricity held at 2025 (the curve each later
+  step is measured against); ``region`` is a game region or ``World``. Years are the
+  snapshot years (2011, 2015, 2019, 2025, then every five years to 2100). Beside it,
+  ``walk_co2.json`` gives each run's stamp, steps and GDP source.
 - ``data/baseline/comparison.csv``, hand-entered: CMIP7 Medium, the IEA's Current Policies
   Scenario and the post-2050 band. It is a comparison and never an input to the walk.
 - The economy table, through ``load_economy``, for the walk's world GDP and population.
@@ -52,6 +53,12 @@ COMPARISON_COLUMNS = ("scenario", "variable", "region", "year", "value", "unit",
 
 WALK_RUN = "walk"
 FALLBACK_RUN = "walk_fallback_gdp"
+GROWTH_RUN = "growth_only"
+# {run: how its one line in section 2 names it}
+OTHER_RUNS: dict[str, str] = {
+    FALLBACK_RUN: "committed fallback GDP",
+    GROWTH_RUN: "growth alone, electricity held at 2025, no intensity step",
+}
 WORLD = "World"
 MEDIUM = "CMIP7 Medium"
 IEA_CPS = "IEA CPS 2025"
@@ -313,11 +320,11 @@ def run_lines(record: dict) -> list[str]:
     ]
 
 
-def fallback_line(curve: pd.DataFrame) -> str:
-    """The fallback-GDP run's world CO2 at 2030, 2050 and 2100, on one line."""
-    yearly = yearly_curve(curve, run=FALLBACK_RUN)
+def run_line(curve: pd.DataFrame, run: str) -> str:
+    """One other run's world CO2 at 2030, 2050 and 2100, on one line."""
+    yearly = yearly_curve(curve, run=run)
     figures = ", ".join(f"{year} {format_number(float(yearly.loc[year]))}" for year in (2030, 2050, LAST_YEAR))
-    return f"  Run {FALLBACK_RUN} (committed fallback GDP), world {FOSSIL_BOUNDARY}, Gt: {figures}"
+    return f"  Run {run} ({OTHER_RUNS[run]}), world {FOSSIL_BOUNDARY}, Gt: {figures}"
 
 
 def scoreboard_report(curve: pd.DataFrame, comparison: pd.DataFrame, economy: pd.DataFrame, record: dict) -> str:
@@ -342,8 +349,7 @@ def scoreboard_report(curve: pd.DataFrame, comparison: pd.DataFrame, economy: pd
         lines.append("2. The path (Gt of CO2; Medium is the marker run, IMAGE 3.4)")
         lines.extend(run_lines(record))
         lines.extend(format_path_row(row) for _, row in path.iterrows())
-        if FALLBACK_RUN in set(curve["run"]):
-            lines.append(fallback_line(curve))
+        lines.extend(run_line(curve, run) for run in OTHER_RUNS if run in set(curve["run"]))
         lines.extend(band_lines(curve, economy, comparison))
         lines.extend(growth_lines(economy, comparison))
         lines.extend(warming_lines(curve, comparison))

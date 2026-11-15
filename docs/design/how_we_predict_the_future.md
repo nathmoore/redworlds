@@ -15,12 +15,13 @@ The method and the plan for the steps not yet built are in
 an input table or a default. A step that exists in code and not in the tables below is a
 bug in this page.
 
-**Status, 2026-11-15.** Three of thirteen steps are built and run as a hindcast from 2011
-to 2025: economy size, spending mix and electricity. Electricity includes recipes for
-wind and solar, and a fourth, temporary step sets electricity use from the record. The
-walk now runs to 2100, but only the two economy steps move after 2025; both electricity
-steps are held at their 2025 values (see [The walk to 2100](#the-walk-to-2100-growth-with-electricity-held)).
-That curve is growth with almost nothing to brake it, not a baseline. Nothing here feeds a
+**Status, 2026-11-16.** Three of thirteen steps are built: economy size, spending mix and
+electricity. Electricity includes recipes for wind and solar and a temporary step for
+electricity use, and both electricity steps follow a crude rule after 2025. A fifth step,
+*crude intensity*, stands in for most of the steps not yet built: one rate a year for CO₂
+per unit of output in each sector group and region, fitted on 2011–2019. The walk runs to
+2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)). It is a first whole curve,
+resting heavily on placeholders, not yet a baseline to play against. Nothing here feeds a
 tape number yet, with one exception: the income elasticities also weight the re-spend in
 SWAP tapes (see [Rebound](#rebound-where-re-spent-money-goes)).
 
@@ -163,7 +164,9 @@ The walk's thirteen steps, grouped by what they do to emissions. Bold steps are 
 | **Where things are made** | 13 Trade | Moves emissions between regions more than it changes the total |
 
 The whole baseline is a contest between the first row and the rest: growth pushes
-emissions up, and cleaner, leaner production pulls them down.
+emissions up, and cleaner, leaner production pulls them down. Until steps 4 and 6 to 9 are
+built, a placeholder, the [crude intensity step](#crude-intensity-placeholder-stands-in-for-steps-4-6-7-8-and-9),
+stands in for the brake they apply.
 
 ### What the curve looks like so far
 
@@ -171,14 +174,16 @@ The model reports fossil and industrial CO₂ here, which is what the observed r
 measures best. Other gases (CO₂e) are carried in the table and join the comparison when
 step 10 is built.
 
-| Year | Growth only | All built steps | Observed |
-|---|---|---|---|
-| 2011 | 32.5 Gt | 32.5 Gt | 34.5 Gt |
-| 2015 | 37.6 | 36.4 | 35.5 |
-| 2019 | 43.5 | 41.0 | 37.1 |
-| 2025 | 52.0 | 47.5 | 39.0 |
+| Year | Growth only | With electricity | With crude intensity | Observed |
+|---|---|---|---|---|
+| 2011 | 32.5 Gt | 32.5 Gt | 32.5 Gt | 34.5 Gt |
+| 2015 | 37.6 | 36.4 | 34.2 | 35.5 |
+| 2019 | 43.5 | 41.0 | 36.0 | 37.1 |
+| 2025 | 52.0 | 47.5 | 37.9 | 39.0 |
 
-What stands out:
+"With electricity" is the first four steps; the crude intensity step is fitted on
+2011–2019, so only 2025 is a test of it. What stands out (the bullets describe the first
+four steps unless they say otherwise):
 
 - **If the world had only grown, emissions would be up 60% since 2011. They are up 13%.**
   The world economy grew 48% and population 16%. The gap between 60% and 13% is the work
@@ -204,7 +209,9 @@ What stands out:
   3.5 Gt of it in Mainland East Asia, where industrial CO₂ was flat while the economy more
   than doubled. About 3 Gt is transport, buildings and households' own fuel.
 - **The remaining 8.5 Gt is the unbuilt steps:** productivity, industry, and
-  electrification of transport and heat.
+  electrification of transport and heat. The crude intensity step closes it by
+  construction, measuring the gap rather than explaining it: with it the walk is 37.9 Gt in
+  2025, 3% under the record.
 - **Three regions hold most of the overshoot.** In 2025 the walk is 5.1 Gt high in
   Mainland East Asia, 2.3 Gt in Europe and Central Asia and 1.1 Gt in USA and Canada:
   about 90% of the regional total. These are the regions where the economy changed most
@@ -229,50 +236,107 @@ never read as an input to the walk, and never used to adjust it. Boundaries diff
 reports fossil and industrial CO₂, the IEA energy-related CO₂) and are labelled, not
 reconciled. `just scoreboard` prints the walk beside it.
 
-### The walk to 2100: growth with electricity held
+### The walk to 2100: three runs
 
-After 2025 only the economy moves. GDP and population follow their paths to 2100 and the
-household basket follows income per head. The electricity mix and electricity use have no
-forward rule yet, so each is **held**: a row in `data/baseline/held_steps.csv` says that
-from 2026 the step reads its 2025 inputs. Each region keeps its 2025 mix of sources while
-its demand grows with its economy, and buys as much electricity per unit of output as in
-2025. Every other recipe and emission rate is still the 2011 table's. The walk is built
-every fifth year; between snapshots the curve is a straight line.
+After 2025 GDP and population follow their paths to 2100 and the household basket follows
+income per head. The electricity mix and electricity use follow a crude forward rule
+([step 5](#5-electricity-mix) and [electricity use](#electricity-use-temporary-stands-in-for-parts-of-steps-4-6-7-8-and-11)),
+and the crude intensity step continues at the IEA's rate of fall in energy per unit of GDP.
+The walk is built every fifth year; between snapshots the curve is a straight line.
 
-The walk is run twice. Run `walk` takes GDP after 2025 from the OECD's long-term path
-where that file has been fetched; run `walk_fallback_gdp` takes the committed fallback
-(the IEA's regional rates to 2050, then 1.6% a year of income per head), which is what a
-fresh clone of this repository walks. Fossil and industrial CO₂, world, in Gt:
+`just walk-baseline` makes three runs. Run `walk` takes GDP after 2025 from the OECD's
+long-term path where that file has been fetched. Run `walk_fallback_gdp` is the same walk on
+the committed fallback (the IEA's regional rates to 2050, then 1.6% a year of income per
+head), which is what a fresh clone of this repository walks. Run `growth_only` is the frame
+every later step is measured against: economy size and spending mix on the OECD path, both
+electricity steps held at 2025, and no intensity step. Fossil and industrial CO₂, world, in
+Gt:
 
-| Year | `walk` (OECD GDP, fetched) | `walk_fallback_gdp` (committed fallback GDP) |
-|---|---|---|
-| 2025 | 47.5 | 47.5 |
-| 2030 | 55.0 | 55.5 |
-| 2050 | 84.0 | 94.2 |
-| 2100 | 154.9 | 177.0 |
-| Total 2024–2100 | 7,680 | 8,550 |
+| Year | `walk` (OECD GDP, fetched) | `walk_fallback_gdp` (committed fallback GDP) | `growth_only` (OECD GDP) | Medium, marker run |
+|---|---|---|---|---|
+| 2025 | 37.9 | 37.9 | 47.5 | |
+| 2030 | 39.8 | 40.3 | 55.0 | 39.1 |
+| 2050 | 40.0 | 45.1 | 84.0 | 33.9 |
+| 2100 | 55.7 | 64.0 | 154.9 | 32.9 |
+| Total 2024–2100 | 3,420 | 3,790 | 7,680 | 2,646 |
 
-Run 2026-11-15 with `just walk-baseline` (stamps `67a5c0b7c921` and `2189eeefd975`).
+Run 2026-11-16 with `just walk-baseline` (stamps `89fca5b0dc9d`, `c044b684556a` and
+`e543586d3800`). Medium's figures are harmonised to 2023 (`data/baseline/comparison.csv`).
 
-- **This is not a projection of the baseline.** It is what growth does with only the
-  steps built so far, and it is far above Medium (about 34 Gt in 2050, 33 in 2100). The
-  distance is what the steps not yet built have to explain: industry, productivity,
-  electrification, and a forward electricity mix.
-- **It starts high and grows a little faster than the world economy.** The walk's 2025 is
-  22% above the record, and that excess is carried forward. From 2025 to 2050 world CO₂
-  grows by a factor of 1.77 against world GDP's 1.68 (OECD path, at market rates), because
-  growth is fastest in South Asia and in Africa and the Middle East, where each unit of
-  output emitted most in 2025.
-- **CO₂ per unit of GDP stops falling.** From 2050 to 2100 it changes by −0.02% a year,
-  against the 1.4 to 1.85% a year at which published frozen-policy pathways fall. In this
-  walk, nothing after 2025 makes production cleaner.
-- **By region, on run `walk`**, in Gt for 2050 and 2100: Mainland East Asia 30.8 and 37.9;
-  Africa and Middle East 8.5 and 27.5; South Asia 10.2 and 24.4; Europe and Central Asia
-  11.5 and 20.3; South East Asia and Pacific Ocean 9.1 and 19.1; USA and Canada 10.3 and
-  18.8; Latin America and the Caribbean 3.6 and 6.8.
-- **The fallback GDP path gives more CO₂** mainly through Mainland East Asia, whose economy
-  grows after 2050 on the fallback and is flat on the OECD path (37.6 Gt in 2050 against
-  30.8).
+- **The walk is level to 2050 and rises after it.** About 40 Gt from 2030 to 2050, near
+  Medium's 39 in 2030 and 6 Gt above its 34 in 2050 (the seven models that ran Medium:
+  29 to 38). After 2050 it climbs to 56 Gt in 2100, where Medium stays near 33.
+- **CO₂ per unit of GDP falls 0.58% a year from 2050 to 2100**, against the 1.4 to 1.85% a
+  year of published frozen-policy pathways. After 2050 the intensity step runs at 0.7% a
+  year, the electricity mix approaches its ceiling, and growth shifts toward the regions
+  that emit most per unit of output.
+- **By region, on run `walk`**, in Gt for 2025, 2050 and 2100: Mainland East Asia 12.7,
+  12.2 and 11.8; Europe and Central Asia 6.5, 6.6 and 8.8; USA and Canada 5.7, 4.6 and
+  6.0; Africa and Middle East 3.8, 5.3 and 11.5; South Asia 3.2, 5.2 and 8.4; South East
+  Asia and Pacific Ocean 4.3, 4.5 and 6.6; Latin America and the Caribbean 1.7, 1.7 and 2.5.
+- **The fallback GDP path gives more CO₂**, mainly through Mainland East Asia, whose
+  economy keeps growing after 2050 on the fallback and is flat on the OECD path (15.5 Gt in
+  2050 against 12.2).
+- **Growth alone** gives 84 Gt in 2050 and 155 in 2100, and CO₂ per unit of GDP that does
+  not fall after 2050. The distance between it and run `walk` is what the electricity
+  rule and the crude intensity step add up to.
+- **Most of the fall from growth alone rests on placeholders.** The crude intensity step
+  and the electricity-use trend are both marked `placeholder`, and the solar and wind
+  ceiling is a named assumption with a range.
+
+**Known weaknesses of this curve.** Each is stated in its step below; together:
+
+1. **The central pace of solar and wind is a choice.** It is set so that 2035 sits near the
+   IEA's Current Policies level. The 2011–2025 trend alone is faster (the 90% case's rate).
+2. **Fossil generation reaches zero in Europe and Central Asia and in USA and Canada by
+   2050.** Their measured fall in electricity use keeps their generation flat, while the
+   world's growth in nuclear (80% by 2050) is applied to every region alike. This is an
+   artefact of the crude rule, not a finding.
+3. **Heat plants are not walked.** The steam and hot water product keeps its 2011 emissions
+   per unit and grows with the economy: about 3.2 Gt in 2050 and 5.2 Gt in 2100.
+4. **The intensity step's forward rate is energy per unit of GDP,** one figure for every
+   group and region. It leaves out fuel switching, so it leans high on CO₂.
+5. **Only the CO₂ row's emission rates move.** CO₂-equivalent read from a walked world
+   would disagree with its CO₂.
+6. **The fitted rates depend on the other steps,** and must be re-fitted (`just
+   fit-intensity`) when another step or its inputs change before 2019.
+7. **The handover in 2025 from fitted rates to one published rate is abrupt.** Mainland
+   East Asia's industry goes from −5.9% a year to −1.6%.
+
+### Electricity forward: the three ceilings
+
+Run 2026-11-16 with `just forward-electricity` on the default GDP path, every other step as
+in run `walk`. World, shares of generation as the walk's table ends up (the rule's own
+shares are within a point); generation at the record's scale; power-and-heat CO₂ with the
+unwalked heat product inside it:
+
+| Ceiling (rate) | Year | Solar and wind | Fossil | Generation, TWh | Power and heat CO₂, Gt | of which heat |
+|---|---|---|---|---|---|---|
+| 60% (0.10) | 2035 | 31% | 46% | 40,600 | 16.3 | 2.6 |
+| | 2050 | 47% | 33% | 52,800 | 16.5 | 3.2 |
+| | 2100 | 59% | 29% | 96,300 | 25.9 | 5.2 |
+| 75% (0.12), central | 2035 | 37% | 40% | 40,500 | 14.7 | 2.6 |
+| | 2050 | 60% | 21% | 52,600 | 11.7 | 3.2 |
+| | 2100 | 73% | 16% | 95,700 | 16.8 | 5.2 |
+| 90% (0.155) | 2035 | 46% | 31% | 40,400 | 12.0 | 2.6 |
+| | 2050 | 74% | 6% | 52,300 | 5.9 | 3.2 |
+| | 2100 | 86% | 3% | 95,200 | 7.9 | 5.1 |
+
+In 2025 power and heat is 14.3 Gt, of which heat 2.1 (2011: 11.3 and 1.4).
+
+Beside the published figures, which are a comparison and not a target: the IEA's Current
+Policies Scenario has world generation of about 37,800 TWh in 2035 (the walk: about 40,500),
+a fossil share of about 40% in 2035 and 30% in 2050, and power-sector CO₂ under 14 Gt in
+2050. Medium's marker run has 11.1 Gt from electricity supply in 2050 and a fossil share of
+generation of 30% in 2050 and 19% in 2100. The central case matches the IEA's fossil share
+in 2035, is below both in 2050, and lands near Medium's 11 Gt in 2050 only because heat
+plants, which are not walked, add 3.2 Gt; without heat it is 8.5 Gt. The ceiling is the
+largest single choice in the walk after 2050.
+
+By region in the central case, the fossil share of generation (the walk's table) in 2050
+and 2100: Africa and Middle East 45% and 22%; South Asia 32% and 22%; South East Asia and
+Pacific Ocean 26% and 17%; Mainland East Asia 21% and 16%; Latin America and the Caribbean
+6% and 10%; Europe and Central Asia, and USA and Canada, 0% in both (weakness 2 above).
 
 ### From tonnes to temperature
 
@@ -299,9 +363,10 @@ Three things follow:
 - **Warming stops, near enough, when net emissions reach zero.** It does not reverse. This
   is why the game scores cumulative tonnes abated: a tonne not emitted is a fixed sliver of
   warming avoided, wherever and whenever it happens.
-- **An error in the baseline becomes an error in degrees.** The walk's present overshoot
-  of 8.5 Gt a year, if it were carried unchanged to 2100, would overstate warming by about
-  0.3 °C. This is the reason the hindcast gap must be closed before the forward walk is trusted.
+- **An error in the baseline becomes an error in degrees.** An overshoot of 8.5 Gt a year,
+  the size of the hindcast's gap before the crude intensity step, would overstate warming by
+  about 0.3 °C if it were carried unchanged to 2100. This is the reason the hindcast gap must
+  be closed, by steps that explain it, before the forward walk is trusted.
 
 **A check this line will face.** Medium emits about 2,800 Gt of CO₂ from 2024 to 2100,
 land use included. The line turns that into about 1.3 °C of further warming, where the published figure for
@@ -444,9 +509,9 @@ A check on the input: a household's budget shares times their elasticities must 
 |---|---|
 | **Says** | Each source of a region's electricity has grown or shrunk as it was observed to |
 | **Lands in** | `A` and `Y`: which electricity products every buyer in the region takes its kWh from. For wind and solar also `A` and `S` of the product itself: what it buys and emits |
-| **Inputs** | Observed generation by region, year and source: `data/baseline/electricity_generation.csv`. Installed wind and solar capacity from 2000: `electricity_capacity.csv`. Cost and performance of wind and solar: `technology_costs.csv` |
-| **Source** | Ember yearly electricity data (CC BY 4.0). IRENA, *Renewable power generation costs in 2024* (a few cited figures). Wiebe et al. 2018, SI Table SI1 (CC BY 4.0) |
-| **Code** | `engine/electricity.py`, `engine/technology.py`, `jobs/prepare_electricity.py`, `jobs/technology_recipes.py` |
+| **Inputs** | Observed generation by region, year and source: `data/baseline/electricity_generation.csv`. Installed wind and solar capacity from 2000: `electricity_capacity.csv`. Cost and performance of wind and solar: `technology_costs.csv`. After 2025, the forward rule: `electricity_forward.csv` |
+| **Source** | Ember yearly electricity data (CC BY 4.0). IRENA, *Renewable power generation costs in 2024* (a few cited figures). Wiebe et al. 2018, SI Table SI1 (CC BY 4.0). Way et al. 2022 (CC BY 4.0). IEA, *World Energy Outlook 2025* and *Energy Technology Perspectives 2026* (CC BY 4.0) |
+| **Code** | `engine/electricity.py`, `engine/technology.py`, `jobs/prepare_electricity.py`, `jobs/technology_recipes.py`, `jobs/electricity_forward.py` |
 | **Formula** | For a source the table holds: its 2011 TWh in the table × observed TWh in the year ÷ observed TWh in 2011. For a new source, and for wind and solar: observed TWh × the share of 2011 generation the table shows. Shares of the total are then applied to every buyer's kWh |
 
 What it assumes, and which way each assumption leans:
@@ -463,15 +528,52 @@ What it assumes, and which way each assumption leans:
   twenty-fifth a year of what each unit in the fleet cost to build, plus running costs,
   spent on the products Wiebe et al. 2018 name. One world cost per build year: IRENA's
   2010 and 2024 averages joined by an experience curve on world capacity (31% cheaper
-  per doubling for solar, 26% for wind). Regional cost differences are averaged away;
+  per doubling for solar, 26% for wind, to 2024; after 2024, 20% and 13%, the rates of
+  Way et al. 2022). Regional cost differences are averaged away;
   offshore wind and rooftop solar are costed as onshore and utility-scale. Leans low on
   their supply-chain emissions where plant was dearer than average.
 - **The few technologies still without a usable column** (bioenergy and geothermal in some
   regions) are represented by a stand-in of the same class: under 2% of generation.
-- **After 2025 the mix is held at 2025** (`data/baseline/held_steps.csv`): each source
-  moves by its observed change from 2011 to 2025, with the 2025 recipes, in every later
-  year. No wind or solar is added beyond 2025's shares and no coal retires. Leans high,
-  more so the further from 2025.
+- **After 2025 the mix follows a rule, not a record** (`data/baseline/electricity_forward.csv`,
+  `jobs/electricity_forward.py`). In each region solar and wind's share of generation
+  follows an S-curve from its 2025 share toward a ceiling of 75%, the same for every
+  region, at a rate of 0.12 a year. Nuclear generation grows with the IEA's Current
+  Policies figures for the world (35% above 2025 by 2035, 80% by 2050, level after),
+  applied to each region's own 2025 nuclear. Hydro follows population; bioenergy and
+  geothermal stay at their 2025 level. Fossil generation is what is left, shared among
+  coal, gas and oil as in 2025. If the clean sources would pass the total, solar and wind
+  give way. Solar and wind keep their 2025 split, although solar has grown about twice as
+  fast as wind since 2015. The generation rows are made when the walk loads and are not
+  stored.
+- **The ceiling is a judgement, and it sets 2100.** The record since 2011 is still in the
+  early, near-exponential part of the curve: a ceiling of 60, 75 or 90% fits it equally
+  well. 75% is just above the IEA's net-zero mix for 2050 (71%); 60% is roughly the
+  frozen-policy mix carried on; 90% is the literature on fully renewable systems. Each is
+  paired with a rate (0.10, 0.12, 0.155). The highest rate is the pace fitted on
+  2011–2025; the central one is slower than that pace and was chosen to sit near the IEA's
+  Current Policies level in 2035. Leans low for CO₂ against the IEA's and Medium's
+  frozen-policy paths after 2035: they hold yearly additions level, and the record since
+  2010 has not.
+- **Nuclear's world multiplier is applied to every region.** The IEA's growth is mostly in
+  China and India; applied to Europe and North America, whose generation barely grows,
+  it crowds out fossil there faster than anywhere else, to nothing by 2050. Leans low for
+  those two regions.
+- **The total behind the shares is an estimate.** Nuclear and hydro are set in TWh, so a
+  share needs the region's generation in the year, which the walk itself produces only
+  later. The rule estimates it as the 2025 generation moved by GDP and by the use step's
+  path. The walk's world generation lands within 2% of the estimate in every year; by
+  region it drifts by 2100 (Mainland East Asia 31% above it, Africa and the Middle East
+  21% below), which moves those regions' shares a little.
+- **No fusion and no carbon capture before 2050.** This step builds neither.
+- **Heat is not walked.** Combined heat-and-power and heat plants (the steam and hot water
+  product) keep their 2011 emissions per unit and grow with the economy: 2.1 Gt in 2025,
+  3.2 Gt in 2050, 5.2 Gt in 2100. Leans high.
+- **Wind and solar get cheaper after 2024 at Way et al. 2022's rates** (20% per doubling
+  of world capacity for solar, 13% for wind), from IRENA's 2024 cost, on the world
+  capacity the rule implies at each region's 2025 capacity factor. The steeper rates the
+  2010 and 2024 costs imply are kept for the years between them. Running costs are held
+  at 2024. Cost moves what buyers pay and the supply chain behind a kWh, not the mix: in
+  this crude step the mix does not respond to cost.
 
 The world's solar fleet comes out at about 175 EUR per MWh in 2011 and 39 in 2025; wind at
 48 and 33 (2011 euros). `just technology-recipes` prints them by region.
@@ -483,17 +585,62 @@ The world's solar fleet comes out at about 175 EUR per MWh in 2011 and 39 in 202
 | **Says** | Each region generates as much more, or less, electricity than in 2011 as was observed |
 | **Lands in** | `A` and `Y`: every purchase of the region's electricity, by one factor |
 | **Input** | The same observed generation table, summed over sources |
-| **Code** | `engine.electricity.scale_electricity_use`, `jobs.walk_baseline.set_electricity_use`; after 2025, `jobs.walk_baseline.held_use_factors` |
+| **Code** | `engine.electricity.scale_electricity_use`, `jobs.electricity_use.set_electricity_use`; after 2025, `jobs.electricity_forward.use_factors` from the 2025 factors (`jobs.walk_baseline.held_use_factors`) |
 | **Formula** | factor = (table's 2011 TWh × observed change) ÷ TWh the walk gives before this step |
 
 - **One factor for every buyer in a region.** It cannot say whose use changed.
 - **It is read from the record, so it explains nothing.** In the design, electricity demand
   is a result of other steps. Until those exist this step measures what they must add up
   to: 0.78 in Europe and North America in 2025, 1.08 in Mainland East Asia.
-- **After 2025 it is held at 2025** (`data/baseline/held_steps.csv`). The factor each
-  region needs in 2025 is found once, with the same other steps applied, and applied to
-  every later year, so electricity bought per unit of output stays at its 2025 level. It
-  neither continues rich regions' fall in electricity use nor electrifies anything.
+- **After 2025 it continues its trend, then at half of it.** The factor found for 2025
+  implies a yearly rate since 2011: −1.8% in Europe and Central Asia, −1.7% in USA and
+  Canada, −0.4 to +0.1% in South Asia, South East Asia and Latin America, +0.6% in
+  Mainland East Asia and in Africa and the Middle East. That rate continues to 2050 and
+  at half of itself after (`data/baseline/electricity_forward.csv`). This is the fallback
+  for a lever with no mechanism. It carries forward fifteen years in which rich regions
+  used less electricity per unit of output while transport and heat had barely begun to
+  electrify, so it leans low on electricity demand where electrification is still to
+  come, and with it keeps Europe's and North America's generation about flat to 2050.
+  After 2025 the step reads none of the forward generation rows: they are the rule's
+  estimate, not a record, so the walk refuses a year after 2025 unless it is handed the
+  rule's factors or the step is held.
+
+### Crude intensity (placeholder; stands in for steps 4, 6, 7, 8 and 9)
+
+| | |
+|---|---|
+| **Says** | CO₂ per unit of output in each sector group of each region changes at one rate a year |
+| **Lands in** | `S` and `S_Y`, the CO₂ row only: what each product emits per unit of output, and what households emit from their own fuel. Never recipes or demand. Applied last, on the calculated world |
+| **Input** | `data/baseline/intensity_rates.csv`: a rate by region, group and period. Products are put in groups by `data/concordances/exiobase_to_emission_sector.csv` |
+| **Source** | Fitted on CEDS v_2025_03_18 (`data/baseline/sector_co2.csv`, CC BY 4.0); IEA, *World Energy Outlook 2025*, §3.3, p. 125 (CC BY 4.0) |
+| **Code** | `engine.emission_rates.apply_intensity`; fitted by `jobs.fit_intensity` |
+| **Formula** | 2011–2025: rate = ((record 2019 ÷ record 2011) ÷ (walk 2019 ÷ walk 2011))^(1/8) − 1, with the walk's other steps on. Then −1.6% a year to 2035, −1.4% to 2050, −0.7% after |
+
+The groups are those of the sector check: industry, fuel supply, transport-buildings-households,
+agriculture and waste. Power and heat has no rate: the electricity steps govern it.
+Households' own fuel follows transport and buildings, as in the check.
+
+- **It measures what is missing; it explains nothing.** Before 2025 the rate is whatever
+  closes the gap between the walk and the record over 2011–2019, so it carries every trend
+  not yet built as a step: steel and cement that did not grow with China's economy, more
+  efficient engines and boilers, coal giving way to gas in industry. Mainland East Asia's
+  industry needs −5.9% a year, the largest rate; most cells are −1% to −3%.
+- **It depends on the other steps.** A rate is fitted against the walk with every other step
+  on, so it is re-fitted whenever one of them, or an input before 2019, changes.
+- **The rate after 2025 is energy, not CO₂.** It is the IEA Current Policies Scenario's fall in
+  end-use energy per unit of GDP, the same for every group and region. It leaves out fuel
+  switching within industry, buildings and transport, so it leans high on CO₂. It also gives
+  every region the world's pace, which leans high where industry is still being built and
+  low where it is not.
+- **The handover in 2025 is abrupt.** Most industry cells were falling faster than 1.6% a
+  year and slow at once (Mainland East Asia's from −5.9% to −1.6%); others speed up.
+- **After 2050 it halves** (−0.7% a year), the fallback for a lever with no mechanism.
+- **One rate for all of a group.** Cement and machinery, lorries and offices move together;
+  process CO₂ is in the record apart from fuel use but the table cannot separate them.
+- **Only the CO₂ row moves.** The GHG total and other rows keep their 2011 rates, so
+  CO₂-equivalent read from a walked world disagrees with its CO₂.
+- **Waste, in three regions, takes the world rate**: Europe and Central Asia, South Asia, and
+  USA and Canada record under 5 Mt, too little to fit on.
 
 Steps 3, 4 and 6 to 13 are designed in [`baseline_walk.md`](baseline_walk.md#the-steps)
 and not built.
@@ -511,14 +658,17 @@ and not built.
 | `data/baseline/electricity_generation.csv` | Observed TWh by source | Ember | CC BY 4.0 | `just prepare-electricity` |
 | `data/baseline/electricity_observed.csv` | Observed power-sector totals, the check | Ember | CC BY 4.0 | `just prepare-electricity` |
 | `data/baseline/electricity_capacity.csv` | Installed wind and solar GW from 2000 | Ember | CC BY 4.0 | `just prepare-electricity` |
-| `data/baseline/technology_costs.csv` | Installed cost, running cost, life, cost of capital and spending split for wind and solar | IRENA 2025; Wiebe et al. 2018 | IRENA's terms (free use with attribution), a few figures; CC BY 4.0 | by hand |
+| `data/baseline/technology_costs.csv` | Installed cost, running cost, life, cost of capital, spending split and learning rate after 2024 for wind and solar | IRENA 2025; Wiebe et al. 2018; Way et al. 2022 | IRENA's terms (free use with attribution), a few figures; CC BY 4.0 | by hand |
+| `data/baseline/electricity_forward.csv` | The forward rule of the two electricity steps after 2025: the ceiling on solar and wind and its rate (three cases), nuclear's multipliers, the hydro, other-clean and fossil-split rules, the electricity-use trend | Written here, resting on Ember, Way et al. 2022 and the IEA's *World Energy Outlook 2025* and *Energy Technology Perspectives 2026* | CC BY-SA 4.0 | by hand |
 | `data/baseline/technology_cards.csv` | Market status and deployment in three IEA scenarios, eighteen technologies. Not yet read by any step | IEA, *Energy Technology Perspectives 2026*, chapter 3 | CC BY 4.0 | by hand |
-| `data/baseline/held_steps.csv` | Steps with no forward rule, each held at a past year from a stated year: the electricity mix and electricity use, at 2025 from 2026 | Written here | CC BY-SA 4.0 | by hand |
+| `data/baseline/held_steps.csv` | Steps held at a past year from a stated year; a held row wins over a forward rule. Empty at present | Written here | CC BY-SA 4.0 | by hand |
+| `data/baseline/intensity_rates.csv` | The crude intensity step's rates by region, group and period | Fitted on `sector_co2.csv` with the walk; IEA, *World Energy Outlook 2025*, §3.3 | CC BY 4.0 | `just fit-intensity` |
 | `data/baseline/comparison.csv` | Published headline figures the walk is printed beside. A comparison, never an input | Van Vuuren et al. 2026; IEA, *World Energy Outlook 2025*; the post-2050 band from cited pathways | IIASA's terms (parts quoted, cited); CC BY 4.0 | by hand |
-| `data/concordances/exiobase_to_emission_sector.csv` | EXIOBASE product → emitting sector, for the sector check | Written here | CC BY-SA 4.0 | by hand |
+| `data/concordances/exiobase_to_emission_sector.csv` | EXIOBASE product → emitting sector, for the sector check and the crude intensity step | Written here | CC BY-SA 4.0 | by hand |
+| `data/baseline/sector_co2.csv` | Fossil and industrial CO₂ by region, sector group and year, 2011–2023: the sector check and the fit | CEDS v_2025_03_18 | CC BY 4.0 | `just prepare-sector-co2` |
+| `data/concordances/ceds_to_emission_sector.csv` | CEDS sector → sector group | Written here | CC BY-SA 4.0 | by hand |
 | `data/concordances/ember_to_exiobase.csv`, `country_to_exiobase.csv` | Source and country maps | Written here | CC BY-SA 4.0 | by hand |
 | Observed CO₂ (not committed) | The world and regional check | Global Carbon Budget via Our World in Data | to verify | downloaded |
-| Observed CO₂ by sector (not committed) | The sector check | EDGAR 2025, whose CO₂ series rests on IEA data | CC BY-NC-ND 4.0: fails the test | downloaded |
 
 ## Rebound: where re-spent money goes
 
@@ -592,14 +742,16 @@ has lost energy somewhere.
 World CO₂ in Gt, each column adding one step. Observed is the Global Carbon Budget's fossil
 and industrial series.
 
-| Year | Economy size | + spending mix | + electricity mix | + electricity use | Observed | Over observed |
-|---|---|---|---|---|---|---|
-| 2011 (table as it stands) | 32.5 | 32.5 | 32.5 | 32.5 | 34.5 | −6% |
-| 2015 | 37.63 | 37.62 | 36.9 | 36.4 | 35.5 | +3% |
-| 2019 | 43.45 | 43.41 | 41.5 | 41.0 | 37.1 | +11% |
-| 2025 | 51.95 | 51.88 | 47.6 | 47.5 | 39.0 | +22% |
+| Year | Economy size | + spending mix | + electricity mix | + electricity use | + crude intensity | Observed | Over observed |
+|---|---|---|---|---|---|---|---|
+| 2011 (table as it stands) | 32.5 | 32.5 | 32.5 | 32.5 | 32.5 | 34.5 | −6% |
+| 2015 | 37.63 | 37.62 | 36.9 | 36.4 | 34.2 | 35.5 | −4% |
+| 2019 | 43.45 | 43.41 | 41.5 | 41.0 | 36.0 | 37.1 | −3% |
+| 2025 | 51.95 | 51.88 | 47.6 | 47.5 | 37.9 | 39.0 | −3% |
 
-Run 2026-11-13 with `just hindcast-walk`.
+Run 2026-11-16 with `just hindcast-walk`. "Over observed" is for the last column of the
+walk. The crude intensity step is fitted on 2011–2019, so 2015 and 2019 show the fit; 2025
+is a test. The bullets below are about the first four steps.
 
 - **Growth alone overshoots by a third.** That is the size of what the other steps must
   explain.
@@ -614,19 +766,12 @@ Run 2026-11-13 with `just hindcast-walk`.
   plants twice.
 - **Electricity use is worth 0.15 Gt net**: −0.4 Gt in USA and Canada and −0.2 Gt in
   Europe, +0.5 Gt in Mainland East Asia.
-- **8.5 Gt remains**, for the steps not built.
+- **8.5 Gt remains** after four steps, for the steps not built.
 
-**Where the 8.5 Gt is.** `just hindcast-sectors` groups the model's CO₂ by emitting sector
-and compares each sector's change from 2011 to 2024 with a sector inventory (EDGAR 2025;
-a local check, see the inputs table). The last column is how far the model's 2024 figure
-is above where it would be had it changed as the record did.
-
-| Sector | Model, 2011 → 2024 | Record, 2011 → 2024 | Model above its observed change |
-|---|---|---|---|
-| Power and heat | +26% | +18% | 0.6 Gt |
-| Industry | +62% | +8% | 4.9 Gt |
-| Transport, buildings and households' own fuel | +43% | +11% | 2.8 Gt |
-| Fuel supply | +48% | +16% | 1.0 Gt |
+**Where the 8.5 Gt was.** Before the crude intensity step, the sector check (then against
+EDGAR's 2024 figures) put about 5 Gt of it in industry, 3.5 Gt of that in Mainland East
+Asia, about 3 Gt in transport, buildings and households' own fuel, 1 Gt in fuel supply and
+0.6 Gt in power and heat. The points below describe that four-step walk.
 
 - **Power and heat fits in six regions.** The model's change is within four points of the
   record everywhere except South Asia (17 points high) and Europe and Central Asia, where
@@ -640,6 +785,33 @@ is above where it would be had it changed as the record did.
 - **Levels are not compared.** The table and an inventory draw sector boundaries
   differently, so only each side's change against its own 2011 is read.
 
+**With the crude intensity step** (fitted on 2011–2019, tested on 2023 without re-fitting).
+The sector record is now CEDS (`data/baseline/sector_co2.csv`), which ends in 2023. The
+world comes out at 37.3 Gt in 2023 against the record's 38.7: up 14.6% since 2011 where the
+record is up 11.4%. With the step off it is 45.2 Gt, up 39%. `just hindcast-sectors`, all
+five steps, run 2026-11-16:
+
+| Group, 2011 → 2023 | Walk | Record | Walk above the record's change |
+|---|---|---|---|
+| Power and heat (not this step) | +24% | +13% | 0.8 Gt |
+| Industry | −1% | +2% | −0.2 Gt |
+| Fuel supply | +20% | +36% | −0.4 Gt |
+| Transport, buildings and households | +17% | +14% | 0.4 Gt |
+| Agriculture | −1% | +3% | 0.0 Gt |
+| Waste | +24% | +24% | 0.0 Gt |
+
+By region the largest misses are Europe and Central Asia (walk +1%, record −17%: 0.9 Gt
+over, of which 0.4 Gt in power and 0.25 Gt in industry, where Europe's fall after 2021 is
+not in the 2011–2019 trend), and Mainland East Asia (walk +24%, record +32%: 0.9 Gt under).
+East Asia's under-shoot is almost all one thing: CEDS's "other transformation" in China rose
+from 0.35 Gt in 2019 to 0.91 Gt in 2023 (see [`assumptions.md`](assumptions.md)), and its
+industry, which fell 3.5% in the record, falls 13% in the walk because the 2011–2019 rate is
+carried on.
+
+In 2025 the five steps give 37.9 Gt against the Global Carbon Budget's 39.0 (3% under).
+By region: Europe and Central Asia 23% over, USA and Canada 2% over, South Asia level, and
+the other four 4 to 7% under.
+
 On the tapes, switching the re-spend from flat to income elasticity changes the two
 consumer SWAP tapes on the 2011 table by −2.2% (electric vehicles: less abatement, because
 freed money leans toward transport and eating out) and +0.2% (the household gas ban).
@@ -652,8 +824,8 @@ freed money leans toward transport and eating out) and +0.2% (the household gas 
   Candidates: scale investment by observed capital formation instead of GDP; set steel and
   cement by tonnes produced. Both need an open data source.
 - **The steam product** in Europe and Central Asia: walk its heat-and-power plants.
-- **Costs of wind and solar after 2024**, from Way et al. 2022's learning rates and a
-  stated capacity path.
+- **Mechanisms in place of the crude intensity step**: heavy materials by tonnes,
+  road transport and buildings by stock, each taking over its share of the rate.
 
 - **A saturation rule for elasticities** before step 2 is used past 2050: the
   reference-region method of Chen et al. 2022 (a region takes the elasticities of regions

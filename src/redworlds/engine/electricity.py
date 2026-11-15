@@ -29,6 +29,13 @@ by construction and needs no stand-in.
 Nothing here re-solves the system. Apply the step to as many regions as needed, then call
 ``engine.io_tables.recalculate_from_technical_coefficients`` once.
 
+**After the record** (2026 on) the step has no observed mix to walk to, so a forward one is
+made from rules: ``logistic_share`` for solar and wind's share, and
+``forward_generation_mix`` for the whole mix of a region in a year, with fossil generation
+as what remains. ``electricity_use_path`` carries the use step's measured trend forward.
+The parameters are rows of ``data/baseline/electricity_forward.csv``, read by
+``jobs/electricity_forward.py``.
+
 References:
   - docs/design/baseline_walk.md — the walk this is step 5 of
   - docs/plans/03-baseline-walk.md — build order; results in 03-history.md
@@ -36,7 +43,8 @@ References:
   - actions/build.py — the BUILD operating phase, the single-technology ancestor of this
 """
 
-from collections.abc import Mapping
+import math
+from collections.abc import Collection, Mapping
 
 import numpy as np
 import pandas as pd
@@ -390,6 +398,118 @@ def electricity_use_factor(model_twh: float, base_twh: float, observed_base: flo
     if min(model_twh, base_twh, observed_base) <= 0.0 or observed_target < 0.0:
         raise ValueError("electricity_use_factor needs positive generation in the model, the table and the record")
     return base_twh * observed_target / observed_base / model_twh
+
+
+def logistic_share(start_share: float, ceiling: float, rate: float, years: float) -> float:
+    """Return a share ``years`` after a start, on an S-curve (logistic) toward a ceiling.
+
+    ``share(t) = ceiling / (1 + exp(-(x0 + rate * t)))``, with ``x0`` set so that the curve
+    passes through ``start_share`` at ``t = 0``. This is the form R27 proposes for the
+    solar-and-wind share of generation, after Way et al. 2022 (Document S1, eq. 1-2), whose
+    deployment paths grow by a percentage each year until a cap on the share bends them.
+
+    A start of zero stays at zero: a logistic cannot leave it. A start at or above the
+    ceiling is held where it is, not pulled down to the ceiling.
+
+    Args:
+        start_share: The share at the start, between zero and one.
+        ceiling: The share approached in the long run, between zero and one.
+        rate: Logistic rate per year. Larger is faster.
+        years: Years since the start. Must not be negative.
+    """
+    if years < 0.0:
+        raise ValueError("a forward share needs years since the start, not before it")
+    if not 0.0 <= start_share <= 1.0 or not 0.0 < ceiling <= 1.0:
+        raise ValueError("shares and the ceiling must lie between zero and one")
+    if start_share <= 0.0 or start_share >= ceiling:
+        return start_share
+    x0 = math.log(start_share / (ceiling - start_share))
+    return ceiling / (1.0 + math.exp(-(x0 + rate * years)))
+
+
+def forward_generation_mix(
+    start_twh: Mapping[str, float],
+    total_twh: float,
+    solar_wind_share: float,
+    set_twh: Mapping[str, float],
+    solar_wind: Collection[str],
+    fossil: Collection[str],
+) -> dict[str, float]:
+    """Return a region's generation by source in a forward year, in TWh summing to ``total_twh``.
+
+    The order of the rule: sources set in TWh (nuclear, hydro, the other clean sources)
+    come first; solar and wind take their share of the total; fossil generation is what
+    remains. If the set sources and solar and wind together exceed the total, solar and
+    wind give way; if the set sources alone exceed it, they are scaled down to it. No
+    source is ever negative.
+
+    Solar and wind are split between themselves, and coal, gas and oil between
+    themselves, in their proportions in ``start_twh`` (equally where the start has none).
+
+    Args:
+        start_twh: {product: TWh in the start year}, covering every product to return.
+        total_twh: The region's generation in the forward year.
+        solar_wind_share: Solar and wind's share of the total, before any giving way.
+        set_twh: {product: TWh} for the sources set in TWh.
+        solar_wind: The solar and wind products.
+        fossil: The fossil products.
+
+    Raises:
+        ValueError: If a product of ``start_twh`` belongs to none of the three groups, or
+            the total is negative.
+    """
+    if total_twh < 0.0:
+        raise ValueError("total generation cannot be negative")
+    unplaced = set(start_twh) - set(set_twh) - set(solar_wind) - set(fossil)
+    if unplaced:
+        raise ValueError(f"no forward rule for {sorted(unplaced)}")
+
+    set_total = sum(set_twh.values())
+    set_scale = min(1.0, total_twh / set_total) if set_total > 0.0 else 1.0
+    result = {product: twh * set_scale for product, twh in set_twh.items()}
+    room = total_twh - set_total * set_scale
+    solar_wind_twh = min(max(solar_wind_share, 0.0) * total_twh, room)
+    result |= _split_in_proportion(solar_wind_twh, {product: start_twh.get(product, 0.0) for product in solar_wind})
+    result |= _split_in_proportion(room - solar_wind_twh, {product: start_twh.get(product, 0.0) for product in fossil})
+    return result
+
+
+def _split_in_proportion(amount: float, weights: Mapping[str, float]) -> dict[str, float]:
+    """Split ``amount`` over the keys of ``weights`` in their proportions; equally if they sum to zero."""
+    total = sum(weights.values())
+    if total <= 0.0:
+        return {key: amount / len(weights) for key in weights}
+    return {key: amount * weight / total for key, weight in weights.items()}
+
+
+def electricity_use_path(
+    factor_at_start: float,
+    measured_years: int,
+    years_at_full_rate: int,
+    years_at_reduced_rate: int,
+    reduced_fraction: float,
+) -> float:
+    """Return the factor on electricity bought after its measured trend is carried forward.
+
+    The factor found for the last year of the record implies a yearly rate of change since
+    the base year (``factor ** (1 / measured_years)``). That rate continues for
+    ``years_at_full_rate`` years and then at ``reduced_fraction`` of itself (on the
+    logarithm: a fraction of a half halves the yearly percentage change, near enough).
+
+    Args:
+        factor_at_start: The factor of the last year of the record, against the base year.
+        measured_years: Years from the base year to the last year of the record.
+        years_at_full_rate: Years after the record at the measured rate.
+        years_at_reduced_rate: Years after those at the reduced rate.
+        reduced_fraction: The share of the measured rate kept in the reduced years.
+    """
+    if factor_at_start <= 0.0 or measured_years <= 0:
+        raise ValueError("electricity_use_path needs a positive factor and a measured span")
+    if min(years_at_full_rate, years_at_reduced_rate) < 0:
+        raise ValueError("years forward cannot be negative")
+    yearly_log = math.log(factor_at_start) / measured_years
+    forward_log = yearly_log * (years_at_full_rate + reduced_fraction * years_at_reduced_rate)
+    return factor_at_start * math.exp(forward_log)
 
 
 def scale_electricity_use(

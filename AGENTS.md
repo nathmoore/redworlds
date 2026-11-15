@@ -65,8 +65,8 @@ seconds. Check whether a cached world already exists before rebuilding one.
 redworlds/
 ├── src/redworlds/
 │   ├── actions/         ← one tape's shock: build.py, swap.py, reduce.py
-│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, technology_recipes.py, walk_baseline.py, hindcast_walk.py, hindcast_sectors.py, scoreboard.py, …
-│   ├── engine/          ← pure functions: io_tables.py, balancing.py, capital.py, scoring.py, economy.py, spending.py, electricity.py, technology.py, currency.py, prices.py, regions.py
+│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, prepare_sector_co2.py, technology_recipes.py, walk_baseline.py, electricity_use.py, electricity_forward.py, sector_groups.py, fit_intensity.py, hindcast_walk.py, hindcast_sectors.py, forward_electricity.py, scoreboard.py, …
+│   ├── engine/          ← pure functions: io_tables.py, balancing.py, capital.py, scoring.py, economy.py, spending.py, electricity.py, emission_rates.py, technology.py, currency.py, prices.py, regions.py
 │   ├── cli.py           ← thin typer entry point
 │   └── config.py        ← loads config/config.toml
 ├── tests/               ← mirrors src/redworlds/; tests/fixtures/ holds test-world concordances
@@ -76,7 +76,8 @@ redworlds/
 │   ├── baseline/        ← COMMITTED: small driver tables for the baseline walk, derived from open data
 │   ├── tech_choices/    ← COMMITTED: BUILD/SWAP/REDUCE options
 │   ├── exiobase/        ← GITIGNORED: raw EXIOBASE and capital-matrix downloads (~1.9 GB)
-│   ├── edgar/           ← GITIGNORED: EDGAR sector emissions, a check only (CO2 series is NC-ND)
+│   ├── ceds/            ← GITIGNORED: raw CEDS CO2 by country and sector (the committed sector table is built from it)
+│   ├── edgar/           ← GITIGNORED: EDGAR sector emissions; no longer read by any job (CO2 series is NC-ND)
 │   ├── ember/           ← GITIGNORED: raw Ember electricity download
 │   ├── worlds/          ← GITIGNORED: cached baseline worlds as parquet (~117 MB each)
 │   └── exports/         ← GITIGNORED: the tape table shipped to the game
@@ -108,7 +109,10 @@ just prepare-spending      # rebuild the income-elasticity table from the Bjelle
 just hindcast-electricity  # baseline walk: electricity-only run against the cached world
 just hindcast-walk         # baseline walk: every built step, against observed CO2
 just hindcast-sectors      # baseline walk: where the remaining gap sits, by sector and region
-just walk-baseline         # baseline walk to 2100: the CO2 curve of both GDP runs, five cached snapshots
+just prepare-sector-co2    # rebuild data/baseline/sector_co2.csv from the raw CEDS download
+just fit-intensity         # baseline walk: fit the crude intensity step on 2011-2019, test on 2023
+just forward-electricity   # baseline walk: electricity forward at the three solar-and-wind ceilings
+just walk-baseline         # baseline walk to 2100: the CO2 curve of three runs, five cached snapshots
 just scoreboard            # baseline walk: the curve beside CMIP7 Medium and the IEA (after walk-baseline)
 just technology-recipes    # print the wind and solar fleet recipes by region and year
 just diagnose-intensities  # list region-product cells whose emission intensity looks unreliable

@@ -1,0 +1,208 @@
+"""The emission-rate step of the baseline walk: scale the CO2 emitted per unit of output.
+
+Each product in each region emits CO2 at a rate per unit of output (pymrio's ``S``), and
+households emit at a rate per unit of their spending (``S_Y``: fuel burnt in cars and
+boilers). This step multiplies those rates by a factor for each (region, product), and for
+each region's households. A factor of 0.9 means the product emits 10% less for the same
+output.
+
+**It changes emission rates only.** Recipes (``A``) and final demand (``Y``) are left
+alone, so output is what the other steps of the walk made it. That is what lets a later
+step that models a mechanism (cement made with less clinker, cars that burn less fuel)
+take over part of what this step does without anything being counted twice: the later
+step's change lands in recipes or demand, this step's in rates, and the factor for that
+share is set back to one.
+
+Only the named stressor rows move; the extension's other rows (the GHG total among them)
+keep their old rates. ``scale_emission_rates`` does not re-solve the system;
+``apply_intensity`` does, with ``engine.io_tables.recalculate_from_final_demand``, which
+rebuilds ``F`` and ``F_Y`` from the scaled rates.
+
+**The crude intensity step** feeds this from a table of annual rates by region and sector
+group (``data/baseline/intensity_rates.csv``, written by ``jobs/fit_intensity.py``): each
+row gives a rate a year from its ``year`` until the next row's, and the factor for a year
+is every rate compounded over the years of it that have passed. ``apply_intensity`` turns
+the table into factors and applies them to a walked world.
+
+References:
+  - docs/design/baseline_walk.md — the walk this is a step of
+  - docs/design/how_we_predict_the_future.md — what the crude intensity step reads and assumes
+"""
+
+from collections.abc import Mapping
+
+import pandas as pd
+import pymrio
+
+from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION, recalculate_from_final_demand
+
+
+def column_factors(columns: pd.Index, factors: Mapping[tuple[str, str], float]) -> pd.Series:
+    """Return one factor per (region, product) column of ``S``: the given factor, or 1.0."""
+    return pd.Series([factors.get(column, 1.0) for column in columns], index=columns, dtype=float)
+
+
+def household_column_factors(columns: pd.Index, factors: Mapping[str, float]) -> pd.Series:
+    """Return one factor per (region, category) column of ``S_Y``: the region's factor, or 1.0."""
+    return pd.Series([factors.get(region, 1.0) for region, _ in columns], index=columns, dtype=float)
+
+
+def check_factors(
+    mrio: pymrio.IOSystem,
+    product_factors: Mapping[tuple[str, str], float],
+    household_factors: Mapping[str, float],
+) -> None:
+    """Raise ValueError for a negative factor, or a region or product the table does not have."""
+    regions = set(mrio.get_regions())
+    products = set(mrio.get_sectors())
+    unknown = sorted(
+        {
+            f"{region} / {product}"
+            for region, product in product_factors
+            if region not in regions or product not in products
+        }
+        | {region for region in household_factors if region not in regions}
+    )
+    if unknown:
+        raise ValueError(f"not in the table: {unknown}")
+    negative = [key for key, factor in (*product_factors.items(), *household_factors.items()) if factor < 0.0]
+    if negative:
+        raise ValueError(f"factors must be non-negative; got negative values for {negative}")
+
+
+def scale_emission_rates(
+    mrio: pymrio.IOSystem,
+    product_factors: Mapping[tuple[str, str], float],
+    household_factors: Mapping[str, float] | None = None,
+    extension: str = GHG_EXTENSION,
+    stressor: str | tuple[str, ...] = CO2_STRESSOR,
+) -> pymrio.IOSystem:
+    """Return a copy of ``mrio`` whose emission rates for one stressor are multiplied by factors.
+
+    Args:
+        mrio: The IO system to change. Not mutated.
+        product_factors: {(producing region, product): factor} on the stressor emitted per
+            unit of that product's output. Pairs absent from the mapping are left alone.
+        household_factors: {region: factor} on what that region's final demand emits
+            directly (households' own fuel), across every final-demand category.
+        extension: The satellite account. EXIOBASE: ``"impacts"``.
+        stressor: The row to scale. EXIOBASE: the CO2 row.
+
+    Returns:
+        A copy in which ``S`` and ``F`` (and ``S_Y`` and ``F_Y``, where the system has them)
+        carry the scaled row and agree with each other. Call
+        ``recalculate_from_final_demand`` before reading footprints from it.
+
+    Raises:
+        ValueError: If a factor is negative, or names a region or product not in the table.
+    """
+    household_factors = household_factors or {}
+    check_factors(mrio, product_factors, household_factors)
+    result = mrio.copy()
+    account = getattr(result, extension)
+    by_column = column_factors(account.S.columns, product_factors)
+    for name in ("S", "F"):
+        table = getattr(account, name)
+        if table is not None:
+            # pymrio's test world stores some accounts as int64, which refuses a scaled float in place.
+            table = table.astype(float)
+            table.loc[stressor] = table.loc[stressor] * by_column
+            setattr(account, name, table)
+    for name in ("S_Y", "F_Y"):
+        table = getattr(account, name, None)
+        if table is not None:
+            table = table.astype(float)
+            table.loc[stressor] = table.loc[stressor] * household_column_factors(table.columns, household_factors)
+            setattr(account, name, table)
+    return result
+
+
+def cumulative_factor(periods: pd.DataFrame, year: int) -> float:
+    """Compound one cell's annual rates over the years from its first period to ``year``.
+
+    Args:
+        periods: One cell's rows: ``year`` (the first year of each period) and ``value``
+            (the rate a year; -0.02 is a fall of 2% a year). A period runs to the next
+            row's year; the last has no end.
+        year: The year to reach.
+    """
+    ordered = periods.sort_values("year")
+    starts = ordered["year"].tolist()
+    ends = [*starts[1:], None]
+    factor = 1.0
+    for start, end, rate in zip(starts, ends, ordered["value"], strict=True):
+        last = year if end is None else min(year, end)
+        factor *= (1.0 + rate) ** max(0, last - start)
+    return factor
+
+
+def group_factors(rates: pd.DataFrame, year: int) -> dict[tuple[str, str], float]:
+    """Return {(region, group): factor on CO2 per unit of output in ``year`` against the first year}.
+
+    Args:
+        rates: Rate rows with ``region``, ``variable`` (the group), ``year`` and ``value``.
+        year: The year being built.
+
+    Raises:
+        ValueError: If ``year`` is before the first period.
+    """
+    if year < rates["year"].min():
+        raise ValueError(f"the rates start in {rates['year'].min()}; got {year}")
+    factors: dict[tuple[str, str], float] = {}
+    for _, cell in rates.groupby(["region", "variable"]):
+        key = (str(cell["region"].iloc[0]), str(cell["variable"].iloc[0]))
+        factors[key] = cumulative_factor(cell, year)
+    return factors
+
+
+def intensity_factors(
+    rates: pd.DataFrame, year: int, product_groups: Mapping[str, str], household_group: str
+) -> tuple[dict[tuple[str, str], float], dict[str, float]]:
+    """Turn a table of rates by region and group into the step's factors for one year.
+
+    Args:
+        rates: Rate rows, as for :func:`group_factors`.
+        year: The year being built.
+        product_groups: {product: group}. Products whose group has no rates are left out.
+        household_group: The group households' own fuel follows.
+
+    Returns:
+        {(region, product): factor}, and {region: factor} for households' own fuel.
+    """
+    products: dict[tuple[str, str], float] = {}
+    households: dict[str, float] = {}
+    for (region, group), factor in group_factors(rates, year).items():
+        for product, product_group in product_groups.items():
+            if product_group == group:
+                products[(region, product)] = factor
+        if group == household_group:
+            households[region] = factor
+    return products, households
+
+
+def apply_intensity(
+    world: pymrio.IOSystem,
+    rates: pd.DataFrame,
+    year: int,
+    product_groups: Mapping[str, str],
+    household_group: str,
+    extension: str = GHG_EXTENSION,
+    stressor: str | tuple[str, ...] = CO2_STRESSOR,
+) -> pymrio.IOSystem:
+    """Apply the crude intensity step to a walked, calculated world, and re-solve it.
+
+    Emission rates change and output does not, so the cheap recalculation from final
+    demand is enough.
+
+    Args:
+        world: A calculated world with every other step applied. Not mutated.
+        rates: Rate rows, as for :func:`group_factors`.
+        year: The year being built.
+        product_groups: {product: group}.
+        household_group: The group households' own fuel follows.
+        extension: The satellite account. EXIOBASE: ``"impacts"``.
+        stressor: The row to scale. EXIOBASE: the CO2 row.
+    """
+    products, households = intensity_factors(rates, year, product_groups, household_group)
+    scaled = scale_emission_rates(world, products, households, extension, stressor)
+    return recalculate_from_final_demand(scaled)

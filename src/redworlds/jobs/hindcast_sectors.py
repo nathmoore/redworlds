@@ -13,14 +13,18 @@ to do with the walk. A change of each side against its own base year is comparab
 
 Two groups are compared jointly for that reason: *transport, buildings and households* is
 transport services, trade and services, and households' own fuel in the model, against
-transport plus buildings in the record.
+transport plus buildings in the record. Industry is compared whole: the record splits fuel
+use from process CO2 (cement and the like), the table cannot. Agriculture is the model's
+farm, forestry and fishing products against the record's fuel burnt on farms and boats;
+waste is the model's waste treatment against the record's waste incineration. Both are
+small, and the model's figure for each is the larger.
 
-**The observed record is a local check, not an input.** It is the fossil CO2 by sector and
-country of the EDGAR Community GHG database (European Commission, Joint Research Centre),
-whose CO2 series is built on International Energy Agency data and is licensed CC BY-NC-ND
-4.0. That licence does not pass this repo's test for committed data, so the file is read
-from a local download and nothing derived from it is written to the repo. See
-data/README.md.
+**The observed record** is ``data/baseline/sector_co2.csv``: CEDS's fossil and industrial
+CO2 by country and sector (release v_2025_03_18, CC BY 4.0), summed into game regions and
+sector groups by ``jobs/prepare_sector_co2.py``. It is committed, so the check runs on a
+fresh clone. It ends in 2023. International aviation and shipping are given for the world
+only and are left out of the comparison, though the model's air and sea transport carry
+them; coal-seam fires are not counted.
 
 Run with ``just hindcast-sectors``.
 
@@ -37,53 +41,49 @@ import pymrio
 from redworlds.config import load_config
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.build_baseline import BASELINE_NAME
-from redworlds.jobs.prepare_electricity import REPO_ROOT, load_country_regions
+from redworlds.jobs.prepare_sector_co2 import LAST_YEAR, load_sector_co2
+from redworlds.jobs.sector_groups import (
+    END_USE,
+    FUEL_SUPPLY,
+    HOUSEHOLDS,
+    INDUSTRY,
+    MODEL_GROUPS,
+    OBSERVED_GROUPS,
+    POWER,
+    SECTOR_CONCORDANCE,
+    load_sector_concordance,
+)
 from redworlds.jobs.walk_baseline import BASE_YEAR, load_walk_inputs, walk_to
 
-SECTOR_CONCORDANCE = REPO_ROOT / "data" / "concordances" / "exiobase_to_emission_sector.csv"
-EDGAR_RAW = REPO_ROOT / "data" / "edgar" / "EDGAR_2025_GHG_booklet_2025.xlsx"
-EDGAR_SHEET: str = "GHG_by_sector_and_country"
+# The groups and the concordance loader live in jobs/sector_groups.py, so the walk can read
+# them without importing this job. They stay importable from here for existing callers.
+__all__ = [
+    "CHECK_YEAR",
+    "END_USE",
+    "FUEL_SUPPLY",
+    "HOUSEHOLDS",
+    "INDUSTRY",
+    "MODEL_GROUPS",
+    "OBSERVED_GROUPS",
+    "POWER",
+    "SECTOR_CONCORDANCE",
+    "compare",
+    "load_sector_concordance",
+    "model_co2_by_group",
+    "observed_co2_by_group",
+]
+
 # The last year of the record.
-CHECK_YEAR: int = 2024
+CHECK_YEAR: int = LAST_YEAR
 GT_PER_GG: float = 1e-6
 GT_PER_MT: float = 1e-3
-
-HOUSEHOLDS: str = "Households' own fuel"
-POWER: str = "Power and heat"
-INDUSTRY: str = "Industry"
-FUEL_SUPPLY: str = "Fuel supply"
-END_USE: str = "Transport, buildings and households"
-
-# How the model's sectors and the record's sectors are grouped for the comparison.
-MODEL_GROUPS: dict[str, str] = {
-    "Power and heat": POWER,
-    "Industry": INDUSTRY,
-    "Fuel supply": FUEL_SUPPLY,
-    "Transport": END_USE,
-    "Buildings and services": END_USE,
-    HOUSEHOLDS: END_USE,
-}
-OBSERVED_GROUPS: dict[str, str] = {
-    "Power Industry": POWER,
-    "Industrial Combustion": INDUSTRY,
-    "Processes": INDUSTRY,
-    "Fuel Exploitation": FUEL_SUPPLY,
-    "Transport": END_USE,
-    "Buildings": END_USE,
-}
-
-
-def load_sector_concordance(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
-    """Return {EXIOBASE product: emitting sector}."""
-    table = pd.read_csv(path, comment="#")
-    return dict(zip(table["exiobase_product"], table["emission_sector"], strict=True))
 
 
 def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) -> pd.Series:
     """Return modelled CO2 in Gt by region and comparison group.
 
     Industries are grouped by the sector of their product; households' own fuel joins the
-    end-use group. Sectors outside ``MODEL_GROUPS`` (agriculture, waste) are left out.
+    end-use group.
     """
     account = getattr(mrio, GHG_EXTENSION)
     industry = account.F.loc[CO2_STRESSOR]
@@ -96,21 +96,19 @@ def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) ->
     return combined.rename_axis(index=["region", "sector"])
 
 
-def observed_co2_by_group(raw: pd.DataFrame, country_regions: dict[str, str], years: tuple[int, ...]) -> pd.DataFrame:
-    """Return observed fossil CO2 in Gt by region and comparison group, one column per year.
+def observed_co2_by_group(record: pd.DataFrame, years: tuple[int, ...]) -> pd.DataFrame:
+    """Return observed CO2 in Gt by region and comparison group, one column per year.
 
     Args:
-        raw: The record's sector sheet: ``Substance``, ``Sector``, ``EDGAR Country Code`` and
-            one column per year, in Mt.
-        country_regions: {ISO3: game region}. Rows for aggregates and for international
-            aviation and shipping have no country code in it and are dropped.
+        record: The committed sector record (``data/baseline/sector_co2.csv``): ``region``,
+            ``sector_group``, ``year`` and ``co2_mt``. Groups outside ``OBSERVED_GROUPS``
+            (the world-only international rows) are dropped.
         years: Years to return.
     """
-    rows = raw[(raw["Substance"] == "CO2") & raw["EDGAR Country Code"].isin(country_regions)]
-    rows = rows[rows["Sector"].isin(OBSERVED_GROUPS)]
-    regions = rows["EDGAR Country Code"].map(country_regions).rename("region")
-    groups = rows["Sector"].map(OBSERVED_GROUPS).rename("sector")
-    return rows[list(years)].groupby([regions, groups]).sum() * GT_PER_MT
+    rows = record[record["sector_group"].isin(OBSERVED_GROUPS) & record["year"].isin(years)]
+    groups = rows["sector_group"].map(OBSERVED_GROUPS).rename("sector")
+    wide = rows.groupby([rows["region"], groups, rows["year"]])["co2_mt"].sum().unstack("year")
+    return wide.reindex(columns=list(years)) * GT_PER_MT
 
 
 def compare(model_base: pd.Series, model_year: pd.Series, observed: pd.DataFrame, year: int) -> pd.DataFrame:
@@ -137,13 +135,9 @@ def compare(model_base: pd.Series, model_year: pd.Series, observed: pd.DataFrame
 
 def main() -> None:
     """Print the sector comparison for the cached baseline."""
-    if not EDGAR_RAW.exists():
-        raise SystemExit(f"EDGAR download not found at {EDGAR_RAW} — see data/README.md")
     base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / BASELINE_NAME)
     product_sector = load_sector_concordance()
-    observed = observed_co2_by_group(
-        pd.read_excel(EDGAR_RAW, sheet_name=EDGAR_SHEET), load_country_regions(), (BASE_YEAR, CHECK_YEAR)
-    )
+    observed = observed_co2_by_group(load_sector_co2(), (BASE_YEAR, CHECK_YEAR))
     world = walk_to(base, CHECK_YEAR, load_walk_inputs())
     table = compare(
         model_co2_by_group(base, product_sector), model_co2_by_group(world, product_sector), observed, CHECK_YEAR
