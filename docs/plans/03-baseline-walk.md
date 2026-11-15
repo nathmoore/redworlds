@@ -65,23 +65,25 @@ The convention is in [`README.md`](README.md#a-plan-is-workings).
 
 ## Resume here
 
-*Written 2026-11-15, sixth session.*
+*Written 2026-11-16, end of the seventh session.*
 
-**Where the walk is.** Three steps are built and run as a hindcast to 2025 (economy size,
-spending mix, electricity mix), with a temporary step for electricity use. The 2025 world
-comes out 22% over the record, and the excess is located: see
-[Scoreboard 0](#scoreboard-0-what-exists-2026-11-13). Nothing runs past 2025 yet. No code
-has changed since the third session.
+**Where the walk is.** Round 1 is two-thirds built. The walk runs from 2011 to 2100 with
+five steps: economy size, spending mix, the electricity mix and electricity use (both with
+a crude forward rule after 2025), and the crude intensity step for everything outside
+power. It lands at 40 Gt in 2050 and 56 Gt in 2100 on the OECD's GDP path, against
+Medium's 34 and 33; see [Round 1 so far](#round-1-so-far-2026-11-16). The 2025 hindcast
+is 37.9 Gt against the record's 39.0. Everything is committed.
 
-**Where the plan is.** The wide survey and the research chunks are done, apart from R8,
-which waits for the IEA's release of 19 November. The designer made the large framing
-decisions on 14 and 15 November. What is left is to build.
+**Where the plan is.** Before session 1C the designer wants the technology assumptions
+set out in one place: task 29, a design doc on how each family of technology is
+modelled and which published views bracket it. It is written in a session of its own
+with the designer, and task 7 builds its ledger rows from it.
 
-**Next.** Session 1A: tasks 1, 2 and 3 of [The task list](#the-task-list). Nothing is
-waiting on the designer to start it.
+**Next.** Task 29 (a working session with the designer), then session 1C: tasks 7 and 8.
 
-**The prompt.** "Plan 03, session 1A", or simply "continue plan 03". Either way the
-session follows [How a session runs](#how-a-session-runs).
+**The prompt.** For task 29, the prompt the seventh session left in its final message.
+For 1C, "Plan 03, session 1C". Either way the session follows
+[How a session runs](#how-a-session-runs).
 
 ## How a session runs
 
@@ -197,6 +199,35 @@ sections are task 8's). World fossil and industrial CO₂, Gt:
   Latin America and Caribbean 3.6 and 6.8.
 - **On a CO₂-only basis** the curve reads 4.7 °C in 2100 against 2.5 °C for Medium. It is
   the frame the later steps are measured in, not a projection.
+
+### Round 1 so far, 2026-11-16
+
+After session 1B, by `just walk-baseline` and `just scoreboard`. World fossil and
+industrial CO₂, Gt:
+
+| Run | 2025 | 2030 | 2050 | 2100 | Total 2024–2100 |
+|---|---|---|---|---|---|
+| `walk`: five steps, OECD GDP (fetched) | 37.9 | 39.8 | 40.0 | 55.7 | 3,424 |
+| `walk_fallback_gdp`: five steps, committed fallback GDP | 37.9 | 40.3 | 45.1 | 64.0 | |
+| `growth_only`: growth alone, electricity held at 2025 | 47.5 | 55.0 | 84.0 | 154.9 | 7,680 |
+| Medium, marker, harmonised | | 39.1 | 33.9 | 32.9 | 2,646 |
+| The seven models that ran Medium | | | 29.3 to 38.4 | 25.7 to 43.6 | |
+
+- **2050 lands 6 Gt over Medium's marker, 1.6 Gt over the top of its seven models.**
+  2100 is 12 Gt over the top. On a CO₂-only basis, 2.8 °C in 2100 against Medium's 2.5.
+- **After 2050 CO₂ per unit of GDP falls 0.6% a year,** against the band of 1.4 to 1.85%.
+  Nothing in the walk slows emissions after 2050 except the halved rates.
+- **Power and heat at the three ceilings,** 2050 and 2100: 16.5 and 25.9 Gt at 60%,
+  11.7 and 16.8 at 75%, 5.9 and 7.9 at 90%. Heat plants, not yet walked, carry 3.2 and
+  5.2 of each.
+- **The test on 2023** (fitted on 2011–2019): the walk 37.3 Gt against the record's 38.7.
+  By group, power and heat is 0.8 Gt over the record, fuel supply 0.4 under, transport
+  and buildings 0.4 over, industry 0.2 under. Europe and Central Asia is the worst
+  region, 23% over at 2025.
+- **By region, run `walk`, 2050 and 2100, Gt:** Mainland East Asia 12.2 and 11.8;
+  Europe and Central Asia 6.6 and 8.8; Africa and Middle East 5.3 and 11.5; South Asia
+  5.2 and 8.4; USA and Canada 4.6 and 6.0; South East Asia and Pacific 4.5 and 6.6;
+  Latin America and Caribbean 1.7 and 2.5.
 
 ## One trajectory to 2100, and the assumptions we name
 
@@ -362,7 +393,8 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
 
 #### Session 1B: the two large brakes, crude
 
-- [ ] **Task 5 · A crude intensity step,** standing in for steps 4, 6, 7, 8 and 9.
+- [x] **Task 5 · A crude intensity step,** standing in for steps 4, 6, 7, 8 and 9. *Done
+  2026-11-16, seventh session.*
   Status `placeholder`.
   - *Does.* One rate of fall in CO₂ per unit of output for each sector group and region,
     measured on 2011–2019 from an open sector record, tested on the years after,
@@ -386,7 +418,8 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     takes that over. Do not split industry further here. Growth stays one GDP factor per
     region, since task 4 has moved to round 2.
 
-- [ ] **Task 6 · Electricity forward, crude.** Step 5; medium for now.
+- [x] **Task 6 · Electricity forward, crude.** Step 5; medium for now. *Done 2026-11-16,
+  seventh session. The pace of solar and wind is chosen, not fitted; see the session log.*
   - *Does.* Each region's share of generation from solar and wind follows an S-curve
     from its observed 2025 share toward a ceiling; nuclear follows the technology cards
     and hydro is held per head; fossil generation is what remains. Electricity use
@@ -412,6 +445,30 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     all regions. The EIA's regional tables give how regions differ; they are not a
     level.
   - *Report to the designer.* Power's CO₂ in 2050 and 2100 at the three ceilings.
+
+#### Before 1C: the technology framework
+
+- [ ] **Task 29 · A design doc: how the walk models technology change.** *New 2026-11-16,
+  from the designer's note after session 1B.* A working session with the designer, not a
+  build session.
+  - *Does.* One page in `docs/design/` that sorts the technologies the walk names into
+    families by how their future is written down (mature on a learning curve; bought by
+    households and turned over as stock; heavy materials; unproven), states for each
+    family the form of its rule, what is the project's own view and what follows a
+    published path, and sets beside each the published views that bracket it: policy
+    outlooks, empirical cost forecasting, integrated models, diffusion and feasibility
+    limits, physical arithmetic, and lower-growth or sufficiency views.
+  - *Done when* the designer has read it and every named assumption in
+    [One trajectory to 2100](#one-trajectory-to-2100-and-the-assumptions-we-name), and
+    steel and cement, has a family, a form and a central value with its range and the
+    sources either side.
+  - *Why now.* Session 1B showed the pace of clean technology is the question the walk
+    has to be credible on, and that most of the distance to Medium in 2050 sits outside
+    power, where one borrowed rate stands in for every technology. Task 7 writes the
+    named assumptions as ledger rows; it should write them from this page.
+  - *Read.* The design doc's "Technology maturity" and "Reference scenarios";
+    `data/baseline/technology_cards.csv`; R10, R12, R13, R14, R15, R25, R27, R28, R29,
+    R30, R31.
 
 #### Session 1C: the ledger and the first scoreboard
 
@@ -571,6 +628,48 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Seventh session, continued 2026-11-16: session 1B built
+
+**How it went.** Tasks 5 and 6 were built in parallel by two subagents that left the walk
+untouched and wrote handoff notes; a third wired both in, re-ran everything and wrote the
+design docs. The usage window ran out during the wiring and the work resumed the next
+morning with nothing lost. The session ended when the designing model's own window ran
+out; the bookkeeping was finished by a second model.
+
+**Found.**
+
+1. **The first whole walk lands at 40 Gt in 2050 and 56 Gt in 2100:** see
+   [Round 1 so far](#round-1-so-far-2026-11-16). Most of the fall from the growth-only
+   curve comes from the crude intensity step, which is a placeholder.
+2. **The pace of solar and wind is chosen, not fitted.** A logistic fitted on Ember's
+   2011–2025 world share gives a rate of 0.157 a year; the central case uses 0.12, which
+   puts 2035 near the IEA's level, as decided under Q29. The ceiling sets 2100 more than
+   anything else in power.
+3. **Fossil generation reaches zero by 2050 in Europe and Central Asia and in USA and
+   Canada.** Their measured fall in electricity use holds generation flat while the
+   world's nuclear growth is applied to every region alike. An artefact of the crude
+   rule, stated in the design doc; task 10 replaces it.
+4. **Heat plants are not walked** and carry about 3 Gt in 2050. Task 13 is the natural
+   home.
+5. **The handover at 2025 is abrupt.** The fitted rates give way to one published rate
+   for every group and region; East Asia's industry goes from −5.9% to −1.6% a year.
+6. **China's "other transformation" in CEDS more than doubles after 2019** (0.41 to 0.91
+   Gt by 2023), with nothing in its industry rows falling to match. It is after the fit
+   years and explains most of East Asia's miss in fuel supply at 2023. Not explained.
+7. **Forward costs of wind and solar** now fall at Way et al.'s rates, which makes them
+   50 to 85% dearer by 2050 than the old extrapolation. It moves no CO₂ figure.
+8. **After 2050 the walk does not slow emissions enough** (CO₂ per unit of GDP −0.6% a
+   year against −1.4 to −1.85%). The halving rule for a lever with no mechanism is doing
+   most of the work and is the weakest part of round 1.
+
+**Changed in the plan.** Tasks 5 and 6 ticked. Task 29 added before session 1C, from the
+designer's note of 2026-11-16. *Round 1 so far* recorded under the scoreboard.
+
+**Not verified.** The IEA's nuclear figure for 2050 (×1.80) was not re-read at the
+source; the technology card reads ×1.73. The CEDS method paper and three references on
+high-renewable systems are marked "to be confirmed" in `references.md`. CEDS's 2023 drop
+in iron and steel process CO₂ (594 to 413 Mt) was not looked into.
 
 ### Seventh session, 2026-11-15: session 1A built
 

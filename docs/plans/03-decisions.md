@@ -43,6 +43,20 @@ are the 2025 edition's and are marked to re-read (R8).
   2030–2050. This is a property of an input-output table in money and is reported, not
   corrected. *Default: leave it and say it wherever the two are set side by side.*
 
+**From session 1B (seventh session, 2026-11-16):**
+
+- **The technology framework (task 29).** Your note of 2026-11-16: the pace of clean
+  technology is the question to be credible on, and the project should state its own
+  approach. A working session with you writes the page before task 7. *Nothing proceeds
+  on a default here; it is yours to shape.*
+- **The pace of solar and wind.** The central rate is chosen to sit near the IEA in
+  2035; the 2011–2025 trend alone is faster (Q29 said growing, toward a published
+  ceiling; it did not say how fast). *Default: keep it, and show the fitted pace beside
+  it in the sensitivity report.* Task 29 is the place to revisit it.
+- **Where 2050 lands.** 40 Gt, above the seven models' range (29 to 38). Most of what
+  brings it down from 84 is the crude placeholder step. Checkpoint 1 is where this is
+  read; nothing is tuned to close the gap.
+
 **Before session 1C** (task 7 writes each of these as one row; any of them is one line to
 change later):
 
