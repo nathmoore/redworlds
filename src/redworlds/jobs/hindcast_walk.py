@@ -26,7 +26,7 @@ Run with ``just hindcast-walk``. Needs the cached baseline, the prepared tables 
 References:
   - docs/design/baseline_walk.md — the design
   - docs/design/how_we_predict_the_future.md — what goes in, and what is assumed
-  - docs/plans/03-baseline-walk.md — results
+  - docs/plans/03-baseline-walk.md — the scoreboard; earlier results in 03-history.md
 """
 
 from pathlib import Path

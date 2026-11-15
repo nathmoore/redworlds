@@ -224,9 +224,10 @@ change as a refactor. Four rules:
    is actually outstanding.
 
    **An open plan is workings, and it is run as a task list.** It keeps the history of the
-   thinking and is added to, not condensed. Sessions take tasks from the top of its list;
-   open questions carry a default and do not block. Both conventions are in
-   `docs/plans/README.md`.
+   thinking and is added to, not condensed. A plan too long to read in one go keeps that
+   history in companion files beside it (`03-history.md` and the like), moved as written.
+   Sessions take tasks from the top of its list; open questions carry a default and do not
+   block. The conventions are in `docs/plans/README.md`.
 
    Closing a plan is three steps, in order: harvest its decisions into
    `docs/design/assumptions.md`, migrate its still-open questions into `docs/backlog.md` or

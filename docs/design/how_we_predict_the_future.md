@@ -569,5 +569,5 @@ freed money leans toward transport and eating out) and +0.2% (the household gas 
 - **Direct rebound**, from the own-price elasticities in the same supplement.
 - **Whether a BUILD is ever paid for by households** is a game decision, not a modelling
   one.
-- Everything under *Open for the designer* in
-  [`../plans/03-baseline-walk.md`](../plans/03-baseline-walk.md).
+- Everything under *Waiting for you* in
+  [`../plans/03-decisions.md`](../plans/03-decisions.md#waiting-for-you).

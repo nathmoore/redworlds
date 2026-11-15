@@ -26,7 +26,7 @@ Run with ``just hindcast-sectors``.
 
 References:
   - docs/design/baseline_walk.md — "Checking the walk"
-  - docs/plans/03-baseline-walk.md — results
+  - docs/plans/03-baseline-walk.md — the scoreboard; earlier results in 03-history.md
 """
 
 from pathlib import Path

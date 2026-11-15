@@ -37,6 +37,17 @@ where it is, and why the order of work changed? The settled, measured account fo
 who was not there belongs in `docs/design/`; a plan does not need to be that. See
 [Calibrating corrections](../calibrating-corrections.md), rule 3.
 
+**When a plan outgrows one read, its record moves beside it, whole.** The plan file is
+what a session reads first, so it has to be readable in one go: the intent, where to
+resume, the task list and the log of sessions. When it no longer is, the record moves
+into companion files named after the plan: earlier handoffs, replaced lists and results in
+`NN-history.md`, research in `NN-research.md`, the open questions and what is decided in
+`NN-decisions.md`. Sections move as written, with a pointer left where each stood. Nothing
+is condensed or deleted by the move, and later sessions still add their entries. The test
+has two halves: can a session read the plan file once and know what to do next, and can it
+still find how the thinking got there? A plan that passes as one file stays one file.
+Plan 03 is the worked case.
+
 ## How a plan runs
 
 **One task list, taken from the top.** The plan holds a single ordered list of tasks. A
@@ -67,6 +78,17 @@ is fine.
 surveys everything the intent needs (every variable, every source, every blocker) before
 the list is ordered, so depth goes where it matters and blockers surface early. After that
 the list is the plan.
+
+**For an epic, a rough whole before a deep part.** After the wide look, the first tasks
+build every part in its crudest honest form, so there is an end-to-end result to measure.
+Later tasks take depth to the parts that result shows matter. Each such round ends with
+the same short report, so two rounds can be set side by side, and with a checkpoint where
+the designer re-ranks what follows. In a rough round, a task that will not reach its
+finish line in the session is cut down to the crudest form that runs and marked as a
+placeholder, and what is missing becomes a later task; a deepening task that needs a
+second session gets one. Rounds order the one list. They do not make a second list, and
+the places a plan marks as sensible to stop are not a schedule: a session that gets
+further carries on.
 
 ## Deferred topics
 

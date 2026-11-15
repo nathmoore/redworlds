@@ -25,7 +25,7 @@ the prepared electricity tables (``just prepare-electricity``).
 
 References:
   - docs/design/baseline_walk.md — the design
-  - docs/plans/03-baseline-walk.md — Milestone A and its results
+  - docs/plans/03-history.md — Milestone A and its results
   - engine/electricity.py — the step itself
 """
 

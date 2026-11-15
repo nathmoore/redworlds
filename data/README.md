@@ -76,7 +76,7 @@ their Zenodo records, checked 2026-11-11) and are not used here.
 
 Small tables the baseline walk reads, each derived from an open source by a job in
 `src/redworlds/jobs/` and committed with attribution. See
-`docs/plans/03-baseline-walk.md` § Sources for the licence test a source has to pass before
+`docs/design/baseline_walk.md` § Sources for the licence test a source has to pass before
 its data may be committed here.
 
 | File | What it holds | Derived from | Job |

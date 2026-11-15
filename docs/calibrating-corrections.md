@@ -93,8 +93,29 @@ workings", which says plans keep their history and add to it. The mirror-image r
 should be long", was not written: length is not the point. The test is whether a later
 session can see how the thinking got to where it is.
 
+### A plan too long to read (2026-11-15)
+
+*What happened.* The rule written the day before said a plan keeps its history and is
+added to, not condensed. Plan 03 then grew from 813 lines to 2,053 in one session: three
+handoffs, some thirty research results, two lists of questions. A session asked to continue it
+could not take it in at one read, and the maintainer could not find which decisions were
+his to make.
+
+*Which rule failed.* Rule 3 again, from the other side. "Plans keep their history" said
+what to keep and not where, so it was applied as "everything in one file". The mirror
+image, "keep plans short", was the mistake of the first example and was not written.
+
+*What changed.* `docs/plans/README.md`, "A plan is workings", gained a paragraph: when a
+plan outgrows one read, its record moves into companion files beside it, as written. The
+test now has two halves, and either can fail: a session can read the plan file once and
+know what to do next, and it can still find how the thinking got there. Plan 03 was split
+that way, with no section rewritten.
+
 ## Revisions
 
+- **2026-11-15.** Second worked example. No rule on this page changed; the scope of "plans
+  keep their history" was sharpened in `docs/plans/README.md` and in the short version in
+  `AGENTS.md`.
 - **2026-11-14.** Page created. Rules 1, 2, 4 and 5 restate working guidance the maintainer
   developed on another project. Rule 3 (scope) and rule 6 (rules live in the repository)
   are new here, from the worked example above.

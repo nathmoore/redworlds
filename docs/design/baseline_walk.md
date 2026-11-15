@@ -3,8 +3,8 @@
 How Red Worlds turns the 2011 EXIOBASE table into the world the game is played in: what goes
 into the model, where each input lands, and how the result is checked. This is the standing
 design. The work of building it is sequenced in
-[`../plans/03-baseline-walk.md`](../plans/03-baseline-walk.md), which also holds the results
-so far and the decisions still open; each simplification, once made, is recorded in
+[`../plans/03-baseline-walk.md`](../plans/03-baseline-walk.md), which with its companion
+files also holds the results so far and the decisions still open; each simplification, once made, is recorded in
 [`assumptions.md`](assumptions.md).
 
 **Status, 2026-11-13.** Three steps exist and have been run as a hindcast to 2025: economy

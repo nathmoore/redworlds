@@ -20,7 +20,12 @@ nav = [
   ]},
   { "References" = "references.md" },
   { "Backlog" = "backlog.md" },
-  { "Plan 03 — Baseline walk" = "plans/03-baseline-walk.md" },
+  { "Plan 03 — Baseline walk" = [
+    { "The plan" = "plans/03-baseline-walk.md" },
+    { "Decisions" = "plans/03-decisions.md" },
+    { "Research" = "plans/03-research.md" },
+    { "History" = "plans/03-history.md" },
+  ]},
   { "API Reference" = "api.md" },
   { "Changelog" = "changelog.md" },
 ]
