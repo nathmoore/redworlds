@@ -45,10 +45,8 @@ are the 2025 edition's and are marked to re-read (R8).
 
 **From session 1B (seventh session, 2026-11-16):**
 
-- **The technology framework (task 29).** Your note of 2026-11-16: the pace of clean
-  technology is the question to be credible on, and the project should state its own
-  approach. A working session with you writes the page before task 7. *Nothing proceeds
-  on a default here; it is yours to shape.*
+- **The technology framework (task 29).** *Settled in the eighth session, 2026-11-16;
+  see Decided.* What remains is under *From task 29* below.
 - **The pace of solar and wind.** The central rate is chosen to sit near the IEA in
   2035; the 2011–2025 trend alone is faster (Q29 said growing, toward a published
   ceiling; it did not say how fast). *Default: keep it, and show the fitted pace beside
@@ -56,6 +54,23 @@ are the 2025 edition's and are marked to re-read (R8).
 - **Where 2050 lands.** 40 Gt, above the seven models' range (29 to 38). Most of what
   brings it down from 84 is the crude placeholder step. Checkpoint 1 is where this is
   read; nothing is tuned to close the gap.
+
+**From task 29 (eighth session, 2026-11-16).** The page is
+[`technology_change.md`](../design/technology_change.md). Each choice has a default and
+none blocks task 7.
+
+- **Electric cars: a level or a growing share of sales?** The IEA's Current Policies holds
+  the electric share near 35–40% of car sales after 2035, which leaves 65% of cars burning
+  fuel in 2100. *Default: the answer given for solar and wind, a share that keeps climbing
+  on an S-curve, with the IEA's level share as the low case.* About 1–2 Gt in 2050.
+- **Steel and cement against income, with a build-speed dial.** The cement test on the
+  page shows peaks between $13,000 and $32,000 a head and fivefold differences in height.
+  *Default: adopt the income axis when task 9 is built, with India between the East Asian
+  and Latin American patterns.* About 0.8 Gt in 2050 for India's cement alone.
+- **Clean steel and cement routes.** *Default: unproven, like capture: the IEA's Stated
+  Policies amount (under 2%) to 2050, modest after.*
+- **The speed check.** *Default: every path's yearly addition is reported beside the
+  record in the sensitivity report, and nothing is capped by it.*
 
 **Before session 1C** (task 7 writes each of these as one row; any of them is one line to
 change later):
@@ -213,6 +228,21 @@ change course later.
 
 ## Decided
 
+- **How the walk models technology change** (Nathan, 2026-11-16; task 29). One maturity
+  curve with three dials (start, speed, ceiling), used twice: for how much each person
+  needs, against income, and for how it is supplied, against time. Where a technology sits
+  on its curve decides which dial is uncertain. Three additions from the literature: a
+  speed check against the historical record (the outside view), a delivery discount for
+  technologies that wait on policy, and a step from stock to yearly flow for materials.
+  Urban form is a dial on the ceiling for cars and floor area; splitting households into
+  urban and rural is left as an optional extension. Set out in
+  [`technology_change.md`](../design/technology_change.md), from research R33 and R34 and
+  two tests on Ember's and Andrew's records. Page read and agreed by the designer the same day; task 29 ticked.
+- **The project's point of view is written down** (Nathan, 2026-11-16).
+  [`the_conversation.md`](../design/the_conversation.md): the conversation the game is for,
+  what Red Worlds adds, where the project sits between technology-led outlooks and
+  sufficiency work, and the split between balance (the game's job) and honest numbers (the
+  engine's). AGENTS.md points every contributor at it.
 - **Capture, removal and fusion are all zero until 2050** (Nathan, 2026-11-15, later the
   same day). Some of each happens in the second half of the century. This includes
   capture at plants, so the baseline does not take the IEA's 0.27 Gt for 2050; each path

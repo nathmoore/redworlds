@@ -65,24 +65,25 @@ The convention is in [`README.md`](README.md#a-plan-is-workings).
 
 ## Resume here
 
-*Written 2026-11-16, end of the seventh session.*
+*Written 2026-11-16, end of the eighth session.*
 
-**Where the walk is.** Round 1 is two-thirds built. The walk runs from 2011 to 2100 with
-five steps: economy size, spending mix, the electricity mix and electricity use (both with
-a crude forward rule after 2025), and the crude intensity step for everything outside
-power. It lands at 40 Gt in 2050 and 56 Gt in 2100 on the OECD's GDP path, against
-Medium's 34 and 33; see [Round 1 so far](#round-1-so-far-2026-11-16). The 2025 hindcast
-is 37.9 Gt against the record's 39.0. Everything is committed.
+**Where the walk is.** Unchanged since session 1B: five steps, 40 Gt in 2050 and 56 Gt in
+2100 on the OECD's GDP path, against Medium's 34 and 33; see
+[Round 1 so far](#round-1-so-far-2026-11-16). Everything is committed.
 
-**Where the plan is.** Before session 1C the designer wants the technology assumptions
-set out in one place: task 29, a design doc on how each family of technology is
-modelled and which published views bracket it. It is written in a session of its own
-with the designer, and task 7 builds its ledger rows from it.
+**Where the plan is.** Task 29 is done and agreed:
+[`technology_change.md`](../design/technology_change.md). It sets out one maturity curve
+with three dials (start, speed, ceiling), used for need per person against income and for
+supply against time, with each technology's central value between the published schools
+and a rough ranking of what moves the result. The project's point of view, which the page
+is written from, is in [`the_conversation.md`](../design/the_conversation.md).
 
-**Next.** Task 29 (a working session with the designer), then session 1C: tasks 7 and 8.
+**Next.** Session 1C: tasks 7 and 8. The task cards for 7, 8, 9, 10, 11, 12 and 15 now
+carry what task 29 changes for them. Task 7 writes the named assumptions as ledger rows from
+the page, on the defaults listed under *From task 29* in
+[`03-decisions.md`](03-decisions.md#waiting-for-you).
 
-**The prompt.** For task 29, the prompt the seventh session left in its final message.
-For 1C, "Plan 03, session 1C". Either way the session follows
+**The prompt.** For 1C, "Plan 03, session 1C". The session follows
 [How a session runs](#how-a-session-runs).
 
 ## How a session runs
@@ -286,6 +287,12 @@ The list is his to set (Q17).
 
 Cooling and heating were added on 2026-11-15. Small reactors stay inside nuclear (R15).
 
+*From 2026-11-16 (task 29):* the form of each row, its central value and range, and the
+published views either side are set out in [`technology_change.md`](../design/technology_change.md). Task 7 writes the rows from that
+page. Each row with a curve is stated as its three dials: start, speed and ceiling. The
+electric vehicle row's central value is an open choice there (a level or a growing share
+of sales); its default is a growing share, with the IEA's level share as the low case.
+
 **A choice inside this (Q18).** A named assumption can carry our own view in its *central*
 value, or only in its *range*. If the central values stay with the published path, the
 baseline can still be set beside Medium and the differences are few. If a central value is
@@ -448,9 +455,13 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
 
 #### Before 1C: the technology framework
 
-- [ ] **Task 29 · A design doc: how the walk models technology change.** *New 2026-11-16,
+- [x] **Task 29 · A design doc: how the walk models technology change.** *New 2026-11-16,
   from the designer's note after session 1B.* A working session with the designer, not a
   build session.
+  *Done 2026-11-16, eighth session:* [`technology_change.md`](../design/technology_change.md), read and agreed
+  by the designer the same day. The four families of the card became one maturity curve
+  with three dials (start, speed, ceiling), used for need per person against income and
+  for supply against time.
   - *Does.* One page in `docs/design/` that sorts the technologies the walk names into
     families by how their future is written down (mature on a learning curve; bought by
     households and turned over as stock; heavy materials; unproven), states for each
@@ -483,7 +494,13 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     Capture, removal and fusion are zero until 2050 and rise to the 2100 values proposed
     in R28. Food and trade are one stated row each (R21, R22). "Central" is the value
     the baseline uses; low and high are the bounds the sensitivity report will show.
-  - *Read.* R14, R15, R28, R30, R25, R31, R13, R21, R22, R19.
+  - *Read.* [`technology_change.md`](../design/technology_change.md) first: it gives each named assumption's form, central value,
+    range and sources, and the defaults under *From task 29* in
+    [`03-decisions.md`](03-decisions.md#waiting-for-you). Then, as needed, R14, R15, R28,
+    R30, R25, R31, R13, R21, R22, R19.
+  - *State the dials.* A named assumption with a curve carries `start`, `speed` and
+    `ceiling` as its variables, so the sensitivity report (task 15) and a tape can move one
+    dial at a time.
     [How data is held](03-research.md#how-data-is-held-four-tiers-proposed), "What makes plugging in easy".
     *Waiting for you* in [`03-decisions.md`](03-decisions.md), for the central values
     still to confirm.
@@ -497,6 +514,10 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
   - *Done when* Scoreboard 1 is recorded in this file, and the tasks of round 2 are
     re-ranked from it with the reasons in the session entry.
   - *Read.* R3, R17, R18.
+  - *Add the physical check* from [`technology_change.md`](../design/technology_change.md) (§ The physical check):
+    electricity generated per person per day by region in 2025, 2050 and 2100, beside
+    MacKay's 18 and 48 kWh. Rich regions held flat while transport and heat are still to
+    electrify is the expected first finding; it says what tasks 11 and 12 must add.
   - *Report to the designer.* Where 2050 lands. A rough sum of the research puts it at
     28 to 30 Gt, against 29 to 38 across the models that ran Medium. Which crude parts
     carry the most weight. Then checkpoint 1.
@@ -530,6 +551,16 @@ checkpoint 1.
     1.5 Gt that R6 gave to the investment share and replaces it.
   - *Read.* R11, R10. Check by eye the 2011 steel values read from a PDF, and India's
     revised cement, before committing the table.
+  - *From task 29 (2026-11-16).* Yearly cement per head is a hump, not an S: it rises,
+    peaks and falls to a plateau of 110 to 400 kg a head (18 countries, 1950–2023, in
+    [`technology_change.md`](../design/technology_change.md) § Testing it). So the rule is a stock that saturates and a
+    flow that follows it. Default, to confirm with the designer when this is built: the
+    axis is income per head, with a build-speed dial separating an East Asian pattern (a
+    high early peak) from a Latin American one (a low plateau), and India's central path
+    between them. Andrew's cement series runs from 1880 (CC BY 4.0), so speeds outside East
+    Asia can be fitted on other countries' histories rather than guessed. Clean steel and
+    cement routes are treated as unproven: the IEA's Stated Policies amount (under 2%) to
+    2050, modest after.
 - [ ] **Task 4 · Growth by kind of demand: investment, households, government.** Step 1;
   medium. *Moved from round 1 on 2026-11-15:* R5 and R6 found it moves the hindcast by
   about 0.15 Gt, not the 3.5 Gt it was first ranked for, and its effect after 2025 is
@@ -550,6 +581,8 @@ checkpoint 1.
     unless the designer has read the licence on its download form. A source for plant
     life is still to read: Tong et al. 2019 (Nature) are reported to assume about 40
     years for power plants, which was seen in press coverage and not in the paper.
+    The fossil remainder is checked against the fastest declines on record (Vinichenko
+    et al. 2021; numbers not yet read, proposed R35).
 
 #### Session 2C: road transport and buildings
 
@@ -559,13 +592,20 @@ checkpoint 1.
     gives a 2050 fleet.
   - *Read.* R12, R26. Needs the IEA's electric vehicle data file, which the designer
     downloads (Q24). Without it, the drafted regional table goes in as `placeholder`.
+  - *From task 29.* The sales share is an S-curve and the fleet follows by turnover. The
+    IEA's frozen-policy share held level leaves 65% of cars on fuel in 2100; the default
+    is a share that keeps climbing, with that as the low case. Cars per head is a need on
+    its own curve, with a ceiling that falls with density (Dargay et al. 2007; R34): the
+    dial a compact-cities tape would move.
 - [ ] **Task 12 · Buildings: fuel mix, floor area, cooling, heating.** Step 7; medium.
   - *Done when* buildings' direct CO₂ follows the record, cooling appears in electricity
     demand, and heating moves off fuel at a stated rate after 2050.
   - *Decided.* Cooling and the electrification of heating are named assumptions
     (2026-11-15; Q16, Q28).
-  - *Read.* R13, R14, R31. Run the terms by region: much of the world's fall in CO₂ per
-    square metre is new floor area in warm places.
+  - *Read.* R13, R14, R31, R34. Run the terms by region: much of the world's fall in CO₂ per
+    square metre is new floor area in warm places. Floor area per head is a need curve
+    against income; the low-demand level (30 m² a head in homes, Grubler et al. 2018) is
+    its low case ([`technology_change.md`](../design/technology_change.md)).
 
 #### Session 2D: what is left of the crude step
 
@@ -591,7 +631,11 @@ checkpoint 1.
   cost, electric vehicles, capture and removal, cooling, heating.
   - *Done when* each one's effect on world and regional CO₂ at 2050 and 2100 is in one
     table. This meets success criterion 4.
-  - *Read.* R14, R15, R27, R28, R29, R30, R31.
+  - *Read.* R14, R15, R27, R28, R29, R30, R31, R33.
+  - *From task 29.* Each assumption is varied one dial at a time. Beside each path, the
+    two checks [`technology_change.md`](../design/technology_change.md) asks for: its yearly addition against the record
+    (the outside view), and for technologies that wait on policy, the share history says
+    gets built. The table sets our central value beside the schools the page names.
 - [ ] **Task 26 · 2050 to 2100 for the tapes:** re-solved at later snapshots, or scaled
   along the baseline (Q14, decided when this task is planned).
 - [ ] **Task 28 · The page "Using your own data for a step".** *New 2026-11-15, from the
@@ -618,6 +662,7 @@ backlog or cut when the plan closes. In the order the evidence so far suggests.
 | 23 · Demographic inputs to step 2 | 2; assumption | Age is in KC's file (R2); household size has no source |
 | 24 · Capital coefficients stored separately; the 2011 construction trough | 12; medium | |
 | 25 · The economy-size step at 7 and at 49 regions | | Closes Q1 |
+| 30 · Urban and rural households | 2; medium | *New 2026-11-16 (task 29, R34).* Second order for the world total; the gap is large in China (about 2.6×, mostly income) and small in India. Urban form already enters as a ceiling on cars and floor area (tasks 11, 12) |
 
 Carried over, small, to be done beside whichever task touches them: re-export the tape
 table (not done since the re-spend rule changed); bring the source register in the design
@@ -628,6 +673,49 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Eighth session, 2026-11-16: the point of view and the technology framework
+
+**Set out to do.** Task 29, as a working session with the designer. It began one step
+earlier: the designer asked for the project's point of view to be written down first,
+since the technology choices are where it shows.
+
+**How it went.** The point of view was drafted, edited by the designer and committed as
+`docs/design/the_conversation.md`, with a pointer in AGENTS.md and an entry in the game
+repo's DECISIONS.md. The four families of the task card were tested against the data and
+the designer simplified them: one maturity curve, three dials, used twice. Two research
+chunks (R33, R34) ran on a standard model, two at once, while the main session tested the
+framework on two open records. The page was then written on that footing.
+
+**Found.**
+
+1. **The three-dial curve is the literature's standard form,** for supply (Cherp, Kazlou,
+   Odenweller, Bento and Wilson) and for need against income (Dargay, Pauliuk, Bodirsky).
+   It needs a speed check against the record, a delivery discount for technologies that
+   wait on policy, and a step from stock to flow for materials.
+2. **Yearly cement per head is a hump, not an S** (Andrew's data, 18 countries,
+   1950–2023): peaks of 323 to 1,721 kg a head at $13,000 to $32,000, then plateaus of 110
+   to 400 kg. How fast a country builds matters as much as its income. India following the
+   East Asian rather than the Latin American pattern is about 0.8 Gt a year of cement CO₂.
+3. **Wind and solar have outrun the older feasibility medians.** Leading countries added
+   3 to 6 points of share a year and the world 1.6 in 2025 (Ember), against national
+   medians of 0.6 to 0.8 a point per technology in Cherp et al. 2021. The central path
+   needs about 2 for the world.
+4. **The IEA's frozen-policy sales share for electric cars leaves 65% of cars on fuel in
+   2100,** by fleet turnover at a 17-year life. A choice like the one made for solar.
+5. **The urban/rural split is second order for the total**; urban form matters through
+   the ceiling on cars and floor area.
+
+**Changed in the plan.** Task 29 done and agreed. Its consequences were written into the
+cards for tasks 7, 8, 9, 10, 11, 12 and 15 and the named-assumption section; task 30
+(urban and rural households) added to the bench; R35 to R37 proposed. No change to the
+order of the rounds: the ranking of what moves the result agrees with it. R33 and R34 added to the
+research page. *Decided* and *Waiting for you* updated in `03-decisions.md`.
+
+**Not verified.** Most figures in R33 and R34 were read at abstract or summary level and
+are marked there. Whether Kazlou et al.'s 1.45% a year is in the same units as Ember's
+share points. The OWID income column's own source and licence (used only in a local
+test, nothing committed from it).
 
 ### Seventh session, continued 2026-11-16: session 1B built
 
