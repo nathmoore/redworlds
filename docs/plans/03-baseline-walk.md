@@ -108,7 +108,7 @@ the page, on the defaults listed under *From task 29* in
    scoreboard then says which crude parts deserve the depth.
 6. **A hole in the research** is filled the way the earlier chunks were: one narrow
    question, a note saved as it goes, at most two running at once, on the cheapest model
-   that can do it. Number it from R32 and add its result to
+   that can do it. Number it from R38 and add its result to
    [`03-research.md`](03-research.md). The session that writes a ledger row checks the
    figure it uses.
 7. **Before stopping:** run `just qa`; tick the tasks done here; add a dated entry to
@@ -498,12 +498,12 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     range and sources, and the defaults under *From task 29* in
     [`03-decisions.md`](03-decisions.md#waiting-for-you). Then, as needed, R14, R15, R28,
     R30, R25, R31, R13, R21, R22, R19.
-  - *State the dials.* A named assumption with a curve carries `start`, `speed` and
-    `ceiling` as its variables, so the sensitivity report (task 15) and a tape can move one
-    dial at a time.
     [How data is held](03-research.md#how-data-is-held-four-tiers-proposed), "What makes plugging in easy".
     *Waiting for you* in [`03-decisions.md`](03-decisions.md), for the central values
     still to confirm.
+  - *State the dials.* A named assumption with a curve carries `start`, `speed` and
+    `ceiling` as its variables, so the sensitivity report (task 15) and a tape can move one
+    dial at a time.
   - *Leave crude.* A row may be stated and not yet acted on by any step; its status says
     so. The loader checks shape and gives a clear error; it is not a framework.
 
