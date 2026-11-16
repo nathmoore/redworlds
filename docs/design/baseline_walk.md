@@ -178,6 +178,10 @@ source. Three things the walk has to do:
 
 ## Technology maturity
 
+*The frame for every technology step, the published views either side of each choice and
+what each moves, is in [How the walk models technology change](technology_change.md).
+This section holds the cost-and-recipe side.*
+
 A technology is not one fixed recipe. Solar, wind and batteries get cheaper as more are
 built; a technology not yet commercial, such as fusion, has no observed recipe at all. Each
 technology the walk treats explicitly gets a **technology card** in the ledger, laid out

@@ -322,6 +322,51 @@ Used for the warming thresholds named in the description of the 2050 world.
 > development goals without negative emission technologies. *Nature Energy*, 3(6), 515–527.
 > https://doi.org/10.1038/s41560-018-0172-6
 
+**Technology change: diffusion, feasibility and saturation** (used in
+`docs/design/technology_change.md`, from research notes R33 and R34, 2026-11-16; most were
+read at abstract or summary level and their figures are marked there to be confirmed)
+
+> Cherp, A., Vinichenko, V., Tosun, J., Gordon, J. A., & Jewell, J. (2021). National growth
+> dynamics of wind and solar power compared to the growth required for global climate
+> targets. *Nature Energy*, 6, 742–754. https://doi.org/10.1038/s41560-021-00863-0
+
+> Kazlou, T., Cherp, A., & Jewell, J. (2024). Feasible deployment of carbon capture and
+> storage and the requirements of climate targets. *Nature Climate Change*, 14, 1047–1055.
+> https://doi.org/10.1038/s41558-024-02104-0
+
+> Odenweller, A., Ueckerdt, F., Nemet, G. F., Jensterle, M., & Luderer, G. (2022).
+> Probabilistic feasibility space of scaling up green hydrogen supply. *Nature Energy*, 7,
+> 854–865. https://doi.org/10.1038/s41560-022-01097-4
+
+> Bento, N., & Wilson, C. (2016). Measuring the duration of formative phases for energy
+> technologies. *Environmental Innovation and Societal Transitions*, 21, 95–112.
+> https://doi.org/10.1016/j.eist.2016.04.004
+
+> Vinichenko, V., Cherp, A., & Jewell, J. (2021). Historical precedents and feasibility of
+> rapid coal and gas decline required for the 1.5 °C target. *One Earth*, 4, 1477–1490.
+> https://doi.org/10.1016/j.oneear.2021.09.012
+
+> Dargay, J., Gately, D., & Sommer, M. (2007). Vehicle ownership and income growth,
+> worldwide: 1960–2030. *The Energy Journal*, 28(4), 143–170.
+
+> Pauliuk, S., Wang, T., & Müller, D. B. (2013). Steel all over the world: estimating
+> in-use stocks of iron for 200 countries. *Resources, Conservation and Recycling*, 71,
+> 22–30. (Bibliographic details to be confirmed against the record.)
+
+> Bodirsky, B. L., et al. (2015). Global food demand scenarios for the 21st century.
+> *PLoS ONE*, 10(11), e0139201. https://doi.org/10.1371/journal.pone.0139201
+
+> Wiedenhofer, D., Guan, D., Liu, Z., Meng, J., Zhang, N., & Wei, Y.-M. (2017). Unequal
+> household carbon footprints in China. *Nature Climate Change*, 7, 75–80.
+
+> Bogra, S., Creutzig, F., & Pichler, P.-P. (2025). *Journal of Industrial Ecology*,
+> 29(5), 1736–1747. On urban and rural household footprints in India. Title to be taken
+> from the record.
+
+- Our World in Data, CO₂ and greenhouse gas emissions dataset (population and GDP per head
+  columns), used in the cement test on the technology-change page; read locally, not
+  committed. https://github.com/owid/co2-data
+
 **Technology cost and maturity**
 
 > Way, R., Ives, M. C., Mealy, P., & Farmer, J. D. (2022). Empirically grounded technology

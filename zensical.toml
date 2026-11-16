@@ -18,6 +18,7 @@ nav = [
     { "Red Carbon Contract" = "design/red_carbon_contract.md" },
     { "Baseline Walk" = "design/baseline_walk.md" },
     { "Walk: How We Predict the Future" = "design/how_we_predict_the_future.md" },
+    { "Walk: Technology Change" = "design/technology_change.md" },
   ]},
   { "References" = "references.md" },
   { "Backlog" = "backlog.md" },

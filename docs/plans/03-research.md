@@ -72,6 +72,11 @@ Notes on sources that are not openly licensed stay outside this repo.
 | R30 | What Medium itself carries for carbon capture, removal and fusion: a handful of world figures from the scenario database (added 2026-11-15) | Light | 15 |
 | R31 | A published form for the ceiling on household air conditioner ownership, by climate, and what it gives by region (added 2026-11-15, sixth session) | Standard | 7, 12, 15 |
 | R32 | The population and GDP of each member of the rest-of-world blocks, and the game region it belongs in (added 2026-11-15, seventh session; measured inside task 1) | Light | 1, 27 |
+| R33 | Is one S-curve with three dials (start, speed, ceiling) how the diffusion and feasibility literature writes down a clean technology's future, with numbers for the walk's technologies; how integrated models and the IEA differ; where it breaks (added 2026-11-16, eighth session) | Standard | 29 |
+| R34 | Saturation of need per person against income (cars, steel, cement, floor area, food) and the low-demand levels; does an urban/rural split change the curves, especially in Asia (added 2026-11-16, eighth session) | Standard | 29 |
+| R35 | Vinichenko et al. 2021: the fastest declines of coal and gas generation on record, by system size; the check on the walk's fossil remainder (proposed 2026-11-16) | Light | 10 |
+| R36 | Dargay et al. 2007 in full: the car-ownership ceiling, how it falls with density and urbanisation, and the income where it is approached; the same for floor area by region (Deetman et al. 2020) (proposed 2026-11-16) | Standard | 11, 12 |
+| R37 | The income column in Our World in Data's CO₂ dataset: its source and licence, or an open long series of income per head to fit task 9's speeds on (proposed 2026-11-16) | Light | 9 |
 
 **Status, 2026-11-14 (fifth session, two runs).** Done: R2, R3, R4, R6, R7, R10, R11,
 R14, R15, R16, R17, R20, R24, R26, R27, R29, R30 (the last two on 2026-11-15). Partial, with what is missing stated in its
@@ -80,6 +85,9 @@ R23, R25, R28. Waiting for 19 November: R8.
 
 **Status, 2026-11-15 (sixth session).** R31 added and done in part, by the main session.
 New chunks are numbered from R32.
+
+**Status, 2026-11-16 (eighth session).** R33 and R34 run for task 29, both partial; most
+primary papers were read at abstract or summary level. R35 to R37 proposed. New chunks are numbered from R38.
 
 ### Research results
 
@@ -878,6 +886,45 @@ Partial; a form exists, read at second hand.**
   East.
 - *The rule used:* the lists named in Q20 for South Asia and for the Caucasus and Central
   Asia; UN subregions for the rest.
+
+**R34 · Need per person against income, and urban against rural (task 29). Partial.**
+*Eighth session, 2026-11-16.* Note: `data/research/notes/R34-demand-saturation-and-urban-rural.md`.
+
+- *Saturation against income is the standard form.* A Gompertz curve for cars (Dargay,
+  Gately and Sommer 2007, whose ceiling falls with density and urbanisation), a stock
+  ceiling for steel (Pauliuk et al. 2013: 13 ± 2 t a head †), income regressions for food
+  (Bodirsky et al. 2015).
+- *The low side.* Grubler et al. 2018: homes converge on 30 m² a head and food on 3,130
+  kcal a day by 2050 [read]. Decent-living thresholds not retrieved.
+- *Urban and rural.* China 2012: about 2.4 t of household CO₂ a head in cities against
+  0.9 in the countryside (Wiedenhofer et al. 2017 †), mostly income. India: 2.7 against
+  2.2 t (Bogra et al. 2025 †). EU: 3 to 7% (Ottelin et al. 2019).
+- *For the walk.* Second order for the 2050 total. Urban form matters as a dial on the
+  ceiling for cars and floor area. Keep the household split as an optional extension.
+- † read at abstract or summary level; to confirm.
+
+**R33 · One curve, three dials: the diffusion literature (task 29). Partial.**
+*Eighth session, 2026-11-16.* Note: `data/research/notes/R33-diffusion-curve-framework-supply.md`.
+
+- *The shape is standard.* Cherp et al. 2021, Kazlou et al. 2024, Odenweller et al. 2022
+  and Bento and Wilson 2016 fit logistic or Gompertz curves with a start, a rate and an
+  asymptote. MESSAGE limits growth from one period to the next; IMAGE shares technologies
+  by cost with a logit. REMIND, the IEA and BloombergNEF were not read at the source.
+- *Numbers.* National median maximum growth: wind 0.8 and solar 0.6 points of
+  generation share a year, no faster in late adopters (Cherp et al. 2021 †). The fastest
+  global scale-up on record, 1.45% a year, was nuclear in 1984 (Kazlou et al. 2024). 88%
+  of carbon capture projects planned 1972–2017 were not built; 76% adjusted to today's
+  sectors (Kazlou et al. 2024). Formative phases average about 22 years (Bento and Wilson
+  2016 †).
+- *What it adds to the framework.* A speed check against the record; a delivery discount
+  for technologies that wait on policy; decline rates for fossil use (Vinichenko et al.
+  2021, numbers not retrieved).
+- *Set against Ember's record* (the main session's test): wind and solar together have
+  added 3 to 6 points of share a year in the leading countries and 1.6 for the world in
+  2025, faster than the older medians. Whether Kazlou's 1.45% is in the same units is
+  not checked.
+- † read at abstract or summary level; to confirm.
+
 
 ## How data is held: four tiers (proposed)
 
