@@ -22,6 +22,14 @@ Red Worlds handles:
   over 2050–2100.
 - **IO table maths** — pure functions on `pymrio.IOSystem` objects.
 
+**The project has a point of view, and it is written down** in
+`docs/design/the_conversation.md`: what conversation the game is for, what Red Worlds
+contributes to it, and where the project sits between industry outlooks that assume
+technology carries the change and academic work that tests that assumption. Read it before
+choosing a central value or framing a technology's future. It shapes which questions the
+model asks and which views sit side by side; it never licenses tuning the arithmetic (see
+§ Modelling discipline, rule 1).
+
 The game plays one tape at a time, and asks the engine one question: how much CO₂ does
 this intervention abate, over fifty years, in this region. Because every player-facing
 shock is linear in the outcome fraction, each tape is solved **once, offline**, and ships
