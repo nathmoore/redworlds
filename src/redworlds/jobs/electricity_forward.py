@@ -121,7 +121,7 @@ def forward_rule(ledger: pd.DataFrame, case: str = CENTRAL) -> ForwardRule:
     return ForwardRule(
         case=case,
         ceiling=_value(ledger, f"solar_wind_ceiling_{case}"),
-        rate=_value(ledger, f"solar_wind_rate_{case}"),
+        rate=_value(ledger, f"solar_wind_speed_{case}"),
         nuclear_multipliers=multipliers,
         use_measured_from=int(_value(ledger, "use_rate_measured_from")),
         use_full_until=int(_value(ledger, "use_rate_full_until")),

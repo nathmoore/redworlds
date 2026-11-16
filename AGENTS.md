@@ -122,6 +122,7 @@ just fit-intensity         # baseline walk: fit the crude intensity step on 2011
 just forward-electricity   # baseline walk: electricity forward at the three solar-and-wind ceilings
 just walk-baseline         # baseline walk to 2100: the CO2 curve of three runs, five cached snapshots
 just scoreboard            # baseline walk: the curve beside CMIP7 Medium and the IEA (after walk-baseline)
+just ledger                # baseline walk: check every input table's shape; print steps and named assumptions
 just technology-recipes    # print the wind and solar fleet recipes by region and year
 just diagnose-intensities  # list region-product cells whose emission intensity looks unreliable
 just docs-serve            # live docs at http://localhost:8000

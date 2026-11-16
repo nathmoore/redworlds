@@ -148,7 +148,7 @@ def test_committed_ledger_has_its_shape_and_its_cases() -> None:
     ledger = load_forward_ledger()
 
     assert list(ledger.columns) == LEDGER_COLUMNS
-    assert set(ledger["status"]) <= {"provisional", "placeholder"}
+    assert set(ledger["status"]) <= {"ready", "provisional", "placeholder"}
     assert set(ledger["tier"]) <= {"committed", "read off"}
     assert set(ledger["kind"]) <= {"background", "named assumption"}
     assert ledger[["source", "licence"]].notna().all().all()

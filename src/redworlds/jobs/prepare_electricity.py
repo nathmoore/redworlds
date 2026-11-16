@@ -29,6 +29,10 @@ from redworlds.engine.regions import load_region_concordance
 REPO_ROOT = Path(__file__).parent.parent.parent.parent
 EMBER_RAW = REPO_ROOT / "data" / "ember" / "release_generation_yearly_global.csv"
 BASELINE_DATA = REPO_ROOT / "data" / "baseline"
+KIND_TIER_NOTE = (
+    "kind: background follows a published path or the table as it stands. tier: committed = own row,\n"
+    "or computed from data committed here; read off = restated from a published report."
+)
 COUNTRY_CONCORDANCE = REPO_ROOT / "data" / "concordances" / "country_to_exiobase.csv"
 SOURCE_CONCORDANCE = REPO_ROOT / "data" / "concordances" / "ember_to_exiobase.csv"
 
@@ -172,6 +176,8 @@ def capacity_ledger(capacity: pd.DataFrame) -> pd.DataFrame:
             "unit": "GW",
             "ipcc_variable": capacity["product"].map(CAPACITY_IPCC_VARIABLE),
             "status": "ready",
+            "kind": "background",
+            "tier": "committed",
             "source": SOURCE_NOTE,
             "licence": LICENCE,
         }
@@ -191,6 +197,8 @@ def generation_ledger(generation: pd.DataFrame, sources: pd.DataFrame) -> pd.Dat
             "unit": "TWh",
             "ipcc_variable": generation["product"].map(ipcc),
             "status": "ready",
+            "kind": "background",
+            "tier": "committed",
             "source": SOURCE_NOTE,
             "licence": LICENCE,
         }
@@ -230,7 +238,7 @@ def main() -> None:
         "Observed electricity generation by game region, year and EXIOBASE product.\n"
         "The targets the electricity step of the baseline walk is walked to.\n"
         "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
-        "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.",
+        "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.\n" + KIND_TIER_NOTE,
     )
     write_with_header(
         observed_totals(generation),
@@ -250,7 +258,7 @@ def main() -> None:
         "What was built when: the input to the fleet recipes for wind and solar\n"
         "(engine/technology.py). Ember's solar capacity includes a little solar thermal.\n"
         "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
-        "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.",
+        "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.\n" + KIND_TIER_NOTE,
     )
     world = generation.groupby("year")["twh"].sum()
     print(f"Wrote {BASELINE_DATA}/electricity_generation.csv, electricity_observed.csv and electricity_capacity.csv")

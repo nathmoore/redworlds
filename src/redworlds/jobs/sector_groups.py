@@ -15,7 +15,9 @@ record's transport plus buildings, because neither side can be split the way the
 from pathlib import Path
 
 import pandas as pd
+import pymrio
 
+from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT
 from redworlds.jobs.prepare_sector_co2 import (
     AGRICULTURE,
@@ -62,6 +64,7 @@ OBSERVED_GROUPS: dict[str, str] = {
 }
 # The group households' own fuel belongs to.
 HOUSEHOLD_GROUP: str = MODEL_GROUPS[HOUSEHOLDS]
+GT_PER_GG: float = 1e-6
 
 
 def load_sector_concordance(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
@@ -83,3 +86,20 @@ def load_product_groups(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
 def load_intensity_rates(path: Path = INTENSITY_RATES) -> pd.DataFrame:
     """Load the committed rates ledger of the crude intensity step (written by ``jobs/fit_intensity.py``)."""
     return pd.read_csv(path, comment="#")
+
+
+def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) -> pd.Series:
+    """Return modelled CO2 in Gt by region and comparison group.
+
+    Industries are grouped by the sector of their product; households' own fuel joins the
+    end-use group.
+    """
+    account = getattr(mrio, GHG_EXTENSION)
+    industry = account.F.loc[CO2_STRESSOR]
+    regions = industry.index.get_level_values(0)
+    groups = industry.index.get_level_values(1).map(product_sector).map(MODEL_GROUPS)
+    by_group = industry.groupby([regions, groups]).sum()
+    households = account.F_Y.loc[CO2_STRESSOR].groupby(level=0).sum()
+    households.index = pd.MultiIndex.from_product([households.index, [END_USE]])
+    combined = pd.concat([by_group, households]).groupby(level=[0, 1]).sum() * GT_PER_GG
+    return combined.rename_axis(index=["region", "sector"])

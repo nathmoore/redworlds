@@ -1,4 +1,4 @@
-technology,variable,item,year,value,unit,status,source,licence
+technology,variable,item,year,value,unit,status,kind,tier,source,licence
 # Cost and performance of the electricity technologies that get a recipe from outside the
 # 2011 table: what a unit costs to build and run, how long it lasts, and which products
 # the money is spent on. Read by redworlds.jobs.technology_recipes.
@@ -23,6 +23,9 @@ technology,variable,item,year,value,unit,status,source,licence
 #
 # status: ready = a published figure used as published; provisional = a published figure
 #   chosen from a range, or derived from one; placeholder = our own assumption.
+# kind: background follows a published path or the table as it stands; named assumption is
+#   this project's own, with a range. tier: committed = own row, or computed from data
+#   committed here; read off = restated from a published report.
 #
 # Hand-entered: a few cited figures per source, no bulk data. IRENA (2025), Renewable
 # power generation costs in 2024, International Renewable Energy Agency, Abu Dhabi:
@@ -31,31 +34,31 @@ technology,variable,item,year,value,unit,status,source,licence
 # Wiebe et al. 2018, https://doi.org/10.1186/s40008-018-0118-y, CC BY 4.0.
 # Way, Ives, Mealy and Farmer 2022, Empirically grounded technology forecasts and the energy
 # transition, Joule 6(9) 2057-2082, https://doi.org/10.1016/j.joule.2022.08.009, CC BY 4.0.
-Electricity by solar photovoltaic,installed_cost,,2010,5283,USD 2024 per kW,ready,"IRENA 2025, executive summary table: utility-scale solar PV, global weighted average",IRENA terms: free use with attribution
-Electricity by solar photovoltaic,installed_cost,,2024,691,USD 2024 per kW,ready,"IRENA 2025, executive summary table: utility-scale solar PV, global weighted average",IRENA terms: free use with attribution
-Electricity by solar photovoltaic,running_cost,,2010,26.7,USD 2024 per kW per year,provisional,"IRENA 2025, solar PV chapter: 13.1 in 2024, a decline of 51% on 2010; 13.1 / 0.49",IRENA terms: free use with attribution
-Electricity by solar photovoltaic,running_cost,,2024,13.1,USD 2024 per kW per year,ready,"IRENA 2025, solar PV chapter: weighted average all-in O&M cost in its project database",IRENA terms: free use with attribution
-Electricity by solar photovoltaic,experience_exponent,,,0.319,exponent on cumulative capacity,provisional,"Way et al. 2022, Document S1, learning parameters: solar PV omega 0.319 +/- 0.043, 19.8% per doubling, fitted on LCOE against cumulative generation 1976-2020; applied here to installed cost against cumulative capacity",CC BY 4.0
-Electricity by solar photovoltaic,life_years,,,25,years,ready,"IRENA 2025, Table A1; Wiebe et al. 2018, SI Table SI1",IRENA terms: free use with attribution
-Electricity by solar photovoltaic,cost_of_capital,,,0.05,real rate per year,provisional,"IRENA 2025, Table A1: 5% for OECD and China from 2020, 7.5% elsewhere; the lower is used everywhere",IRENA terms: free use with attribution
-Electricity by solar photovoltaic,capital_split,Electrical machinery and apparatus n.e.c. (31),,0.76,share,ready,"Wiebe et al. 2018, SI Table SI1",CC BY 4.0
-Electricity by solar photovoltaic,capital_split,Construction work (45),,0.12,share,ready,"Wiebe et al. 2018, SI Table SI1",CC BY 4.0
-Electricity by solar photovoltaic,capital_split,Other business services (74),,0.11,share,ready,"Wiebe et al. 2018, SI Table SI1",CC BY 4.0
-Electricity by solar photovoltaic,running_split,Other business services (74),,0.30,share,placeholder,Red Worlds assumption: contracted maintenance and asset management,CC BY-SA 4.0
-Electricity by solar photovoltaic,running_split,"Insurance and pension funding services, except compulsory social security services (66)",,0.15,share,placeholder,"Red Worlds assumption. IRENA 2025 reports preventive maintenance and insurance as about 60% of US solar O&M",CC BY-SA 4.0
-Electricity by solar photovoltaic,running_split,Electrical machinery and apparatus n.e.c. (31),,0.15,share,placeholder,Red Worlds assumption: replacement parts such as inverters,CC BY-SA 4.0
-Electricity by wind,installed_cost,,2010,2324,USD 2024 per kW,ready,"IRENA 2025, executive summary table: onshore wind, global weighted average",IRENA terms: free use with attribution
-Electricity by wind,installed_cost,,2024,1041,USD 2024 per kW,ready,"IRENA 2025, executive summary table: onshore wind, global weighted average",IRENA terms: free use with attribution
-Electricity by wind,running_cost,,2010,38,USD 2024 per kW per year,provisional,"IRENA 2025, Table A3: the value for non-OECD countries without their own; countries listed run from 23 to 100. Held flat for want of a 2010 figure",IRENA terms: free use with attribution
-Electricity by wind,running_cost,,2024,38,USD 2024 per kW per year,provisional,"IRENA 2025, Table A3: the value for non-OECD countries without their own; countries listed run from 23 to 100",IRENA terms: free use with attribution
-Electricity by wind,experience_exponent,,,0.194,exponent on cumulative capacity,provisional,"Way et al. 2022, Document S1, learning parameters: wind omega 0.194 +/- 0.041, 12.6% per doubling, fitted on LCOE against cumulative generation 1980-2020; applied here to installed cost against cumulative capacity",CC BY 4.0
-Electricity by wind,life_years,,,25,years,ready,"IRENA 2025, Table A1; Wiebe et al. 2018, SI Table SI1",IRENA terms: free use with attribution
-Electricity by wind,cost_of_capital,,,0.05,real rate per year,provisional,"IRENA 2025, Table A1: 5% for OECD and China from 2020, 7.5% elsewhere; the lower is used everywhere",IRENA terms: free use with attribution
-Electricity by wind,capital_split,Machinery and equipment n.e.c. (29),,0.69,share,ready,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
-Electricity by wind,capital_split,Electrical machinery and apparatus n.e.c. (31),,0.07,share,ready,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
-Electricity by wind,capital_split,Construction work (45),,0.13,share,ready,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
-Electricity by wind,capital_split,"Insurance and pension funding services, except compulsory social security services (66)",,0.03,share,ready,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
-Electricity by wind,capital_split,Other business services (74),,0.07,share,ready,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
-Electricity by wind,running_split,Other business services (74),,0.30,share,placeholder,Red Worlds assumption: contracted maintenance and asset management,CC BY-SA 4.0
-Electricity by wind,running_split,"Insurance and pension funding services, except compulsory social security services (66)",,0.15,share,placeholder,Red Worlds assumption,CC BY-SA 4.0
-Electricity by wind,running_split,Machinery and equipment n.e.c. (29),,0.15,share,placeholder,Red Worlds assumption: replacement parts,CC BY-SA 4.0
+Electricity by solar photovoltaic,installed_cost,,2010,5283,USD 2024 per kW,ready,background,read off,"IRENA 2025, executive summary table: utility-scale solar PV, global weighted average",IRENA terms: free use with attribution
+Electricity by solar photovoltaic,installed_cost,,2024,691,USD 2024 per kW,ready,background,read off,"IRENA 2025, executive summary table: utility-scale solar PV, global weighted average",IRENA terms: free use with attribution
+Electricity by solar photovoltaic,running_cost,,2010,26.7,USD 2024 per kW per year,provisional,background,read off,"IRENA 2025, solar PV chapter: 13.1 in 2024, a decline of 51% on 2010; 13.1 / 0.49",IRENA terms: free use with attribution
+Electricity by solar photovoltaic,running_cost,,2024,13.1,USD 2024 per kW per year,ready,background,read off,"IRENA 2025, solar PV chapter: weighted average all-in O&M cost in its project database",IRENA terms: free use with attribution
+Electricity by solar photovoltaic,experience_exponent,,,0.319,exponent on cumulative capacity,provisional,named assumption,read off,"Way et al. 2022, Document S1, learning parameters: solar PV omega 0.319 +/- 0.043, 19.8% per doubling, fitted on LCOE against cumulative generation 1976-2020; applied here to installed cost against cumulative capacity",CC BY 4.0
+Electricity by solar photovoltaic,life_years,,,25,years,ready,background,read off,"IRENA 2025, Table A1; Wiebe et al. 2018, SI Table SI1",IRENA terms: free use with attribution
+Electricity by solar photovoltaic,cost_of_capital,,,0.05,real rate per year,provisional,background,read off,"IRENA 2025, Table A1: 5% for OECD and China from 2020, 7.5% elsewhere; the lower is used everywhere",IRENA terms: free use with attribution
+Electricity by solar photovoltaic,capital_split,Electrical machinery and apparatus n.e.c. (31),,0.76,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1",CC BY 4.0
+Electricity by solar photovoltaic,capital_split,Construction work (45),,0.12,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1",CC BY 4.0
+Electricity by solar photovoltaic,capital_split,Other business services (74),,0.11,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1",CC BY 4.0
+Electricity by solar photovoltaic,running_split,Other business services (74),,0.30,share,placeholder,background,committed,Red Worlds assumption: contracted maintenance and asset management,CC BY-SA 4.0
+Electricity by solar photovoltaic,running_split,"Insurance and pension funding services, except compulsory social security services (66)",,0.15,share,placeholder,background,committed,Red Worlds assumption. IRENA 2025 reports preventive maintenance and insurance as about 60% of US solar O&M,CC BY-SA 4.0
+Electricity by solar photovoltaic,running_split,Electrical machinery and apparatus n.e.c. (31),,0.15,share,placeholder,background,committed,Red Worlds assumption: replacement parts such as inverters,CC BY-SA 4.0
+Electricity by wind,installed_cost,,2010,2324,USD 2024 per kW,ready,background,read off,"IRENA 2025, executive summary table: onshore wind, global weighted average",IRENA terms: free use with attribution
+Electricity by wind,installed_cost,,2024,1041,USD 2024 per kW,ready,background,read off,"IRENA 2025, executive summary table: onshore wind, global weighted average",IRENA terms: free use with attribution
+Electricity by wind,running_cost,,2010,38,USD 2024 per kW per year,provisional,background,read off,"IRENA 2025, Table A3: the value for non-OECD countries without their own; countries listed run from 23 to 100. Held flat for want of a 2010 figure",IRENA terms: free use with attribution
+Electricity by wind,running_cost,,2024,38,USD 2024 per kW per year,provisional,background,read off,"IRENA 2025, Table A3: the value for non-OECD countries without their own; countries listed run from 23 to 100",IRENA terms: free use with attribution
+Electricity by wind,experience_exponent,,,0.194,exponent on cumulative capacity,provisional,named assumption,read off,"Way et al. 2022, Document S1, learning parameters: wind omega 0.194 +/- 0.041, 12.6% per doubling, fitted on LCOE against cumulative generation 1980-2020; applied here to installed cost against cumulative capacity",CC BY 4.0
+Electricity by wind,life_years,,,25,years,ready,background,read off,"IRENA 2025, Table A1; Wiebe et al. 2018, SI Table SI1",IRENA terms: free use with attribution
+Electricity by wind,cost_of_capital,,,0.05,real rate per year,provisional,background,read off,"IRENA 2025, Table A1: 5% for OECD and China from 2020, 7.5% elsewhere; the lower is used everywhere",IRENA terms: free use with attribution
+Electricity by wind,capital_split,Machinery and equipment n.e.c. (29),,0.69,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
+Electricity by wind,capital_split,Electrical machinery and apparatus n.e.c. (31),,0.07,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
+Electricity by wind,capital_split,Construction work (45),,0.13,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
+Electricity by wind,capital_split,"Insurance and pension funding services, except compulsory social security services (66)",,0.03,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
+Electricity by wind,capital_split,Other business services (74),,0.07,share,ready,background,read off,"Wiebe et al. 2018, SI Table SI1: wind, onshore",CC BY 4.0
+Electricity by wind,running_split,Other business services (74),,0.30,share,placeholder,background,committed,Red Worlds assumption: contracted maintenance and asset management,CC BY-SA 4.0
+Electricity by wind,running_split,"Insurance and pension funding services, except compulsory social security services (66)",,0.15,share,placeholder,background,committed,Red Worlds assumption,CC BY-SA 4.0
+Electricity by wind,running_split,Machinery and equipment n.e.c. (29),,0.15,share,placeholder,background,committed,Red Worlds assumption: replacement parts,CC BY-SA 4.0

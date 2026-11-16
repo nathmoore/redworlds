@@ -98,6 +98,10 @@ walk-baseline:
 scoreboard:
     uv run --python=3.13 python -m redworlds.jobs.scoreboard
 
+# Baseline walk: check the shape of every input table and print what each step and named assumption holds
+ledger:
+    uv run --python=3.13 python -m redworlds.jobs.ledger
+
 # Print the wind and solar fleet recipes by region and year
 technology-recipes:
     uv run --python=3.13 python -m redworlds.jobs.technology_recipes

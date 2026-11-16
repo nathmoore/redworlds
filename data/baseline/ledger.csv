@@ -1,0 +1,112 @@
+step,region,year,variable,value,unit,ipcc_variable,status,kind,tier,source,licence
+# The baseline walk's stated rows: one or more for every step not yet built, and the named
+# assumptions that no built step's table carries yet. A row here says what the walk assumes
+# about that step today, or what the step will assume when it is built. Plan 03, task 7.
+#
+# status: stated = written down and read by no step yet. The walk behaves as a "held" or
+#   "none" row says because nothing in it moves that quantity; a named assumption with a path
+#   after 2025 is not yet in the walk, and its step's task builds it. open = a dial named and
+#   not yet given a value (value blank); the source names the task that sets it.
+# kind: background follows a published path or the table as it stands; named assumption is
+#   this project's own, stated with low and high values either side
+#   (docs/design/technology_change.md).
+# tier: committed = this project's own row, or computed from data committed here; read off =
+#   a figure restated from a published report, cited to it.
+#
+# A named assumption with a curve carries three dials, each in three cases:
+#   <name>_start_<case>, <name>_speed_<case>, <name>_ceiling_<case>, case = central, low, high.
+#   Central is what the baseline uses; low and high are the bounds the sensitivity report
+#   shows (plan 03, task 15) and the room a tape has. A tape or the report moves one dial at
+#   a time. The unit says what each dial means for that technology: for one already at scale
+#   start is where its curve leaves from; for one not yet started it is its first year.
+#   Solar and wind's dials are in data/baseline/electricity_forward.csv, beside the rule that
+#   reads them; their cost rates are in data/baseline/technology_costs.csv.
+#
+# region World means one value for every game region. year is the year a value applies from.
+# Hand-entered. Read by redworlds.jobs.ledger, which checks the shape of every input table.
+spending_mix,World,2011,age_structure_effect,0,change in budget shares,,stated,background,committed,"None: the basket moves with income alone. Age is in KC's SSP2 population file (plan 03 R2) and is not used. Bench task 23",CC BY-SA 4.0
+spending_mix,World,2011,household_size_effect,0,change in budget shares,,stated,background,committed,"None: no open source found for household size by region (plan 03, bench task 23)",CC BY-SA 4.0
+spending_mix,World,2011,urban_share_effect,0,change in budget shares,,stated,background,committed,"None: each region's households are one average buyer. Second order for the world total; most of China's urban-rural gap is income (plan 03 R34). Chen et al. 2022 urban shares are CC0 (R19) if it is built. Bench task 30",CC BY-SA 4.0
+food_diet,World,2011,diet_change_beyond_income,0,change in budget shares,,stated,background,committed,"None: food spending moves only through the spending step's elasticities; farm CO2 per unit of output follows the crude intensity step's Agriculture rate. A diet path moves about 0.3 Gt in 2050 (plan 03 R21). Bench task 22",CC BY-SA 4.0
+food_diet,World,2010,animal_share_of_calories,0.18,share of calories,,stated,background,read off,"Bodirsky et al. 2020, Scientific Reports, middle-of-the-road path, read at summary level (R21): the reference a diet tape is measured against; not read by the walk",CC BY 4.0
+food_diet,World,2050,animal_share_of_calories,0.24,share of calories,,stated,background,read off,"Bodirsky et al. 2020, Scientific Reports, middle-of-the-road path, read at summary level (R21): the reference a diet tape is measured against; not read by the walk",CC BY 4.0
+general_productivity,World,2011,inputs_per_output_held_at,2011,year,,stated,background,committed,"Inputs per unit of output other than electricity stay at the 2011 table's; the crude intensity step stands in for their effect on CO2 (placeholder). Cap et al. 2024 found productivity their largest step (R23). Bench task 19",CC BY-SA 4.0
+road_transport,World,2025,ev_share_of_car_sales,0.25,share of car sales,,stated,background,read off,"About a quarter of world car sales electric in 2025: IEA Global EV Outlook 2025 world figures, as read in plan 03 R12",CC BY 4.0
+road_transport,World,2026,ev_sales_start_central,0.25,share of car sales in 2025,,stated,named assumption,read off,"The curve leaves from the 2025 world share (R12); the same in every case. Task 11 sets regional starting values from the IEA data file (Q24)",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_start_low,0.25,share of car sales in 2025,,stated,named assumption,read off,"As central: the record",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_start_high,0.25,share of car sales in 2025,,stated,named assumption,read off,"As central: the record",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_speed_central,0.06,logistic rate per year,,stated,named assumption,committed,"Chosen, not fitted, as for solar and wind: about 37% of sales in 2035, near the IEA's Current Policies (35-40%), then still climbing: 58% in 2050, near the IEA's Stated Policies (59%, technology_change.md), 92% in 2100. Chosen by the designer 2026-11-16 (session 1C), on the task 29 default of a share that keeps climbing",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_speed_low,0.25,logistic rate per year,,stated,named assumption,committed,"Reaches the low ceiling by the mid-2030s, as the IEA's Current Policies does",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_speed_high,0.25,logistic rate per year,,stated,named assumption,committed,"About the world's pace of 2020-2025 kept up: 80% of sales in 2035. The IEA's Net Zero has all sales by 2035",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_ceiling_central,0.95,share of car sales,,stated,named assumption,committed,"Nearly all car sales, with a remainder of fuel cars for uses electric cars do not yet serve; a judgement (technology_change.md, choices still open 1)",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_ceiling_low,0.40,share of car sales,,stated,named assumption,read off,"The IEA's Current Policies holds the electric share near 35-40% of sales after 2035; held, it leaves about 65% of cars on fuel in 2100 (technology_change.md)",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_ceiling_high,1.0,share of car sales,,stated,named assumption,committed,"Every car sold electric, as in the IEA's Net Zero by 2035",CC BY-SA 4.0
+road_transport,World,2026,car_life,17,years,,stated,background,read off,"United States about 17 years (Greene and Leard 2024, cited in R12); the fleet follows sales by turnover. Western Europe 18, eastern Europe 28 (Held et al. 2021). Task 11",CC BY-SA 4.0
+road_transport,World,2026,cars_per_head_ceiling,,cars per 1000 people,,open,background,committed,"Not set. A Gompertz ceiling that falls with density and urbanisation (Dargay et al. 2007; about 850 per 1000 at the top, read at second hand). The dial a compact-cities tape moves. Set in task 11",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_start_central,2051,year,,stated,named assumption,committed,"Slow to 2050, as in the IEA's Current Policies, which holds heat-pump sales flat; from 2051 boilers that wear out are replaced by electric heating (decided 2026-11-15, Q28)",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_start_low,2051,year,,stated,named assumption,committed,"As central: the range is on speed",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_start_high,2051,year,,stated,named assumption,committed,"As central: the range is on speed",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_speed_central,0.008,share of heating a year,,stated,named assumption,committed,"0.8% of heating moves off fuel burnt on site each year after 2050: about 0.9 Gt of buildings' direct CO2 in 2100 (R13, Q28)",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_speed_low,0.003,share of heating a year,,stated,named assumption,committed,"R13 and Q28: low end",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_speed_high,0.015,share of heating a year,,stated,named assumption,committed,"R13 and Q28: high end",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_ceiling_central,1.0,share of heating,,stated,named assumption,committed,"All heating can move; not reached by 2100 at any of the three speeds",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_ceiling_low,1.0,share of heating,,stated,named assumption,committed,"As central",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_ceiling_high,1.0,share of heating,,stated,named assumption,committed,"As central",CC BY-SA 4.0
+buildings,World,2026,cooling_start_central,2025,year of observed ownership,,stated,named assumption,committed,"Ownership already climbing; the curve leaves from each region's observed share. Task 12 finds it",CC BY-SA 4.0
+buildings,World,2026,cooling_start_low,2025,year of observed ownership,,stated,named assumption,committed,"As central",CC BY-SA 4.0
+buildings,World,2026,cooling_start_high,2025,year of observed ownership,,stated,named assumption,committed,"As central",CC BY-SA 4.0
+buildings,World,2026,cooling_speed_central,,share of the ceiling reached with income,,open,named assumption,committed,"Not set: the pace with income is set in task 12 and brought to the designer (03-decisions, Waiting for you, item 4). Andrijevic et al. 2021 under SSP2: about 60% of South Asia and 40% of Sub-Saharan Africa in 2100 (read at second hand, R31)",CC BY-SA 4.0
+buildings,World,2026,cooling_speed_low,,share of the ceiling reached with income,,open,named assumption,committed,"Not set: task 12",CC BY-SA 4.0
+buildings,World,2026,cooling_speed_high,,share of the ceiling reached with income,,open,named assumption,committed,"Not set: task 12. Davis and Gertler 2015 (Mexico): near-universal in warm areas within a few decades",CC BY-SA 4.0
+buildings,World,2026,cooling_ceiling_central,0.99,share of households in hot regions,,stated,named assumption,read off,"Ceiling set by climate: 0.994 - 1.17 exp(-0.00298 CDD) (McNeil and Letschert 2010, as printed in CLASP's appliance model appendix; R31): 99% from 2000 cooling degree days, 73% at 500. Tentatively approved 2026-11-15",CC BY-SA 4.0
+buildings,World,2026,cooling_ceiling_low,0.99,share of households in hot regions,,stated,named assumption,read off,"As central: the range is on pace, not the ceiling (R31)",CC BY-SA 4.0
+buildings,World,2026,cooling_ceiling_high,0.99,share of households in hot regions,,stated,named assumption,read off,"As central: the range is on pace, not the ceiling (R31)",CC BY-SA 4.0
+buildings,World,2026,floor_area_per_head_ceiling,,m2 a head,,open,background,committed,"Not set. A need curve against income; low case Grubler et al. 2018 (30 m2 a head in homes), US homes 69 m2 a head (EIA surveys). Set in task 12 (R13 partial)",CC BY-SA 4.0
+industry,World,2050,steel_output,1949,Mt a year,,stated,background,committed,"Steel per head moves toward a mature 300-400 kg a head once a region is built (Q27; R10): about 200 kg a head in 2050. Range 1585-2361 Mt; the IEA (about 2400) and Medium (2478) tie it more to GDP. Task 9 builds it; until then the crude intensity step carries industry",CC BY-SA 4.0
+industry,World,2100,steel_output,1923,Mt a year,,stated,background,committed,"As 2050 (R10). Medium has about 3000 Mt in 2100",CC BY-SA 4.0
+industry,World,2050,cement_output,3932,Mt a year,,stated,background,committed,"Saturating as for steel (Q27; R10). Range 3355-4677 Mt; the IEA about 4400, Medium 4586. Task 9 adopts income as the axis with a build-speed dial (default from task 29)",CC BY-SA 4.0
+industry,World,2100,cement_output,4199,Mt a year,,stated,background,committed,"As 2050 (R10)",CC BY-SA 4.0
+industry,World,2050,near_zero_steel_cement_share,0.02,share of output,,stated,background,read off,"Unproven, like capture: the IEA's Stated Policies amount (35 Mt of each in 2050, under 2%) to 2050, modest after (default from task 29; technology_change.md)",CC BY-SA 4.0
+aviation_shipping,World,2011,own_step,none,,Emissions|CO2|Energy|Demand|Bunkers,stated,background,committed,"No step of its own: air and sea transport take the crude intensity step's rate for the group Transport, buildings and households in their region. Medium has international bunkers at 1.3 Gt today and 3.8 Gt in 2100, its fastest-growing source. Bench task 17",CC BY-SA 4.0
+other_gases,World,2011,non_co2_rates_held_at,2011,year,,stated,background,committed,"Only the CO2 row of the emission accounts moves; methane, nitrous oxide and the rest keep their 2011 rates per unit of output, so CO2-equivalent read from a walked world is not a projection. No effect on CO2. Bench task 21",CC BY-SA 4.0
+data_centres,World,2024,data_centre_electricity,415,TWh,,stated,background,read off,"IEA, Energy and AI (2025), base case (R14)",CC BY 4.0
+data_centres,World,2030,data_centre_electricity,945,TWh,,stated,background,read off,"IEA, Energy and AI (2025), base case, about 945 (R14)",CC BY 4.0
+data_centres,World,2035,data_centre_electricity,1200,TWh,,stated,background,read off,"IEA, Energy and AI (2025), base case, about 1200 (R14)",CC BY 4.0
+data_centres,World,2026,data_centres_start_central,0.0308,share of world electricity in 2035,,stated,named assumption,read off,"The S-curve leaves the IEA's base case in 2035 (1200 TWh). Until task 11 builds it, data-centre electricity grows with the output of computer services in the table",CC BY-SA 4.0
+data_centres,World,2026,data_centres_start_low,0.0205,share of world electricity in 2035,,stated,named assumption,read off,"About 800 TWh in 2035, between the IEA's Headwinds and High Efficiency cases (R14)",CC BY-SA 4.0
+data_centres,World,2026,data_centres_start_high,0.0435,share of world electricity in 2035,,stated,named assumption,read off,"About 1700 TWh in 2035, the IEA's Lift-Off case (R14)",CC BY-SA 4.0
+data_centres,World,2026,data_centres_speed_central,0.045,logistic rate per year,,stated,named assumption,committed,"Fitted through the IEA's 2030 and 2035 base shares (R14): 2260 TWh in 2050, 6730 in 2100",CC BY-SA 4.0
+data_centres,World,2026,data_centres_speed_low,0.045,logistic rate per year,,stated,named assumption,committed,"As central; R14 gives no separate rate for the low case",CC BY-SA 4.0
+data_centres,World,2026,data_centres_speed_high,0.06,logistic rate per year,,stated,named assumption,committed,"R14's high case",CC BY-SA 4.0
+data_centres,World,2026,data_centres_ceiling_central,0.07,share of world electricity,,stated,named assumption,committed,"A big new load, and a bounded one. A research agent's proposal; no source sets it (R14). Tentatively approved 2026-11-15",CC BY-SA 4.0
+data_centres,World,2026,data_centres_ceiling_low,0.025,share of world electricity,,stated,named assumption,committed,"Efficiency wins again, as in 2010-2018 (Masanet et al. 2020; R14): 2570 TWh in 2100",CC BY-SA 4.0
+data_centres,World,2026,data_centres_ceiling_high,0.12,share of world electricity,,stated,named assumption,committed,"AI becomes a utility: 11900 TWh in 2100; BloombergNEF's about 3700 TWh in 2050 (R14, cited)",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_start_central,2060,year of first commercial power,,stated,named assumption,committed,"None by 2050 (decided 2026-11-14 and 15): the IEA's demonstration 'around 2050 at the earliest', then about ten years to a first commercial plant (R28). Not yet in the walk",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_start_low,2101,year of first commercial power,,stated,named assumption,committed,"None this century: the IEA and Medium carry none, and on the MIT study's costs it is not built without a carbon price (R15, R30)",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_start_high,2060,year of first commercial power,,stated,named assumption,committed,"As central: the high case is on speed",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_speed_central,100,GW installed in 2100,,stated,named assumption,committed,"5 GW in 2075 and 100 GW, 0.7% of world electricity, in 2100 (R28). Tentatively approved 2026-11-15",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_speed_low,0,GW installed in 2100,,stated,named assumption,committed,"None this century",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_speed_high,350,GW installed in 2100,,stated,named assumption,committed,"Fission's early pace from 2060: about 2.5% of electricity in 2100 (R28; fission's build-out not confirmed in a primary source)",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_ceiling_central,0.025,share of world electricity in 2100,,stated,named assumption,committed,"The precedent cap: no faster than fission's early build-out (R28). Not binding in the central case",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_ceiling_low,0.025,share of world electricity in 2100,,stated,named assumption,committed,"As central",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_ceiling_high,0.025,share of world electricity in 2100,,stated,named assumption,committed,"As central",CC BY-SA 4.0
+capture_removal,World,2026,capture_start_central,2050,year,Carbon Sequestration|CCS,stated,named assumption,committed,"Zero until 2050, including the IEA's 0.27 Gt for 2050 (decided 2026-11-15); about 50 Mt captured today at gas processing stays inside that sector's rate. Outside the table: subtracted from the walk's CO2 when built",CC BY-SA 4.0
+capture_removal,World,2026,capture_start_low,2090,year,Carbon Sequestration|CCS,stated,named assumption,read off,"Medium's marker run: no capture until 2090 (R30)",CC BY-SA 4.0
+capture_removal,World,2026,capture_start_high,2050,year,Carbon Sequestration|CCS,stated,named assumption,committed,"As central",CC BY-SA 4.0
+capture_removal,World,2026,capture_speed_central,0.47,Gt CO2 a year in 2100,Carbon Sequestration|CCS,stated,named assumption,committed,"Rising from zero in 2050 to 0.47 Gt a year in 2100, about 12 Gt over 2050-2100 (R28). Above Medium's marker, inside its seven models (R30). Tentatively approved 2026-11-15",CC BY-SA 4.0
+capture_removal,World,2026,capture_speed_low,0.014,Gt CO2 a year in 2100,Carbon Sequestration|CCS,stated,named assumption,read off,"Medium's marker run (R30)",CC BY-SA 4.0
+capture_removal,World,2026,capture_speed_high,1.8,Gt CO2 a year in 2100,Carbon Sequestration|CCS,stated,named assumption,read off,"The top of the seven models that ran Medium (R30)",CC BY-SA 4.0
+capture_removal,World,2026,capture_ceiling_central,600,Gt CO2 captured in total by 2100,Carbon Sequestration|CCS,stated,named assumption,read off,"The fastest growth with any precedent captures under 600 Gt by 2100; 88% of past planned capacity was never built (Kazlou, Cherp and Jewell 2024). Not binding in any case here",CC BY-SA 4.0
+capture_removal,World,2026,capture_ceiling_low,600,Gt CO2 captured in total by 2100,Carbon Sequestration|CCS,stated,named assumption,read off,"As central",CC BY-SA 4.0
+capture_removal,World,2026,capture_ceiling_high,600,Gt CO2 captured in total by 2100,Carbon Sequestration|CCS,stated,named assumption,read off,"As central",CC BY-SA 4.0
+capture_removal,World,2026,removal_start_central,2050,year,Carbon Sequestration|Direct Air Capture,stated,named assumption,committed,"Zero until 2050 (decided 2026-11-15). Outside the table: subtracted from the walk's CO2 when built",CC BY-SA 4.0
+capture_removal,World,2026,removal_start_low,2050,year,Carbon Sequestration|Direct Air Capture,stated,named assumption,committed,"As central",CC BY-SA 4.0
+capture_removal,World,2026,removal_start_high,2050,year,Carbon Sequestration|Direct Air Capture,stated,named assumption,committed,"As central",CC BY-SA 4.0
+capture_removal,World,2026,removal_speed_central,0.40,Gt CO2 a year in 2100,Carbon Sequestration|Direct Air Capture,stated,named assumption,committed,"Rising from zero in 2050 to 0.40 Gt a year in 2100, about 10 Gt over 2050-2100 (R28). Tentatively approved 2026-11-15",CC BY-SA 4.0
+capture_removal,World,2026,removal_speed_low,0.007,Gt CO2 a year in 2100,Carbon Sequestration|Direct Air Capture,stated,named assumption,read off,"Medium's marker run: removal to geological storage (R30)",CC BY-SA 4.0
+capture_removal,World,2026,removal_speed_high,0.8,Gt CO2 a year in 2100,Carbon Sequestration|Direct Air Capture,stated,named assumption,read off,"The top of the seven models' novel removal (R30)",CC BY-SA 4.0
+capture_removal,World,2026,removal_ceiling_central,,Gt CO2 removed in total by 2100,Carbon Sequestration|Direct Air Capture,open,named assumption,committed,"No precedent cap read for removal from the air; Kazlou et al.'s 600 Gt is for capture at plants. Task 15",CC BY-SA 4.0
+capture_removal,World,2026,removal_ceiling_low,,Gt CO2 removed in total by 2100,Carbon Sequestration|Direct Air Capture,open,named assumption,committed,"Task 15",CC BY-SA 4.0
+capture_removal,World,2026,removal_ceiling_high,,Gt CO2 removed in total by 2100,Carbon Sequestration|Direct Air Capture,open,named assumption,committed,"Task 15",CC BY-SA 4.0
+capital,World,2011,capital_per_output_held_at,2011,year,,stated,background,committed,"Capital is endogenised from the 2011 capital use matrix (Sodersten et al. 2018) and its coefficients stay at 2011; wind and solar recipes are the exception. Bench task 24",CC BY-SA 4.0
+trade,World,2011,import_shares_held_at,2011,year,,stated,background,committed,"Each buyer's split between domestic and foreign suppliers stays at the 2011 table's. Under 1% of world CO2; it moves CO2 between regions (R22). Bench task 20",CC BY-SA 4.0

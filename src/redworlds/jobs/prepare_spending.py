@@ -39,7 +39,7 @@ import pandas as pd
 from redworlds.config import load_config
 from redworlds.engine.io_tables import HOUSEHOLDS
 from redworlds.engine.regions import load_region_concordance
-from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT, write_with_header
+from redworlds.jobs.prepare_electricity import BASELINE_DATA, KIND_TIER_NOTE, REPO_ROOT, write_with_header
 
 BJELLE_RAW = REPO_ROOT / "data" / "bjelle2021"
 PRODUCT_CONCORDANCE = REPO_ROOT / "data" / "concordances" / "exiobase_to_consumption_category.csv"
@@ -197,6 +197,8 @@ def spending_ledger(regional: pd.DataFrame) -> pd.DataFrame:
                     "unit": "dimensionless",
                     "ipcc_variable": "",
                     "status": "ready",
+                    "kind": "background",
+                    "tier": "committed",
                     "source": source,
                     "licence": LICENCE if variable == ELASTICITY else "CC BY-SA 4.0",
                 }
@@ -263,7 +265,7 @@ def main() -> None:
         "Elasticities adapted from Bjelle et al. 2021 (https://doi.org/10.1016/j.eneco.2021.105114),\n"
         "supplement SI_regression_data.xlsx, CC BY 4.0: the published figures for EXIOBASE's 49\n"
         "regions, averaged into game regions by redworlds.jobs.prepare_spending.\n"
-        "Do not edit by hand; re-run the job.",
+        "Do not edit by hand; re-run the job.\n" + KIND_TIER_NOTE,
     )
     print(f"Wrote {PRODUCT_CONCORDANCE} and {ELASTICITY_LEDGER}")
     table = regional.pivot(index="category", columns="region", values="elasticity").reindex(list(CATEGORIES))

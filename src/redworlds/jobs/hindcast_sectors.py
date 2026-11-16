@@ -39,7 +39,6 @@ import pandas as pd
 import pymrio
 
 from redworlds.config import load_config
-from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.build_baseline import BASELINE_NAME
 from redworlds.jobs.prepare_sector_co2 import LAST_YEAR, load_sector_co2
 from redworlds.jobs.sector_groups import (
@@ -52,10 +51,11 @@ from redworlds.jobs.sector_groups import (
     POWER,
     SECTOR_CONCORDANCE,
     load_sector_concordance,
+    model_co2_by_group,
 )
 from redworlds.jobs.walk_baseline import BASE_YEAR, load_walk_inputs, walk_to
 
-# The groups and the concordance loader live in jobs/sector_groups.py, so the walk can read
+# The groups, the concordance loader and model_co2_by_group live in jobs/sector_groups.py, so the walk can read
 # them without importing this job. They stay importable from here for existing callers.
 __all__ = [
     "CHECK_YEAR",
@@ -75,25 +75,7 @@ __all__ = [
 
 # The last year of the record.
 CHECK_YEAR: int = LAST_YEAR
-GT_PER_GG: float = 1e-6
 GT_PER_MT: float = 1e-3
-
-
-def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) -> pd.Series:
-    """Return modelled CO2 in Gt by region and comparison group.
-
-    Industries are grouped by the sector of their product; households' own fuel joins the
-    end-use group.
-    """
-    account = getattr(mrio, GHG_EXTENSION)
-    industry = account.F.loc[CO2_STRESSOR]
-    regions = industry.index.get_level_values(0)
-    groups = industry.index.get_level_values(1).map(product_sector).map(MODEL_GROUPS)
-    by_group = industry.groupby([regions, groups]).sum()
-    households = account.F_Y.loc[CO2_STRESSOR].groupby(level=0).sum()
-    households.index = pd.MultiIndex.from_product([households.index, [END_USE]])
-    combined = pd.concat([by_group, households]).groupby(level=[0, 1]).sum() * GT_PER_GG
-    return combined.rename_axis(index=["region", "sector"])
 
 
 def observed_co2_by_group(record: pd.DataFrame, years: tuple[int, ...]) -> pd.DataFrame:

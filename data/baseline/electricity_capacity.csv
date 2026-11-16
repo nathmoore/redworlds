@@ -1,370 +1,372 @@
-step,region,year,variable,value,unit,ipcc_variable,status,source,licence
+step,region,year,variable,value,unit,ipcc_variable,status,kind,tier,source,licence
 # Installed wind and solar capacity by game region and year, from 2000.
 # What was built when: the input to the fleet recipes for wind and solar
 # (engine/technology.py). Ember's solar capacity includes a little solar thermal.
 # Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,
 # by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.
-electricity,Africa and Middle East,2000,Electricity by wind,0.14,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2000,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2001,Electricity by wind,0.14,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2001,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2002,Electricity by wind,0.15,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2002,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2003,Electricity by wind,0.17,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2003,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2004,Electricity by wind,0.26,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2004,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2005,Electricity by wind,0.28,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2005,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2006,Electricity by wind,0.37,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2006,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2007,Electricity by wind,0.52,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2007,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2008,Electricity by wind,0.62,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2008,Electricity by solar photovoltaic,0.04,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2009,Electricity by wind,0.83,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2009,Electricity by solar photovoltaic,0.1,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2010,Electricity by wind,0.96,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2010,Electricity by solar photovoltaic,0.28,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2011,Electricity by wind,1.1,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2011,Electricity by solar photovoltaic,0.47,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2012,Electricity by wind,1.24,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2012,Electricity by solar photovoltaic,0.62,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2013,Electricity by wind,1.87,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2013,Electricity by solar photovoltaic,1.23,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2014,Electricity by wind,2.56,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2014,Electricity by solar photovoltaic,2.45,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2015,Electricity by wind,3.59,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2015,Electricity by solar photovoltaic,3.24,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2016,Electricity by wind,4.22,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2016,Electricity by solar photovoltaic,4.61,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2017,Electricity by wind,5.06,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2017,Electricity by solar photovoltaic,6.0,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2018,Electricity by wind,6.09,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2018,Electricity by solar photovoltaic,9.12,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2019,Electricity by wind,6.31,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2019,Electricity by solar photovoltaic,13.24,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2020,Electricity by wind,7.45,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2020,Electricity by solar photovoltaic,16.45,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2021,Electricity by wind,7.94,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2021,Electricity by solar photovoltaic,19.74,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2022,Electricity by wind,9.32,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2022,Electricity by solar photovoltaic,26.46,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2023,Electricity by wind,10.77,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2023,Electricity by solar photovoltaic,36.36,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2024,Electricity by wind,11.51,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2024,Electricity by solar photovoltaic,44.67,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2025,Electricity by wind,13.39,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Africa and Middle East,2025,Electricity by solar photovoltaic,51.65,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2000,Electricity by wind,12.75,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2000,Electricity by solar photovoltaic,0.19,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2001,Electricity by wind,17.42,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2001,Electricity by solar photovoltaic,0.29,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2002,Electricity by wind,23.31,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2002,Electricity by solar photovoltaic,0.38,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2003,Electricity by wind,28.17,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2003,Electricity by solar photovoltaic,0.62,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2004,Electricity by wind,34.35,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2004,Electricity by solar photovoltaic,1.33,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2005,Electricity by wind,40.69,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2005,Electricity by solar photovoltaic,2.3,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2006,Electricity by wind,47.98,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2006,Electricity by solar photovoltaic,3.26,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2007,Electricity by wind,56.49,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2007,Electricity by solar photovoltaic,5.05,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2008,Electricity by wind,64.4,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2008,Electricity by solar photovoltaic,10.53,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2009,Electricity by wind,76.59,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2009,Electricity by solar photovoltaic,17.15,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2010,Electricity by wind,86.22,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2010,Electricity by solar photovoltaic,30.73,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2011,Electricity by wind,96.45,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2011,Electricity by solar photovoltaic,54.53,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2012,Electricity by wind,109.47,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2012,Electricity by solar photovoltaic,73.41,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2013,Electricity by wind,120.93,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2013,Electricity by solar photovoltaic,83.92,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2014,Electricity by wind,133.94,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2014,Electricity by solar photovoltaic,91.06,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2015,Electricity by wind,147.61,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2015,Electricity by solar photovoltaic,99.7,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2016,Electricity by wind,161.59,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2016,Electricity by solar photovoltaic,106.8,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2017,Electricity by wind,177.25,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2017,Electricity by solar photovoltaic,114.87,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2018,Electricity by wind,188.96,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2018,Electricity by solar photovoltaic,126.28,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2019,Electricity by wind,203.88,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2019,Electricity by solar photovoltaic,148.29,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2020,Electricity by wind,217.67,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2020,Electricity by solar photovoltaic,169.79,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2021,Electricity by wind,234.04,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2021,Electricity by solar photovoltaic,199.83,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2022,Electricity by wind,254.05,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2022,Electricity by solar photovoltaic,236.25,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2023,Electricity by wind,271.43,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2023,Electricity by solar photovoltaic,300.9,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2024,Electricity by wind,287.08,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2024,Electricity by solar photovoltaic,371.44,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2025,Electricity by wind,301.45,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Europe and Central Asia,2025,Electricity by solar photovoltaic,429.96,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2000,Electricity by wind,0.1,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2000,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2001,Electricity by wind,0.11,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2001,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2002,Electricity by wind,0.11,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2002,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2003,Electricity by wind,0.13,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2003,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2004,Electricity by wind,0.17,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2004,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2005,Electricity by wind,0.16,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2005,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2006,Electricity by wind,0.46,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2006,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2007,Electricity by wind,0.5,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2007,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2008,Electricity by wind,0.61,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2008,Electricity by solar photovoltaic,0.05,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2009,Electricity by wind,1.48,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2009,Electricity by solar photovoltaic,0.06,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2010,Electricity by wind,1.97,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2010,Electricity by solar photovoltaic,0.11,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2011,Electricity by wind,2.82,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2011,Electricity by solar photovoltaic,0.25,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2012,Electricity by wind,4.84,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2012,Electricity by solar photovoltaic,0.41,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2013,Electricity by wind,5.69,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2013,Electricity by solar photovoltaic,0.53,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2014,Electricity by wind,10.13,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2014,Electricity by solar photovoltaic,0.88,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2015,Electricity by wind,14.46,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2015,Electricity by solar photovoltaic,2.19,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2016,Electricity by wind,18.63,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2016,Electricity by solar photovoltaic,3.38,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2017,Electricity by wind,21.6,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2017,Electricity by solar photovoltaic,6.17,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2018,Electricity by wind,24.81,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2018,Electricity by solar photovoltaic,10.37,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2019,Electricity by wind,29.52,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2019,Electricity by solar photovoltaic,17.34,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2020,Electricity by wind,33.1,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2020,Electricity by solar photovoltaic,23.29,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2021,Electricity by wind,38.98,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2021,Electricity by solar photovoltaic,33.54,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2022,Electricity by wind,43.31,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2022,Electricity by solar photovoltaic,47.54,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2023,Electricity by wind,49.58,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2023,Electricity by solar photovoltaic,65.0,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2024,Electricity by wind,54.42,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2024,Electricity by solar photovoltaic,85.99,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2025,Electricity by wind,58.11,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Latin America and the Caribbean,2025,Electricity by solar photovoltaic,102.41,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2000,Electricity by wind,0.35,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2000,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2001,Electricity by wind,0.4,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2001,Electricity by solar photovoltaic,0.04,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2002,Electricity by wind,0.49,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2002,Electricity by solar photovoltaic,0.06,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2003,Electricity by wind,0.6,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2003,Electricity by solar photovoltaic,0.08,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2004,Electricity by wind,0.8,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2004,Electricity by solar photovoltaic,0.09,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2005,Electricity by wind,1.26,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2005,Electricity by solar photovoltaic,0.15,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2006,Electricity by wind,2.36,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2006,Electricity by solar photovoltaic,0.2,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2007,Electricity by wind,4.58,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2007,Electricity by solar photovoltaic,0.28,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2008,Electricity by wind,8.94,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2008,Electricity by solar photovoltaic,0.62,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2009,Electricity by wind,18.3,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2009,Electricity by solar photovoltaic,0.94,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2010,Electricity by wind,30.48,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2010,Electricity by solar photovoltaic,1.7,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2011,Electricity by wind,47.29,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2011,Electricity by solar photovoltaic,3.98,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2012,Electricity by wind,62.66,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2012,Electricity by solar photovoltaic,7.99,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2013,Electricity by wind,77.92,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2013,Electricity by solar photovoltaic,19.73,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2014,Electricity by wind,98.11,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2014,Electricity by solar photovoltaic,31.48,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2015,Electricity by wind,132.55,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2015,Electricity by solar photovoltaic,47.9,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2016,Electricity by wind,150.23,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2016,Electricity by solar photovoltaic,83.41,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2017,Electricity by wind,166.2,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2017,Electricity by solar photovoltaic,138.23,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2018,Electricity by wind,186.67,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2018,Electricity by solar photovoltaic,185.7,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2019,Electricity by wind,211.92,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2019,Electricity by solar photovoltaic,219.97,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2020,Electricity by wind,284.58,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2020,Electricity by solar photovoltaic,274.44,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2021,Electricity by wind,331.77,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2021,Electricity by solar photovoltaic,332.58,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2022,Electricity by wind,369.49,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2022,Electricity by solar photovoltaic,423.28,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2023,Electricity by wind,446.73,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2023,Electricity by solar photovoltaic,645.87,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2024,Electricity by wind,527.44,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2024,Electricity by solar photovoltaic,928.06,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2025,Electricity by wind,647.6,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,Mainland East Asia,2025,Electricity by solar photovoltaic,1248.0,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2000,Electricity by wind,0.94,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2000,Electricity by solar photovoltaic,0.0,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2001,Electricity by wind,1.56,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2001,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2002,Electricity by wind,1.61,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2002,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2003,Electricity by wind,2.46,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2003,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2004,Electricity by wind,3.81,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2004,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2005,Electricity by wind,4.43,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2005,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2006,Electricity by wind,6.32,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2006,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2007,Electricity by wind,7.84,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2007,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2008,Electricity by wind,10.24,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2008,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2009,Electricity by wind,10.93,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2009,Electricity by solar photovoltaic,0.04,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2010,Electricity by wind,13.18,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2010,Electricity by solar photovoltaic,0.07,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2011,Electricity by wind,16.18,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2011,Electricity by solar photovoltaic,0.57,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2012,Electricity by wind,17.3,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2012,Electricity by solar photovoltaic,0.99,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2013,Electricity by wind,18.42,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2013,Electricity by solar photovoltaic,1.6,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2014,Electricity by wind,22.47,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2014,Electricity by solar photovoltaic,3.78,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2015,Electricity by wind,25.09,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2015,Electricity by solar photovoltaic,5.7,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2016,Electricity by wind,28.7,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2016,Electricity by solar photovoltaic,9.98,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2017,Electricity by wind,32.85,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2017,Electricity by solar photovoltaic,18.26,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2018,Electricity by wind,35.29,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2018,Electricity by solar photovoltaic,27.48,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2019,Electricity by wind,37.51,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2019,Electricity by solar photovoltaic,35.25,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2020,Electricity by wind,38.56,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2020,Electricity by solar photovoltaic,39.71,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2021,Electricity by wind,40.07,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2021,Electricity by solar photovoltaic,49.98,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2022,Electricity by wind,41.93,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2022,Electricity by solar photovoltaic,63.48,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2023,Electricity by wind,44.74,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2023,Electricity by solar photovoltaic,73.05,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2024,Electricity by wind,48.16,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2024,Electricity by solar photovoltaic,98.48,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2025,Electricity by wind,54.51,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South Asia,2025,Electricity by solar photovoltaic,135.5,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2000,Electricity by wind,0.15,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2000,Electricity by solar photovoltaic,0.36,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2001,Electricity by wind,0.29,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2001,Electricity by solar photovoltaic,0.48,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2002,Electricity by wind,0.45,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2002,Electricity by solar photovoltaic,0.67,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2003,Electricity by wind,0.78,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2003,Electricity by solar photovoltaic,0.9,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2004,Electricity by wind,1.34,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2004,Electricity by solar photovoltaic,1.18,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2005,Electricity by wind,2.19,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2005,Electricity by solar photovoltaic,1.47,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2006,Electricity by wind,2.85,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2006,Electricity by solar photovoltaic,1.8,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2007,Electricity by wind,3.17,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2007,Electricity by solar photovoltaic,2.04,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2008,Electricity by wind,3.6,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2008,Electricity by solar photovoltaic,2.3,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2009,Electricity by wind,4.32,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2009,Electricity by solar photovoltaic,3.06,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2010,Electricity by wind,4.85,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2010,Electricity by solar photovoltaic,4.83,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2011,Electricity by wind,5.34,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2011,Electricity by solar photovoltaic,6.58,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2012,Electricity by wind,6.1,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2012,Electricity by solar photovoltaic,9.81,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2013,Electricity by wind,7.08,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2013,Electricity by solar photovoltaic,18.25,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2014,Electricity by wind,8.32,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2014,Electricity by solar photovoltaic,29.55,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2015,Electricity by wind,9.24,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2015,Electricity by solar photovoltaic,41.92,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2016,Electricity by wind,10.64,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2016,Electricity by solar photovoltaic,52.84,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2017,Electricity by wind,12.06,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2017,Electricity by solar photovoltaic,62.49,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2018,Electricity by wind,14.25,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2018,Electricity by solar photovoltaic,74.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2019,Electricity by wind,16.94,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2019,Electricity by solar photovoltaic,91.83,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2020,Electricity by wind,19.85,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2020,Electricity by solar photovoltaic,118.44,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2021,Electricity by wind,24.56,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2021,Electricity by solar photovoltaic,131.6,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2022,Electricity by wind,28.13,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2022,Electricity by solar photovoltaic,143.76,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2023,Electricity by wind,31.17,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2023,Electricity by solar photovoltaic,155.47,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2024,Electricity by wind,35.51,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2024,Electricity by solar photovoltaic,170.03,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2025,Electricity by wind,38.29,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,South East Asia and Pacific Ocean,2025,Electricity by solar photovoltaic,186.67,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2000,Electricity by wind,2.47,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2000,Electricity by solar photovoltaic,0.59,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2001,Electricity by wind,3.99,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2001,Electricity by solar photovoltaic,0.46,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2002,Electricity by wind,4.58,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2002,Electricity by solar photovoltaic,0.46,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2003,Electricity by wind,6.32,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2003,Electricity by solar photovoltaic,0.68,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2004,Electricity by wind,6.9,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2004,Electricity by solar photovoltaic,0.75,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2005,Electricity by wind,9.39,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2005,Electricity by solar photovoltaic,0.88,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2006,Electricity by wind,12.75,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2006,Electricity by solar photovoltaic,1.1,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2007,Electricity by wind,18.35,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2007,Electricity by solar photovoltaic,1.44,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2008,Electricity by wind,26.99,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2008,Electricity by solar photovoltaic,1.62,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2009,Electricity by wind,37.58,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2009,Electricity by solar photovoltaic,2.14,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2010,Electricity by wind,43.1,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2010,Electricity by solar photovoltaic,3.57,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2011,Electricity by wind,50.94,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2011,Electricity by solar photovoltaic,6.06,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2012,Electricity by wind,65.28,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2012,Electricity by solar photovoltaic,9.26,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2013,Electricity by wind,67.77,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2013,Electricity by solar photovoltaic,14.07,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2014,Electricity by wind,73.92,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2014,Electricity by solar photovoltaic,19.22,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2015,Electricity by wind,83.78,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2015,Electricity by solar photovoltaic,25.58,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2016,Electricity by wind,93.26,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2016,Electricity by solar photovoltaic,36.99,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2017,Electricity by wind,99.85,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2017,Electricity by solar photovoltaic,45.6,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2018,Electricity by wind,107.34,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2018,Electricity by solar photovoltaic,54.2,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2019,Electricity by wind,116.89,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2019,Electricity by solar photovoltaic,63.66,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2020,Electricity by wind,132.01,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2020,Electricity by solar photovoltaic,78.86,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2021,Electricity by wind,146.73,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2021,Electricity by solar photovoltaic,98.64,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2022,Electricity by wind,156.74,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2022,Electricity by solar photovoltaic,117.16,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2023,Electricity by wind,163.66,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2023,Electricity by solar photovoltaic,145.26,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2024,Electricity by wind,170.05,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2024,Electricity by solar photovoltaic,183.41,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2025,Electricity by wind,176.57,GW,Capacity|Electricity|Wind,ready,Ember yearly electricity data,CC BY 4.0
-electricity,USA and Canada,2025,Electricity by solar photovoltaic,217.54,GW,Capacity|Electricity|Solar,ready,Ember yearly electricity data,CC BY 4.0
+# kind: background follows a published path or the table as it stands. tier: committed = own row,
+# or computed from data committed here; read off = restated from a published report.
+electricity,Africa and Middle East,2000,Electricity by wind,0.14,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2000,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by wind,0.14,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by wind,0.15,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by wind,0.17,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by wind,0.26,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by wind,0.28,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by wind,0.37,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by wind,0.52,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by wind,0.62,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by solar photovoltaic,0.04,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by wind,0.83,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by solar photovoltaic,0.1,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by wind,0.96,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by solar photovoltaic,0.28,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by wind,1.1,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by solar photovoltaic,0.47,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by wind,1.24,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by solar photovoltaic,0.62,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by wind,1.87,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by solar photovoltaic,1.23,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by wind,2.56,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by solar photovoltaic,2.45,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by wind,3.59,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by solar photovoltaic,3.24,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by wind,4.22,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by solar photovoltaic,4.61,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by wind,5.06,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by solar photovoltaic,6.0,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by wind,6.09,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by solar photovoltaic,9.12,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by wind,6.31,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by solar photovoltaic,13.24,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by wind,7.45,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by solar photovoltaic,16.45,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by wind,7.94,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by solar photovoltaic,19.74,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by wind,9.32,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by solar photovoltaic,26.46,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by wind,10.77,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by solar photovoltaic,36.36,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by wind,11.51,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by solar photovoltaic,44.67,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by wind,13.39,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by solar photovoltaic,51.65,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by wind,12.75,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by solar photovoltaic,0.19,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by wind,17.42,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by solar photovoltaic,0.29,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by wind,23.31,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by solar photovoltaic,0.38,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by wind,28.17,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by solar photovoltaic,0.62,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by wind,34.35,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by solar photovoltaic,1.33,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by wind,40.69,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by solar photovoltaic,2.3,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by wind,47.98,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by solar photovoltaic,3.26,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by wind,56.49,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by solar photovoltaic,5.05,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by wind,64.4,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by solar photovoltaic,10.53,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by wind,76.59,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by solar photovoltaic,17.15,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by wind,86.22,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by solar photovoltaic,30.73,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by wind,96.45,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by solar photovoltaic,54.53,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by wind,109.47,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by solar photovoltaic,73.41,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by wind,120.93,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by solar photovoltaic,83.92,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by wind,133.94,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by solar photovoltaic,91.06,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by wind,147.61,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by solar photovoltaic,99.7,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by wind,161.59,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by solar photovoltaic,106.8,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by wind,177.25,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by solar photovoltaic,114.87,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by wind,188.96,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by solar photovoltaic,126.28,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by wind,203.88,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by solar photovoltaic,148.29,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by wind,217.67,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by solar photovoltaic,169.79,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by wind,234.04,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by solar photovoltaic,199.83,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by wind,254.05,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by solar photovoltaic,236.25,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by wind,271.43,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by solar photovoltaic,300.9,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by wind,287.08,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by solar photovoltaic,371.44,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by wind,301.45,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by solar photovoltaic,429.96,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by wind,0.1,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by wind,0.11,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by wind,0.11,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by wind,0.13,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by wind,0.17,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by wind,0.16,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by solar photovoltaic,0.02,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by wind,0.46,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by wind,0.5,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by wind,0.61,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by solar photovoltaic,0.05,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by wind,1.48,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by solar photovoltaic,0.06,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by wind,1.97,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by solar photovoltaic,0.11,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by wind,2.82,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by solar photovoltaic,0.25,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by wind,4.84,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by solar photovoltaic,0.41,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by wind,5.69,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by solar photovoltaic,0.53,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by wind,10.13,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by solar photovoltaic,0.88,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by wind,14.46,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by solar photovoltaic,2.19,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by wind,18.63,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by solar photovoltaic,3.38,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by wind,21.6,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by solar photovoltaic,6.17,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by wind,24.81,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by solar photovoltaic,10.37,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by wind,29.52,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by solar photovoltaic,17.34,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by wind,33.1,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by solar photovoltaic,23.29,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by wind,38.98,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by solar photovoltaic,33.54,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by wind,43.31,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by solar photovoltaic,47.54,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by wind,49.58,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by solar photovoltaic,65.0,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by wind,54.42,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by solar photovoltaic,85.99,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by wind,58.11,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by solar photovoltaic,102.41,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by wind,0.35,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by wind,0.4,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by solar photovoltaic,0.04,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by wind,0.49,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by solar photovoltaic,0.06,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by wind,0.6,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by solar photovoltaic,0.08,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by wind,0.8,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by solar photovoltaic,0.09,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by wind,1.26,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by solar photovoltaic,0.15,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by wind,2.36,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by solar photovoltaic,0.2,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by wind,4.58,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by solar photovoltaic,0.28,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by wind,8.94,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by solar photovoltaic,0.62,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by wind,18.3,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by solar photovoltaic,0.94,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by wind,30.48,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by solar photovoltaic,1.7,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by wind,47.29,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by solar photovoltaic,3.98,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by wind,62.66,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by solar photovoltaic,7.99,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by wind,77.92,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by solar photovoltaic,19.73,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by wind,98.11,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by solar photovoltaic,31.48,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by wind,132.55,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by solar photovoltaic,47.9,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by wind,150.23,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by solar photovoltaic,83.41,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by wind,166.2,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by solar photovoltaic,138.23,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by wind,186.67,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by solar photovoltaic,185.7,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by wind,211.92,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by solar photovoltaic,219.97,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by wind,284.58,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by solar photovoltaic,274.44,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by wind,331.77,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by solar photovoltaic,332.58,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by wind,369.49,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by solar photovoltaic,423.28,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by wind,446.73,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by solar photovoltaic,645.87,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by wind,527.44,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by solar photovoltaic,928.06,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by wind,647.6,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by solar photovoltaic,1248.0,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by wind,0.94,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by solar photovoltaic,0.0,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by wind,1.56,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by wind,1.61,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by wind,2.46,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by wind,3.81,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by wind,4.43,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by wind,6.32,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by solar photovoltaic,0.01,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by wind,7.84,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by wind,10.24,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by solar photovoltaic,0.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by wind,10.93,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by solar photovoltaic,0.04,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by wind,13.18,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by solar photovoltaic,0.07,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by wind,16.18,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by solar photovoltaic,0.57,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by wind,17.3,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by solar photovoltaic,0.99,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by wind,18.42,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by solar photovoltaic,1.6,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by wind,22.47,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by solar photovoltaic,3.78,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by wind,25.09,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by solar photovoltaic,5.7,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by wind,28.7,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by solar photovoltaic,9.98,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by wind,32.85,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by solar photovoltaic,18.26,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by wind,35.29,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by solar photovoltaic,27.48,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by wind,37.51,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by solar photovoltaic,35.25,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by wind,38.56,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by solar photovoltaic,39.71,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by wind,40.07,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by solar photovoltaic,49.98,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by wind,41.93,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by solar photovoltaic,63.48,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by wind,44.74,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by solar photovoltaic,73.05,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by wind,48.16,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by solar photovoltaic,98.48,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by wind,54.51,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by solar photovoltaic,135.5,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by wind,0.15,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by solar photovoltaic,0.36,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by wind,0.29,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by solar photovoltaic,0.48,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by wind,0.45,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by solar photovoltaic,0.67,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by wind,0.78,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by solar photovoltaic,0.9,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by wind,1.34,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by solar photovoltaic,1.18,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by wind,2.19,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by solar photovoltaic,1.47,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by wind,2.85,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by solar photovoltaic,1.8,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by wind,3.17,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by solar photovoltaic,2.04,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by wind,3.6,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by solar photovoltaic,2.3,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by wind,4.32,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by solar photovoltaic,3.06,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by wind,4.85,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by solar photovoltaic,4.83,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by wind,5.34,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by solar photovoltaic,6.58,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by wind,6.1,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by solar photovoltaic,9.81,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by wind,7.08,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by solar photovoltaic,18.25,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by wind,8.32,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by solar photovoltaic,29.55,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by wind,9.24,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by solar photovoltaic,41.92,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by wind,10.64,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by solar photovoltaic,52.84,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by wind,12.06,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by solar photovoltaic,62.49,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by wind,14.25,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by solar photovoltaic,74.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by wind,16.94,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by solar photovoltaic,91.83,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by wind,19.85,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by solar photovoltaic,118.44,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by wind,24.56,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by solar photovoltaic,131.6,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by wind,28.13,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by solar photovoltaic,143.76,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by wind,31.17,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by solar photovoltaic,155.47,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by wind,35.51,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by solar photovoltaic,170.03,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by wind,38.29,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by solar photovoltaic,186.67,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by wind,2.47,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by solar photovoltaic,0.59,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by wind,3.99,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by solar photovoltaic,0.46,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by wind,4.58,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by solar photovoltaic,0.46,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by wind,6.32,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by solar photovoltaic,0.68,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by wind,6.9,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by solar photovoltaic,0.75,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by wind,9.39,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by solar photovoltaic,0.88,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by wind,12.75,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by solar photovoltaic,1.1,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by wind,18.35,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by solar photovoltaic,1.44,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by wind,26.99,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by solar photovoltaic,1.62,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by wind,37.58,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by solar photovoltaic,2.14,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by wind,43.1,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by solar photovoltaic,3.57,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by wind,50.94,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by solar photovoltaic,6.06,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by wind,65.28,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by solar photovoltaic,9.26,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by wind,67.77,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by solar photovoltaic,14.07,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by wind,73.92,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by solar photovoltaic,19.22,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by wind,83.78,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by solar photovoltaic,25.58,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by wind,93.26,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by solar photovoltaic,36.99,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by wind,99.85,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by solar photovoltaic,45.6,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by wind,107.34,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by solar photovoltaic,54.2,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by wind,116.89,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by solar photovoltaic,63.66,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by wind,132.01,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by solar photovoltaic,78.86,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by wind,146.73,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by solar photovoltaic,98.64,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by wind,156.74,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by solar photovoltaic,117.16,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by wind,163.66,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by solar photovoltaic,145.26,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by wind,170.05,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by solar photovoltaic,183.41,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by wind,176.57,GW,Capacity|Electricity|Wind,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by solar photovoltaic,217.54,GW,Capacity|Electricity|Solar,ready,background,committed,Ember yearly electricity data,CC BY 4.0

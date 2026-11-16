@@ -1,8 +1,9 @@
 """The scoreboard: the walk's CO2 path, printed beside the published figures it is checked against.
 
-One short report in a fixed form, so that two rounds of work can be set side by side. This
-file starts it: section 2, "The path". The other five sections are named and print "not
-built yet".
+One short report in a fixed form, so that two rounds of work can be set side by side. Seven
+sections: 1 the past, 2 the path, 3 the regions, 4 each step's weight, 5 how much is still
+crude, 6 what changed (a pointer: the session that runs the scoreboard writes it in the plan),
+7 the physical check, electricity per person.
 
 Reads:
 
@@ -12,7 +13,16 @@ Reads:
   ``growth_only`` for growth alone with electricity held at 2025 (the curve each later
   step is measured against); ``region`` is a game region or ``World``. Years are the
   snapshot years (2011, 2015, 2019, 2025, then every five years to 2100). Beside it,
-  ``walk_co2.json`` gives each run's stamp, steps and GDP source.
+  ``walk_co2.json`` gives each run's stamp, steps and GDP source. The ``without_<step>``
+  runs (the full walk with one step left out, at 2025, 2050 and 2100) give section 4.
+- ``<worlds_path>/walk_sectors.csv`` (``run, year, region, sector, co2_gt``: the walk's CO2 by
+  region and comparison group in 2011 and 2023) and ``data/baseline/sector_co2.csv`` (the
+  record), for section 1.
+- ``<worlds_path>/walk_electricity.csv`` (``run, year, region, twh``: generation, observed to
+  2025 and the forward rule's estimate after), for section 7.
+- ``data/research/medium_regions.csv``, optional and local only: CMIP7 Medium's CO2 by game
+  region (columns ``region, year, co2_gt, line_up, r10_pieces``; ``#`` lines are comments).
+  Its regional figures are not committed (plan 03, Q21); without the file section 3 says so.
 - ``data/baseline/comparison.csv``, hand-entered: CMIP7 Medium, the IEA's Current Policies
   Scenario and the post-2050 band. It is a comparison and never an input to the walk.
 - The economy table, through ``load_economy``, for the walk's world GDP and population.
@@ -20,6 +30,8 @@ Reads:
 The walk's GDP is a sum of countries at market exchange rates (constant 2015 US$); the
 published figures are at purchasing power parity. The units differ, so GDP is compared by
 its growth, not its level.
+
+The pass marks in section 1 are a proposal (plan 03, R18), not decided (Q2).
 
 Boundaries differ and are not adjusted. The walk and CMIP7 Medium are fossil and industrial
 CO2. The IEA's figure is energy-related CO2. Each row of the report says which it is.
@@ -36,18 +48,27 @@ References:
 """
 
 import json
+from collections.abc import Collection
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from redworlds.config import load_config
+from redworlds.jobs.hindcast_sectors import CHECK_YEAR, observed_co2_by_group
 from redworlds.jobs.prepare_economy import GDP_SOURCE_FALLBACK, load_economy
-from redworlds.jobs.prepare_electricity import BASELINE_DATA
+from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT
+from redworlds.jobs.prepare_sector_co2 import load_sector_co2
+from redworlds.jobs.sector_groups import CRUDE_INTENSITY, FUEL_SUPPLY, INDUSTRY
+from redworlds.jobs.walk_baseline import ELECTRICITY_MIX, ELECTRICITY_USE, STEPS
 
 COMPARISON_CSV = BASELINE_DATA / "comparison.csv"
 CURVE_FILE = "walk_co2.csv"
 RECORD_FILE = "walk_co2.json"
+SECTORS_FILE = "walk_sectors.csv"
+ELECTRICITY_FILE = "walk_electricity.csv"
+MEDIUM_REGIONS_CSV = REPO_ROOT / "data" / "research" / "medium_regions.csv"
+MEDIUM_REGION_COLUMNS = ("region", "year", "co2_gt", "line_up", "r10_pieces")
 CURVE_COLUMNS = ("run", "year", "region", "co2_gt")
 COMPARISON_COLUMNS = ("scenario", "variable", "region", "year", "value", "unit", "series", "source", "licence", "note")
 
@@ -74,13 +95,29 @@ WARMING_PER_1000_GT = 0.45
 WARMING_PER_1000_GT_LOW = 0.27
 WARMING_PER_1000_GT_HIGH = 0.63
 
-NOT_BUILT_SECTIONS = {
-    1: "The past",
-    3: "The regions",
-    4: "Each step's weight",
-    5: "How much is still crude",
-    6: "What changed since the last scoreboard",
-}
+# Pass marks for section 1: how far the walk may sit from the record, in per cent, in the last
+# year of the record. A proposal (plan 03, R18), not decided (plan 03, Q2).
+WORLD_MARK_PCT = 10.0
+WORLD_LOOK_AGAIN_PCT = 15.0  # between the mark and this: look again; over it: fail
+GROUP_MARK_PCT = 15.0
+GROUP_MARKS_PCT: dict[str, float] = {INDUSTRY: 20.0, FUEL_SUPPLY: 30.0}
+REGION_MARK_PCT = 25.0
+LARGE_REGION_SHARE = 0.10  # a large region holds at least this share of the record's world total
+PASS, LOOK_AGAIN, FAIL, REPORTED = "pass", "look again", "fail", "reported"
+
+# Steps whose forward rows are all marked ``placeholder``: every row of
+# data/baseline/intensity_rates.csv, and the electricity_use rows of
+# data/baseline/electricity_forward.csv.
+PLACEHOLDER_STEPS: tuple[str, ...] = (CRUDE_INTENSITY, ELECTRICITY_USE)
+# Named assumption (the solar and wind ceiling) with placeholder rules for hydro and the fossil split.
+MIX_LABEL = "named assumption (the solar and wind ceiling) with placeholder rules for hydro and the fossil split"
+WEIGHT_YEARS = (2050, 2100)
+REGION_YEARS = (2025, 2050, 2100)
+PER_PERSON_YEARS = (2011, 2025, 2050, 2100)
+DAYS_PER_YEAR = 365
+MACKAY_BRITAIN_KWH = 18  # Britain's electricity, Sustainable Energy - Without the Hot Air
+MACKAY_ELECTRIFIED_KWH = 48  # his plans for an electrified Britain
+RUN_HINT = "Run the walk job (just walk-baseline)."
 
 FOSSIL_BOUNDARY = "fossil and industrial CO2"
 ENERGY_BOUNDARY = "energy-related CO2 (a different boundary, not adjusted)"
@@ -327,33 +364,331 @@ def run_line(curve: pd.DataFrame, run: str) -> str:
     return f"  Run {run} ({OTHER_RUNS[run]}), world {FOSSIL_BOUNDARY}, Gt: {figures}"
 
 
-def scoreboard_report(curve: pd.DataFrame, comparison: pd.DataFrame, economy: pd.DataFrame, record: dict) -> str:
-    """The scoreboard as text: section 2 in full, the other five as one line each.
+def verdict(difference_pct: float, mark_pct: float, look_again_pct: float | None = None) -> str:
+    """Pass within the mark; with a look-again limit, look again up to it; otherwise fail."""
+    size = abs(difference_pct)
+    if size <= mark_pct:
+        return PASS
+    if look_again_pct is not None and size <= look_again_pct:
+        return LOOK_AGAIN
+    return FAIL
+
+
+def past_table(walk_sectors: pd.DataFrame, record: pd.DataFrame, year: int = CHECK_YEAR) -> pd.DataFrame:
+    """The walk's CO2 in the last year of the record beside the record's: the world, each group, each region.
 
     Args:
-        curve: The walk's CO2 curve, both runs.
+        walk_sectors: ``walk_sectors.csv``; only run ``walk`` and ``year`` are read.
+        record: The committed sector record (``sector_co2.csv``).
+        year: The year to compare.
+
+    Returns:
+        One row per line of section 1: ``level`` (world, group or region), ``name``,
+        ``walk_gt``, ``record_gt``, ``difference_pct``, ``mark_pct`` and ``verdict``. A region
+        holding under ``LARGE_REGION_SHARE`` of the record's world total is ``reported``, with
+        no mark. The record's world leaves out international aviation and shipping.
+    """
+    rows = walk_sectors[(walk_sectors["run"] == WALK_RUN) & (walk_sectors["year"] == year)]
+    walk = rows.set_index(["region", "sector"])["co2_gt"]
+    observed = observed_co2_by_group(record, (year,))[year].dropna()
+    observed = observed[observed.index.get_level_values("region") != WORLD]
+    record_world = float(observed.sum())
+
+    def line(level: str, name: str, walk_gt: float, record_gt: float) -> dict:
+        difference = (walk_gt / record_gt - 1.0) * 100
+        if level == "world":
+            mark, result = WORLD_MARK_PCT, verdict(difference, WORLD_MARK_PCT, WORLD_LOOK_AGAIN_PCT)
+        elif level == "group":
+            mark = GROUP_MARKS_PCT.get(name, GROUP_MARK_PCT)
+            result = verdict(difference, mark)
+        elif record_gt >= LARGE_REGION_SHARE * record_world:
+            mark, result = REGION_MARK_PCT, verdict(difference, REGION_MARK_PCT)
+        else:
+            mark, result = float("nan"), REPORTED
+        return {
+            "level": level,
+            "name": name,
+            "walk_gt": walk_gt,
+            "record_gt": record_gt,
+            "difference_pct": difference,
+            "mark_pct": mark,
+            "verdict": result,
+        }
+
+    table = [line("world", WORLD, float(walk.sum()), record_world)]
+    for sector, record_gt in observed.groupby(level="sector").sum().items():
+        table.append(line("group", str(sector), float(walk.xs(sector, level="sector").sum()), float(record_gt)))
+    for region, record_gt in observed.groupby(level="region").sum().items():
+        table.append(line("region", str(region), float(walk.xs(region, level="region").sum()), float(record_gt)))
+    return pd.DataFrame(table)
+
+
+def format_past_row(row: pd.Series) -> str:
+    """One line of section 1."""
+    mark = "no mark" if pd.isna(row["mark_pct"]) else f"mark {row['mark_pct']:.0f}%"
+    return (
+        f"    {row['name']}: walk {format_number(row['walk_gt'], 2)}, record {format_number(row['record_gt'], 2)}, "
+        f"{row['difference_pct']:+.1f}% ({mark}): {row['verdict']}"
+    )
+
+
+def past_lines(walk_sectors: pd.DataFrame | None, record: pd.DataFrame, year: int = CHECK_YEAR) -> list[str]:
+    """Section 1: the walk in the last year of the record against the record, with the pass marks."""
+    lines = [
+        f"1. The past ({year}, Gt of CO2, {FOSSIL_BOUNDARY}; walk minus record as a % of the record)",
+        "  Pass marks are a proposal (plan 03, R18), not decided (Q2): "
+        "world 10% (10 to 15% look again, over 15% fail); "
+        "sector groups 15% (industry 20%, fuel supply 30%); large regions 25% (those with at least 10% of the "
+        "record's world total; smaller ones are reported, not gated).",
+        "  The record's world excludes international aviation and shipping, which the record gives for the world only.",
+    ]
+    if walk_sectors is None:
+        return [*lines[:1], f"  {SECTORS_FILE} is not in the worlds folder. {RUN_HINT}"]
+    table = past_table(walk_sectors, record, year)
+    for level, title in (("world", "World"), ("group", "Sector groups, world level"), ("region", "Regions")):
+        lines.append(f"  {title}")
+        lines.extend(format_past_row(row) for _, row in table[table["level"] == level].iterrows())
+    return lines
+
+
+def load_medium_regions(path: Path = MEDIUM_REGIONS_CSV) -> pd.DataFrame | None:
+    """Read Medium's regional figures, or None where the local file is absent. ``#`` lines are comments."""
+    if not path.exists():
+        return None
+    table = pd.read_csv(path, comment="#")
+    missing = [column for column in MEDIUM_REGION_COLUMNS if column not in table.columns]
+    if missing:
+        raise SystemExit(f"{path} is missing the columns {missing}; expected {list(MEDIUM_REGION_COLUMNS)}.")
+    return table
+
+
+def regions_lines(
+    curve: pd.DataFrame, medium_regions: pd.DataFrame | None, years: Collection[int] = REGION_YEARS
+) -> list[str]:
+    """Section 3: each region's walk CO2 beside Medium's, with whether the region lines up with Medium's own."""
+    lines = ["3. The regions (Gt of CO2; Medium is native fossil and industrial CO2 summed to game regions)"]
+    if medium_regions is None:
+        lines.append(
+            "  Medium's regional figures are not committed (plan 03, Q21); "
+            "put them in data/research/medium_regions.csv to see them."
+        )
+    walk = curve[(curve["run"] == WALK_RUN) & (curve["region"] != WORLD)]
+    for region in sorted(walk["region"].unique()):
+        parts = []
+        line_up = "no Medium figure"
+        for year in years:
+            walk_gt = walk[(walk["region"] == region) & (walk["year"] == year)]["co2_gt"]
+            text = f"{year} walk {format_number(float(walk_gt.iloc[0]), 2) if len(walk_gt) else '-'}"
+            if medium_regions is not None:
+                rows = medium_regions[(medium_regions["region"] == region) & (medium_regions["year"] == year)]
+                text += f", Medium {format_number(float(rows['co2_gt'].iloc[0]), 2) if len(rows) else '-'}"
+                line_up = str(rows["line_up"].iloc[0]) if len(rows) else line_up
+            parts.append(text)
+        suffix = f" (line up: {line_up})" if medium_regions is not None else ""
+        lines.append(f"  {region}{suffix}: " + "; ".join(parts))
+    return lines
+
+
+def world_co2(curve: pd.DataFrame, run: str, year: int) -> float:
+    """One run's world CO2 at one snapshot year, or NaN where the curve has no such row."""
+    rows = curve[(curve["run"] == run) & (curve["region"] == WORLD) & (curve["year"] == year)]
+    return float(rows["co2_gt"].iloc[0]) if len(rows) else float("nan")
+
+
+def step_weights(curve: pd.DataFrame, years: Collection[int] = WEIGHT_YEARS) -> pd.DataFrame:
+    """Each step's weight: the world CO2 of ``without_<step>`` minus that of ``walk``, in Gt, by step and year.
+
+    Positive means the step lowers CO2: take it out and the world emits more.
+    """
+    rows = [
+        {
+            "step": step,
+            "year": year,
+            "weight_gt": world_co2(curve, f"without_{step}", year) - world_co2(curve, WALK_RUN, year),
+        }
+        for step in STEPS
+        for year in years
+    ]
+    return pd.DataFrame(rows)
+
+
+def total_fall(curve: pd.DataFrame, year: int) -> float:
+    """The walk's total fall at ``year``: growth_only minus walk, world, in Gt."""
+    return world_co2(curve, GROWTH_RUN, year) - world_co2(curve, WALK_RUN, year)
+
+
+def weights_lines(curve: pd.DataFrame, years: Collection[int] = WEIGHT_YEARS) -> list[str]:
+    """Section 4: the weight of each step, their sum, and the total fall, so the reader sees the interaction."""
+    lines = [
+        "4. Each step's weight (world Gt: the walk with the step left out, minus the walk; "
+        "positive = the step lowers CO2)"
+    ]
+    weights = step_weights(curve, years)
+    if weights["weight_gt"].isna().all():
+        return [*lines, f"  The leave-one-out runs are not in the curve. {RUN_HINT}"]
+    for step in STEPS:
+        figures = ", ".join(
+            f"{year} {weights[(weights['step'] == step) & (weights['year'] == year)]['weight_gt'].iloc[0]:+.1f}"
+            for year in years
+        )
+        lines.append(f"  {step}: {figures}")
+    sums = {year: float(weights[weights["year"] == year]["weight_gt"].sum()) for year in years}
+    lines.append("  Sum of the steps: " + ", ".join(f"{year} {sums[year]:+.1f}" for year in years))
+    lines.append(
+        "  Total fall (growth only minus walk): "
+        + ", ".join(f"{year} {total_fall(curve, year):+.1f}" for year in years)
+    )
+    lines.append("  The two differ by what the steps do together; the sum is not the fall.")
+    return lines
+
+
+def placeholder_share(curve: pd.DataFrame, year: int, placeholder_steps: Collection[str] = PLACEHOLDER_STEPS) -> float:
+    """The share of the total fall carried by the steps resting on placeholders, by their leave-one-out weights."""
+    weights = step_weights(curve, (year,)).set_index("step")["weight_gt"]
+    return float(weights[list(placeholder_steps)].sum()) / total_fall(curve, year)
+
+
+def crude_lines(curve: pd.DataFrame, years: Collection[int] = WEIGHT_YEARS) -> list[str]:
+    """Section 5: how much of the fall from the growth-only curve rests on rows marked ``placeholder``."""
+    lines = ["5. How much is still crude (the fall from the growth-only curve)"]
+    if pd.isna(total_fall(curve, max(years))) or step_weights(curve, years)["weight_gt"].isna().all():
+        return [*lines, f"  The growth-only and leave-one-out runs are not in the curve. {RUN_HINT}"]
+    for year in years:
+        weights = step_weights(curve, (year,)).set_index("step")["weight_gt"]
+        names = " and ".join(PLACEHOLDER_STEPS)
+        lines.append(
+            f"  {year}: total fall {total_fall(curve, year):.1f} Gt; steps with placeholder rows ({names}) "
+            f"carry {weights[list(PLACEHOLDER_STEPS)].sum():.1f} Gt, {placeholder_share(curve, year):.0%}"
+        )
+        lines.append(f"    electricity_mix {weights[ELECTRICITY_MIX]:+.1f} Gt: {MIX_LABEL}")
+    lines.append("  Weights are leave-one-out and interact, so shares need not add to 100%.")
+    return lines
+
+
+def changed_lines() -> list[str]:
+    """Section 6: a pointer; the session that runs the scoreboard writes what changed in the plan."""
+    return [
+        "6. What changed since the last scoreboard: written in the plan by the session that runs it "
+        "(docs/plans/03-baseline-walk.md, The scoreboard)."
+    ]
+
+
+def kwh_per_person_day(
+    electricity: pd.DataFrame, economy: pd.DataFrame, years: Collection[int] = PER_PERSON_YEARS
+) -> pd.DataFrame:
+    """Electricity generated per person per day, in kWh, by region and for the world: TWh x 1e9 / (people x 365).
+
+    Args:
+        electricity: ``walk_electricity.csv``; only run ``walk`` is read.
+        economy: GDP and population by region and year; the world's people are the regions' sum.
+        years: The years to give.
+
+    Returns:
+        Columns ``region``, ``year``, ``twh``, ``people`` and ``kwh_per_person_day``, for the
+        years the file holds.
+    """
+    generated = electricity[(electricity["run"] == WALK_RUN) & electricity["year"].isin(list(years))]
+    generated = generated[generated["region"] != WORLD]
+    people = economy[economy["variable"] == "Population"].set_index(["region", "year"])["value"]
+    rows = []
+    for year in sorted(set(years) & set(generated["year"])):
+        by_region = generated[generated["year"] == year].set_index("region")["twh"]
+        totals = by_region.to_dict() | {WORLD: float(by_region.sum())}
+        for region, twh in totals.items():
+            count = float(people.xs(year, level="year").sum()) if region == WORLD else float(people.loc[(region, year)])
+            rows.append(
+                {
+                    "region": region,
+                    "year": year,
+                    "twh": twh,
+                    "people": count,
+                    "kwh_per_person_day": twh * 1e9 / (count * DAYS_PER_YEAR),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def physical_lines(
+    electricity: pd.DataFrame | None, economy: pd.DataFrame, years: Collection[int] = PER_PERSON_YEARS
+) -> list[str]:
+    """Section 7: electricity per person per day by region, beside MacKay's figures for Britain."""
+    lines = ["7. The physical check: electricity generated, kWh per person per day"]
+    if electricity is None:
+        return [*lines, f"  {ELECTRICITY_FILE} is not in the worlds folder. {RUN_HINT}"]
+    table = kwh_per_person_day(electricity, economy, years)
+    for region in [*sorted(set(table["region"]) - {WORLD}), WORLD]:
+        rows = table[table["region"] == region].set_index("year")["kwh_per_person_day"]
+        lines.append(
+            f"  {region}: " + ", ".join(f"{year} {rows.loc[year]:.1f}" for year in years if year in rows.index)
+        )
+    lines.append(
+        f"  MacKay (Sustainable Energy - Without the Hot Air): Britain's electricity {MACKAY_BRITAIN_KWH}; "
+        f"his plans for an electrified Britain {MACKAY_ELECTRIFIED_KWH}."
+    )
+    lines.append("  Up to 2025 generation is observed (Ember); after 2025 it is the forward rule's estimate.")
+    return lines
+
+
+def path_lines(curve: pd.DataFrame, comparison: pd.DataFrame, economy: pd.DataFrame, record: dict) -> list[str]:
+    """Section 2: the path, the run lines, the band, growth and warming."""
+    lines = ["2. The path (Gt of CO2; Medium is the marker run, IMAGE 3.4)"]
+    lines.extend(run_lines(record))
+    lines.extend(format_path_row(row) for _, row in path_table(curve, comparison).iterrows())
+    lines.extend(run_line(curve, run) for run in OTHER_RUNS if run in set(curve["run"]))
+    lines.extend(band_lines(curve, economy, comparison))
+    lines.extend(growth_lines(economy, comparison))
+    lines.extend(warming_lines(curve, comparison))
+    return lines
+
+
+def scoreboard_report(
+    curve: pd.DataFrame,
+    comparison: pd.DataFrame,
+    economy: pd.DataFrame,
+    record: dict,
+    walk_sectors: pd.DataFrame | None = None,
+    sector_record: pd.DataFrame | None = None,
+    electricity: pd.DataFrame | None = None,
+    medium_regions: pd.DataFrame | None = None,
+) -> str:
+    """The scoreboard as text, in its seven sections.
+
+    Args:
+        curve: The walk's CO2 curve, every run.
         comparison: The hand-entered comparison table.
         economy: GDP and population by region and year, as run ``walk`` read them.
         record: The walk's record of its runs (stamp and GDP source of each).
+        walk_sectors: ``walk_sectors.csv``, or None if the walk has not written it (section 1).
+        sector_record: The committed sector record, for section 1.
+        electricity: ``walk_electricity.csv``, or None if absent (section 7).
+        medium_regions: Medium's regional figures, or None where the local file is absent (section 3).
     """
     lines = [
         "THE SCOREBOARD",
         "A comparison, never an input: nothing here is tuned to the figures beside the walk.",
         "",
     ]
-    path = path_table(curve, comparison)
-    for number in range(1, 7):
-        if number in NOT_BUILT_SECTIONS:
-            lines.append(f"{number}. {NOT_BUILT_SECTIONS[number]}: not built yet (task 8)")
-            continue
-        lines.append("2. The path (Gt of CO2; Medium is the marker run, IMAGE 3.4)")
-        lines.extend(run_lines(record))
-        lines.extend(format_path_row(row) for _, row in path.iterrows())
-        lines.extend(run_line(curve, run) for run in OTHER_RUNS if run in set(curve["run"]))
-        lines.extend(band_lines(curve, economy, comparison))
-        lines.extend(growth_lines(economy, comparison))
-        lines.extend(warming_lines(curve, comparison))
+    if sector_record is None:
+        sector_record = load_sector_co2()
+    sections = [
+        past_lines(walk_sectors, sector_record),
+        path_lines(curve, comparison, economy, record),
+        regions_lines(curve, medium_regions),
+        weights_lines(curve),
+        crude_lines(curve),
+        changed_lines(),
+        physical_lines(electricity, economy),
+    ]
+    for section in sections:
+        lines.extend(section)
     return "\n".join(lines)
+
+
+def load_walk_table(filename: str, worlds_path: Path | None = None) -> pd.DataFrame | None:
+    """Read one of the walk's extra files from the worlds folder, or None if it is not there."""
+    folder = worlds_path or Path(load_config()["data"]["worlds_path"])
+    path = folder / filename
+    return pd.read_csv(path) if path.exists() else None
 
 
 def main() -> None:
@@ -361,7 +696,17 @@ def main() -> None:
     curve = load_walk_curve()
     record = load_walk_record()
     economy = load_economy(force_fallback=record["runs"][WALK_RUN]["gdp_source"] == GDP_SOURCE_FALLBACK)
-    print(scoreboard_report(curve, load_comparison(), economy, record))
+    report = scoreboard_report(
+        curve,
+        load_comparison(),
+        economy,
+        record,
+        walk_sectors=load_walk_table(SECTORS_FILE),
+        sector_record=load_sector_co2(),
+        electricity=load_walk_table(ELECTRICITY_FILE),
+        medium_regions=load_medium_regions(),
+    )
+    print(report)
 
 
 if __name__ == "__main__":

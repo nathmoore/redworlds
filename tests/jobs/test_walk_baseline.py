@@ -26,10 +26,13 @@ from redworlds.jobs.walk_baseline import (
     HELD_STEPS,
     INPUT_FILES,
     RUNS,
+    SECTOR_YEARS,
+    SNAPSHOT_YEARS,
     SPENDING_MIX,
     STEPS,
     WalkInputs,
     curve_rows,
+    electricity_rows,
     held_rows,
     held_year,
     input_files,
@@ -38,6 +41,7 @@ from redworlds.jobs.walk_baseline import (
     run_held_rows,
     run_inputs,
     save_snapshot,
+    sector_rows,
     snapshot_name,
     use_factors_for,
     walk_stamp,
@@ -294,7 +298,7 @@ def test_the_three_runs_and_the_growth_only_runs_held_rows() -> None:
     """growth_only walks the first four steps with both electricity steps held at 2025; the others hold nothing."""
     runs = {run.name: run for run in RUNS}
 
-    assert list(runs) == ["walk", "walk_fallback_gdp", "growth_only"]
+    assert list(runs)[:3] == ["walk", "walk_fallback_gdp", "growth_only"]
     assert runs["walk"].steps == STEPS and CRUDE_INTENSITY in STEPS
     assert runs["walk_fallback_gdp"].force_fallback_gdp
     growth = runs["growth_only"]
@@ -305,6 +309,61 @@ def test_the_three_runs_and_the_growth_only_runs_held_rows() -> None:
         assert held_year(held, step, 2100) == 2025
     assert run_inputs(runs["walk"], _inputs(held=NO_HELD)).held.empty
     assert run_held_rows(runs["walk"]).empty
+
+
+def test_the_walk_run_adds_the_last_sector_record_year_and_the_others_keep_the_snapshot_years() -> None:
+    """Run walk also builds 2023, once; the fallback and growth runs build the snapshot years as before."""
+    runs = {run.name: run for run in RUNS}
+
+    assert runs["walk"].years == tuple(sorted({*SNAPSHOT_YEARS, 2023}))
+    assert runs["walk_fallback_gdp"].years == SNAPSHOT_YEARS
+    assert runs["growth_only"].years == SNAPSHOT_YEARS
+    assert 2023 in SECTOR_YEARS and 2011 in SECTOR_YEARS
+
+
+def test_each_step_has_a_leave_one_out_run_with_the_other_steps_and_three_years() -> None:
+    """without_<step> applies every step but that one, on the default GDP, at 2025, 2050 and 2100."""
+    runs = {run.name: run for run in RUNS}
+
+    for step in STEPS:
+        run = runs[f"without_{step}"]
+        assert set(run.steps) == set(STEPS) - {step}
+        assert list(run.steps) == [other for other in STEPS if other != step]
+        assert run.years == (2025, 2050, 2100)
+        assert not run.force_fallback_gdp and run.held_at_2025 == ()
+    assert len(RUNS) == 3 + len(STEPS)
+
+
+def test_sector_rows_name_the_run_year_region_and_group() -> None:
+    """One row per region and group, in the order of the series."""
+    series = pd.Series(
+        [1.0, 2.0],
+        index=pd.MultiIndex.from_tuples([("North", "Industry"), ("South", "Power")], names=["region", "sector"]),
+    )
+
+    rows = pd.DataFrame(sector_rows("walk", 2023, series))
+
+    assert list(rows.columns) == ["run", "year", "region", "sector", "co2_gt"]
+    assert list(rows["region"]) == ["North", "South"] and list(rows["sector"]) == ["Industry", "Power"]
+    assert list(rows["co2_gt"]) == [1.0, 2.0] and set(rows["year"]) == {2023}
+
+
+def test_electricity_rows_sum_the_products_by_region_and_add_the_world() -> None:
+    """Products are summed within a region and year; years not asked for are left out."""
+    generation = pd.DataFrame(
+        {
+            "region": ["North", "North", "South", "North"],
+            "year": [2025, 2025, 2025, 2030],
+            "variable": ["coal", "solar", "coal", "coal"],
+            "value": [3.0, 1.0, 2.0, 9.0],
+        }
+    )
+
+    rows = pd.DataFrame(electricity_rows("walk", generation, (2025,))).set_index("region")
+
+    assert list(rows.columns) == ["run", "year", "twh"]
+    assert rows["twh"].to_dict() == {"North": 4.0, "South": 2.0, "World": 6.0}
+    assert set(rows["year"]) == {2025}
 
 
 def test_curve_rows_give_each_region_and_the_world() -> None:
