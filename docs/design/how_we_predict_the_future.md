@@ -21,7 +21,10 @@ electricity use, and both electricity steps follow a crude rule after 2025. A fi
 *crude intensity*, stands in for most of the steps not yet built: one rate a year for CO₂
 per unit of output in each sector group and region, fitted on 2011–2019. The walk runs to
 2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)). It is a first whole curve,
-resting heavily on placeholders, not yet a baseline to play against. Nothing here feeds a
+resting heavily on placeholders, not yet a baseline to play against: two thirds of its fall
+from growth alone rests on the crude intensity step. The steps not yet built, and the named
+assumptions, are each stated in a ledger row (see
+[The steps stated, not built](#the-steps-stated-not-built)). Nothing here feeds a
 tape number yet, with one exception: the income elasticities also weight the re-spend in
 SWAP tapes (see [Rebound](#rebound-where-re-spent-money-goes)).
 
@@ -260,8 +263,12 @@ Gt:
 | 2100 | 55.7 | 64.0 | 154.9 | 32.9 |
 | Total 2024–2100 | 3,420 | 3,790 | 7,680 | 2,646 |
 
-Run 2026-11-16 with `just walk-baseline` (stamps `89fca5b0dc9d`, `c044b684556a` and
-`e543586d3800`). Medium's figures are harmonised to 2023 (`data/baseline/comparison.csv`).
+Run 2026-11-16 with `just walk-baseline` (stamps `d6f102c41738`, `e003d8e2bf1d` and
+`f3f87686e33a`; they changed from the first run of the day because the input tables gained
+columns and the ledger joined the stamp, not because a number moved). The same command
+makes five more runs, each with one step left out, and `just scoreboard` prints the walk
+against the record of 2023, by region against Medium, each step's weight and the physical
+check below. Medium's figures are harmonised to 2023 (`data/baseline/comparison.csv`).
 
 - **The walk is level to 2050 and rises after it.** About 40 Gt from 2030 to 2050, near
   Medium's 39 in 2030 and 6 Gt above its 34 in 2050 (the seven models that ran Medium:
@@ -280,9 +287,18 @@ Run 2026-11-16 with `just walk-baseline` (stamps `89fca5b0dc9d`, `c044b684556a` 
 - **Growth alone** gives 84 Gt in 2050 and 155 in 2100, and CO₂ per unit of GDP that does
   not fall after 2050. The distance between it and run `walk` is what the electricity
   rule and the crude intensity step add up to.
-- **Most of the fall from growth alone rests on placeholders.** The crude intensity step
-  and the electricity-use trend are both marked `placeholder`, and the solar and wind
-  ceiling is a named assumption with a range.
+- **Most of the fall from growth alone rests on placeholders.** Left out one at a time,
+  the crude intensity step is worth 29 Gt in 2050 and 67 in 2100, and the electricity mix
+  21 and 43, of a fall of 44 and 99 Gt. The two steps whose forward rows are all marked
+  `placeholder` (crude intensity and electricity use) carry 64% of the fall in 2050 and
+  66% in 2100.
+- **Against the record of 2023** the walk is within 0.1% for the world and within 10% for
+  the large sector groups, as a step fitted on 2011–2019 should be. Agriculture and waste
+  are well over but small (0.4 Gt together). Europe and Central Asia is the worst region,
+  18% over.
+- **By region against Medium**, the walk is close in 2025 and in the poorer regions
+  throughout. The 23 Gt between them in 2100 is mostly in Mainland East Asia (11.8 against
+  3.0), Europe and Central Asia (8.8 against 2.5) and USA and Canada (6.0 against 1.8).
 
 **Known weaknesses of this curve.** Each is stated in its step below; together:
 
@@ -302,6 +318,10 @@ Run 2026-11-16 with `just walk-baseline` (stamps `89fca5b0dc9d`, `c044b684556a` 
    fit-intensity`) when another step or its inputs change before 2019.
 7. **The handover in 2025 from fitted rates to one published rate is abrupt.** Mainland
    East Asia's industry goes from −5.9% a year to −1.6%.
+8. **The forward electricity rule grows each region's generation with its GDP on its own.**
+   Electricity is not yet a result of what the walked economy buys. One sign: leave the
+   economy-size step out, and 2100's CO₂ rises, because 2100's electricity is then made for
+   an economy of 2011's size.
 
 ### Electricity forward: the three ceilings
 
@@ -642,8 +662,50 @@ Households' own fuel follows transport and buildings, as in the check.
 - **Waste, in three regions, takes the world rate**: Europe and Central Asia, South Asia, and
   USA and Canada record under 5 Mt, too little to fit on.
 
+## The steps stated, not built
+
 Steps 3, 4 and 6 to 13 are designed in [`baseline_walk.md`](baseline_walk.md#the-steps)
-and not built.
+and not built. Each still has a row in `data/baseline/ledger.csv` saying what the walk
+assumes about it today, so every one of the thirteen is written down somewhere. A row
+marked `stated` is read by no step: it describes the walk, or the step to come. `just
+ledger` checks every input table's shape and prints the thirteen steps with their rows.
+
+| Step | What the walk assumes today | Where it leans | Built by |
+|---|---|---|---|
+| 2 Spending mix: age, household size, urban share | No effect: the basket moves with income alone | Small for the world; hides urban form | Bench tasks 23, 30 |
+| 3 Food and diet | Diet moves only through the food elasticities of step 2; farm CO₂ per unit of output takes the crude intensity step's agriculture rate. A reference diet is stated for tapes (animal products 18% of calories in 2010, 24% in 2050; Bodirsky et al. 2020) | About ±0.3 Gt in 2050 | Bench task 22 |
+| 4 General productivity | Inputs per unit of output other than electricity stay at 2011; the crude intensity step stands in | Unknown; the largest step in Cap et al. 2024 | Bench task 19 |
+| 6 Road transport | Through the crude intensity step | See the named assumptions below | Task 11 |
+| 7 Heating and buildings | Through the crude intensity step | See below | Task 12 |
+| 8 Industry: steel and cement | Through the crude intensity step. Stated for task 9: steel 1,949 Mt and cement 3,932 Mt in 2050, levelling off once a region is built; near-zero routes under 2% to 2050 | Medium ties both to GDP: about 4.8 Gt more in 2050 | Task 9 |
+| 9 Aviation and shipping | No step of its own: they take the transport group's crude intensity rate | Medium's fastest-growing source after 2050 | Bench task 17 |
+| 10 Methane and nitrous oxide | Their rates per unit of output stay at 2011 | No effect on CO₂ | Bench task 21 |
+| 11 Data centres | Grow with the output of computer services in the table | See below | No task yet; task 15 varies it |
+| 12 Capital | Capital per unit of output stays at the 2011 capital matrix's, except the wind and solar recipes | Small | Bench task 24 |
+| 13 Trade | Each buyer's split between suppliers stays at 2011 | Under 1% of world CO₂; moves CO₂ between regions | Bench task 20 |
+
+### The named assumptions
+
+Our own values for the technologies nobody can be sure of, from
+[How the walk models technology change](technology_change.md). Each curve has three dials
+(start, speed, ceiling), each with a central value, which the baseline uses, and a low and
+high value, the bounds the sensitivity report shows and the room a tape has. Only solar
+and wind are in the walk today; the others are stated and wait for the step that reads
+them.
+
+| Named assumption | Start | Speed | Ceiling | In the walk |
+|---|---|---|---|---|
+| Solar and wind, share of generation | Each region's 2025 share | 0.12 a year (0.10 to 0.155) | 75% (60 to 90%) | Yes, step 5 |
+| Electric cars, share of sales | 25% in 2025 | 0.06 a year (low 0.25 to a 40% level; high 0.25): 37% in 2035, 58% in 2050, 92% in 2100 | 95% (40 to 100%) | Task 11 |
+| Heating off fuel | 2051 | 0.8% of heating a year (0.3 to 1.5) | All heating (not reached by 2100) | Task 12 |
+| Cooling, share of households with air conditioning | 2025 ownership | Not set: task 12 | 99% where it is hot, lower where it is cool (McNeil and Letschert 2010) | Task 12 |
+| Data centres, share of world electricity | 3.1% in 2035, the IEA's base case (2.1 to 4.4%) | 0.045 a year (to 0.06) | 7% (2.5 to 12%) | Not scheduled |
+| Fusion | First power in 2060 (low: none this century) | 100 GW in 2100, 0.7% of electricity (0 to 350 GW) | 2.5% of electricity in 2100: fission's early pace | Not scheduled |
+| Capture at plants | 2050 (low: 2090, as in Medium) | 0.47 Gt a year in 2100 (0.014 to 1.8) | Under 600 Gt in total by 2100 (Kazlou et al. 2024) | Outside the table; not scheduled |
+| Removal from the air | 2050 | 0.40 Gt a year in 2100 (0.007 to 0.8) | Not set | Outside the table; not scheduled |
+
+The pace and cost of solar, wind and batteries (Way et al. 2022's learning rates) are the
+eighth, in `data/baseline/technology_costs.csv`.
 
 ## Inputs at a glance
 
@@ -662,6 +724,7 @@ and not built.
 | `data/baseline/electricity_forward.csv` | The forward rule of the two electricity steps after 2025: the ceiling on solar and wind and its rate (three cases), nuclear's multipliers, the hydro, other-clean and fossil-split rules, the electricity-use trend | Written here, resting on Ember, Way et al. 2022 and the IEA's *World Energy Outlook 2025* and *Energy Technology Perspectives 2026* | CC BY-SA 4.0 | by hand |
 | `data/baseline/technology_cards.csv` | Market status and deployment in three IEA scenarios, eighteen technologies. Not yet read by any step | IEA, *Energy Technology Perspectives 2026*, chapter 3 | CC BY 4.0 | by hand |
 | `data/baseline/held_steps.csv` | Steps held at a past year from a stated year; a held row wins over a forward rule. Empty at present | Written here | CC BY-SA 4.0 | by hand |
+| `data/baseline/ledger.csv` | A row for every step not yet built, and the named assumptions no built step reads yet, each curve as start, speed and ceiling in three cases. Read by no step; in the walk's stamp | Written here, from [`technology_change.md`](technology_change.md) and plan 03's research | CC BY-SA 4.0; a few CC BY 4.0 figures | by hand |
 | `data/baseline/intensity_rates.csv` | The crude intensity step's rates by region, group and period | Fitted on `sector_co2.csv` with the walk; IEA, *World Energy Outlook 2025*, §3.3 | CC BY 4.0 | `just fit-intensity` |
 | `data/baseline/comparison.csv` | Published headline figures the walk is printed beside. A comparison, never an input | Van Vuuren et al. 2026; IEA, *World Energy Outlook 2025*; the post-2050 band from cited pathways | IIASA's terms (parts quoted, cited); CC BY 4.0 | by hand |
 | `data/concordances/exiobase_to_emission_sector.csv` | EXIOBASE product → emitting sector, for the sector check and the crude intensity step | Written here | CC BY-SA 4.0 | by hand |
@@ -719,18 +782,22 @@ The table is in money, and money can drift from the physical world without anyth
 failing. MacKay's method in *Sustainable Energy — Without the Hot Air* is the check: state
 each quantity per person per day and ask whether it is believable.
 
-| Electricity generated, kWh per person per day | 2011 | 2025 |
-|---|---|---|
-| USA and Canada | 37 | 37 |
-| Europe and Central Asia | 17 | 17 |
-| Mainland East Asia | 11 | 22 |
-| Latin America and the Caribbean | 7 | 8 |
-| South East Asia and Pacific Ocean | 6 | 7 |
-| Africa and Middle East | 3 | 4 |
-| South Asia | 2 | 4 |
-| World | 8.5 | 10.6 |
+| Electricity generated, kWh per person per day | 2011 | 2025 | 2050 | 2100 |
+|---|---|---|---|---|
+| USA and Canada | 37 | 37 | 33 | 37 |
+| Europe and Central Asia | 17 | 17 | 15 | 17 |
+| Mainland East Asia | 11 | 22 | 45 | 82 |
+| Latin America and the Caribbean | 7 | 8 | 13 | 28 |
+| South East Asia and Pacific Ocean | 6 | 7 | 9 | 19 |
+| Africa and Middle East | 3 | 4 | 6 | 19 |
+| South Asia | 2 | 4 | 10 | 25 |
+| World | 8.5 | 10.6 | 15.1 | 26.2 |
 
-From the committed Ember and World Bank tables. MacKay puts Britain's electricity at
+Up to 2025 from the committed Ember and World Bank tables; after 2025 the walk's forward
+electricity rule (run `walk`, printed by `just scoreboard`). Rich regions stay flat to
+2100, because no step yet moves cars or heating onto electricity. Mainland East Asia's
+82 kWh in 2100 is the electricity-use rule carrying forward fifteen years in which China
+electrified faster than it grew; it is an artefact of the rule, not a projection. MacKay puts Britain's electricity at
 18 kWh per person per day, inside a total energy use of 125, and his plans for a Britain
 that has electrified transport and heating need 48. So the steps still to come (electric
 vehicles, heat pumps) should be judged against a rise of that order in rich regions, and a

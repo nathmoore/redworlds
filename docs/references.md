@@ -517,3 +517,32 @@ records.
   https://doi.org/10.5194/essd-16-2669-2024. CC BY 4.0. On the uncertainty of EXIOBASE's
   greenhouse-gas accounts, methane and nitrous oxide in particular. Title and author list
   to be taken from the record.
+
+**The ledger's named assumptions** (cited in `data/baseline/ledger.csv`, plan 03, task 7,
+2026-11-16; each read at second hand in research notes R12, R14 and R31 unless said
+otherwise, and to be confirmed at the source before a step reads the row)
+
+> McNeil, M. A., & Letschert, V. E. (2010). Modeling diffusion of electrical appliances in
+> the residential sector. *Energy and Buildings*, 42(6), 783–790.
+> https://doi.org/10.1016/j.enbuild.2009.12.015. The climate ceiling on air conditioner
+> ownership, as printed in CLASP's appliance model appendix (R31).
+
+> Davis, L. W., & Gertler, P. J. (2015). Contribution of air conditioning adoption to
+> future energy use under global warming. *PNAS*, 112(19), 5962–5967.
+> https://doi.org/10.1073/pnas.1423558112
+
+> Andrijevic, M., Byers, E., Mastrucci, A., Smits, J., & Fuss, S. (2021). Future cooling
+> gap in shared socioeconomic pathways. *Environmental Research Letters*, 16(9), 094053.
+> https://doi.org/10.1088/1748-9326/ac2195. CC BY 4.0.
+
+> Masanet, E., Shehabi, A., Lei, N., Smith, S., & Koomey, J. (2020). Recalibrating global
+> data center energy-use estimates. *Science*, 367(6481), 984–986.
+> https://doi.org/10.1126/science.aba3758
+
+> Held, M., Rosat, N., Georges, G., Pengg, H., & Boulouchos, K. (2021). Lifespans of
+> passenger cars in Europe: empirical modelling of fleet turnover dynamics. *European
+> Transport Research Review*, 13, 9. https://doi.org/10.1186/s12544-020-00464-0. CC BY 4.0.
+
+> Greene, D. L., & Leard, B. (2024). On the average lifetime of US light-duty vehicles,
+> about 17 years. Cited in R12 from a secondary source; title, venue and DOI to be taken
+> from the record.

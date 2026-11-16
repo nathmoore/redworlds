@@ -65,25 +65,24 @@ The convention is in [`README.md`](README.md#a-plan-is-workings).
 
 ## Resume here
 
-*Written 2026-11-16, end of the eighth session.*
+*Written 2026-11-16, end of the ninth session.*
 
-**Where the walk is.** Unchanged since session 1B: five steps, 40 Gt in 2050 and 56 Gt in
-2100 on the OECD's GDP path, against Medium's 34 and 33; see
-[Round 1 so far](#round-1-so-far-2026-11-16). Everything is committed.
+**Where the walk is.** Round 1 is done. The walk is unchanged since session 1B: 40 Gt in
+2050 and 56 Gt in 2100, against Medium's 34 and 33. [Scoreboard 1](#scoreboard-1-2026-11-16)
+says what it rests on: two thirds of the fall from growth alone is the crude step. Every
+step and named assumption now has a row (`data/baseline/ledger.csv`, `just ledger`).
+Session 1C is committed.
 
-**Where the plan is.** Task 29 is done and agreed:
-[`technology_change.md`](../design/technology_change.md). It sets out one maturity curve
-with three dials (start, speed, ceiling), used for need per person against income and for
-supply against time, with each technology's central value between the published schools
-and a rough ranking of what moves the result. The project's point of view, which the page
-is written from, is in [`the_conversation.md`](../design/the_conversation.md).
+**Where the plan is.** Checkpoint 1 is passed (Nathan, 2026-11-16). Round 2 runs 27 and
+9 (2A), 10 (2B), 11 and 12 (2C), 19 and 13 (2D), then scoreboard 2 and checkpoint 2 (2E).
+Task 4 is on the bench. The reasons are in the
+[ninth session's entry](#ninth-session-2026-11-16-session-1c-the-ledger-and-scoreboard-1).
 
-**Next.** Session 1C: tasks 7 and 8. The task cards for 7, 8, 9, 10, 11, 12 and 15 now
-carry what task 29 changes for them. Task 7 writes the named assumptions as ledger rows from
-the page, on the defaults listed under *From task 29* in
-[`03-decisions.md`](03-decisions.md#waiting-for-you).
+**Next.** Once the order is set, session 2A: task 27, then task 9. Task 9's card has the
+defaults from task 29 (income as the axis, a build-speed dial); its stated rows are in the
+ledger under `industry`, to be moved into the step's own table when it is built.
 
-**The prompt.** For 1C, "Plan 03, session 1C". The session follows
+**The prompt.** For 2A, "Plan 03, session 2A". The session follows
 [How a session runs](#how-a-session-runs).
 
 ## How a session runs
@@ -230,6 +229,109 @@ industrial CO₂, Gt:
   5.2 and 8.4; USA and Canada 4.6 and 6.0; South East Asia and Pacific 4.5 and 6.6;
   Latin America and Caribbean 1.7 and 2.5.
 
+### Scoreboard 1, 2026-11-16
+
+End of round 1, by `just walk-baseline` (run `walk`, stamp `d6f102c41738`, OECD GDP) and
+`just scoreboard`. The walk itself is the one in [Round 1 so far](#round-1-so-far-2026-11-16);
+session 1C added the ledger (no step reads it) and the report's missing sections.
+
+**1. The past, 2023** (pass marks proposed in R18, not decided, Q2). The crude step is
+fitted on 2011–2019, so 2023 is a test year.
+
+| | Walk, Gt | Record, Gt | Walk over record | Mark |
+|---|---|---|---|---|
+| World (record without international aviation and shipping) | 37.3 | 37.3 | −0.1% | 10%: pass |
+| Power and heat | 14.1 | 14.7 | −4.5% | 15%: pass |
+| Industry | 8.8 | 8.9 | −0.1% | 20%: pass |
+| Transport, buildings and households | 10.0 | 10.1 | −0.5% | 15%: pass |
+| Fuel supply | 3.4 | 3.1 | +9.4% | 30%: pass |
+| Agriculture | 0.69 | 0.44 | +55% | 15%: fail |
+| Waste | 0.20 | 0.05 | +273% | 15%: fail |
+| Europe and Central Asia, the worst region | 6.5 | 5.5 | +18% | 25%: pass |
+
+Every other region is within 8%. The two failures are 0.4 Gt together.
+
+**2. The path.** Unchanged from round 1 so far: 40.0 Gt in 2050 (Medium 33.9; its seven
+models 29.3 to 38.4), 55.7 in 2100 (32.9; 25.7 to 43.6), 3,420 Gt over 2024–2100 (2,646).
+CO₂ per unit of GDP falls 0.58% a year after 2050, against the band of 1.4 to 1.85%. On a
+CO₂-only basis, 2.8 °C in 2100 against Medium's 2.5. The rough sum of 28 to 30 Gt for 2050
+assumed the steel and cement rule was in; it is not yet.
+
+**3. The regions,** Gt, the walk beside Medium's marker (native, summed to game regions;
+not committed, Q21):
+
+| Region | 2025 | 2050 | 2100 | Lines up |
+|---|---|---|---|---|
+| Mainland East Asia | 12.7 / 12.5 | 12.2 / 7.6 | 11.8 / 3.0 | yes |
+| Europe and Central Asia | 6.5 / 6.1 | 6.6 / 3.8 | 8.8 / 2.5 | yes |
+| USA and Canada | 5.7 / 5.3 | 4.6 / 2.6 | 6.0 / 1.8 | yes |
+| Africa and Middle East | 3.8 / 4.5 | 5.3 / 6.4 | 11.5 / 8.4 | yes |
+| Latin America and the Caribbean | 1.7 / 1.8 | 1.7 / 2.5 | 2.5 / 1.8 | yes |
+| South Asia | 3.2 / 3.7 | 5.2 / 5.4 | 8.4 / 9.6 | no: ours is India alone |
+| South East Asia and Pacific Ocean | 4.4 / 3.5 | 4.5 / 3.5 | 6.6 / 3.1 | no |
+
+The walk is close to Medium in 2025 and in the poorer regions throughout. The distance in
+2100 (23 Gt) is almost all in East Asia (8.8), Europe (6.3) and North America (4.2): the
+places where Medium's emissions fall while ours stay level or rise.
+
+**4. Each step's weight,** world Gt: the walk with the step left out, minus the walk
+(positive: the step lowers CO₂).
+
+| Step | 2050 | 2100 |
+|---|---|---|
+| Crude intensity (placeholder) | +28.9 | +66.6 |
+| Electricity mix | +21.4 | +42.8 |
+| Spending mix | −0.1 | −0.3 |
+| Electricity use (placeholder) | −0.8 | −1.3 |
+| Economy size | −8.6 | +20.3: not meaningful, see below |
+| Total fall from growth alone | 44.0 | 99.2 |
+
+**5. How much is still crude.** The two steps whose forward rows are all placeholders carry
+28 Gt of the 44 Gt fall in 2050 (64%) and 65 of 99 Gt in 2100 (66%). Electricity mix
+carries most of the rest; its ceiling is a named assumption and its hydro and fossil-split
+rules are placeholders.
+
+**6. What changed since round 1 so far.** Nothing in the walk. The report now has all its
+sections, the ledger states every step, and the leave-one-out shows what the curve rests on.
+
+**7. The physical check,** electricity generated per person per day, kWh (after 2025 the
+forward rule's estimate), beside MacKay's 18 for Britain and 48 for his electrified Britain:
+
+| Region | 2025 | 2050 | 2100 |
+|---|---|---|---|
+| USA and Canada | 37 | 33 | 37 |
+| Europe and Central Asia | 17 | 15 | 17 |
+| Mainland East Asia | 22 | 45 | 82 |
+| Latin America and the Caribbean | 8 | 13 | 28 |
+| South Asia | 4 | 10 | 25 |
+| South East Asia and Pacific Ocean | 7 | 9 | 19 |
+| Africa and Middle East | 4 | 6 | 19 |
+| World | 10.6 | 15.1 | 26.2 |
+
+**What it says.**
+
+1. **The past now passes at world and group level, by construction.** The crude step was
+   fitted to make 2011–2019 fit, and 2023 holds. That shows the step is stable for four
+   years. It does not show that anything is explained.
+2. **Two thirds of the fall from growth alone rests on the crude step.** It is the
+   largest weight in the walk, 29 Gt in 2050 and 67 in 2100, and its rate after 2050 is
+   the halving fallback. Replacing it with mechanisms is round 2's job, as planned.
+3. **The 2100 gap to Medium is in East Asia, Europe and North America.** In East Asia
+   that is steel and cement still being made at China's rate (task 9). In the two rich
+   regions it is fuel burnt in cars, buildings and industry: their power is already
+   fossil-free by 2050 in the walk, so tasks 11 and 12 are where their gap sits.
+4. **Rich regions' electricity stays flat, as expected.** USA and Canada stay near 37 kWh
+   and Europe near 17, against MacKay's 48 for an electrified country. Tasks 11 and 12
+   must add electricity as they take fuel out.
+5. **East Asia's electricity runs away: 82 kWh a head in 2100, more than twice
+   North America's today.** The use step carries forward fifteen years in which China
+   electrified faster than it grew, and the rule keeps going. A new finding; task 10
+   replaces the rule.
+6. **The electricity rule grows with GDP on its own.** Leaving economy size out of the
+   walk raises 2100's CO₂, because the forward rule still makes 2100's electricity, now
+   for an economy of 2011's size. So the economy-size weight is not meaningful after 2025.
+   The same fault means electricity is not yet a result of demand. Task 10 again.
+
 ## One trajectory to 2100, and the assumptions we name
 
 *Added 2026-11-14 (fifth session), from Nathan's note the same day. It says how the rest of
@@ -321,15 +423,15 @@ path).
 | **1 · A rough walk, 2011 to 2100** | 1A · Inputs and the frame | 1, 2, 3 | The growth-only curve to 2100 beside Medium |
 | | 1B · The two large brakes, crude | 5, 6 | A hindcast with the crude step; a first 2050 that can be believed roughly |
 | | 1C · The ledger and the first scoreboard | 7, 8 | Scoreboard 1. **Checkpoint 1:** the designer re-ranks round 2 |
-| **2 · Depth where it matters** | 2A · Regions and heavy materials | 27, 9, 4 | |
+| **2 · Depth where it matters** | 2A · Regions and heavy materials | 27, 9 | |
 | | 2B · Electricity from demand and supply | 10 | |
 | | 2C · Road transport and buildings | 11, 12 | |
-| | 2D · What is left of the crude step | 13, and what checkpoint 1 promotes from the bench | |
+| | 2D · What is left of the crude step | 19, 13 | |
 | | 2E · The 2050 world goes to the game | 8 again, 14 | Scoreboard 2. **Checkpoint 2:** the pass mark (Q2) and when the game uses the 2050 world (Q10) |
 | **3 · The named assumptions, and closing** | 3A · Sensitivity | 15, 26, 28 | Scoreboard 3 |
 | | 3B · Close | The closing steps in `AGENTS.md` | **Checkpoint 3:** is the intent met |
 
-Round 2's order is provisional, from the survey's sizes. Scoreboard 1 sets it.
+Round 2's order was set at checkpoint 1 (Nathan, 2026-11-16) from Scoreboard 1: task 4 to the bench, general productivity (19) from the bench into 2D. The reasons are in the ninth session's entry.
 
 ### Round 1: a rough walk from 2011 to 2100
 
@@ -483,7 +585,9 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
 
 #### Session 1C: the ledger and the first scoreboard
 
-- [ ] **Task 7 · Every remaining step as one stated row, and the ledger loader.**
+- [x] **Task 7 · Every remaining step as one stated row, and the ledger loader.** *Done
+  2026-11-16, ninth session:* `data/baseline/ledger.csv` (86 rows), `jobs/ledger.py` and
+  `just ledger`; every input table carries `status`, `kind` and `tier`.
   - *Does.* Steps 3, 9, 10, 11, 12 and 13 and the demographic inputs of step 2 each get
     a row, held or on a simple path. One loader reads every input table and checks its
     columns, with `status`, `kind` and `tier`.
@@ -507,7 +611,9 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
   - *Leave crude.* A row may be stated and not yet acted on by any step; its status says
     so. The loader checks shape and gives a clear error; it is not a framework.
 
-- [ ] **Task 8 · The scoreboard.**
+- [x] **Task 8 · The scoreboard.** *Done 2026-11-16, ninth session:*
+  [Scoreboard 1](#scoreboard-1-2026-11-16). Re-ranking proposed in the session entry;
+  checkpoint 1 is open.
   - *Does.* Completes the scoreboard job: the walk with one step left out at 2050 and
     2100, the share resting on placeholders, the regions. Brings
     `how_we_predict_the_future.md` up to date with the first curve to 2100.
@@ -524,7 +630,7 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
 
 ### Round 2: depth where it matters
 
-Provisional order. Each task replaces part of the crude step with a mechanism, fitted on
+Order set at checkpoint 1, 2026-11-16. Each task replaces part of the crude step with a mechanism, fitted on
 the record and run to 2100. The cards are shorter than round 1's and are filled in at
 checkpoint 1.
 
@@ -561,7 +667,7 @@ checkpoint 1.
     Asia can be fitted on other countries' histories rather than guessed. Clean steel and
     cement routes are treated as unproven: the IEA's Stated Policies amount (under 2%) to
     2050, modest after.
-- [ ] **Task 4 · Growth by kind of demand: investment, households, government.** Step 1;
+- [ ] **Task 4 · Growth by kind of demand: investment, households, government.** *Moved to the bench at checkpoint 1, 2026-11-16: task 9 carries what it would do after 2025.* Step 1;
   medium. *Moved from round 1 on 2026-11-15:* R5 and R6 found it moves the hindcast by
   about 0.15 Gt, not the 3.5 Gt it was first ranked for, and its effect after 2025 is
   largely the steel and cement that task 9 now carries.
@@ -612,9 +718,14 @@ checkpoint 1.
 - [ ] **Task 13 · Europe and Central Asia's steam product.** Medium. Small in the world
   (0.4 Gt) and inside the region the game's tapes are set in.
   - *Done when* power and heat in that region is within a few points of the record.
-- [ ] *What checkpoint 1 promotes from [the bench](#the-bench).* The likeliest are
-  general productivity (19), industry's energy and fuel (18), and aviation and
-  shipping (17).
+- [ ] **Task 19 · General productivity, measured.** Step 4; medium. *Promoted from the
+  bench at checkpoint 1, 2026-11-16.* Taken before task 13.
+  - *Does.* Measures the fall in inputs other than energy per unit of output from
+    EXIOBASE's own tables, and states a rule to 2100 that replaces the crude step's
+    halving after 2050.
+  - *Done when* the walk's CO₂ per unit of GDP after 2050 is set by a measured rule, and
+    the scoreboard shows the crude step's weight before and after.
+  - *Read.* R23 (Cap et al. 2024; De Koning et al. 2016's 0.02 to 0.9% a year), R17.
 
 #### Session 2E: the 2050 world goes to the game
 
@@ -652,7 +763,7 @@ backlog or cut when the plan closes. In the order the evidence so far suggests.
 
 | Task | Step; depth | What is known |
 |---|---|---|
-| 19 · General productivity, measured | 4; medium | The largest step in the precedent study, and nothing is measured yet (R23). Would replace most of what is left of the crude step |
+| 4 · Growth by kind of demand | 1; medium | *Benched at checkpoint 1, 2026-11-16.* About 0.15 Gt in the hindcast (R5, R6); after 2025 its effect is largely the steel and cement task 9 carries. Card kept in round 2's list |
 | 17 · Aviation and shipping as their own step | 9; medium | The fastest-growing source in Medium after 2050: 1.3 Gt today, 3.8 Gt in 2100. No research chunk has looked at it |
 | 18 · Industry's energy and fuel switching by sector | 8; medium | Needs energy use by sector, which is not open (R26); waits on the tier 3 question |
 | 16 · Poorer regions' budgets coming to look like rich ones | 2; medium | The task as first written is met: the spending step cannot run away (R16). What is left is a convergence rule, under 0.5 Gt in 2050 |
@@ -673,6 +784,75 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Ninth session, 2026-11-16: session 1C, the ledger and scoreboard 1
+
+**Set out to do.** Tasks 7 and 8, then stop at checkpoint 1.
+
+**How it went.** The main session wrote the ledger's rows. Two Sonnet subagents built the
+rest from cards at the same time: the loader and its tests, and the walk's and the
+scoreboard's new sections. Their handoff notes are `data/research/notes/1C-task7-handoff.md`
+and `1C-task8-handoff.md`. The main session then wired the ledger into the walk, ran the
+walk (eight runs) and wrote the scoreboard up. One question went to the designer: the
+electric-car sales path. He chose a share that climbs to 95% at about the IEA's pace (37%
+of sales in 2035, 58% in 2050).
+
+**Built.**
+
+- `data/baseline/ledger.csv`: 86 rows, all read by no step yet. It has the demographic
+  inputs of step 2; steps 3, 4 and 6 to 13; steel and cement for task 9; and the named
+  assumptions, each curve as start, speed and ceiling in three cases. Capture and removal
+  sit outside the table.
+- `jobs/ledger.py` and `just ledger`. It checks nine input tables for columns, status,
+  kind and tier, the nine dials of every named assumption, and that all thirteen steps are
+  named. The walk runs it before solving, and the walk's stamp now covers `ledger.csv`.
+- `kind` and `tier` added to the generation, capacity, elasticity and cost tables;
+  re-running the jobs that write them gives the same files. Solar and wind's `rate` is now
+  `speed`, with `start` rows beside it. Two new statuses: `stated` (read by no step) and
+  `open` (a dial with no value yet).
+- The walk makes five leave-one-out runs, builds 2023 for the past, and writes
+  `walk_sectors.csv` and `walk_electricity.csv`. The scoreboard prints all seven sections.
+
+**Found.** See [Scoreboard 1](#scoreboard-1-2026-11-16). In short: two thirds of the fall
+from growth alone rests on the crude step; the 2100 gap to Medium sits in East Asia, Europe
+and North America; East Asia's electricity per head runs away under the use rule; and the
+forward electricity rule grows with GDP on its own, which also makes the economy-size
+weight meaningless after 2025.
+
+**The re-ranking of round 2 this proposes** (the designer's call at checkpoint 1):
+
+1. **Task 27, the region split, stays first.** Every regional fit after it depends on it,
+   and it is cheap.
+2. **Task 9, steel and cement, stays second.** East Asia is the largest share of the 2100
+   gap (8.8 Gt), and the page on technology puts saturation at about 4.8 Gt in 2050.
+3. **Task 10, electricity from demand and supply, moves ahead of task 4.** Electricity mix
+   is the second weight in the walk (21 Gt in 2050), and three of this scoreboard's
+   faults are in the forward rule: rich regions' fossil power at zero by 2050, East
+   Asia's 82 kWh a head, and generation that grows with GDP on its own.
+4. **Tasks 11 and 12, road transport and buildings, unchanged.** The rich regions' gap
+   (10.5 Gt in 2100) is fuel outside power, and the physical check says they must add
+   electricity.
+5. **Task 19, general productivity, promoted from the bench into session 2D**, before
+   task 13. The walk falls 0.58% a year after 2050 against 1.4 to 1.85%. Each 0.2 points
+   of that rate is about 3.5 Gt in 2100, and the crude step's halving is the only thing
+   setting it.
+6. **Task 4, growth by kind of demand, back to the bench.** R5 and R6 sized it at 0.15
+   Gt, and task 9 carries what it would do after 2025.
+7. **Task 13, Europe's steam,** stays in 2D. Europe is the worst region in 2023 (+18%) but
+   inside its mark.
+
+Agriculture and waste fail their proposed marks (0.4 Gt together). That is not worth a task
+yet; it goes with Q2 at checkpoint 2.
+
+**Changed in the plan.** Tasks 7 and 8 ticked; Scoreboard 1 recorded. The designer
+accepted the re-ranking the same day: task 4 to the bench, task 19 into 2D, and the
+session table updated.
+
+**Not verified.** The leave-one-out runs of spending mix and crude intensity were run
+once in the full walk and not checked separately. The tiers on `technology_costs.csv`
+follow each row's licence and were not reviewed row by row. The physical check after 2025
+is the forward rule's estimate of generation, not the walked table's output of
+electricity.
 
 ### Eighth session, 2026-11-16: the point of view and the technology framework
 

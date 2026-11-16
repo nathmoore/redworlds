@@ -59,7 +59,7 @@ are the 2025 edition's and are marked to re-read (R8).
 [`technology_change.md`](../design/technology_change.md). Each choice has a default and
 none blocks task 7.
 
-- **Electric cars: a level or a growing share of sales?** The IEA's Current Policies holds
+- **Electric cars: a level or a growing share of sales?** *Settled 2026-11-16 (session 1C); see Decided.* The IEA's Current Policies holds
   the electric share near 35–40% of car sales after 2035, which leaves 65% of cars burning
   fuel in 2100. *Default: the answer given for solar and wind, a share that keeps climbing
   on an S-curve, with the IEA's level share as the low case.* About 1–2 Gt in 2050.
@@ -71,6 +71,18 @@ none blocks task 7.
   Policies amount (under 2%) to 2050, modest after.*
 - **The speed check.** *Default: every path's yearly addition is reported beside the
   record in the sensitivity report, and nothing is capped by it.*
+
+**From session 1C (ninth session, 2026-11-16).** Task 7 wrote every item below as ledger
+rows on its default. Electric cars are settled (see Decided).
+
+- **Checkpoint 1: the order of round 2 (item 5).** *Settled 2026-11-16; see Decided.* Scoreboard 1 and the proposed
+  order, with reasons, are in the plan's ninth-session entry. In short: 27, 9, then 10
+  ahead of 4, then 11 and 12; general productivity (19) off the bench into 2D; task 4 to
+  the bench.
+- **Agriculture and waste fail the proposed pass marks in 2023** (+55% and +273%, 0.4 Gt
+  together). *Default: no task now; looked at with the pass mark at checkpoint 2.*
+- **The tiers on the cost table follow each row's licence:** IRENA, Wiebe and Way rows are
+  `read off`, the six spending-split placeholders `committed`. *Default: leave them.*
 
 **Before session 1C** (task 7 writes each of these as one row; any of them is one line to
 change later):
@@ -228,6 +240,16 @@ change course later.
 
 ## Decided
 
+- **The order of round 2** (Nathan, 2026-11-16, checkpoint 1). As proposed from
+  Scoreboard 1: 27 and 9, then 10, then 11 and 12, then general productivity (19, from the
+  bench) and 13. Task 4 goes to the bench. The reasons are in the plan's ninth-session
+  entry.
+- **Electric cars: a sales share that keeps climbing** (Nathan, 2026-11-16, session 1C;
+  the task 29 choice). The electric share of world car sales rises from 25% in 2025 on an
+  S-curve to a ceiling of 95%, at a speed of 0.06 a year: 37% in 2035, near the IEA's
+  Current Policies, 58% in 2050, near its Stated Policies, 92% in 2100. Low: the IEA's
+  level share, a 40% ceiling. High: every sale electric, 80% by 2035. Written in
+  `data/baseline/ledger.csv`; no step reads it until task 11.
 - **How the walk models technology change** (Nathan, 2026-11-16; task 29). One maturity
   curve with three dials (start, speed, ceiling), used twice: for how much each person
   needs, against income, and for how it is supplied, against time. Where a technology sits

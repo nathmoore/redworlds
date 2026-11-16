@@ -140,7 +140,7 @@ source at abstract or summary level and are to be confirmed.
 | **Solar and wind**, share of generation | Step 5, electricity mix: `A`, `Y` | Ceiling 60%: 50% in 2050. Beside the IEA's Current Policies (about 55%), *Medium* (54%), Way's no-transition path | **Ceiling 75%, rate 0.12: 37% in 2035, 64% in 2050, 75% in 2100** | Ceiling 90%: 83% in 2050. Beside Way's fast path (90%) and the 2011–2025 trend (70%) | Sufficiency: lower demand makes a given share easier, not quantified |
 | **Solar, wind, batteries**, cost | Step 5: recipes by build year | — | **Way et al. 2022: 20% cheaper per doubling for solar, 13% for wind, 25% for batteries** | The error band in the same paper | Batteries have no step yet: the walk has annual totals only, so the ceiling stands in for storage |
 | **Nuclear** | Step 5 | — | **IEA Current Policies: 35% above 2025 by 2035, 80% by 2050, level after**. Small reactors inside it | IEA Net Zero: 1,090 GW in 2050 | Feasibility: fission's scale-up is the analogue for fusion, not a range on fission |
-| **Electric cars** | Step 6, road transport: `Y`, `F_Y`, `A` | — | **To choose** (see below). The IEA's Current Policies sales share held gives 29% of the fleet in 2050 and 35% in 2100 | IEA Stated Policies (59% of sales in 2050); Net Zero (all sales by 2035) | Cost forecasting beyond batteries; regional sales paths (R12's draft is unsourced) |
+| **Electric cars** | Step 6, road transport: `Y`, `F_Y`, `A` | The IEA's Current Policies sales share held (a 40% ceiling): 29% of the fleet in 2050 and 35% in 2100 | **Sales share from 25% in 2025 on an S-curve to 95%, speed 0.06: 37% of sales in 2035, 58% in 2050, 92% in 2100** | Every sale electric: 80% by 2035. Beside IEA Stated Policies (59% of sales in 2050) and Net Zero (all sales by 2035) | Cost forecasting beyond batteries; regional sales paths (R12's draft is unsourced) |
 | **Heating off fuel** | Step 7: `Y`, `F_Y`, `A` | 0.3% of heating a year after 2050 | **Slow to 2050, as in the IEA's Current Policies; then 0.8% a year as boilers are replaced**: about 0.9 Gt of direct CO₂ in 2100 | 1.5% a year | Heat-pump sales paths after 2050 in any source |
 | **Fusion** | Step 5 | None this century: the IEA and *Medium* carry none, and on the MIT study's costs it is not built without a carbon price | **None by 2050; first power 2060; 100 GW, 0.7% of electricity, in 2100** | Fission's early pace: 2.5% in 2100. (MIT's 27% assumes a 1.5 °C policy, a different world) | Formative phase: Bento and Wilson's average of about 22 years † bounds the start |
 | **Carbon capture** at plants | Outside the table | *Medium*'s marker: 0.014 Gt a year in 2100 | **None by 2050; 0.47 Gt a year in 2100** | The seven models up to 1.8 Gt in 2100; history caps the total under 600 Gt by 2100 (Kazlou et al. 2024) | Delivery discount: 88% of past plans unbuilt; 76% adjusted to today's sectors † |
@@ -275,9 +275,9 @@ household column into urban and rural is left as an optional extension.
 
 ## Choices still open
 
-Each has a recommended default; none of them blocks task 7.
+Each has a recommended default. The first is settled.
 
-1. **Electric cars: a level or a growing share of sales?** The IEA's Current Policies
+1. **Electric cars: a level or a growing share of sales?** *Chosen 2026-11-16: a growing share, as in the table above.* The IEA's Current Policies
    holds the electric share of car sales near 35 to 40% after 2035, which leaves 65% of
    cars burning fuel in 2100. That is the same question decided for solar and wind on
    2026-11-15. *Default: the same answer, a sales share that keeps climbing along an
