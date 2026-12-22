@@ -86,6 +86,10 @@ Ask the assistant to take you through those five in order and to stop at each on
 than racing to a conclusion. Ask it to tell you which step it is least sure about. The
 step it is least sure about is usually step 3.
 
+For a whole idea brought from outside — an article, a proposal, "how many tapes would this
+be worth?" — [Sizing an idea](sizing-an-idea.md) extends these five steps into a full
+answer: ceiling, timing, spread and comparison.
+
 The two documents that settle disputes: `docs/design/assumptions.md` for why the model
 does what it does, and `docs/design/red_carbon_contract.md` for what the game requires of
 it. If an assistant's answer contradicts either, the document wins.

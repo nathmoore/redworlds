@@ -45,9 +45,9 @@ open modelling questions; GitHub issues hold implementable units.
 
 ---
 
-## Three ways to work here
+## Four ways to work here
 
-Most arrivals are doing one of three things. Each has a different entry point.
+Most arrivals are doing one of four things. Each has a different entry point.
 
 **1. Answering questions about the model** — someone wants to understand what this
 computes and whether to believe it. Start at `docs/design/assumptions.md` (the rationale
@@ -64,6 +64,12 @@ economists and students who are a real part of the audience.
 **3. Running the engine** — see *How to run it*. The one thing to know before you start:
 the full EXIOBASE download is ~1.9 GB and building the baseline takes minutes, not
 seconds. Check whether a cached world already exists before rebuilding one.
+
+**4. Sizing an idea someone brings** — "how would this run as a tape, how far could it
+go?" about an article, a technology or a proposal. Follow `docs/sizing-an-idea.md`: the
+mechanism, whether the table can see it, its theoretical maximum in bricks, when the
+technology could arrive, how wide the spread is, and what it leaves out, with every number
+labelled as a run, a source or arithmetic. An answer is a reply, not a repo change.
 
 ---
 
@@ -96,6 +102,7 @@ redworlds/
     ├── backlog.md       ← sequencing + open modelling decisions
     ├── references.md    ← full citations
     ├── ai-guide.md      ← working on this repo with an AI assistant
+    ├── sizing-an-idea.md ← sizing an idea brought from outside, as a tape
     ├── plans/           ← numbered implementation plans; see "Plans are closable" below
     └── design/          ← red_carbon_contract.md, assumptions.md, architecture.md, game_mechanics.md, baseline_walk.md, how_we_predict_the_future.md
 ```
