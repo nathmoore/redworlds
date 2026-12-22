@@ -176,12 +176,13 @@ unsettled.
 |---|---|---|
 | 1 | USA and Canada | US, CA |
 | 2 | Latin America and the Caribbean | BR, MX, WL |
-| 3 | Europe and Central Asia | EU27, GB, NO, CH, TR, RU, WE |
+| 3 | Europe and Central Asia | EU27, GB, NO, CH, TR, RU, WE, part of WA |
 | 4 | Africa and Middle East | ZA, WF, WM |
-| 5 | South Asia | IN |
-| 6 | Mainland East Asia | CN, KR, TW |
-| 7 | South East Asia and Pacific Ocean | JP, AU, ID, WA |
+| 5 | South Asia | IN, part of WA |
+| 6 | Mainland East Asia | CN, KR, TW, part of WA |
+| 7 | South East Asia and Pacific Ocean | JP, AU, ID, part of WA |
 
 Taiwan sits in region 6, following the game's regions doc (settled 2026-09-17). The CSV
 is the engine's source of truth. Rest-of-world blocks: `WA` Asia-Pacific, `WL`
-Americas, `WE` Europe, `WF` Africa, `WM` Middle East.
+Americas, `WE` Europe, `WF` Africa, `WM` Middle East. `WA` holds countries of four game
+regions and is split between them by GDP (see [assumptions](assumptions.md)).

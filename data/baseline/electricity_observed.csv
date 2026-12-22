@@ -21,21 +21,21 @@ Africa and Middle East,2022,2335.363,1428.571,611.7,0.0
 Africa and Middle East,2023,2425.691,1462.204,602.8,0.0
 Africa and Middle East,2024,2524.852,1514.187,599.7,0.0014
 Africa and Middle East,2025,2565.881,1518.541,591.8,0.2514
-Europe and Central Asia,2011,5072.246,2054.627,405.1,0.0
-Europe and Central Asia,2012,5113.279,2060.28,402.9,0.0
-Europe and Central Asia,2013,5071.695,1976.536,389.7,0.0
-Europe and Central Asia,2014,4999.306,1896.139,379.3,0.0
-Europe and Central Asia,2015,5044.973,1882.762,373.2,0.0
-Europe and Central Asia,2016,5106.409,1874.153,367.0,0.0
-Europe and Central Asia,2017,5144.214,1869.976,363.5,0.0
-Europe and Central Asia,2018,5167.838,1816.463,351.5,0.0
-Europe and Central Asia,2019,5119.574,1686.819,329.5,0.0
-Europe and Central Asia,2020,4960.149,1524.051,307.3,0.0
-Europe and Central Asia,2021,5193.266,1645.342,316.8,0.0
-Europe and Central Asia,2022,5045.316,1669.857,331.0,0.0
-Europe and Central Asia,2023,4987.919,1494.381,299.6,0.0224
-Europe and Central Asia,2024,5102.655,1445.326,283.2,0.0219
-Europe and Central Asia,2025,5009.444,1423.153,284.1,0.0018
+Europe and Central Asia,2011,5297.601,2226.273,420.2,0.0
+Europe and Central Asia,2012,5347.052,2239.503,418.8,0.0
+Europe and Central Asia,2013,5309.542,2162.233,407.2,0.0
+Europe and Central Asia,2014,5243.139,2087.878,398.2,0.0
+Europe and Central Asia,2015,5289.508,2074.791,392.2,0.0
+Europe and Central Asia,2016,5356.121,2068.189,386.1,0.0
+Europe and Central Asia,2017,5408.743,2075.805,383.8,0.0
+Europe and Central Asia,2018,5443.546,2035.124,373.9,0.0
+Europe and Central Asia,2019,5393.347,1901.356,352.5,0.0
+Europe and Central Asia,2020,5241.118,1750.13,333.9,0.0
+Europe and Central Asia,2021,5492.196,1887.447,343.7,0.0
+Europe and Central Asia,2022,5354.818,1919.103,358.4,0.0
+Europe and Central Asia,2023,5297.904,1743.775,329.1,0.021
+Europe and Central Asia,2024,5424.606,1694.158,312.3,0.0206
+Europe and Central Asia,2025,5340.165,1678.636,314.3,0.0078
 Latin America and the Caribbean,2011,1471.763,430.343,292.4,0.0
 Latin America and the Caribbean,2012,1527.566,475.817,311.5,0.0
 Latin America and the Caribbean,2013,1585.852,521.507,328.8,0.0
@@ -51,51 +51,51 @@ Latin America and the Caribbean,2022,1759.809,464.275,263.8,0.0
 Latin America and the Caribbean,2023,1822.779,475.383,260.8,0.0012
 Latin America and the Caribbean,2024,1870.555,478.329,255.7,0.0028
 Latin America and the Caribbean,2025,1892.69,471.91,249.3,0.0937
-Mainland East Asia,2011,5472.456,3967.537,725.0,0.0
-Mainland East Asia,2012,5759.815,4022.048,698.3,0.0
-Mainland East Asia,2013,6210.465,4335.84,698.2,0.0
-Mainland East Asia,2014,6581.609,4456.818,677.2,0.0
-Mainland East Asia,2015,6604.759,4318.542,653.9,0.0
-Mainland East Asia,2016,6927.47,4435.427,640.3,0.0
-Mainland East Asia,2017,7418.315,4727.066,637.2,0.0
-Mainland East Asia,2018,8001.637,5051.729,631.3,0.0
-Mainland East Asia,2019,8332.476,5116.928,614.1,0.0
-Mainland East Asia,2020,8602.844,5163.111,600.2,0.0
-Mainland East Asia,2021,9395.033,5586.8,594.7,0.0
-Mainland East Asia,2022,9711.41,5649.089,581.7,0.0
-Mainland East Asia,2023,10306.515,5961.875,578.5,0.0
-Mainland East Asia,2024,10941.899,6044.692,552.4,0.0
-Mainland East Asia,2025,11422.505,5995.23,524.9,0.0
-South Asia,2011,1032.32,745.502,722.2,0.0
-South Asia,2012,1088.42,808.646,743.0,0.0
-South Asia,2013,1141.23,843.526,739.1,0.0
-South Asia,2014,1258.68,935.749,743.4,0.0
-South Asia,2015,1310.56,984.026,750.8,0.0
-South Asia,2016,1394.93,1049.199,752.2,0.0
-South Asia,2017,1462.39,1087.156,743.4,0.0
-South Asia,2018,1571.65,1159.978,738.1,0.0
-South Asia,2019,1600.98,1157.471,723.0,0.0
-South Asia,2020,1562.052,1108.995,710.0,0.0
-South Asia,2021,1677.145,1201.301,716.3,0.0
-South Asia,2022,1803.047,1274.102,706.6,0.0
-South Asia,2023,1916.852,1369.045,714.2,0.0
-South Asia,2024,2035.115,1439.082,707.1,0.0
-South Asia,2025,2080.162,1395.726,671.0,0.0
-South East Asia and Pacific Ocean,2011,2649.94,1516.489,572.3,0.0
-South East Asia and Pacific Ocean,2012,2727.846,1661.521,609.1,0.0
-South East Asia and Pacific Ocean,2013,2771.799,1683.789,607.5,0.0
-South East Asia and Pacific Ocean,2014,2785.96,1692.619,607.6,0.0
-South East Asia and Pacific Ocean,2015,2816.209,1704.253,605.2,0.0
-South East Asia and Pacific Ocean,2016,2953.318,1767.043,598.3,0.0
-South East Asia and Pacific Ocean,2017,3039.503,1798.493,591.7,0.0
-South East Asia and Pacific Ocean,2018,3139.614,1843.058,587.0,0.0
-South East Asia and Pacific Ocean,2019,3183.962,1871.979,587.9,0.0
-South East Asia and Pacific Ocean,2020,3145.354,1835.024,583.4,0.0
-South East Asia and Pacific Ocean,2021,3277.886,1868.539,570.0,0.0
-South East Asia and Pacific Ocean,2022,3393.601,1907.51,562.1,0.0
-South East Asia and Pacific Ocean,2023,3439.79,1916.856,557.3,0.0
-South East Asia and Pacific Ocean,2024,3570.734,1973.674,552.7,0.0
-South East Asia and Pacific Ocean,2025,3641.085,1972.6,541.8,0.0588
+Mainland East Asia,2011,5537.726,4011.942,724.5,0.0
+Mainland East Asia,2012,5825.075,4065.323,697.9,0.0
+Mainland East Asia,2013,6276.875,4381.383,698.0,0.0
+Mainland East Asia,2014,6648.849,4503.94,677.4,0.0
+Mainland East Asia,2015,6668.009,4362.913,654.3,0.0
+Mainland East Asia,2016,6996.06,4482.127,640.7,0.0
+Mainland East Asia,2017,7486.185,4773.674,637.7,0.0
+Mainland East Asia,2018,8070.257,5097.587,631.7,0.0
+Mainland East Asia,2019,8401.076,5163.301,614.6,0.0
+Mainland East Asia,2020,8668.494,5202.487,600.2,0.0
+Mainland East Asia,2021,9464.823,5626.811,594.5,0.0
+Mainland East Asia,2022,9782.3,5689.374,581.6,0.0
+Mainland East Asia,2023,10379.935,6003.654,578.4,0.0
+Mainland East Asia,2024,11016.039,6086.792,552.5,0.0
+Mainland East Asia,2025,11497.576,6038.12,525.2,0.0057
+South Asia,2011,1194.5,822.733,688.8,0.0
+South Asia,2012,1258.49,890.262,707.4,0.0
+South Asia,2013,1323.99,929.562,702.1,0.0
+South Asia,2014,1447.74,1026.893,709.3,0.0
+South Asia,2015,1508.84,1079.163,715.2,0.0
+South Asia,2016,1615.17,1160.175,718.3,0.0
+South Asia,2017,1695.31,1208.808,713.0,0.0
+South Asia,2018,1809.58,1283.946,709.5,0.0
+South Asia,2019,1854.8,1287.986,694.4,0.0
+South Asia,2020,1819.132,1239.388,681.3,0.0
+South Asia,2021,1960.975,1341.903,684.3,0.0
+South Asia,2022,2097.337,1412.281,673.4,0.0
+South Asia,2023,2205.662,1499.879,680.0,0.0
+South Asia,2024,2329.355,1568.625,673.4,0.0
+South Asia,2025,2397.15,1528.101,637.5,0.01
+South East Asia and Pacific Ocean,2011,2197.135,1223.207,556.7,0.0
+South East Asia and Pacific Ocean,2012,2258.743,1357.407,601.0,0.0
+South East Asia and Pacific Ocean,2013,2284.782,1366.513,598.1,0.0
+South East Asia and Pacific Ocean,2014,2285.827,1362.614,596.1,0.0
+South East Asia and Pacific Ocean,2015,2310.144,1372.716,594.2,0.0
+South East Asia and Pacific Ocean,2016,2414.776,1415.331,586.1,0.0
+South East Asia and Pacific Ocean,2017,2474.184,1424.404,575.7,0.0
+South East Asia and Pacific Ocean,2018,2557.356,1454.571,568.8,0.0
+South East Asia and Pacific Ocean,2019,2587.769,1480.554,572.1,0.0
+South East Asia and Pacific Ocean,2020,2541.655,1439.176,566.2,0.0
+South East Asia and Pacific Ocean,2021,2625.336,1445.821,550.7,0.0
+South East Asia and Pacific Ocean,2022,2718.919,1479.8,544.3,0.0
+South East Asia and Pacific Ocean,2023,2767.575,1494.849,540.1,0.0
+South East Asia and Pacific Ocean,2024,2880.403,1553.199,539.2,0.0
+South East Asia and Pacific Ocean,2025,2918.305,1541.852,528.3,0.0315
 USA and Canada,2011,4727.152,2382.702,504.0,0.0
 USA and Canada,2012,4677.22,2276.096,486.6,0.0
 USA and Canada,2013,4711.291,2286.268,485.3,0.0

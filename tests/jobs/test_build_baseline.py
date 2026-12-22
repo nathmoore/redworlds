@@ -137,6 +137,18 @@ def test_aggregate_capital_use_conserves_the_total(test_mrio, concordance) -> No
     pd.testing.assert_index_equal(aggregated.columns, _table(world, "A").index)
 
 
+def test_capital_is_split_the_way_the_table_is(test_mrio, concordance, synthetic_capital_use) -> None:
+    """With a block split, the Kbar still lines up with the table and loses nothing."""
+    shares = {"reg6": {concordance["reg1"]: 0.25, concordance["reg5"]: 0.75}}
+    world = build_baseline(test_mrio, synthetic_capital_use, concordance, shares)
+    aggregated = aggregate_capital_use(synthetic_capital_use, concordance, _table(world, "A").index, shares)
+
+    assert "reg6" not in set(world.get_regions())
+    assert aggregated.to_numpy().sum() == pytest.approx(synthetic_capital_use.to_numpy().sum())
+    unsplit = build_baseline(test_mrio, synthetic_capital_use, concordance)
+    assert _table(world, "x").to_numpy().sum() == pytest.approx(_table(unsplit, "x").to_numpy().sum())
+
+
 def test_aggregate_capital_use_raises_on_a_missing_label(test_mrio, concordance) -> None:
     """A Kbar that cannot cover the table's index is a mislabelled file, not a warning."""
     world = build_baseline(test_mrio, capital_use=None, concordance=concordance)

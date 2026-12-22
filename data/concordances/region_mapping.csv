@@ -2,6 +2,9 @@ exiobase_region,game_region_id,game_region_name
 # Maps EXIOBASE 3.8.2 region codes to the 7 Red Worlds game regions.
 # EXIOBASE uses ISO 3166-1 alpha-2 codes for countries.
 # Rest-of-world blocks: WA (Asia-Pacific), WL (Americas), WE (Europe), WF (Africa), WM (Middle East).
+# WA is the exception to one-region-per-code: its members sit in four game regions, set by country
+# in country_to_exiobase.csv, and the block is split between them. Its row below gives the region of
+# the members with no override.
 # Verify codes against your loaded mrio.get_regions() output — raise a KeyError means a code is missing here.
 #
 # Game regions:

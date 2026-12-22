@@ -48,7 +48,7 @@ from redworlds.engine.electricity import (
 )
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION, recalculate_from_technical_coefficients
 from redworlds.engine.technology import TechnologyRecipe
-from redworlds.jobs.build_baseline import BASELINE_NAME
+from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, load_source_concordance
 from redworlds.jobs.technology_recipes import build_recipes, load_capacity, load_technology_costs, with_world
 
@@ -229,7 +229,7 @@ def hindcast(base: pymrio.IOSystem, generation: pd.DataFrame, observed: pd.DataF
 
 def main() -> None:
     """Print the technology table and the hindcast for the cached baseline."""
-    baseline_path = Path(load_config()["data"]["worlds_path"]) / BASELINE_NAME
+    baseline_path = Path(load_config()["data"]["worlds_path"]) / WALK_BASE_NAME
     base = pymrio.load_all(baseline_path)
     generation = load_generation_targets()
     observed = pd.read_csv(BASELINE_DATA / "electricity_observed.csv", comment="#")

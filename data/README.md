@@ -336,6 +336,10 @@ The 7 game regions are:
 | 6 | Mainland East Asia |
 | 7 | South East Asia and Pacific Ocean |
 
+`WA`, the rest of Asia and the Pacific, holds countries of four game regions. Its members'
+regions are the `game_region_id` column of `concordances/country_to_exiobase.csv`, and the
+block is split between them by 2011 GDP when the baseline is built.
+
 ---
 
 ## Tech choices file

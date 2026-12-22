@@ -111,6 +111,19 @@ def test_a_game_region_takes_the_spending_weighted_average_of_its_members() -> N
     assert regional.loc[("North", FOOD), "budget_share"] == pytest.approx(40 / 60)
 
 
+def test_a_split_region_lends_its_elasticity_to_each_part() -> None:
+    """Each part keeps the block's elasticity and brings only its share of the spending."""
+    elasticities = pd.DataFrame({"AA": [0.5], "Block": [1.0]}, index=[FOOD])
+    spending = pd.DataFrame({"AA": [30.0], "Block": [40.0]}, index=[FOOD])
+    shares = {"Block": {"North": 0.25, "South": 0.75}}
+
+    regional = regional_elasticities(elasticities, spending, {"AA": "North", "Block": "South"}, shares)
+
+    by_region = regional.set_index("region")["elasticity"]
+    assert by_region["North"] == pytest.approx((0.5 * 30 + 1.0 * 10) / 40)
+    assert by_region["South"] == pytest.approx(1.0)
+
+
 def test_products_read_their_elasticity_through_the_concordance() -> None:
     """A split product takes the share-weighted average of its two categories."""
     regional = pd.DataFrame(

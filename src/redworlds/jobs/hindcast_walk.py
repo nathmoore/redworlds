@@ -39,7 +39,7 @@ import pandas as pd
 import pymrio
 
 from redworlds.config import load_config
-from redworlds.jobs.build_baseline import BASELINE_NAME
+from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.prepare_electricity import REPO_ROOT, load_country_regions
 from redworlds.jobs.walk_baseline import (
     BASE_YEAR,
@@ -118,7 +118,7 @@ def main() -> None:
     """Print the hindcast for the cached baseline."""
     if not OBSERVED_CO2_RAW.exists():
         raise SystemExit(f"observed CO2 download not found at {OBSERVED_CO2_RAW} — see data/README.md")
-    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / BASELINE_NAME)
+    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / WALK_BASE_NAME)
     observed = observed_co2_gt(pd.read_csv(OBSERVED_CO2_RAW), load_country_regions())
 
     results = hindcast(base, load_walk_inputs(), observed)

@@ -24,7 +24,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from redworlds.engine.regions import load_region_concordance
+from redworlds.engine.regions import load_region_concordance, load_region_names
 
 REPO_ROOT = Path(__file__).parent.parent.parent.parent
 EMBER_RAW = REPO_ROOT / "data" / "ember" / "release_generation_yearly_global.csv"
@@ -62,14 +62,18 @@ def load_country_regions(
     path: Path = COUNTRY_CONCORDANCE,
     region_concordance: dict[str, str] | None = None,
 ) -> dict[str, str]:
-    """Return {ISO3 country code: game region name}."""
+    """Return {ISO3 country code: game region name}.
+
+    A country takes its EXIOBASE region's game region unless its row names another, as the
+    rest-of-Asia block's members do.
+    """
     if region_concordance is None:
         region_concordance = load_region_concordance()
+    names = load_region_names()
     countries = pd.read_csv(path, comment="#")
-    return {
-        str(iso3): region_concordance[str(block)]
-        for iso3, block in zip(countries["iso3"], countries["exiobase_region"], strict=True)
-    }
+    own_region = countries["game_region_id"].map(names)
+    region = own_region.fillna(countries["exiobase_region"].map(region_concordance))
+    return dict(zip(countries["iso3"], region, strict=True))
 
 
 def carry_forward(values: pd.DataFrame, limit: int) -> tuple[pd.DataFrame, pd.DataFrame]:

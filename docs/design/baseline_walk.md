@@ -291,18 +291,18 @@ makes. `just diagnose-intensities` compares each region's direct greenhouse-gas 
 for each product with the output-weighted world intensity, and lists the cells more than
 five times above or below it in `data/baseline/intensity_outliers.csv`.
 
-At seven regions, of 1,247 region-product cells with output:
+At seven regions, of 1,282 region-product cells with output:
 
 | | Cells | Share of world emissions |
 |---|---|---|
-| Far from the world intensity, and under 1% of world output (likely artefacts) | 41 | 0.1% |
-| Far from the world intensity, on a larger share of output | 110 | 4.1% |
+| Far from the world intensity, and under 1% of world output (likely artefacts) | 23 | 0.1% |
+| Far from the world intensity, on a larger share of output | 96 | 3.6% |
 
 - **The artefacts are few and small today.** They matter only when something scales them
   up, which is why the electricity step tests each technology before using it.
-- **They cluster.** South Asia holds 24 of the 41; Europe and Central Asia holds none.
+- **They cluster.** South Asia holds 11 of the 23; Europe and Central Asia holds none.
   Electricity products account for eleven, nearly all solar, geothermal and tidal.
-- **The 110 larger cells need reading one by one.** Some are real (landfill in Africa and
+- **The 96 larger cells need reading one by one.** Some are real (landfill in Africa and
   Middle East, cattle in South Asia); some look like booking differences (gas distribution
   in Mainland East Asia at six times the world intensity).
 - **Aggregation hides more.** Seven regions average away country-level oddities; the same

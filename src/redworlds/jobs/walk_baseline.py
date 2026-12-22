@@ -62,6 +62,7 @@ References:
 import hashlib
 import json
 from collections.abc import Collection, Mapping
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -78,7 +79,7 @@ from redworlds.engine.io_tables import (
     recalculate_from_technical_coefficients,
 )
 from redworlds.engine.spending import shift_spending_mix
-from redworlds.jobs.build_baseline import BASELINE_NAME, TABLE_FORMAT
+from redworlds.jobs.build_baseline import TABLE_FORMAT, WALK_BASE_NAME
 from redworlds.jobs.electricity_forward import (
     FORWARD_LEDGER,
     RECORD_LAST_YEAR,
@@ -119,6 +120,8 @@ CHECKPOINT_YEARS: tuple[int, ...] = (2015, 2019, 2025)
 SNAPSHOT_YEARS: tuple[int, ...] = (*CHECKPOINT_YEARS, *range(2030, 2101, 5))
 # Each full snapshot is about 117 MB; only these are written to disk.
 SAVED_YEARS: tuple[int, ...] = (2015, 2019, 2025, 2050, 2100)
+# Each run holds a few worlds of about 120 MB; three at a time is comfortable in 16 GB.
+PARALLEL_RUNS: int = 3
 # The leave-one-out runs build only these years: each is a full solve on the 7-region table.
 LEAVE_ONE_OUT_YEARS: tuple[int, ...] = (2025, 2050, 2100)
 # Run ``walk`` also builds the last year of the sector record, to be set against it.
@@ -611,6 +614,22 @@ def walk_run(
     return RunOutput(curve, sectors, electricity)
 
 
+def build_run(run: Run, stamp: str) -> RunOutput:
+    """Load what one run needs and build it; run ``walk`` also saves snapshots and sector rows."""
+    worlds_path = Path(load_config()["data"]["worlds_path"])
+    is_walk = run.name == RUNS[0].name
+    return walk_run(
+        pymrio.load_all(worlds_path / WALK_BASE_NAME),
+        run,
+        run_inputs(run, load_walk_inputs(run.force_fallback_gdp)),
+        forward_rule(load_forward_ledger()),
+        stamp,
+        worlds_path,
+        SAVED_YEARS if is_walk else (),
+        load_sector_concordance() if is_walk else None,
+    )
+
+
 def main() -> None:
     """Build every run to 2100, write the CO2 curve, and cache the saved years of run ``walk``.
 
@@ -618,33 +637,23 @@ def main() -> None:
     """
     load_ledger()  # every input table's shape, checked before minutes of solving
     worlds_path = Path(load_config()["data"]["worlds_path"])
-    base = pymrio.load_all(worlds_path / BASELINE_NAME)
     rule = forward_rule(load_forward_ledger())
     rows: list[dict] = []
     sectors: list[dict] = []
     electricity: list[dict] = []
-    product_sector = load_sector_concordance()
     record: dict = {"steps": list(STEPS), "forward_case": rule.case, "runs": {}}
     for run in RUNS:
         source = gdp_source(run.force_fallback_gdp)
         stamp = walk_stamp(run.steps, input_files(run.force_fallback_gdp), run_held_rows(run))
         record["runs"][run.name] = {"stamp": stamp, "gdp_source": source, "steps": list(run.steps)}
         print(f"Run {run.name}: walk {stamp}, GDP after 2025 from {source}, steps {list(run.steps)}")
-        inputs = run_inputs(run, load_walk_inputs(run.force_fallback_gdp))
-        is_walk = run.name == RUNS[0].name
-        output = walk_run(
-            base,
-            run,
-            inputs,
-            rule,
-            stamp,
-            worlds_path,
-            SAVED_YEARS if is_walk else (),
-            product_sector if is_walk else None,
-        )
-        rows += output.curve
-        sectors += output.sectors
-        electricity += output.electricity
+    # The runs share nothing but their inputs, so they are built side by side.
+    with ProcessPoolExecutor(max_workers=PARALLEL_RUNS) as pool:
+        stamps = [record["runs"][run.name]["stamp"] for run in RUNS]
+        for output in pool.map(build_run, RUNS, stamps):
+            rows += output.curve
+            sectors += output.sectors
+            electricity += output.electricity
     pd.DataFrame(rows).to_csv(worlds_path / CURVE_FILE, index=False)
     pd.DataFrame(sectors).to_csv(worlds_path / SECTORS_FILE, index=False)
     pd.DataFrame(electricity).to_csv(worlds_path / ELECTRICITY_FILE, index=False)

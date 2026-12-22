@@ -263,24 +263,26 @@ Gt:
 | 2100 | 55.7 | 64.0 | 154.9 | 32.9 |
 | Total 2024–2100 | 3,420 | 3,790 | 7,680 | 2,646 |
 
-Run 2026-11-16 with `just walk-baseline` (stamps `d6f102c41738`, `e003d8e2bf1d` and
-`f3f87686e33a`; they changed from the first run of the day because the input tables gained
-columns and the ledger joined the stamp, not because a number moved). The same command
+Run 2026-12-22 with `just walk-baseline` (stamps `8490eaac155a`, `91f2f9848af1` and
+`bcd93409b4b8`), the first run with the rest-of-Asia block split between four regions
+([`assumptions.md`](assumptions.md), "The rest-of-Asia block is split"). The world moved by
+0.3 Gt in 2050 and 1.2 in 2100, because more of Asia now sits in the regions that grow and
+emit most. The same command
 makes five more runs, each with one step left out, and `just scoreboard` prints the walk
 against the record of 2023, by region against Medium, each step's weight and the physical
 check below. Medium's figures are harmonised to 2023 (`data/baseline/comparison.csv`).
 
 - **The walk is level to 2050 and rises after it.** About 40 Gt from 2030 to 2050, near
   Medium's 39 in 2030 and 6 Gt above its 34 in 2050 (the seven models that ran Medium:
-  29 to 38). After 2050 it climbs to 56 Gt in 2100, where Medium stays near 33.
-- **CO₂ per unit of GDP falls 0.58% a year from 2050 to 2100**, against the 1.4 to 1.85% a
+  29 to 38). After 2050 it climbs to 57 Gt in 2100, where Medium stays near 33.
+- **CO₂ per unit of GDP falls 0.56% a year from 2050 to 2100**, against the 1.4 to 1.85% a
   year of published frozen-policy pathways. After 2050 the intensity step runs at 0.7% a
   year, the electricity mix approaches its ceiling, and growth shifts toward the regions
   that emit most per unit of output.
-- **By region, on run `walk`**, in Gt for 2025, 2050 and 2100: Mainland East Asia 12.7,
-  12.2 and 11.8; Europe and Central Asia 6.5, 6.6 and 8.8; USA and Canada 5.7, 4.6 and
-  6.0; Africa and Middle East 3.8, 5.3 and 11.5; South Asia 3.2, 5.2 and 8.4; South East
-  Asia and Pacific Ocean 4.3, 4.5 and 6.6; Latin America and the Caribbean 1.7, 1.7 and 2.5.
+- **By region, on run `walk`**, in Gt for 2025, 2050 and 2100: Mainland East Asia 12.9,
+  12.7 and 12.6; Europe and Central Asia 6.6, 6.6 and 9.0; USA and Canada 5.7, 4.6 and
+  6.0; Africa and Middle East 3.8, 5.3 and 11.5; South Asia 3.7, 6.0 and 10.3; South East
+  Asia and Pacific Ocean 3.5, 3.5 and 5.0; Latin America and the Caribbean 1.7, 1.7 and 2.5.
 - **The fallback GDP path gives more CO₂**, mainly through Mainland East Asia, whose
   economy keeps growing after 2050 on the fallback and is flat on the OECD path (15.5 Gt in
   2050 against 12.2).
@@ -289,16 +291,17 @@ check below. Medium's figures are harmonised to 2023 (`data/baseline/comparison.
   rule and the crude intensity step add up to.
 - **Most of the fall from growth alone rests on placeholders.** Left out one at a time,
   the crude intensity step is worth 29 Gt in 2050 and 67 in 2100, and the electricity mix
-  21 and 43, of a fall of 44 and 99 Gt. The two steps whose forward rows are all marked
-  `placeholder` (crude intensity and electricity use) carry 64% of the fall in 2050 and
-  66% in 2100.
+  22 and 44, of a fall of 44 and 98 Gt. The two steps whose forward rows are all marked
+  `placeholder` (crude intensity and electricity use) carry 63% of the fall in 2050 and
+  65% in 2100.
 - **Against the record of 2023** the walk is within 0.1% for the world and within 10% for
   the large sector groups, as a step fitted on 2011–2019 should be. Agriculture and waste
-  are well over but small (0.4 Gt together). Europe and Central Asia is the worst region,
-  18% over.
+  are well over but small (0.4 Gt together). South East Asia and Pacific Ocean
+  (10% over) and Europe and Central Asia (9% over) are the worst regions. Europe's figure
+  flatters it: Central Asia is given too little CO₂, which hides half of an 18% excess.
 - **By region against Medium**, the walk is close in 2025 and in the poorer regions
-  throughout. The 23 Gt between them in 2100 is mostly in Mainland East Asia (11.8 against
-  3.0), Europe and Central Asia (8.8 against 2.5) and USA and Canada (6.0 against 1.8).
+  throughout. The 24 Gt between them in 2100 is mostly in Mainland East Asia (12.6 against
+  3.0), Europe and Central Asia (9.0 against 2.5) and USA and Canada (6.0 against 1.8).
 
 **Known weaknesses of this curve.** Each is stated in its step below; together:
 
@@ -325,7 +328,7 @@ check below. Medium's figures are harmonised to 2023 (`data/baseline/comparison.
 
 ### Electricity forward: the three ceilings
 
-Run 2026-11-16 with `just forward-electricity` on the default GDP path, every other step as
+Run 2026-11-16, before the rest-of-Asia block was split, with `just forward-electricity` on the default GDP path, every other step as
 in run `walk`. World, shares of generation as the walk's table ends up (the rule's own
 shares are within a point); generation at the record's scale; power-and-heat CO₂ with the
 unwalked heat product inside it:
@@ -784,19 +787,19 @@ each quantity per person per day and ask whether it is believable.
 
 | Electricity generated, kWh per person per day | 2011 | 2025 | 2050 | 2100 |
 |---|---|---|---|---|
-| USA and Canada | 37 | 37 | 33 | 37 |
-| Europe and Central Asia | 17 | 17 | 15 | 17 |
-| Mainland East Asia | 11 | 22 | 45 | 82 |
+| USA and Canada | 37 | 37 | 33 | 36 |
+| Europe and Central Asia | 16 | 16 | 14 | 17 |
+| Mainland East Asia | 11 | 21 | 44 | 83 |
 | Latin America and the Caribbean | 7 | 8 | 13 | 28 |
-| South East Asia and Pacific Ocean | 6 | 7 | 9 | 19 |
+| South East Asia and Pacific Ocean | 8 | 9 | 13 | 31 |
 | Africa and Middle East | 3 | 4 | 6 | 19 |
-| South Asia | 2 | 4 | 10 | 25 |
-| World | 8.5 | 10.6 | 15.1 | 26.2 |
+| South Asia | 2 | 3 | 8 | 22 |
+| World | 8.5 | 10.6 | 15.3 | 27.1 |
 
 Up to 2025 from the committed Ember and World Bank tables; after 2025 the walk's forward
 electricity rule (run `walk`, printed by `just scoreboard`). Rich regions stay flat to
 2100, because no step yet moves cars or heating onto electricity. Mainland East Asia's
-82 kWh in 2100 is the electricity-use rule carrying forward fifteen years in which China
+83 kWh in 2100 is the electricity-use rule carrying forward fifteen years in which China
 electrified faster than it grew; it is an artefact of the rule, not a projection. MacKay puts Britain's electricity at
 18 kWh per person per day, inside a total energy use of 125, and his plans for a Britain
 that has electrified transport and heating need 48. So the steps still to come (electric
@@ -812,13 +815,14 @@ and industrial series.
 | Year | Economy size | + spending mix | + electricity mix | + electricity use | + crude intensity | Observed | Over observed |
 |---|---|---|---|---|---|---|---|
 | 2011 (table as it stands) | 32.5 | 32.5 | 32.5 | 32.5 | 32.5 | 34.5 | −6% |
-| 2015 | 37.63 | 37.62 | 36.9 | 36.4 | 34.2 | 35.5 | −4% |
-| 2019 | 43.45 | 43.41 | 41.5 | 41.0 | 36.0 | 37.1 | −3% |
-| 2025 | 51.95 | 51.88 | 47.6 | 47.5 | 37.9 | 39.0 | −3% |
+| 2015 | 37.59 | 37.58 | 36.9 | 36.4 | 34.2 | 35.5 | −4% |
+| 2019 | 43.38 | 43.34 | 41.5 | 41.0 | 36.0 | 37.1 | −3% |
+| 2025 | 51.79 | 51.72 | 47.5 | 47.4 | 38.0 | 39.0 | −3% |
 
-Run 2026-11-16 with `just hindcast-walk`. "Over observed" is for the last column of the
+Run 2026-12-22 with `just hindcast-walk`, after the rest-of-Asia block was split. "Over observed" is for the last column of the
 walk. The crude intensity step is fitted on 2011–2019, so 2015 and 2019 show the fit; 2025
-is a test. The bullets below are about the first four steps.
+is a test. The bullets below are about the first four steps and quote the run before the
+split; world figures moved by under 0.2 Gt, and regional figures for Asia by more.
 
 - **Growth alone overshoots by a third.** That is the size of what the other steps must
   explain.
@@ -875,9 +879,10 @@ from 0.35 Gt in 2019 to 0.91 Gt in 2023 (see [`assumptions.md`](assumptions.md))
 industry, which fell 3.5% in the record, falls 13% in the walk because the 2011–2019 rate is
 carried on.
 
-In 2025 the five steps give 37.9 Gt against the Global Carbon Budget's 39.0 (3% under).
-By region: Europe and Central Asia 23% over, USA and Canada 2% over, South Asia level, and
-the other four 4 to 7% under.
+In 2025 the five steps give 38.0 Gt against the Global Carbon Budget's 39.0 (3% under).
+By region: Europe and Central Asia 12% over, South Asia 4%, USA and Canada 2%, South East
+Asia and Pacific Ocean 2%, and the other three 3 to 6% under. Europe's figure was 23%
+before the Caucasus and Central Asia joined it with too little CO₂.
 
 On the tapes, switching the re-spend from flat to income elasticity changes the two
 consumer SWAP tapes on the 2011 table by −2.2% (electric vehicles: less abatement, because

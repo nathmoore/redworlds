@@ -127,6 +127,17 @@ def test_committed_country_concordance_reaches_every_game_region() -> None:
     assert len(set(regions.values())) == 7
 
 
+def test_the_rest_of_asia_block_reaches_four_regions() -> None:
+    """Its members go where they belong; Iran stays with the Middle East (plan 03, Q20)."""
+    regions = load_country_regions()
+
+    assert regions["PAK"] == regions["IND"] == "South Asia"
+    assert regions["KAZ"] == regions["TUR"] == "Europe and Central Asia"
+    assert regions["HKG"] == regions["CHN"] == "Mainland East Asia"
+    assert regions["THA"] == "South East Asia and Pacific Ocean"
+    assert regions["IRN"] == "Africa and Middle East"
+
+
 def test_capacity_is_summed_by_region_for_the_recipe_technologies() -> None:
     """Capacity is kept for the named sources only, summed by region, with zeros filled in."""
     ember = pd.DataFrame(

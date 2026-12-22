@@ -39,6 +39,7 @@ import pandas as pd
 from redworlds.config import load_config
 from redworlds.engine.io_tables import HOUSEHOLDS
 from redworlds.engine.regions import load_region_concordance
+from redworlds.jobs.prepare_economy import load_block_shares
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, KIND_TIER_NOTE, REPO_ROOT, write_with_header
 
 BJELLE_RAW = REPO_ROOT / "data" / "bjelle2021"
@@ -148,6 +149,7 @@ def regional_elasticities(
     elasticities: pd.DataFrame,
     spending: pd.DataFrame,
     region_concordance: dict[str, str],
+    block_shares: dict[str, dict[str, float]] | None = None,
 ) -> pd.DataFrame:
     """Average member regions' elasticities into game regions, weighted by category spending.
 
@@ -155,16 +157,18 @@ def regional_elasticities(
         elasticities: Categories by EXIOBASE regions, from :func:`tidy_elasticities`.
         spending: Categories by EXIOBASE regions, from :func:`category_spending`.
         region_concordance: {EXIOBASE region: game region}.
+        block_shares: {EXIOBASE region: {game region: share}} for regions split between several.
+            Each part keeps the block's elasticities and takes its share of the spending.
 
     Returns:
         One row per game region and category: ``elasticity`` and ``budget_share`` (the
         category's share of the game region's household spending).
     """
     members = [region for region in elasticities.columns if region in spending.columns]
-    game_region = pd.Series({region: region_concordance[region] for region in members})
-    weights = spending[members]
-    weighted = (elasticities[members] * weights).T.groupby(game_region).sum().T
-    totals = weights.T.groupby(game_region).sum().T
+    parts = {region: (block_shares or {}).get(region) or {region_concordance[region]: 1.0} for region in members}
+    share_of = pd.DataFrame(parts).fillna(0.0).T  # members by game regions
+    weighted = (elasticities[members] * spending[members]) @ share_of
+    totals = spending[members] @ share_of
     result = pd.DataFrame(
         {
             "elasticity": (weighted / totals).stack(),
@@ -244,7 +248,7 @@ def main() -> None:
     elasticities = tidy_elasticities(read_sheet(regression_path, "eps_income"))
     final_demand = pd.read_csv(final_demand_path, sep="\t", index_col=[0, 1], header=[0, 1])
     spending = category_spending(household_spending_by_product(final_demand), concordance)
-    regional = regional_elasticities(elasticities, spending, load_region_concordance())
+    regional = regional_elasticities(elasticities, spending, load_region_concordance(), load_block_shares())
 
     write_with_header(
         concordance,

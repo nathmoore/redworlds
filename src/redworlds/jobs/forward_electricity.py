@@ -38,7 +38,7 @@ import pymrio
 from redworlds.config import load_config
 from redworlds.engine.electricity import electricity_supply_twh
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
-from redworlds.jobs.build_baseline import BASELINE_NAME
+from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.electricity_forward import (
     CASES,
     CENTRAL,
@@ -217,7 +217,7 @@ def print_report(
 def main() -> None:
     """Run the three cases and print the report."""
     worlds_path = Path(load_config()["data"]["worlds_path"])
-    base = pymrio.load_all(worlds_path / BASELINE_NAME)
+    base = pymrio.load_all(worlds_path / WALK_BASE_NAME)
     inputs = load_walk_inputs()
     ledger = load_forward_ledger()
     concordance = load_sector_concordance()

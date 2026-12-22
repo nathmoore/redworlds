@@ -50,7 +50,7 @@ import pymrio
 
 from redworlds.config import load_config
 from redworlds.engine.emission_rates import apply_intensity
-from redworlds.jobs.build_baseline import BASELINE_NAME
+from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.electricity_forward import RECORD_LAST_YEAR, forward_rule, load_forward_ledger
 from redworlds.jobs.hindcast_sectors import compare, model_co2_by_group, observed_co2_by_group
 from redworlds.jobs.prepare_electricity import write_with_header
@@ -275,7 +275,7 @@ def print_test(
 
 def main() -> None:
     """Fit the rates, write the ledger, and print the fit, the test on 2023 and the path to 2100."""
-    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / BASELINE_NAME)
+    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / WALK_BASE_NAME)
     inputs = load_walk_inputs()
     product_sector = load_sector_concordance()
     groups = product_groups(product_sector)

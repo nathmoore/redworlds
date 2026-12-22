@@ -249,6 +249,44 @@ The rationale is legibility: the game is designed for a general audience, and
 country-level granularity would make scenarios harder to relate to. Results will differ
 slightly from running EXIOBASE at full country resolution.
 
+#### The rest-of-Asia block is split
+
+EXIOBASE names 44 countries and folds the rest into five blocks. Four of the blocks sit in
+one game region each. The fifth, the rest of Asia and the Pacific (`WA`), holds countries of
+four, so it is divided between them (`split_blocks` in `engine/regions.py`):
+
+| Part | Goes to | Share |
+|---|---|---|
+| Pakistan, Bangladesh, Sri Lanka, Nepal, Afghanistan, Maldives, Bhutan | South Asia | 18.8% |
+| The Caucasus and the five Central Asian republics | Europe and Central Asia | 12.2% |
+| Hong Kong, Macao, Mongolia, North Korea | Mainland East Asia | 12.2% |
+| Thailand, Malaysia, Viet Nam, the Philippines, Singapore, New Zealand and the rest | South East Asia and Pacific Ocean | 56.7% |
+
+- **The shares are the members' real GDP in 2011** (World Bank, CC BY 4.0), the year of the
+  table being split. North Korea has no GDP figure and so no weight. After 2011 each region
+  grows with its own countries.
+- **Every part is a scaled copy of the block.** Singapore, Kazakhstan and Pakistan are given
+  the same mix of industries, the same household budget and the same emissions per euro.
+  This is the main weakness: it gives too little CO₂ to the coal- and gas-heavy parts and
+  too much to the rich, service-based ones. The world total is not affected. The Caucasus and
+  Central Asia emitted 0.52 Gt of CO₂ in 2011 (CEDS) and get 0.20 Gt this way. In 2023 the
+  shortfall is about 0.4 Gt, enough to hide half of Europe and Central Asia's excess over
+  the record: that region reads 9% over, and 18% over without the added countries.
+- **What the block sells to itself stays inside each part.** The table does not say how much
+  of the block's internal trade is between its members. Keeping it at home overstates how
+  self-contained each part is; sharing it out would have made Pakistan import most of what
+  it uses.
+- **Iran stays in Africa and Middle East.** The UN's regions put it in Southern Asia; the
+  energy outlooks this project is compared with do not.
+
+- **Only the baseline walk uses the split so far.** The tapes are solved on a world where the
+  block is still whole, in South East Asia and Pacific Ocean, because their covers were sized
+  there. They move once, together with the change to the 2050 world. `just baseline` builds
+  both (`walk_base_2011_agg7` and `baseline_2011_agg7`).
+
+Which country goes where is `game_region_id` in `data/concordances/country_to_exiobase.csv`,
+and the observed series (electricity, CO₂, GDP, population) follow the same column.
+
 ---
 
 ### The baseline walk: economy size

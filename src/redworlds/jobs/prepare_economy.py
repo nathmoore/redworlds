@@ -38,6 +38,7 @@ import pandas as pd
 
 from redworlds.jobs.prepare_electricity import (
     BASELINE_DATA,
+    COUNTRY_CONCORDANCE,
     REPO_ROOT,
     carry_forward,
     load_country_regions,
@@ -52,6 +53,9 @@ OECD_GDP_TABLE = REPO_ROOT / "data" / "oecd" / "economy_gdp.csv"
 ECONOMY_TABLE = BASELINE_DATA / "economy.csv"
 GROWTH_OUTLOOK = BASELINE_DATA / "gdp_growth_outlook.csv"
 OUTLOOK_REGIONS = REPO_ROOT / "data" / "concordances" / "country_to_outlook_region.csv"
+
+# {EXIOBASE block: {game region: share}}
+type BlockShares = dict[str, dict[str, float]]
 
 STEP: str = "economy"
 FIRST_YEAR: int = 2011
@@ -457,6 +461,36 @@ def load_economy(
     if gdp_source(force_fallback, fetched) == GDP_SOURCE_FETCHED:
         countries = replace_forward_gdp(countries, pd.read_csv(fetched, comment="#"))
     return regional_economy(countries, country_regions or load_country_regions())
+
+
+def block_shares(countries: pd.DataFrame, members: pd.DataFrame, country_regions: Mapping[str, str]) -> BlockShares:
+    """Return each EXIOBASE block's split between game regions, by its members' 2011 GDP.
+
+    2011 because the table being split is 2011's. After it each region grows with its own
+    countries. A member with no GDP figure (North Korea) has no weight.
+
+    Args:
+        countries: The country ledger, as committed in ``data/baseline/economy.csv``.
+        members: The country concordance: ``iso3`` and ``exiobase_region``.
+        country_regions: {ISO3: game region}.
+
+    Returns:
+        {block: {game region: share}} for the blocks whose members sit in several regions.
+    """
+    gdp = countries[(countries["variable"] == "GDP") & (countries["year"] == FIRST_YEAR)].set_index("country")["value"]
+    weighted = members.assign(region=members["iso3"].map(country_regions), gdp=members["iso3"].map(gdp).fillna(0.0))
+    shares = {}
+    for block, rows in weighted.groupby("exiobase_region"):
+        if rows["region"].nunique() > 1:
+            by_region = rows.groupby("region")["gdp"].sum()
+            shares[str(block)] = (by_region / by_region.sum()).to_dict()
+    return shares
+
+
+def load_block_shares() -> BlockShares:
+    """Return :func:`block_shares` from the committed tables."""
+    members = pd.read_csv(COUNTRY_CONCORDANCE, comment="#")
+    return block_shares(pd.read_csv(ECONOMY_TABLE, comment="#"), members, load_country_regions())
 
 
 def growth_factors(

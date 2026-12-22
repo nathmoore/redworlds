@@ -65,20 +65,21 @@ The convention is in [`README.md`](README.md#a-plan-is-workings).
 
 ## Resume here
 
-*Written 2026-11-16, end of the ninth session.*
+*Written 2026-12-22, tenth session, after task 27.*
 
-**Where the walk is.** Round 1 is done. The walk is unchanged since session 1B: 40 Gt in
-2050 and 56 Gt in 2100, against Medium's 34 and 33. [Scoreboard 1](#scoreboard-1-2026-11-16)
+**Where the walk is.** Round 1 is done and the regions are split (task 27): 40 Gt in
+2050 and 57 Gt in 2100, against Medium's 34 and 33. [Scoreboard 1](#scoreboard-1-2026-11-16)
 says what it rests on: two thirds of the fall from growth alone is the crude step. Every
 step and named assumption now has a row (`data/baseline/ledger.csv`, `just ledger`).
-Session 1C is committed.
+The numbers after the split are in
+the tenth session's entry.
 
-**Where the plan is.** Checkpoint 1 is passed (Nathan, 2026-11-16). Round 2 runs 27 and
-9 (2A), 10 (2B), 11 and 12 (2C), 19 and 13 (2D), then scoreboard 2 and checkpoint 2 (2E).
+**Where the plan is.** Checkpoint 1 is passed (Nathan, 2026-11-16). Round 2 runs 27 (done) and
+9 (2A), 32, 10 and a mid-round scoreboard (2B), 11 and 12 (2C), 19 and 13 (2D), then scoreboard 2 and checkpoint 2 (2E).
 Task 4 is on the bench. The reasons are in the
 [ninth session's entry](#ninth-session-2026-11-16-session-1c-the-ledger-and-scoreboard-1).
 
-**Next.** Once the order is set, session 2A: task 27, then task 9. Task 9's card has the
+**Next.** Task 9, steel and cement. The rule's axis is to confirm with the designer first. Task 9's card has the
 defaults from task 29 (income as the axis, a build-speed dial); its stated rows are in the
 ledger under `industry`, to be moved into the step's own table when it is built.
 
@@ -555,8 +556,8 @@ checkpoint 1.
 
 #### Session 2A: regions and heavy materials
 
-- [ ] **Task 27 · Split the rest-of-world blocks across game regions by GDP.** *New
-  2026-11-15, from the decision on Q20.* The backlog item "Split EXIOBASE's
+- [x] **Task 27 · Split the rest-of-world blocks across game regions by GDP.** *Done
+  2026-12-22, tenth session.* *New 2026-11-15, from the decision on Q20.* The backlog item "Split EXIOBASE's
   rest-of-world blocks across game regions" is the specification. First in round 2
   because every fit by region after it depends on which countries a region holds.
   - *Done when* South Asia holds Pakistan, Bangladesh and their neighbours, Central Asia
@@ -668,6 +669,9 @@ checkpoint 1.
 - [ ] **Task 8 again · Scoreboard 2.**
 - [ ] **Task 14 · Replace the constants in `engine/intensity.py` with the 2050 world**
   (issue #17), and re-export the tapes with the stamp in the export.
+  - *Also here (from task 27).* The tapes still solve on `baseline_2011_agg7`, where the
+    rest-of-Asia block is whole. Moving them to a split world makes at least one cover
+    1.09 bricks, so covers are re-sized in this task, once; then the unsplit world goes.
   - *Done when* no tape reads the two scalars. This meets success criterion 3.
   - *Gate.* Q10, which is the designer's call at checkpoint 2, with the pass mark (Q2).
 
@@ -714,6 +718,7 @@ backlog or cut when the plan closes. In the order the evidence so far suggests.
 | 23 · Demographic inputs to step 2 | 2; assumption | Age is in KC's file (R2); household size has no source |
 | 24 · Capital coefficients stored separately; the 2011 construction trough | 12; medium | |
 | 25 · The economy-size step at 7 and at 49 regions | | Closes Q1 |
+| 33 · Central Asia's own emissions | 1; medium | *New 2026-12-22 (task 27).* The split gives each part of the rest-of-Asia block the same emissions per euro. The Caucasus and Central Asia get 0.20 Gt in 2011 against 0.52 on record. It hides about 0.4 Gt of Europe's excess in the region the tapes are set in, so take it beside task 13. Splitting the block's emissions by the CEDS record, sector by sector, would fix it |
 | 30 · Urban and rural households | 2; medium | *New 2026-11-16 (task 29, R34).* Second order for the world total; the gap is large in China (about 2.6×, mostly income) and small in India. Urban form already enters as a ceiling on cars and floor area (tasks 11, 12) |
 
 Carried over, small, to be done beside whichever task touches them: re-export the tape
@@ -745,6 +750,44 @@ stand. Four additions:
 
 Scoreboard 0, the growth-only curve and the round 1 interim numbers moved to the history
 file.
+
+**Task 27 built.** `split_blocks` in `engine/regions.py` divides the rest-of-Asia block by
+its members' 2011 GDP (R32's shares were for 2025): South Asia 18.8%, Europe and Central Asia
+12.2%, Mainland East Asia 12.2%, South East Asia and Pacific 56.7%. A `game_region_id` column
+in `country_to_exiobase.csv` sets both the split and where each country's record is counted.
+The input tables were rebuilt, the crude step re-fitted, and the walk re-run (stamp
+`8490eaac155a`). The assumptions are in [`assumptions.md`](../design/assumptions.md).
+
+| CO₂, Gt, before → after | 2011 | 2025 | 2050 | 2100 |
+|---|---|---|---|---|
+| South Asia | 1.74 → 2.04 | 3.21 → 3.74 | 5.18 → 5.98 | 8.40 → 10.25 |
+| South East Asia and Pacific | 3.69 → 2.99 | 4.35 → 3.52 | 4.48 → 3.48 | 6.63 → 5.01 |
+| Mainland East Asia | 10.17 → 10.37 | 12.65 → 12.92 | 12.20 → 12.65 | 11.81 → 12.64 |
+| Europe and Central Asia | 6.46 → 6.66 | 6.54 → 6.65 | 6.55 → 6.64 | 8.84 → 9.00 |
+| World | 32.51 → 32.51 | 37.89 → 37.98 | 39.97 → 40.32 | 55.68 → 56.90 |
+
+**Found.**
+
+- *South Asia and South East Asia now sit close to Medium* in 2025 (3.7 against 3.7, 3.5
+  against 3.5) and 2050 (6.0 against 5.4, 3.5 against 3.5).
+- *Europe and Central Asia's pass got easier for the wrong reason.* It went from 18% over the
+  2023 record to 9%. The added countries emit about 0.4 Gt more than their GDP share gives
+  them, and that hides half of Europe's own excess. Task 33, on the bench, would fix it.
+- *The tapes felt it.* They solve on the same cached 2011 world, and a cover sized to one
+  brick measured 1.09. The walk now has its own base (`walk_base_2011_agg7`) and the tapes
+  keep theirs until task 14.
+- *The walk's eight runs are now built three at a time* (`PARALLEL_RUNS`). The run took 11
+  minutes; the earlier one-at-a-time version was not timed.
+
+- *An older test failure, not fixed.* `test_product_lifetime_cover_is_solved_independently_on_the_cached_world`
+  (integration only) fails, and fails with the same numbers on the commit before this work: the
+  product-lifetimes cover is 1.2 Gt against the more than 2.8 the test expects. Look at it in
+  task 14, with the covers.
+
+**Not verified.** The block's membership against EXIOBASE's own documentation (R20 checked it
+against `country_converter`). The household elasticities the two SWAP tapes and BUILD re-spend by were
+rebuilt with the split, which moves region 3's by at most 0.04; the tape table was not
+re-exported.
 
 ### Ninth session, 2026-11-16: session 1C, the ledger and scoreboard 1
 

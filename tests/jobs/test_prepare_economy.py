@@ -12,6 +12,7 @@ from redworlds.jobs.prepare_economy import (
     GDP_SOURCE_FETCHED,
     GROWTH_OUTLOOK,
     LEDGER_COLUMNS,
+    block_shares,
     compound_path,
     country_series,
     extend_by_income_per_head,
@@ -370,3 +371,15 @@ def test_the_committed_economy_table_runs_to_2100_with_a_status_on_every_row() -
     assert table["year"].max() == 2100
     assert set(table["status"]) <= {"ready", "provisional", "placeholder"}
     assert set(table["tier"]) <= {"committed", "read off"}
+
+
+def test_a_block_is_shared_by_its_members_2011_gdp() -> None:
+    """Shares follow GDP; a member with no figure has no weight; a whole block is left alone."""
+    countries = pd.DataFrame(
+        [("AAA", 2011, "GDP", 30.0), ("BBB", 2011, "GDP", 10.0), ("AAA", 2025, "GDP", 1.0), ("DDD", 2011, "GDP", 5.0)],
+        columns=["country", "year", "variable", "value"],
+    )
+    members = pd.DataFrame({"iso3": ["AAA", "BBB", "CCC", "DDD"], "exiobase_region": ["W1", "W1", "W1", "W2"]})
+    regions = {"AAA": "North", "BBB": "South", "CCC": "South", "DDD": "South"}
+
+    assert block_shares(countries, members, regions) == {"W1": {"North": 0.75, "South": 0.25}}

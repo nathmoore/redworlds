@@ -39,7 +39,7 @@ import pandas as pd
 import pymrio
 
 from redworlds.config import load_config
-from redworlds.jobs.build_baseline import BASELINE_NAME
+from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.prepare_sector_co2 import LAST_YEAR, load_sector_co2
 from redworlds.jobs.sector_groups import (
     END_USE,
@@ -117,7 +117,7 @@ def compare(model_base: pd.Series, model_year: pd.Series, observed: pd.DataFrame
 
 def main() -> None:
     """Print the sector comparison for the cached baseline."""
-    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / BASELINE_NAME)
+    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / WALK_BASE_NAME)
     product_sector = load_sector_concordance()
     observed = observed_co2_by_group(load_sector_co2(), (BASE_YEAR, CHECK_YEAR))
     world = walk_to(base, CHECK_YEAR, load_walk_inputs())

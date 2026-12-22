@@ -117,7 +117,7 @@ just qa                    # format, lint, type-check, test — run before every
 just test                  # tests only
 just test -m integration   # add the tests that need real EXIOBASE data
 just type-check            # ty, on its own
-just baseline              # build and cache the baseline world
+just baseline              # build and cache the 2011 worlds: the tapes' and the walk's
 just prepare-electricity   # rebuild data/baseline/ from the raw Ember download
 just prepare-economy       # rebuild data/baseline/economy.csv from the raw World Bank downloads
 just prepare-spending      # rebuild the income-elasticity table from the Bjelle et al. 2021 supplement

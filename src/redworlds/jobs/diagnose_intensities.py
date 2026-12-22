@@ -30,7 +30,7 @@ import pymrio
 
 from redworlds.config import load_config
 from redworlds.engine.io_tables import GHG_EXTENSION, GHG_STRESSOR
-from redworlds.jobs.build_baseline import BASELINE_NAME
+from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, write_with_header
 
 OUTLIER_FACTOR: float = 5.0
@@ -85,7 +85,7 @@ def flag_outliers(
 
 def main() -> None:
     """Write the outlier table for the cached baseline and print a summary."""
-    world = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / BASELINE_NAME)
+    world = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / WALK_BASE_NAME)
     assert world.x is not None
     emissions = getattr(world, GHG_EXTENSION).F.loc[GHG_STRESSOR] / KG_PER_TONNE
     table = intensity_table(world.x["indout"], emissions)

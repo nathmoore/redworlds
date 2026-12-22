@@ -39,6 +39,8 @@ import pandas as pd
 import pymrio
 import scipy.io
 
+from redworlds.engine.regions import split_blocks
+
 # EXIOBASE-specific: the Zenodo capital use matrices are indexed like EXIOBASE 3.8.2 pxp.
 CAPITAL_USE_FILENAME_2011: str = "Kbar_exio_v3_8_2_2011_cfc_pxp.mat"
 
@@ -133,7 +135,12 @@ def endogenise_capital(mrio: pymrio.IOSystem, capital_use: pd.DataFrame) -> pymr
     return result
 
 
-def aggregate_capital_use(capital_use: pd.DataFrame, concordance: dict[str, str], index: pd.MultiIndex) -> pd.DataFrame:
+def aggregate_capital_use(
+    capital_use: pd.DataFrame,
+    concordance: dict[str, str],
+    index: pd.MultiIndex,
+    block_shares: dict[str, dict[str, float]] | None = None,
+) -> pd.DataFrame:
     """Aggregate a Kbar matrix's regions to game regions, aligned to an aggregated table.
 
     Endogenising after aggregation is far cheaper than before it — the Leontief inversion
@@ -149,6 +156,7 @@ def aggregate_capital_use(capital_use: pd.DataFrame, concordance: dict[str, str]
         capital_use: Flow-form Kbar at the source database's region resolution.
         concordance: {region_code: game_region_name}, as ``engine.regions`` loads it.
         index: The (region, sector) MultiIndex of the aggregated system to conform to.
+        block_shares: Blocks split between game regions, as ``aggregate_regions`` takes them.
 
     Returns:
         Flow-form Kbar with both axes aggregated to game regions and ordered like ``index``.
@@ -156,9 +164,11 @@ def aggregate_capital_use(capital_use: pd.DataFrame, concordance: dict[str, str]
     Raises:
         ValueError: If the aggregated matrix does not cover every label in ``index``.
     """
-    renamed = capital_use.rename(index=concordance, columns=concordance, level="region")
+    block_shares = block_shares or {}
+    names = concordance | {block: block for block in block_shares}
+    renamed = capital_use.rename(index=names, columns=names, level="region")
     by_region = renamed.groupby(level=["region", "sector"]).sum()
-    by_region = by_region.T.groupby(level=["region", "sector"]).sum().T
+    by_region = split_blocks(by_region.T.groupby(level=["region", "sector"]).sum().T, block_shares)
 
     aligned = by_region.reindex(index=index, columns=index)
     if aligned.isna().to_numpy().any():
