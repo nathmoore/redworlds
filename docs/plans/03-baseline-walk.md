@@ -145,94 +145,14 @@ what the round bought. Task 3 starts the job and task 8 completes it.
 6. **What changed since the last scoreboard,** in three lines, and the re-ranking of the
    tasks ahead that follows from it.
 
-### Scoreboard 0: what exists, 2026-11-13
-
-Before the rounds. Items 2 to 5 do not exist yet. In full under
-[Results, third session](03-history.md#results-third-session-recipes-change-ratios-and-electricity-use) and in
-[`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md#what-the-hindcast-says-so-far).
-
-| The past, 2025 | Walk | Record | Over |
-|---|---|---|---|
-| World, Gt of CO₂ | 47.5 | 39.0 | +22% |
-
-| Sector group, 2011 → 2024 | Walk | Record | Walk above the record's change |
-|---|---|---|---|
-| Power and heat | +26% | +18% | 0.6 Gt |
-| Industry | +62% | +8% | 4.9 Gt, of which 3.5 Gt in Mainland East Asia |
-| Transport, buildings, households' own fuel | +43% | +11% | 2.8 Gt |
-| Fuel supply | +48% | +16% | 1.0 Gt |
-
-The research since has said where most of it is: steel and cement tonnes, which did not
-grow with China's economy (R11, R10). Growth alone, carried forward, gives about 75 Gt in
-2050 against Medium's 34.
-
-### The growth-only curve, 2026-11-15
-
-Task 2's finish line: the walk to 2100 with economy size and spending mix moving and the
-two electricity steps held at 2025. Printed by `just scoreboard` (section 2; the other
-sections are task 8's). World fossil and industrial CO₂, Gt:
-
-| | 2025 | 2030 | 2050 | 2100 | Total 2024–2100 |
-|---|---|---|---|---|---|
-| Walk, GDP from the OECD path (fetched) | 47.5 | 55.0 | 84.0 | 154.9 | 7,680 |
-| Walk, GDP from the committed fallback | 47.5 | 55.5 | 94.2 | 177.0 | 8,550 |
-| Medium, marker run, harmonised | | 39.1 | 33.9 | 32.9 | 2,646 |
-| The seven models that ran Medium | | | 29.3 to 38.4 | 25.7 to 43.6 | |
-| The IEA's Current Policies Scenario, energy CO₂ | | about 39 (2035) | about 39 | | |
-
-- **84 Gt in 2050, where the plan expected about 75.** The expectation was the record's
-  39 Gt times a GDP factor of 1.95. The walk starts from its own 2025, 22% over the
-  record, and its CO₂ grows by a factor of 1.77 to 2050 against a GDP factor of 1.68,
-  because growth is fastest where each unit of output emits most (South Asia, Africa
-  and the Middle East).
-- **CO₂ per unit of GDP does not fall after 2050** (−0.02% a year, against the band of
-  1.4 to 1.85%). Nothing in the walk yet makes production cleaner after 2025.
-- **The walk's world GDP grows more slowly than the published figures,** by weighting
-  alone. It sums countries at market exchange rates, where the slow-growing rich
-  economies weigh more; Medium and the IEA weigh at purchasing power. 2030–2050: the walk
-  2.0% a year, Medium 2.5%. 2050–2100: 1.25% against 1.7%. The OECD's own world total at
-  purchasing power is 5.5% under Medium's in 2050 and 18% under in 2100, as R1 found.
-- **Population:** 9.67 billion in 2050 and 10.01 in 2100, against Medium's 9.65 and 9.96.
-- **By region, 2050 and 2100, Gt (OECD path):** Mainland East Asia 30.8 and 37.9; Africa
-  and Middle East 8.5 and 27.5; South Asia 10.2 and 24.4; Europe and Central Asia 11.5
-  and 20.3; South East Asia and Pacific 9.1 and 19.1; USA and Canada 10.3 and 18.8;
-  Latin America and Caribbean 3.6 and 6.8.
-- **On a CO₂-only basis** the curve reads 4.7 °C in 2100 against 2.5 °C for Medium. It is
-  the frame the later steps are measured in, not a projection.
-
-### Round 1 so far, 2026-11-16
-
-After session 1B, by `just walk-baseline` and `just scoreboard`. World fossil and
-industrial CO₂, Gt:
-
-| Run | 2025 | 2030 | 2050 | 2100 | Total 2024–2100 |
-|---|---|---|---|---|---|
-| `walk`: five steps, OECD GDP (fetched) | 37.9 | 39.8 | 40.0 | 55.7 | 3,424 |
-| `walk_fallback_gdp`: five steps, committed fallback GDP | 37.9 | 40.3 | 45.1 | 64.0 | |
-| `growth_only`: growth alone, electricity held at 2025 | 47.5 | 55.0 | 84.0 | 154.9 | 7,680 |
-| Medium, marker, harmonised | | 39.1 | 33.9 | 32.9 | 2,646 |
-| The seven models that ran Medium | | | 29.3 to 38.4 | 25.7 to 43.6 | |
-
-- **2050 lands 6 Gt over Medium's marker, 1.6 Gt over the top of its seven models.**
-  2100 is 12 Gt over the top. On a CO₂-only basis, 2.8 °C in 2100 against Medium's 2.5.
-- **After 2050 CO₂ per unit of GDP falls 0.6% a year,** against the band of 1.4 to 1.85%.
-  Nothing in the walk slows emissions after 2050 except the halved rates.
-- **Power and heat at the three ceilings,** 2050 and 2100: 16.5 and 25.9 Gt at 60%,
-  11.7 and 16.8 at 75%, 5.9 and 7.9 at 90%. Heat plants, not yet walked, carry 3.2 and
-  5.2 of each.
-- **The test on 2023** (fitted on 2011–2019): the walk 37.3 Gt against the record's 38.7.
-  By group, power and heat is 0.8 Gt over the record, fuel supply 0.4 under, transport
-  and buildings 0.4 over, industry 0.2 under. Europe and Central Asia is the worst
-  region, 23% over at 2025.
-- **By region, run `walk`, 2050 and 2100, Gt:** Mainland East Asia 12.2 and 11.8;
-  Europe and Central Asia 6.6 and 8.8; Africa and Middle East 5.3 and 11.5; South Asia
-  5.2 and 8.4; USA and Canada 4.6 and 6.0; South East Asia and Pacific 4.5 and 6.6;
-  Latin America and Caribbean 1.7 and 2.5.
+*Moved 2026-12-22:* Scoreboard 0, the growth-only curve and the first numbers of round 1
+are in [the history file](03-history.md#earlier-scoreboards-moved-2026-12-22), as written. The
+latest scoreboard is below.
 
 ### Scoreboard 1, 2026-11-16
 
 End of round 1, by `just walk-baseline` (run `walk`, stamp `d6f102c41738`, OECD GDP) and
-`just scoreboard`. The walk itself is the one in [Round 1 so far](#round-1-so-far-2026-11-16);
+`just scoreboard`. The walk itself is the one in [Round 1 so far](03-history.md#round-1-so-far-2026-11-16);
 session 1C added the ledger (no step reads it) and the report's missing sections.
 
 **1. The past, 2023** (pass marks proposed in R18, not decided, Q2). The crude step is
@@ -383,7 +303,6 @@ The list is his to set (Q17).
 | Solar, wind and battery cost and pace | 12, 5 | A learning rate per technology; a rate and a ceiling for the share of generation | Way et al. 2022 for cost. Share: an S-curve to 75%, 64% of generation in 2050 | Ceilings of 60% and 90% | R27, done |
 | Electric vehicles | 6 | Share of sales by region; the fleet follows by turnover | The IEA's scenario: about 40% of car sales in 2035, held | The IEA's stated-policies case; China's path | R12 |
 | Carbon capture, storage and removals | Outside the table | Gt a year captured, and removed from the air | None until 2050 (decided 2026-11-15); then rising to capture 0.47 Gt and removal 0.4 Gt a year in 2100. Under 2% of the baseline over 2050–2100 | Up to about 500 Gt over 2050–2100, bounded by the fastest growth with precedent (Kazlou et al. 2024) | R25, R28 |
-
 | Cooling | 7 | The share of households with an air conditioner, by region | Rising with income to a ceiling set by climate; about 2,100 TWh in 2035 | To set | R14 |
 | Electrification of heating | 7 | The rate at which heating moves off fuel burnt on site | Slow to 2050, as in the IEA's scenario; then 0.8% a year as boilers are replaced | 0.3 to 1.5% a year | R13 |
 
@@ -424,14 +343,14 @@ path).
 | | 1B · The two large brakes, crude | 5, 6 | A hindcast with the crude step; a first 2050 that can be believed roughly |
 | | 1C · The ledger and the first scoreboard | 7, 8 | Scoreboard 1. **Checkpoint 1:** the designer re-ranks round 2 |
 | **2 · Depth where it matters** | 2A · Regions and heavy materials | 27, 9 | |
-| | 2B · Electricity from demand and supply | 10 | |
+| | 2B · Electricity from demand and supply | 32, 10, 8 again | Scoreboard 1b. **Mid-round check:** is the 2050 world good enough for the game yet (Q10) |
 | | 2C · Road transport and buildings | 11, 12 | |
 | | 2D · What is left of the crude step | 19, 13 | |
 | | 2E · The 2050 world goes to the game | 8 again, 14 | Scoreboard 2. **Checkpoint 2:** the pass mark (Q2) and when the game uses the 2050 world (Q10) |
-| **3 · The named assumptions, and closing** | 3A · Sensitivity | 15, 26, 28 | Scoreboard 3 |
+| **3 · The named assumptions, and closing** | 3A · Sensitivity | 31, 15, 26, 28 | Scoreboard 3 |
 | | 3B · Close | The closing steps in `AGENTS.md` | **Checkpoint 3:** is the intent met |
 
-Round 2's order was set at checkpoint 1 (Nathan, 2026-11-16) from Scoreboard 1: task 4 to the bench, general productivity (19) from the bench into 2D. The reasons are in the ninth session's entry.
+Round 2's order was set at checkpoint 1 (Nathan, 2026-11-16) from Scoreboard 1: task 4 to the bench, general productivity (19) from the bench into 2D. The reasons are in the ninth session's entry. Tasks 31 and 32 and the scoreboard after 2B were added on 2026-12-22; the reasons are in the tenth session's entry.
 
 ### Round 1: a rough walk from 2011 to 2100
 
@@ -466,7 +385,7 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
 
 - [x] **Task 2 · The walk past 2025, everything else held.** *Done 2026-11-15, seventh
   session. The curve came out at 84 Gt in 2050, not 75: see
-  [The growth-only curve](#the-growth-only-curve-2026-11-15).*
+  [The growth-only curve](03-history.md#the-growth-only-curve-2026-11-15).*
   - *Does.* `walk_baseline` takes snapshot years to 2100. Each step with no forward rule
     is held at its 2025 value by an explicit row, the temporary electricity-use step
     included.
@@ -678,17 +597,34 @@ checkpoint 1.
 
 #### Session 2B: electricity from demand and supply
 
+- [ ] **Task 32 · Re-read the IEA's figures in the 2026 outlook (R8).** Light. *New
+  2026-12-22.* The outlook was due on 19 November 2026 and every IEA figure here is from the
+  2025 edition. Before task 10, whose result is set beside them.
+  - *Done when* every row of `comparison.csv` and `gdp_growth_outlook.csv` marked to re-read
+    is confirmed or replaced, R8 is written up, and anything that moved a default is
+    reported. If the edition drops the Current Policies Scenario, or is not out, the 2025
+    rows stay and say so.
 - [ ] **Task 10 · Electricity from demand and supply.** Step 5; deep. Clean generation
   is an input, demand a result, and fossil plant fills the gap within what has not
   retired.
   - *Done when* a change in demand moves fossil generation in the result, and retirement
-    follows a stated plant life.
+    follows a stated plant life; the temporary electricity-use step is replaced (Q9), so
+    no region's use per head runs away (East Asia reaches 82 kWh a day in 2100 today);
+    and the data-centre and fusion rows of the ledger are read by the walk.
+  - *Leave open.* Demand is a sum of named parts, with a place for the electricity that
+    cars (task 11) and buildings (task 12) add, at zero until those tasks fill it.
   - *Read.* R27, R7, R9. The plant stock is Global Energy Monitor's open summary sheets
     unless the designer has read the licence on its download form. A source for plant
     life is still to read: Tong et al. 2019 (Nature) are reported to assume about 40
     years for power plants, which was seen in press coverage and not in the paper.
     The fossil remainder is checked against the fastest declines on record (Vinichenko
     et al. 2021; numbers not yet read, proposed R35).
+
+- [ ] **Task 8 again · Scoreboard 1b.** *New 2026-12-22.* The same report, half way
+  through round 2, so the region split, steel and cement, and electricity are measured
+  before three more tasks are added.
+  - *Done when* it is recorded beside Scoreboard 1 and Q10 is put to the designer with it.
+    If he says yes, task 14 moves up to here. The default is to carry on to 2C.
 
 #### Session 2C: road transport and buildings
 
@@ -737,6 +673,11 @@ checkpoint 1.
 
 ### Round 3: the named assumptions, and closing
 
+- [ ] **Task 31 · Connect capture and removal.** Outside the table; small. *New
+  2026-12-22.* Their rows are in the ledger and nothing reads them.
+  - *Done when* the walk's report shows CO₂ before and after capture and removal, from the
+    ledger's rows, zero until 2050.
+  - *Read.* R25, R28, R30.
 - [ ] **Task 15 · The sensitivity report.** Each named assumption at its low, central
   and high value: data centres, fusion, the ceiling and pace of solar and wind and their
   cost, electric vehicles, capture and removal, cooling, heating.
@@ -784,6 +725,26 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, 2026-12-22: the plan re-read, then session 2A
+
+**Set out to do.** Read the plan fresh after five weeks away, fix what that turned up, then
+start session 2A.
+
+**Changed in the plan before 2A** (agreed by the designer the same day). Rounds and order
+stand. Four additions:
+
+- *Named assumptions nobody reads.* Data centres, fusion, capture and removal have ledger
+  rows, but no card connected them to the walk, and task 15 needs them. Data centres and
+  fusion go into task 10; capture and removal are task 31.
+- *Task 10's finish line* now names the fault it is meant to fix (East Asia's electricity
+  use) and leaves a place for the demand of tasks 11 and 12.
+- *Scoreboard 1b after 2B.* Otherwise the next full measurement, and the question of when
+  the game can use the 2050 world, wait behind three more tasks.
+- *Task 32,* the IEA's 2026 outlook, which was due on 19 November and had no task.
+
+Scoreboard 0, the growth-only curve and the round 1 interim numbers moved to the history
+file.
 
 ### Ninth session, 2026-11-16: session 1C, the ledger and scoreboard 1
 
@@ -908,7 +869,7 @@ out; the bookkeeping was finished by a second model.
 **Found.**
 
 1. **The first whole walk lands at 40 Gt in 2050 and 56 Gt in 2100:** see
-   [Round 1 so far](#round-1-so-far-2026-11-16). Most of the fall from the growth-only
+   [Round 1 so far](03-history.md#round-1-so-far-2026-11-16). Most of the fall from the growth-only
    curve comes from the crude intensity step, which is a placeholder.
 2. **The pace of solar and wind is chosen, not fitted.** A logistic fitted on Ember's
    2011–2025 world share gives a rate of 0.157 a year; the central case uses 0.12, which
@@ -955,7 +916,7 @@ disk.
 **Found.**
 
 1. **The growth-only curve is 84 Gt in 2050 and 155 Gt in 2100,** not about 75: see
-   [The growth-only curve](#the-growth-only-curve-2026-11-15). The walk starts 22% over
+   [The growth-only curve](03-history.md#the-growth-only-curve-2026-11-15). The walk starts 22% over
    the record and grows a little faster than world GDP.
 2. **The walk's world GDP grows more slowly than the sources it reads,** because regions
    are summed at market rates. The OECD path gives a factor of 1.68 for 2025–2050 summed

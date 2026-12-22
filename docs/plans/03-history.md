@@ -21,6 +21,7 @@ add their entries to the session log in the plan, not here.
 | [Sprint plan](#sprint-plan) | What was built in the first three sessions, item by item |
 | [Built, for the designer to confirm](#built-for-the-designer-to-confirm) | Four judgements made while building |
 | [Results](#milestone-a-results) | The hindcast after each of the first three sessions |
+| [Earlier scoreboards](#earlier-scoreboards-moved-2026-12-22) | Scoreboard 0, the growth-only curve, and round 1 before its scoreboard |
 | [Open for the designer](#open-for-the-designer), [Milestones](#milestones), [To verify](#to-verify) | Earlier forms of the open questions, the milestones and the checks |
 
 ---
@@ -813,3 +814,92 @@ World Bank's capital-formation series (no China in constant prices); Medium's ba
 - Whether the ScenarioMIP explorer's variable list includes electricity by source and
   final energy for Medium, and which regions it uses.
 - The 2100 temperature the walk should be compared with on a CO₂-only basis.
+
+## Earlier scoreboards (moved 2026-12-22)
+
+*Superseded by [Scoreboard 1](03-baseline-walk.md#scoreboard-1-2026-11-16). Moved from the plan as
+written; "above" and "below" refer to where they stood there.*
+
+### Scoreboard 0: what exists, 2026-11-13
+
+Before the rounds. Items 2 to 5 do not exist yet. In full under
+[Results, third session](#results-third-session-recipes-change-ratios-and-electricity-use) and in
+[`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md#what-the-hindcast-says-so-far).
+
+| The past, 2025 | Walk | Record | Over |
+|---|---|---|---|
+| World, Gt of CO₂ | 47.5 | 39.0 | +22% |
+
+| Sector group, 2011 → 2024 | Walk | Record | Walk above the record's change |
+|---|---|---|---|
+| Power and heat | +26% | +18% | 0.6 Gt |
+| Industry | +62% | +8% | 4.9 Gt, of which 3.5 Gt in Mainland East Asia |
+| Transport, buildings, households' own fuel | +43% | +11% | 2.8 Gt |
+| Fuel supply | +48% | +16% | 1.0 Gt |
+
+The research since has said where most of it is: steel and cement tonnes, which did not
+grow with China's economy (R11, R10). Growth alone, carried forward, gives about 75 Gt in
+2050 against Medium's 34.
+
+### The growth-only curve, 2026-11-15
+
+Task 2's finish line: the walk to 2100 with economy size and spending mix moving and the
+two electricity steps held at 2025. Printed by `just scoreboard` (section 2; the other
+sections are task 8's). World fossil and industrial CO₂, Gt:
+
+| | 2025 | 2030 | 2050 | 2100 | Total 2024–2100 |
+|---|---|---|---|---|---|
+| Walk, GDP from the OECD path (fetched) | 47.5 | 55.0 | 84.0 | 154.9 | 7,680 |
+| Walk, GDP from the committed fallback | 47.5 | 55.5 | 94.2 | 177.0 | 8,550 |
+| Medium, marker run, harmonised | | 39.1 | 33.9 | 32.9 | 2,646 |
+| The seven models that ran Medium | | | 29.3 to 38.4 | 25.7 to 43.6 | |
+| The IEA's Current Policies Scenario, energy CO₂ | | about 39 (2035) | about 39 | | |
+
+- **84 Gt in 2050, where the plan expected about 75.** The expectation was the record's
+  39 Gt times a GDP factor of 1.95. The walk starts from its own 2025, 22% over the
+  record, and its CO₂ grows by a factor of 1.77 to 2050 against a GDP factor of 1.68,
+  because growth is fastest where each unit of output emits most (South Asia, Africa
+  and the Middle East).
+- **CO₂ per unit of GDP does not fall after 2050** (−0.02% a year, against the band of
+  1.4 to 1.85%). Nothing in the walk yet makes production cleaner after 2025.
+- **The walk's world GDP grows more slowly than the published figures,** by weighting
+  alone. It sums countries at market exchange rates, where the slow-growing rich
+  economies weigh more; Medium and the IEA weigh at purchasing power. 2030–2050: the walk
+  2.0% a year, Medium 2.5%. 2050–2100: 1.25% against 1.7%. The OECD's own world total at
+  purchasing power is 5.5% under Medium's in 2050 and 18% under in 2100, as R1 found.
+- **Population:** 9.67 billion in 2050 and 10.01 in 2100, against Medium's 9.65 and 9.96.
+- **By region, 2050 and 2100, Gt (OECD path):** Mainland East Asia 30.8 and 37.9; Africa
+  and Middle East 8.5 and 27.5; South Asia 10.2 and 24.4; Europe and Central Asia 11.5
+  and 20.3; South East Asia and Pacific 9.1 and 19.1; USA and Canada 10.3 and 18.8;
+  Latin America and Caribbean 3.6 and 6.8.
+- **On a CO₂-only basis** the curve reads 4.7 °C in 2100 against 2.5 °C for Medium. It is
+  the frame the later steps are measured in, not a projection.
+
+### Round 1 so far, 2026-11-16
+
+After session 1B, by `just walk-baseline` and `just scoreboard`. World fossil and
+industrial CO₂, Gt:
+
+| Run | 2025 | 2030 | 2050 | 2100 | Total 2024–2100 |
+|---|---|---|---|---|---|
+| `walk`: five steps, OECD GDP (fetched) | 37.9 | 39.8 | 40.0 | 55.7 | 3,424 |
+| `walk_fallback_gdp`: five steps, committed fallback GDP | 37.9 | 40.3 | 45.1 | 64.0 | |
+| `growth_only`: growth alone, electricity held at 2025 | 47.5 | 55.0 | 84.0 | 154.9 | 7,680 |
+| Medium, marker, harmonised | | 39.1 | 33.9 | 32.9 | 2,646 |
+| The seven models that ran Medium | | | 29.3 to 38.4 | 25.7 to 43.6 | |
+
+- **2050 lands 6 Gt over Medium's marker, 1.6 Gt over the top of its seven models.**
+  2100 is 12 Gt over the top. On a CO₂-only basis, 2.8 °C in 2100 against Medium's 2.5.
+- **After 2050 CO₂ per unit of GDP falls 0.6% a year,** against the band of 1.4 to 1.85%.
+  Nothing in the walk slows emissions after 2050 except the halved rates.
+- **Power and heat at the three ceilings,** 2050 and 2100: 16.5 and 25.9 Gt at 60%,
+  11.7 and 16.8 at 75%, 5.9 and 7.9 at 90%. Heat plants, not yet walked, carry 3.2 and
+  5.2 of each.
+- **The test on 2023** (fitted on 2011–2019): the walk 37.3 Gt against the record's 38.7.
+  By group, power and heat is 0.8 Gt over the record, fuel supply 0.4 under, transport
+  and buildings 0.4 over, industry 0.2 under. Europe and Central Asia is the worst
+  region, 23% over at 2025.
+- **By region, run `walk`, 2050 and 2100, Gt:** Mainland East Asia 12.2 and 11.8;
+  Europe and Central Asia 6.6 and 8.8; Africa and Middle East 5.3 and 11.5; South Asia
+  5.2 and 8.4; USA and Canada 4.6 and 6.0; South East Asia and Pacific 4.5 and 6.6;
+  Latin America and Caribbean 1.7 and 2.5.
