@@ -38,9 +38,9 @@ final_demand_categories = ["Final consumption expenditure by households"]
 max_reducible_fraction = 0.25
 deployment_curve = "reduce_default"
 build_years_reference = 0
-# Covers are sized once, for a game that opens in 2050, to deliver about one brick (0.515 Gt CO2e) on the
+# Covers are sized once, for a game that opens in 2050, to deliver about one brick (1.787 Gt CO2e) on the
 # baseline walk's world. The export says what magnitude would be exactly one brick for either opening.
-cover_magnitude = { basket_fraction = 0.0085 }
+cover_magnitude = { basket_fraction = 0.03 }
 ceiling_cover_key = "basket_fraction"
 regional_ceiling = 0.25
 regional_ceiling_unit = "fraction of basket A final demand"
@@ -75,7 +75,7 @@ deployment_curve = "reduce_default"
 build_years_reference = 0
 # An eighth of a year, "a month and a half" to a player. Demand removed is N / (life + N), so sizing it is a
 # solve and not a division. The basket does not change with N: the same eight rows, cut less deeply.
-cover_magnitude = { extra_years_of_life = 0.125 }
+cover_magnitude = { extra_years_of_life = 0.45 }
 cover_calibration = "brick"
 # No ceiling_cover_key: demand removed is N / (life + N), so the cover is NOT the ceiling
 # (+4 yr) scaled down. Going from one to the other needs a second solve with weights
@@ -127,7 +127,7 @@ fuel_use = "road"
 direct_emissions_share_co2e = 0.5365000495
 direct_emissions_share_co2 = 0.5422926887
 final_demand_categories = ["Final consumption expenditure by households"]
-cover_magnitude = { people = 110_000_000, commute_days_avoided_per_week = 1, worker_days_per_week = 110_000_000 }
+cover_magnitude = { people = 130_000_000, commute_days_avoided_per_week = 3, worker_days_per_week = 390_000_000 }
 ceiling_cover_key = "worker_days_per_week"
 regional_ceiling = 700_000_000
 regional_ceiling_unit = "commuter-days per week avoided (140 M teleworkable workers x 5 days)"
@@ -225,18 +225,15 @@ matrix_target = ["GFCF_construction_phase", "A_post_build_energy_mix"]
 budget_musd_2026_purchaser = 100_000
 build_years_reference = 6
 deployment_curve = "build_default"
-# The whole regional ceiling, because no part of it reaches a brick. On the 2050 grid it delivers under a tenth
-# of one, for two reasons that are both the table's: the plant itself emits 129 g CO2/kWh, and a
-# build replaces fossil power worth the same money, which is about a third as many TWh.
-cover_magnitude = { gw = 26, capacity_factor = 0.8, twh_per_year = 180 }
+# The plant's own 129 g CO2/kWh is the table's 2011 figure and counts against it.
+cover_magnitude = { gw = 17, capacity_factor = 0.8, twh_per_year = 119 }
 ceiling_cover_key = "twh_per_year"
-cover_calibration = "physical_ceiling"
 regional_ceiling = 180
 regional_ceiling_unit = "TWh/yr of new geothermal generation"
 regional_ceiling_basis = """
 Geological, and hotspot-gated. Conventional high-enthalpy resource in Region 3 is
 concentrated in Iceland, Italy, Turkey and the Caucasus; the ceiling above is a proven-
-hotspot floor of roughly twice the cover with enhanced geothermal systems left out. If EGS
+hotspot floor with enhanced geothermal systems left out. If EGS
 is later admitted the ceiling rises by an order of magnitude and stops being the binding
 constraint, which is why the basis matters more than the number.
 """
@@ -308,7 +305,7 @@ direct_emissions_share_co2 = 0.5422926887
 deployment_curve = "swap_default"
 # The solve is linear in the fleet, so a brick is a plain share of the ceiling. The ceiling counts today's cars;
 # in the walked 2050 many of them are electric already, and the tape converts only the fuel still burnt.
-cover_magnitude = { cars = 11_000_000, tonnes_saved_per_car_year = 1.2 }
+cover_magnitude = { cars = 39_000_000, tonnes_saved_per_car_year = 1.2 }
 ceiling_cover_key = "cars"
 cover_calibration = "brick"
 regional_ceiling = 320_000_000
@@ -344,7 +341,7 @@ direct_emissions_extension = "impacts"
 direct_emissions_driver = "Distribution services of gaseous fuels through mains"
 fuel_use = "home"
 direct_emissions_share = 0.274
-cover_magnitude = { homes = 7_000_000, tonnes_saved_per_home_year = 2.3 }
+cover_magnitude = { homes = 24_000_000, tonnes_saved_per_home_year = 2.3 }
 ceiling_cover_key = "homes"
 regional_ceiling = 95_000_000
 regional_ceiling_unit = "gas-heated homes that could be converted"

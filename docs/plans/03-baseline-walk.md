@@ -435,7 +435,7 @@ Done 2026-12-23: [Scoreboard 2](#scoreboard-2-2026-12-23). The card is in [the h
 
 New 2026-12-23, from two decisions of the same day ([Decided](03-decisions.md#decided)).
 
-- [ ] **Task 36 · A TWh built replaces a TWh of fossil power.** `apply_build_operation` moves the same *money* out of fossil
+- [x] **Task 36 · A TWh built replaces a TWh of fossil power.** `apply_build_operation` moves the same *money* out of fossil
   electricity as the built power is worth. It moves the same *energy* instead, as the walk's own electricity step already does
   (`engine/electricity.py`), with each technology at its own price.
   - *Measured in the table's own kWh,* as the walk's electricity step does. The table books much of the region's heat-and-power
@@ -447,6 +447,8 @@ New 2026-12-23, from two decisions of the same day ([Decided](03-decisions.md#de
   - *Measured first,* as the backlog asks: TWh built against TWh replaced, and each build tape before and after.
   - *Done when* a built TWh replaces one TWh in every world a tape is solved in, the covers are re-sized once, and
     both exports are written again.
+  - *Done 2026-12-23.* Ten reactors replaced 33 TWh of the 95 they make; now 95. A year of them saves 59 Mt CO₂e in 2050 and not 19, so
+    the brick is 1.787 Gt (2.305 from 2040) and not 0.515, and every cover grew by about 3.5 to match. Geothermal went from 0.07 of a brick to one.
 - [ ] **Task 37 · Home heating, as a concordance from use to product.** One committed table: energy for heating rooms and water,
   by fuel, for Europe and Central Asia, from Eurostat's household energy by use (`nrg_d_hhq`, open licence, 37 countries).
   - *It serves* the gas ban now, and heat pumps and a lower thermostat when they become tapes. The gas ban moves the fuel

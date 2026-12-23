@@ -20,6 +20,7 @@ References:
 
 from collections.abc import Mapping, Sequence
 
+import pandas as pd
 import pymrio
 
 from redworlds.engine.balancing import rebalance_economy
@@ -162,33 +163,55 @@ def generation_twh_to_basic_output(
     return generation_twh * TJ_PER_TWH * output / supplied_tj
 
 
-def _fossil_purchases(mrio: pymrio.IOSystem, region: str, fossil_sectors: Sequence[str]) -> float:
-    """Return what a region's industries and final consumers spend on fossil electricity."""
+def _prices(
+    mrio: pymrio.IOSystem,
+    products: Sequence[str],
+    energy_extension: str,
+    energy_stressor: str | tuple[str, ...],
+) -> pd.Series:
+    """Return money per TWh for each region's supply of the products, leaving out any the table gives no energy for."""
+    assert mrio.x is not None
+    rows = (slice(None), list(products))
+    supplied_twh = getattr(mrio, energy_extension).F.loc[energy_stressor].loc[rows].astype(float) / TJ_PER_TWH
+    prices = mrio.x.loc[rows, "indout"].astype(float) / supplied_twh.where(supplied_twh > 0.0)
+    return prices[prices > 0.0]
+
+
+def fossil_purchases_twh(
+    mrio: pymrio.IOSystem,
+    region: str,
+    fossil_sectors: Sequence[str] = FOSSIL_ELECTRICITY,
+    energy_extension: str = ENERGY_EXTENSION,
+    energy_stressor: str | tuple[str, ...] = ENERGY_SUPPLY_STRESSOR,
+) -> float:
+    """Return the fossil electricity a region's industries and final consumers buy, in TWh.
+
+    Each purchase is read at the price of the region and fuel it comes from.
+    """
     assert mrio.A is not None and mrio.Y is not None and mrio.x is not None
-    columns, rows = (region, slice(None)), (slice(None), list(fossil_sectors))
-    industry = mrio.A.loc[rows, columns].mul(mrio.x.loc[columns, "indout"], axis="columns")
-    return float(industry.to_numpy().sum() + mrio.Y.loc[rows, columns].to_numpy().sum())
+    prices = _prices(mrio, fossil_sectors, energy_extension, energy_stressor)
+    columns = (region, slice(None))
+    industry = mrio.A.loc[prices.index, columns].mul(mrio.x.loc[columns, "indout"], axis="columns").sum(axis="columns")
+    final = mrio.Y.loc[prices.index, columns].sum(axis="columns")
+    return float(((industry + final) / prices).sum())
 
 
 def fossil_share_displaced(
     mrio: pymrio.IOSystem,
     region: str,
-    technology_sector: str,
     generation_twh: float,
+    replaced_per_twh: float = 1.0,
     fossil_sectors: Sequence[str] = FOSSIL_ELECTRICITY,
     energy_extension: str = ENERGY_EXTENSION,
     energy_stressor: str | tuple[str, ...] = ENERGY_SUPPLY_STRESSOR,
 ) -> float:
-    """Return the share of a region's fossil-electricity purchases that a build replaces.
+    """Return the share of the fossil electricity a region buys, in TWh, that a build replaces.
 
     Above 1.0 the region has too little fossil power left for the build to replace, and
     :func:`apply_build_operation` refuses it.
     """
-    built = generation_twh_to_basic_output(
-        mrio, region, technology_sector, generation_twh, energy_extension, energy_stressor
-    )
-    purchases = _fossil_purchases(mrio, region, fossil_sectors)
-    return built / purchases if purchases > 0.0 else float("inf")
+    bought = fossil_purchases_twh(mrio, region, fossil_sectors, energy_extension, energy_stressor)
+    return generation_twh * replaced_per_twh / bought if bought > 0.0 else float("inf")
 
 
 def apply_build_operation(
@@ -197,16 +220,22 @@ def apply_build_operation(
     technology_sector: str,
     generation_twh: float,
     deployment_fraction: float = 1.0,
+    replaced_per_twh: float = 1.0,
     fossil_sectors: Sequence[str] = FOSSIL_ELECTRICITY,
     energy_extension: str = ENERGY_EXTENSION,
     energy_stressor: str | tuple[str, ...] = ENERGY_SUPPLY_STRESSOR,
 ) -> pymrio.IOSystem:
-    """Replace fossil electricity inputs with a built technology and re-solve ``A``.
+    """Replace fossil electricity with a built technology's, TWh for TWh, and re-solve ``A``.
 
-    The built TWh is valued at the technology sector's own basic price. That monetary output
-    is moved proportionally out of fossil-electricity purchases by the region's industries
-    and final consumers. Every affected A or Y column keeps the same total, so the operation
-    changes the technology recipe rather than the size of the economy.
+    Every industry and final consumer in the region gives up the same share of the fossil electricity it
+    buys and takes the built technology's in its place. Energy is what is conserved, not money: what
+    is given up is read at the price of the fuel and region it came from, and what is taken is written at the
+    built technology's own price. A buyer's spending on electricity therefore changes, as it does in
+    the walk's own electricity step (``engine/electricity.py``).
+
+    ``replaced_per_twh`` is how many TWh of fossil power each built TWh replaces. It is 1.0 unless a
+    caller says otherwise. Below 1.0 the rest of what is built is still made and bought, and replaces
+    nothing: power thrown away, or other clean power pushed out.
 
     ``deployment_fraction`` is explicit because the Leontief solve is non-linear in an
     A-matrix change. Export samples 0.25, 0.5, 0.75 and 1.0 rather than pretending the full
@@ -217,26 +246,28 @@ def apply_build_operation(
     if mrio.A is None or mrio.Y is None or mrio.x is None:
         raise ValueError("apply_build_operation needs a calculated system")
 
-    share = fossil_share_displaced(
-        mrio, region, technology_sector, generation_twh, fossil_sectors, energy_extension, energy_stressor
+    if replaced_per_twh <= 0.0:
+        raise ValueError(f"replaced_per_twh must be positive; got {replaced_per_twh}")
+
+    built_price = generation_twh_to_basic_output(
+        mrio, region, technology_sector, 1.0, energy_extension, energy_stressor
     )
-    if share == 0.0 or deployment_fraction == 0.0:
+    if generation_twh == 0.0 or deployment_fraction == 0.0:
         return recalculate_from_technical_coefficients(mrio)
+    share = fossil_share_displaced(
+        mrio, region, generation_twh, replaced_per_twh, fossil_sectors, energy_extension, energy_stressor
+    )
     fraction = share * deployment_fraction
     if fraction > 1.0:
         raise ValueError(f"the build exceeds {region}'s fossil-electricity purchases, {fraction:.2f} times over")
 
-    industry_columns = (region, slice(None))
-    final_columns = (region, slice(None))
-    fossil_rows = (slice(None), list(fossil_sectors))
-
+    prices = _prices(mrio, fossil_sectors, energy_extension, energy_stressor)
+    columns = (region, slice(None))
     result = mrio.copy()
     assert result.A is not None and result.Y is not None
-    removed_a = result.A.loc[fossil_rows, industry_columns] * fraction
-    result.A.loc[fossil_rows, industry_columns] -= removed_a
-    result.A.loc[(region, technology_sector), industry_columns] += removed_a.sum(axis=0)
-
-    removed_y = result.Y.loc[fossil_rows, final_columns] * fraction
-    result.Y.loc[fossil_rows, final_columns] -= removed_y
-    result.Y.loc[(region, technology_sector), final_columns] += removed_y.sum(axis=0)
+    for table in (result.A, result.Y):
+        removed = table.loc[prices.index, columns] * fraction
+        replaced_twh = removed.div(prices, axis="index").sum(axis="index")
+        table.loc[prices.index, columns] -= removed
+        table.loc[(region, technology_sector), columns] += replaced_twh / replaced_per_twh * built_price
     return recalculate_from_technical_coefficients(result)

@@ -45,7 +45,8 @@ pre-sized to deliver the same expected abatement at a reference play**, so the p
 choice between tapes is a real choice and no wing is a trap. The common currency is
 cumulative tCO₂e 2050–2100, pegged to **one 10-reactor nuclear build block ≈ 1 Gt CO₂
 cumulative** (plausible range 0.5–1.8 Gt; the displacement assumption of ~300 g/kWh
-marginal grid intensity in a 2050 ECA grid does almost all the work). (`DECISIONS.md`
+marginal grid intensity in a 2050 ECA grid does almost all the work; the engine's own answer is
+1.79 Gt, at 620 g CO₂e/kWh, or 2.31 Gt for a game that opens in 2040). (`DECISIONS.md`
 2026-06-24, 2026-07-10, 2026-08-06.)
 
 Consequences for the engine:
@@ -204,15 +205,15 @@ bricks are on one basis. Per-tape record, in tonnes:
       { "year": 2050, "co2e": 1.0, "co2": 1.0 },  //   every five years; straight lines between
       ... { "year": 2100, "co2e": 0.68, "co2": 0.69 } ],
     "deltas_by_deployment_co2e_t": { "0.25": ..., "0.5": ..., "0.75": ..., "1.0": ... },  // A-matrix tapes only
-    "fossil_power_share_displaced": { "2050": 0.063, ... },  // power stations only: per cover
+    "fossil_power_share_displaced": { "2050": 0.181, ... },  // power stations only: per cover
     "gdp_impact_full": ...,
     "build_years_reference": 10,                  // the years it was scored with; 0 = ramps from the first year
     "deployment_curve": "build_default",
     "cover_magnitude": { "reactors": 10, "twh_per_year": 95 },
-    "cumulative_curve_co2e_t": -5.15e8,           // at the solved deployment, on the real curve
-    "cumulative_at_cover_co2e_t": -5.15e8, "bricks_at_cover": 1.0,
+    "cumulative_curve_co2e_t": -1.787e9,          // at the solved deployment, on the real curve
+    "cumulative_at_cover_co2e_t": -1.787e9, "bricks_at_cover": 1.0,
     "one_brick": { "magnitude": 10.0, "unit": "reactors", "within_regional_ceiling": true },
-    "copies": 15,
+    "copies": 5,
     "provenance": "jobs/export_tape_table.py @ <commit>" } }
 ```
 
@@ -224,7 +225,7 @@ File-level fields:
 |---|---|
 | `opening_year`, `window_end_year` | The window |
 | `baseline` | The stamp of the walk and the years solved. Two tables with one stamp are comparable |
-| `brick_co2e_t` | What ten reactors deliver in this window: 0.515 Gt from 2050, 0.672 from 2040 |
+| `brick_co2e_t` | What ten reactors deliver in this window: 1.787 Gt from 2050, 2.305 from 2040 |
 | `deployment_curves`, `scoring_rule` | What each curve name means, and how to rebuild any J-curve from the table alone |
 | `real_world_factor` | Recorded CO₂ over walked CO₂ in 2023, for the world and each region. **Applied to nothing in the table** |
 | `intensity_scalar_2050` | Retired. Always 1.0, kept so that a reader which multiplies by it stays right |

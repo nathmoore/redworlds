@@ -93,8 +93,8 @@ class TapeResult:
         deltas_by_deployment: For a tape that changes ``A``, the operating change at each
             deployment sampled.
         deltas_by_deployment_co2_t: The same for CO2 alone.
-        fossil_share_displaced: For a power station, the share of the region's fossil-power
-            purchases that one cover replaces.
+        fossil_share_displaced: For a power station, the share of the fossil electricity its
+            region buys that one cover replaces.
         change: One multiplier per year on ``annual_delta``, 1.0 in the opening year.
         change_co2: The same for CO2 alone.
         cumulative_full_flat: The sum over the window if fully deployed from the first year.
@@ -448,6 +448,7 @@ def run_build_tape(
     fossil_sectors = record.get("fossil_sectors") or FOSSIL_ELECTRICITY
     energy_extension = record.get("energy_extension", "satellite")
     energy_stressor = record.get("energy_stressor", "Energy Carrier Supply: Total")
+    replaced_per_twh = record.get("fossil_replaced_per_twh", 1.0)
     deltas = {}
     for fraction in samples:
         operating = apply_build_operation(
@@ -456,6 +457,7 @@ def run_build_tape(
             technology,
             generation_twh,
             fraction,
+            replaced_per_twh=replaced_per_twh,
             fossil_sectors=fossil_sectors,
             energy_extension=energy_extension,
             energy_stressor=energy_stressor,
@@ -476,7 +478,7 @@ def run_build_tape(
             deltas_by_deployment_co2_t=by_deployment_co2_t,
             gdp_impact=gdp_impact(world, construction),
             fossil_share_displaced=fossil_share_displaced(
-                world, region, technology, generation_twh, fossil_sectors, energy_extension, energy_stressor
+                world, region, generation_twh, replaced_per_twh, fossil_sectors, energy_extension, energy_stressor
             ),
         )
     )

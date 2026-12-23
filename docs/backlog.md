@@ -418,11 +418,8 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       walked worlds of the opening year, 2060 and 2100. `engine/intensity.py` and its two factors (0.73 to
       2026, 0.60 to 2050) are deleted. What changed and which way each choice leans is in
       [`assumptions.md`](design/assumptions.md#the-tapes-are-solved-on-the-walked-world).
-- [ ] **A build must replace power kilowatt-hour for kilowatt-hour.** Decided 2026-12-23. `apply_build_operation` moves equal
-      *money* from fossil power to the new plant, and in the table gas power costs three times what nuclear does per
-      MWh, so ten reactors (95 TWh) replace 33 TWh in 2050. It sets the size of the brick, so covers are re-sized with
-      it. Part of the gap is gas-fired power booked under heat supply (*Region 3's power sector is split between two
-      products*, below).
+- [x] ~~**A build must replace power kilowatt-hour for kilowatt-hour.**~~ Done 2026-12-23 (plan 03, task 36). Ten reactors (95 TWh)
+      replaced 33 TWh in 2050 and now replace 95. What a TWh replaces as the grid changes is plan 04, task 14.
 - [ ] **Methane and nitrous oxide grow with the economy.** Their rates per unit of output are held at 2011, so the
       world's other gases reach 54 Gt CO₂e in 2100, more than its CO₂. They are 45% of what Buy Less and Extended
       Lifetimes abate and 4% of what nuclear does. On CO₂ alone, those two covers would be worth 0.6 of the nuclear
@@ -574,21 +571,9 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       hindcast, power and heat in Europe and Central Asia falls 8% from 2011 to 2024
       against about a third observed. Candidate: move the steam product's fuel use by the
       region's observed change in fossil generation.
-- [ ] **Does a built TWh displace a fossil TWh?** Raised 2026-11-11 while generalising the
-      BUILD operating phase for the baseline walk. `apply_build_operation` values the built
-      generation at the built technology's own price and moves that much *money* out of
-      fossil-electricity purchases. The table's money per kWh differs between technologies
-      (2011, Region 3: about 73 million EUR per TWh for nuclear, 122 for coal, 245 for gas),
-      so one TWh built removes less than one TWh of fossil generation — roughly half, on
-      those prices. The walk's electricity step conserves kWh instead
-      (`engine/electricity.py`). Like the list of displaced products above, this is a design
-      choice to make deliberately (Nathan, 2026-11-11), not a fixed property of the engine.
-      The direction is one stated price table shared by the walk and the tapes
-      (`docs/design/baseline_walk.md` § "Prices are an input"), so that built and displaced
-      TWh are each converted at their own price. Measure the nuclear tape's displaced fossil
-      TWh against its built TWh first, so the size of the change is known before it is made. **Do not change the tape before measuring** — every BUILD cover is sized on
-      the current behaviour. Note the Region 3 prices above are themselves inflated by the
-      heat-and-power split in the item above.
+- [x] ~~**Does a built TWh displace a fossil TWh?**~~ Raised 2026-11-11, decided and done 2026-12-23: it does, one for one, each at its
+      own price from the same table (`design/assumptions.md`, *BUILD: operation replaces fossil electricity coefficients*). Measured first:
+      ten reactors replaced 33 TWh of the 95 they make.
 - [ ] **Diet tapes: the wing decides the number.** A plant-based diet costs a household less
       than the one it replaces, so what happens to the saved money dominates the result. Vita
       et al. 2019 (supplement), modelling European diets on EXIOBASE, find that re-spending

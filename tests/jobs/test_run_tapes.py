@@ -437,13 +437,18 @@ def test_the_two_consumer_swaps_solve_with_closed_budgets() -> None:
 
 @pytest.mark.integration
 def test_nuclear_cover_meets_the_build_done_conditions() -> None:
-    """Ten reactors land in the contract range on the 2050 grid, and construction is a few percent."""
+    """Each MWh saves what a fossil plant would have emitted, and construction is a few percent.
+
+    The range runs from an efficient gas plant's stack to a coal plant's with its supply chain. The contract's own
+    range is for the score over the window, checked in ``test_the_brick_is_the_peg``.
+    """
     world, records = _walked("eca_nuclear")
     result = run_build_tape(world, records["eca_nuclear"])
     construction_total = result.annual_delta_construction * result.build_years
     operating_abatement = -result.cumulative_curve + construction_total
 
-    assert 0.5 <= -result.cumulative_curve / 1e12 <= 1.8
-    assert 0.005 <= construction_total / operating_abatement <= 0.05
+    saved_t_per_mwh = -result.annual_delta / 1e3 / (records["eca_nuclear"]["cover_magnitude"]["twh_per_year"] * 1e6)
+    assert 0.35 <= saved_t_per_mwh <= 1.15
+    assert 0.002 <= construction_total / operating_abatement <= 0.05
     assert result.deltas_by_deployment is not None
     assert set(result.deltas_by_deployment) == {"0.25", "0.5", "0.75", "1.0"}

@@ -81,7 +81,7 @@ SCHEMA_VERSION: int = 2
 # whenever the walk is re-run: a brick that silently re-based itself would re-scale every
 # other tape's copies with nothing failing. `test_the_brick_is_the_peg` asserts the two agree,
 # so a genuine change to nuclear breaks the build and the constant is updated deliberately.
-BRICK_TONNES: dict[int, float] = {2050: 5.15e8, 2040: 6.72e8}
+BRICK_TONNES: dict[int, float] = {2050: 1.787e9, 2040: 2.305e9}
 SOLVABLE_STATUSES: tuple[str, ...] = ("ready", "provisional")
 # An intensity scalar turned 2011 tonnes into 2050 tonnes until the tapes were solved on the walked world.
 # The field stays, at 1.0, so that a reader which still multiplies by it gets the right answer.

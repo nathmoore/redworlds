@@ -245,15 +245,25 @@ the game's variance roll, not in this engine.
 
 ### BUILD: operation replaces fossil electricity coefficients
 
-After construction, the built TWh is priced from EXIOBASE's own technology row: monetary
-output divided by the `Energy Carrier Supply: Total` satellite row. That amount is moved
-proportionally out of coal-, gas- and oil-electricity inputs to every Region 3 industry and
-final-demand column and into the built product. Every affected A or Y column keeps the same
-total. The technology's existing stressor intensity is left alone, then the Leontief inverse
+**A TWh built replaces a TWh of fossil power** (since 2026-12-23). After construction, every Region 3 industry and
+final-demand column gives up the same share of the coal, gas and oil electricity it buys, and takes the built product's in
+its place. Energy is conserved, not money: each purchase is turned into TWh at the price of the fuel and region it comes from
+(monetary output over the `Energy Carrier Supply: Total` satellite row), and the built power is written at its own price. This is what the walk's
+electricity step does too, and MacKay's rule: compare energy kilowatt-hour for kilowatt-hour, and use an efficiency only where it changes form.
+The technology's existing stressor intensity is left alone, then the Leontief inverse
 is rebuilt (Wiebe et al. 2018 §3.3).
 
-**The swap is euro for euro, and that is about to change:** a build will replace fossil power kilowatt-hour for kilowatt-hour,
-which will raise all three power stations, and the brick and every cover sized to it.
+*Before*, the same money was moved, and in this table a TWh of Europe's fossil power costs about three times a TWh of nuclear. Ten
+reactors making 95 TWh replaced 33. The change took them from 19 to 59 Mt CO₂e a year in 2050, 0.62 t per MWh, which is what a mix of old
+coal and gas plants with their supply chains should give.
+
+- **The money that is freed is not re-spent.** Fossil purchases fall by more euros than the new plant's cost, and buyers keep
+  the difference. Leans high, by a few per cent. Much of the price gap is itself the table's: it books heat-and-power plants' generation under heat.
+- **One for one is a starting value.** What a TWh replaces depends on when the plant runs and what is already on the grid. A
+  record can say otherwise (`fossil_replaced_per_twh`), and [plan 04](../plans/04-power-pathways.md), task 14, is where a better figure comes from. Leans
+  high for a plant that joins a grid already full of solar and wind.
+- **The pool is the table's.** Region 3 buys 526 TWh of fossil power in the walked 2050, under the 790 or so of the walk's own electricity
+  table, for the same heat-and-power reason. This caps how many covers fit (leans low) and does not change what one is worth.
 
 Changing A is non-linear after inversion. BUILD is therefore solved at 0.25, 0.5, 0.75 and
 1.0 deployment and the export carries all four values. (On the walked world the bend is
@@ -985,7 +995,7 @@ those and returns the cumulative delta, the annual curve and the GDP impact. Ful
 [`game_mechanics.md`](game_mechanics.md).
 
 The shared abatement unit is a ten-reactor nuclear block. On the walked world that is
-**0.515 Gt CO₂e** for a game that opens in 2050 and 0.672 for one that opens in 2040; “about 1 Gt”
+**1.787 Gt CO₂e** for a game that opens in 2050 and 2.305 for one that opens in 2040; “about 1 Gt”
 remains the contract's order-of-magnitude description, not the arithmetic divisor. **How much of each
 intervention equals a brick is a question this engine answers**, per region.
 
@@ -1004,17 +1014,17 @@ one is a question about *how you want to act* rather than arithmetic.
 Balance here is not a per-tape dial. It is one shared anchor plus a deliberate spread.
 
 **The anchor is the golden tape.** Brick-calibrated tapes use the same reference value — one
-ten-reactor block, currently 0.515 Gt CO₂e over 2050–2100. A tape's cover magnitude is then
+ten-reactor block, currently 1.787 Gt CO₂e over 2050–2100. A tape's cover magnitude is then
 *derived* from that: ten reactors, millions of homes, a percentage of a basket are
 answers to "what equals a brick?", not numbers anyone picked. They land on unrelated-looking
 figures precisely because that is what equal climate effect across unlike interventions looks
 like. A tape may honestly fall short: Smart Grid cannot exceed one complete regional grid
-programme, and all the geothermal power the region could add is worth under a tenth of a brick. Their
-covers are the whole of what is possible, and the table marks them so.
+programme, worth a fifth of a brick. Its
+cover is the whole of what is possible, and the table marks it so.
 
 Covers are sized once, for a 2050 opening. The table also says what magnitude would be exactly one brick, for
 each tape and either opening, so a 2040 opening needs no re-sizing by hand. Sized for 2050,
-every cover that aims at a brick is within 7% of one in 2040.
+every cover that aims at a brick is within 8% of one in 2040.
 
 **The spread is what distinguishes tapes.** With expected value held equal, what makes one
 tape different from another is the *distribution* around it — how wide the outcome band is,

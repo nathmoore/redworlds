@@ -12,14 +12,18 @@ When implemented, these tests should verify:
 TODO: implement — see GitHub issue #6
 """
 
+from typing import Any
+
 import numpy as np
 import pymrio
 import pytest
 
 from redworlds.actions.build import (
+    TJ_PER_TWH,
     apply_build,
     apply_build_construction,
     apply_build_operation,
+    fossil_purchases_twh,
     fossil_share_displaced,
 )
 from redworlds.engine.currency import CONVERSION_FACTOR
@@ -88,23 +92,53 @@ def test_build_can_be_paid_for_by_households_weighted_by_elasticity(test_mrio: p
     assert weighted.Y.loc[transport, households].sum() < flat.Y.loc[transport, households].sum()
 
 
-def test_build_operation_preserves_a_and_y_column_totals(test_mrio: pymrio.IOSystem) -> None:
-    """The operating shock changes the electricity recipe, not the size of demand."""
-    assert test_mrio.A is not None and test_mrio.Y is not None
+ENERGY: dict[str, Any] = {"energy_extension": "emissions", "energy_stressor": ("emission_type1", "air")}
+
+
+def _bought_twh(mrio: pymrio.IOSystem, region: str, product: str) -> float:
+    """TWh of one product a region buys, from every supplier, at each supplier's own price."""
+    return fossil_purchases_twh(mrio, region, (product,), **ENERGY)
+
+
+@pytest.mark.parametrize("replaced_per_twh", [1.0, 0.5])
+def test_build_operation_replaces_energy_and_not_money(test_mrio: pymrio.IOSystem, replaced_per_twh: float) -> None:
+    """Every buyer gives up a share of its fossil kWh and takes the built plant's in proportion."""
+    assert test_mrio.A is not None and test_mrio.Y is not None and test_mrio.x is not None
     result = apply_build_operation(
-        test_mrio,
-        "reg1",
-        "mining",
-        generation_twh=0.001,
-        fossil_sectors=("food",),
-        energy_extension="emissions",
-        energy_stressor=("emission_type1", "air"),
+        test_mrio, "reg1", "mining", 0.001, replaced_per_twh=replaced_per_twh, fossil_sectors=("food",), **ENERGY
     )
     assert result.A is not None and result.Y is not None
-    assert result.L is not None and test_mrio.L is not None
-    assert np.allclose(result.A.loc[:, ("reg1", slice(None))].sum(), test_mrio.A.loc[:, ("reg1", slice(None))].sum())
-    assert np.allclose(result.Y.loc[:, ("reg1", slice(None))].sum(), test_mrio.Y.loc[:, ("reg1", slice(None))].sum())
-    assert not np.allclose(result.L.to_numpy(), test_mrio.L.to_numpy())
+
+    twh = getattr(test_mrio, ENERGY["energy_extension"]).F.loc[ENERGY["energy_stressor"]] / TJ_PER_TWH
+    price = test_mrio.x["indout"] / twh
+    food, mine = (slice(None), "food"), ("reg1", "mining")
+    given_up = taken = 0.0
+    for before, after, scale in (
+        (test_mrio.A, result.A, test_mrio.x.loc[("reg1", slice(None)), "indout"]),
+        (test_mrio.Y, result.Y, 1.0),
+    ):
+        change = (after - before).loc[:, ("reg1", slice(None))] * scale
+        given_up -= change.loc[food, :].div(price.loc[food], axis="index").to_numpy().sum()
+        taken += change.loc[mine].sum() / price.loc[mine]
+    assert taken == pytest.approx(0.001)
+    assert given_up == pytest.approx(0.001 * replaced_per_twh)
+    others = [label for label in test_mrio.A.index if label[1] != "food" and label != mine]
+    assert np.allclose(result.A.loc[others], test_mrio.A.loc[others])
+
+
+def test_build_operation_needs_a_positive_replacement(test_mrio: pymrio.IOSystem) -> None:
+    with pytest.raises(ValueError, match="replaced_per_twh"):
+        apply_build_operation(
+            test_mrio, "reg1", "mining", 0.001, replaced_per_twh=0.0, fossil_sectors=("food",), **ENERGY
+        )
+
+
+def test_fossil_purchases_leave_out_what_the_table_gives_no_energy_for(test_mrio: pymrio.IOSystem) -> None:
+    """A supplier with output and no kWh has no price, so its sales cannot be read as energy."""
+    whole = _bought_twh(test_mrio, "reg1", "food")
+    changed = test_mrio.copy()
+    getattr(changed, ENERGY["energy_extension"]).F.loc[ENERGY["energy_stressor"], ("reg2", "food")] = 0.0
+    assert 0.0 < _bought_twh(changed, "reg1", "food") < whole
 
 
 def test_build_operation_rejects_more_than_the_fossil_pool(test_mrio: pymrio.IOSystem) -> None:
@@ -126,7 +160,7 @@ def test_fossil_share_displaced_grows_with_the_build_and_is_unbounded_where_noth
     """The share says how much of the region's fossil purchases one build replaces; above 1 it does not fit."""
 
     def share(twh: float, fossil: tuple[str, ...]) -> float:
-        return fossil_share_displaced(test_mrio, "reg1", "mining", twh, fossil, "emissions", ("emission_type1", "air"))
+        return fossil_share_displaced(test_mrio, "reg1", twh, fossil_sectors=fossil, **ENERGY)
 
     assert 0.0 < share(0.001, ("food",)) < 1.0
     assert share(0.002, ("food",)) == pytest.approx(2.0 * share(0.001, ("food",)))

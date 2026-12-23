@@ -11,6 +11,7 @@ import pytest
 from redworlds.config import load_config
 from redworlds.engine.emission_rates import scale_emission_rates
 from redworlds.engine.io_tables import recalculate_from_final_demand
+from redworlds.engine.scoring import WINDOW_START
 from redworlds.jobs.export_tape_table import (
     BRICK_TONNES,
     DEPLOYMENT_CURVES,
@@ -411,6 +412,8 @@ def test_the_brick_is_the_peg(opening_year: int) -> None:
 
     assert nuclear["bricks_at_cover"] == pytest.approx(1.0, abs=0.02)
     assert nuclear["one_brick"]["magnitude"] == pytest.approx(10.0, abs=0.2)
+    if opening_year == WINDOW_START:  # red_carbon_contract.md §2 gives its range for 2050 to 2100
+        assert 0.5e9 <= -nuclear["cumulative_at_cover_co2e_t"] <= 1.8e9
 
 
 @pytest.mark.integration
@@ -422,7 +425,7 @@ def test_every_brick_calibrated_cover_lands_on_the_peg() -> None:
     tapes = _real_table(2050)["tapes"]
     ceilings = {key for key, tape in tapes.items() if tape["cover_calibration"] == "physical_ceiling"}
 
-    assert ceilings == {"eca_smart_grid", "eca_geothermal"}
+    assert ceilings == {"eca_smart_grid"}
     for key, tape in tapes.items():
         if key in ceilings:
             assert "not calibrated to one brick" in tape["cover_basis"]
