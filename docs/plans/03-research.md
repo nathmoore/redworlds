@@ -81,7 +81,7 @@ Notes on sources that are not openly licensed stay outside this repo.
 **Status, 2026-11-14 (fifth session, two runs).** Done: R2, R3, R4, R6, R7, R10, R11,
 R14, R15, R16, R17, R20, R24, R26, R27, R29, R30 (the last two on 2026-11-15). Partial, with what is missing stated in its
 result: R1 (the licence was then read by Nathan), R5, R9, R12, R13, R18, R19, R21, R22,
-R23, R25, R28. Waiting for 19 November: R8.
+R23, R25, R28. R8 was done on 23 December 2026.
 
 **Status, 2026-11-15 (sixth session).** R31 added and done in part, by the main session.
 New chunks are numbered from R32.
@@ -163,6 +163,31 @@ The `country_converter` package, already installed, carries EXIOBASE 3's members
 concordance agrees on 208 of 209 countries. Egypt is the exception (Middle East block
 there, Africa block here), and both blocks are in the same game region, so nothing
 changes at seven regions. Not checked against EXIOBASE's own documentation.
+
+**R8 · What the IEA's 2026 outlook changes (task 32). Done; little moves, except nuclear.**
+*Read 2026-12-23 in the report itself (CC BY 4.0; Annex A not used).*
+
+The outlook came out in November 2026 and keeps the Current Policies Scenario (CPS). It is framed by
+an energy crisis that began in 2026 with the closure of the Strait of Hormuz; the IEA has older
+trends reassert themselves after it.
+
+| World, CPS | 2025 edition | 2026 edition | Page |
+|---|---|---|---|
+| Energy-related CO₂, 2050 | 39 Gt | 38 Gt (38.7 in 2025) | 133, 191 |
+| GDP growth, to 2035 and 2035–2050 | 3.0%, 2.4% | the same; regions move by up to 0.3 points | 115 |
+| Population, 2050 | 9.57 billion | 9.62 billion | 490 |
+| Solar and wind, share of generation, 2035 | about 36 to 39% | 35% (17% in 2025) | 152 |
+| Renewables, share of generation, 2050 | | close to 60% | 153 |
+| Nuclear, 2050 | 80% over 2024 | more than double 2025; about 4% a year to 2035 | 130, 152 |
+| Electricity demand, 2035 | | 39,000 TWh, from 28,500 | 150 |
+| Data centres | 945 TWh in 2030 | just under 500 TWh in 2025, doubling by 2030 | 151 |
+| Coal's share of generation, 2035 | | under a quarter, from over a third | 152 |
+
+- *What it does not print.* Power's share of CO₂ in 2050, and the fall in end-use energy per unit of
+  GDP. The 2025 figures stay for both and say so.
+- *What moved.* The GDP fallback (world GDP 0.8% lower in 2050). Nuclear's growth, which task 10
+  takes in. No default the designer set.
+- *Its scenario warms 2.9 °C by 2100*, the same as Medium.
 
 **R24 · WEO 2025's Tables 2.2 and B.1 (task 1). Done; no differences.**
 All 68 figures of Table 2.2 (page 107) and the Table B.1 figures quoted here (page 449)

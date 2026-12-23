@@ -83,7 +83,7 @@ OTHER_RUNS: dict[str, str] = {
 }
 WORLD = "World"
 MEDIUM = "CMIP7 Medium"
-IEA_CPS = "IEA CPS 2025"
+IEA_CPS = "IEA CPS 2026"
 BAND = "Frozen-policy band"
 
 FIRST_CUMULATIVE_YEAR = 2024
@@ -294,7 +294,7 @@ def warming_lines(curve: pd.DataFrame, comparison: pd.DataFrame) -> list[str]:
 
 
 def iea_gdp_rate(comparison: pd.DataFrame, period: str) -> float:
-    """The IEA's printed world GDP growth (per cent a year, PPP) for a period such as ``2024-35``."""
+    """The IEA's printed world GDP growth (per cent a year, PPP) for a period such as ``2025-35``."""
     rows = comparison[
         (comparison["scenario"] == IEA_CPS)
         & (comparison["variable"] == "gdp_growth_ppp")
@@ -319,7 +319,7 @@ def growth_lines(economy: pd.DataFrame, comparison: pd.DataFrame) -> list[str]:
         medium_rate = annual_rate(medium_start, medium_end, years)
         medium_text = f"Medium x{medium_end / medium_start:.2f} ({medium_rate:.2f}% a year)"
         lines.append(f"    {start}-{end}: {walk_text}; {medium_text}")
-    for start, end, period in ((2025, 2035, "2024-35"), (2035, 2050, "2035-50")):
+    for start, end, period in ((2025, 2035, "2025-35"), (2035, 2050, "2035-50")):
         walk = annual_rate(gdp[start], gdp[end], end - start)
         lines.append(
             f"    {start}-{end}: walk {walk:.2f}% a year; IEA CPS {iea_gdp_rate(comparison, period)}% a year ({period})"

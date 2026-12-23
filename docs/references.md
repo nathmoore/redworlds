@@ -275,21 +275,23 @@ GDP after 2025 when fetched: case `BAU1` (business as usual, median climate dama
 conditions, which allow reuse with credit and are not one of the licences this repository
 commits data under: the file is fetched, and nothing derived from it is committed.
 
+> IEA (2026). *World Energy Outlook 2026*. IEA, Paris. CC BY 4.0 for the report body and
+> Annex B; Annex A is non-commercial and is not used.
+> https://www.iea.org/reports/world-energy-outlook-2026
+
+Read 2026-12-23. Table 2.1, "GDP average growth assumptions by region", p. 115: the committed GDP
+fallback to 2050 (`data/baseline/gdp_growth_outlook.csv`) and the world GDP growth in the
+comparison table. Table B.1, p. 490 (Annex B): world population. Section 3.2.2, p. 133:
+energy-related CO₂ in the Current Policies Scenario, about 38 Gt to 2050. Section 3.4, pp.
+150–155: electricity demand, generation and nuclear.
+
 > IEA (2025). *World Energy Outlook 2025*. IEA, Paris. CC BY 4.0 for the report body and
 > Annex B. https://www.iea.org/reports/world-energy-outlook-2025
 
-Three parts are used. Table 2.2, "GDP average growth assumptions by region", p. 107: the
-committed GDP fallback to 2050 (`data/baseline/gdp_growth_outlook.csv`) and the world GDP
-growth in the comparison table. Table B.1, p. 449 (Annex B): world population. Section
-3.2.2, p. 124: energy-related CO₂ in the Current Policies Scenario, about 39 Gt from the
-early 2030s to 2050, and the power sector's share of it. Section 3.3, p. 125: end-use energy
-intensity in the Current Policies Scenario (−1.6% a year to 2035, −1.4% from 2035 to 2050),
-the crude intensity step's rate after 2025 (`data/baseline/intensity_rates.csv`). Section
-3.4: world nuclear generation in the Current Policies Scenario (about 35% above 2025 by 2035
-and 80% by 2050), the forward electricity rule's nuclear multipliers
-(`data/baseline/electricity_forward.csv`; the 2050 figure is to be re-read). The 2026
-edition is due on 19 November 2026; the comparison table's IEA rows are marked to be re-read
-against it.
+Two parts are still used: section 3.3, p. 125, the fall in end-use energy per unit of GDP (the
+crude intensity step after 2025), and section 3.2.2, p. 124, power's share of CO₂ in 2050. The
+2026 edition gives neither. Section 3.4's nuclear figures stay in the electricity rule until
+task 10 replaces them.
 
 > NGFS (2024). *NGFS Climate Scenarios for central banks and supervisors, Phase V*, scenario
 > data set v5.1. Network for Greening the Financial System, Paris.

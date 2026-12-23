@@ -601,8 +601,8 @@ checkpoint 1.
 
 #### Session 2B: electricity from demand and supply
 
-- [ ] **Task 32 · Re-read the IEA's figures in the 2026 outlook (R8).** Light. *New
-  2026-12-22.* The outlook was due on 19 November 2026 and every IEA figure here is from the
+- [x] **Task 32 · Re-read the IEA's figures in the 2026 outlook (R8).** Light. *Done 2026-12-23.
+  New 2026-12-22.* The outlook was due on 19 November 2026 and every IEA figure here is from the
   2025 edition. Before task 10, whose result is set beside them.
   - *Done when* every row of `comparison.csv` and `gdp_growth_outlook.csv` marked to re-read
     is confirmed or replaced, R8 is written up, and anything that moved a default is

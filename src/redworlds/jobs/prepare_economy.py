@@ -16,8 +16,8 @@ times a published path's growth from 2025, so there is no jump at the seam.
 
 - *Population*: KC (2026), the 2025-rebased SSP2 projections (CC BY 4.0). A territory the
   file does not list takes the growth of the rest of its game region.
-- *GDP, committed fallback*: IEA WEO 2025 Table 2.2 (p. 107), regional growth rates for
-  2024-2035 and 2035-2050. A country takes the rate of its named row, or the growth of its
+- *GDP, committed fallback*: IEA WEO 2026 Table 2.1 (p. 115), regional growth rates for
+  2025-2035 and 2035-2050. A country takes the rate of its named row, or the growth of its
   IEA region less the named rows. After 2050, income per head grows ``INCOME_GROWTH_AFTER_OUTLOOK``
   a year (Medium's world rate, Van Vuuren et al. 2026) on KC's population: ``placeholder``.
 - *GDP, fetched*: the OECD's long-term scenarios (EO117), case ``BAU1``, potential GDP
@@ -63,7 +63,7 @@ LAST_YEAR: int = 2025
 FORWARD_YEARS: tuple[int, ...] = tuple(range(2030, 2101, 5))
 CARRY_FORWARD_YEARS: int = 2
 
-OUTLOOK_BASE_YEAR: int = 2024
+OUTLOOK_BASE_YEAR: int = 2025
 OUTLOOK_LAST_YEAR: int = 2050
 # Medium's world GDP per head, 2050-2100, marker run (IMAGE 3.4): +1.6% a year.
 INCOME_GROWTH_AFTER_OUTLOOK: float = 0.016
@@ -75,7 +75,7 @@ OECD_SCENARIO: str = "BAU1"
 OECD_MEASURE: str = "GDPVTRD"
 
 GDP_SOURCE_FETCHED: str = "OECD EO117 BAU1 (fetched)"
-GDP_SOURCE_FALLBACK: str = "IEA WEO 2025 Table 2.2 (fallback)"
+GDP_SOURCE_FALLBACK: str = "IEA WEO 2026 Table 2.1 (fallback)"
 
 # {ledger variable: (World Bank indicator code, unit, matching IPCC scenario variable)}
 INDICATORS: dict[str, tuple[str, str, str]] = {
@@ -287,7 +287,7 @@ def remainder_path(total: pd.Series, named: pd.Series) -> pd.Series:
 def outlook_country_paths(
     outlook: pd.DataFrame, regions: pd.DataFrame, levels: pd.Series, years: list[int]
 ) -> tuple[pd.DataFrame, dict[str, str]]:
-    """Each country's growth index from the IEA's regional rates (WEO 2025 Table 2.2).
+    """Each country's growth index from the IEA's regional rates (WEO 2026 Table 2.1).
 
     A country in a named row (a country or group shown on the page) takes that row's rate.
     Every other country takes the growth of its region's *remainder*: the region less its
@@ -350,13 +350,13 @@ def fallback_gdp_forward(
     """
     to_outlook_end = [year for year in FORWARD_YEARS if year <= OUTLOOK_LAST_YEAR]
     after = [year for year in FORWARD_YEARS if year > OUTLOOK_LAST_YEAR]
-    path_years = [OUTLOOK_BASE_YEAR, LAST_YEAR, *to_outlook_end]
+    path_years = sorted({OUTLOOK_BASE_YEAR, LAST_YEAR, *to_outlook_end})
     paths, row_of = outlook_country_paths(outlook, regions, levels_base, path_years)
     gdp = rebase(levels_2025, paths)
     extended = extend_by_income_per_head(gdp, population, OUTLOOK_LAST_YEAR, after, INCOME_GROWTH_AFTER_OUTLOOK)
 
     to_2050 = wide_to_rows(
-        gdp, tuple(to_outlook_end), "provisional", {c: f"IEA WEO 2025 T2.2: {r}" for c, r in row_of.items()}
+        gdp, tuple(to_outlook_end), "provisional", {c: f"IEA WEO 2026 T2.1: {r}" for c, r in row_of.items()}
     )
     after_2050 = wide_to_rows(
         extended, tuple(after), "placeholder", dict.fromkeys(extended.index, "1.6%/yr GDP per head x KC 2026 pop")
@@ -513,7 +513,7 @@ earlier year. Taiwan has no World Bank series and has no rows.
 population from KC, S. (2026), SSP Population and Human-Capital Projections, 2025-Rebased
 (zen2025V01), SSP2, https://doi.org/10.5281/zenodo.21738149, CC BY 4.0 (a territory with
 no KC row takes its game region's growth: provisional). GDP to 2050 from the regional
-growth rates of IEA (2025), World Energy Outlook 2025, Table 2.2, p. 107, CC BY 4.0
+growth rates of IEA (2026), World Energy Outlook 2026, Table 2.1, p. 115, CC BY 4.0
 (data/baseline/gdp_growth_outlook.csv; provisional); after 2050, GDP per head growing 1.6%
 a year on KC's population (placeholder). This GDP is the fallback: where the OECD's
 long-term scenarios have been fetched, data/oecd/economy_gdp.csv replaces it on load.
@@ -631,8 +631,8 @@ def print_published_world(outlook: pd.DataFrame, oecd_world_factor: tuple[float,
     """
     iea = compound_path(outlook[outlook["outlook_row"] == "World"], [OUTLOOK_BASE_YEAR, LAST_YEAR, OUTLOOK_LAST_YEAR])
     print("\nPublished world figures (GDP at PPP), for comparison:")
-    print(f"  IEA WEO 2025, Table 2.2 world rates: GDP factor 2025-2050 {iea[2050] / iea[LAST_YEAR]:.3f}")
-    print("  IEA WEO 2025, Table B.1 (p. 449): population 9.572 billion in 2050")
+    print(f"  IEA WEO 2026, Table 2.1 world rates: GDP factor 2025-2050 {iea[2050] / iea[LAST_YEAR]:.3f}")
+    print("  IEA WEO 2026, Table B.1 (p. 490): population 9.618 billion in 2050")
     print("  KC 2026 SSP2 as published (before rebasing): 9.59 billion in 2050, 9.89 in 2100")
     if oecd_world_factor is not None:
         to_2050, to_2100 = oecd_world_factor

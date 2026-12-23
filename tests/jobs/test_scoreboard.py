@@ -84,13 +84,13 @@ RECORD = {
     "steps": ["economy_size"],
     "runs": {
         "walk": {"stamp": "aaa111", "gdp_source": "OECD EO117 BAU1 (fetched)"},
-        "walk_fallback_gdp": {"stamp": "bbb222", "gdp_source": "IEA WEO 2025 Table 2.2 (fallback)"},
+        "walk_fallback_gdp": {"stamp": "bbb222", "gdp_source": "IEA WEO 2026 Table 2.1 (fallback)"},
     },
 }
 
 COMPARISON = pd.DataFrame(
     {
-        "scenario": ["CMIP7 Medium", "CMIP7 Medium", "IEA CPS 2025"],
+        "scenario": ["CMIP7 Medium", "CMIP7 Medium", "IEA CPS 2026"],
         "variable": ["co2_fossil_industrial", "co2_fossil_industrial", "co2_energy_related"],
         "region": ["World"] * 3,
         "year": [2030, 2030, 2035],
@@ -276,9 +276,9 @@ def test_growth_lines_compare_growth_not_levels() -> None:
 
     assert "2030-2050: walk x2.00 (3.53% a year); Medium x1.63" in lines
     assert "2050-2100: walk x2.00 (1.40% a year); Medium x2.30" in lines
-    assert "2025-2035: walk 4.14% a year; IEA CPS 3.0% a year (2024-35)" in lines
+    assert "2025-2035: walk 4.14% a year; IEA CPS 3.0% a year (2025-35)" in lines
     assert "2035-2050: walk" in lines and "IEA CPS 2.4% a year (2035-50)" in lines
-    assert "2050 walk 4.80, Medium 9.65, IEA 9.57" in lines
+    assert "2050 walk 4.80, Medium 9.65, IEA 9.62" in lines
     assert "market exchange rates" in lines
     assert annual_rate(100.0, 200.0, 50) == pytest.approx(1.396, abs=0.001)
 
@@ -288,7 +288,7 @@ def test_iea_rate_is_chosen_by_its_period() -> None:
     comparison = load_comparison()
 
     assert iea_gdp_rate(comparison, "2035-50") == pytest.approx(2.4)
-    assert iea_gdp_rate(comparison, "2024-50") == pytest.approx(2.6)
+    assert iea_gdp_rate(comparison, "2025-50") == pytest.approx(2.6)
 
 
 def test_band_line_gives_the_walks_rate_of_fall_after_2050() -> None:
@@ -338,8 +338,8 @@ def test_committed_comparison_loads_with_a_source_and_licence_on_every_row() -> 
     assert comparison["source"].notna().all()
     assert comparison["licence"].notna().all()
     assert comparison["value"].notna().all()
-    iea = comparison[comparison["scenario"] == "IEA CPS 2025"]
-    assert iea["note"].str.contains("re-read after the 2026 outlook of 19 November 2026").all()
+    iea = comparison[comparison["scenario"] == "IEA CPS 2026"]
+    assert iea["note"].str.contains("2026 edition").all()
     medium_emissions = comparison[
         (comparison["scenario"] == "CMIP7 Medium") & comparison["variable"].str.startswith("co2_fossil")
     ]

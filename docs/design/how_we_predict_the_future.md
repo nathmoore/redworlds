@@ -454,7 +454,7 @@ Applied in this order. "Lands in" is the one part of the table the step is allow
 | **Says** | Each region's economy is as large as its real GDP says it was |
 | **Lands in** | `Y`: every final-demand column of the region, by one factor |
 | **Input** | Real GDP and population by country and year, summed to regions on load: `data/baseline/economy.csv`. Yearly to 2025, five-yearly from 2030 to 2100 |
-| **Source** | To 2025: World Bank World Development Indicators, NY.GDP.MKTP.KD and SP.POP.TOTL (CC BY 4.0). After 2025, population: KC 2026, SSP2 (CC BY 4.0). After 2025, GDP: the OECD's long-term scenarios, case `BAU1`, where that file has been fetched (`data/oecd/economy_gdp.csv`, not committed); otherwise IEA WEO 2025 Table 2.2 to 2050 (`data/baseline/gdp_growth_outlook.csv`, CC BY 4.0) and a stated rate after |
+| **Source** | To 2025: World Bank World Development Indicators, NY.GDP.MKTP.KD and SP.POP.TOTL (CC BY 4.0). After 2025, population: KC 2026, SSP2 (CC BY 4.0). After 2025, GDP: the OECD's long-term scenarios, case `BAU1`, where that file has been fetched (`data/oecd/economy_gdp.csv`, not committed); otherwise IEA WEO 2026 Table 2.1 to 2050 (`data/baseline/gdp_growth_outlook.csv`, CC BY 4.0) and a stated rate after |
 | **Code** | `engine/economy.py`, `jobs/prepare_economy.py` (`load_economy` names the GDP path used) |
 | **Assumes** | Households, government and investment all grow at the GDP rate. Growth at market exchange rates. Taiwan follows the rest of Mainland East Asia. After 2025 each country keeps the World Bank's 2025 level and follows its source's growth from there. A country an outlook does not show follows its region less the countries shown. On the fallback, income per head grows 1.6% a year in every country after 2050 |
 | **Bias** | Run alone it overshoots, because nothing else has changed: 52 Gt for 2025 against 39 observed. After 2025 see below |
@@ -467,7 +467,7 @@ Applied in this order. "Lands in" is the one part of the table the step is allow
   design of the source.
 - *Summed at market exchange rates, as the table is, growth is slower.* The same paths,
   weighted by each country's 2025 GDP in constant dollars, give the world a factor of 1.68
-  to 2050 (fallback: 1.83), because slow-growing rich economies weigh more at market rates.
+  to 2050 (fallback: 1.82), because slow-growing rich economies weigh more at market rates.
   This is the factor the walk applies.
 - *Mainland East Asia is flat after 2050 on the OECD path* (−0.1% a year): China's GDP in
   2100 is 3% under its 2050 level, while the region's population falls by almost two-fifths. The fallback gives
@@ -483,7 +483,7 @@ Applied in this order. "Lands in" is the one part of the table the step is allow
 | Path | World GDP, 2025 → 2050 | Annual rate, to 2050 | after 2050 | World population 2050, 2100 |
 |---|---|---|---|---|
 | OECD `BAU1` (fetched) | × 1.68 | 2.1% | 1.3% | 9.67, 10.0 billion |
-| IEA rates, then 1.6% per head (fallback) | × 1.83 | 2.5% | 1.4% | same |
+| IEA rates, then 1.6% per head (fallback) | × 1.82 | 2.4% | 1.4% | same |
 
 Market-rate sums of the country rows in `economy.csv`. Regional figures are printed by
 `just prepare-economy`.
@@ -756,7 +756,7 @@ eighth, in `data/baseline/technology_costs.csv`.
 | File | What it holds | Derived from | Licence | Rebuilt by |
 |---|---|---|---|---|
 | `data/baseline/economy.csv` | Real GDP and population by country, 2011–2100 | World Bank WDI to 2025; KC 2026 SSP2 population; GDP from the next row, then 1.6% a year per head | CC BY 4.0 | `just prepare-economy` |
-| `data/baseline/gdp_growth_outlook.csv` | Real GDP growth by region, 2024–2035 and 2035–2050: the GDP fallback | IEA, *World Energy Outlook 2025*, Table 2.2 | CC BY 4.0 | by hand |
+| `data/baseline/gdp_growth_outlook.csv` | Real GDP growth by region, 2025–2035 and 2035–2050: the GDP fallback | IEA, *World Energy Outlook 2026*, Table 2.1 | CC BY 4.0 | by hand |
 | `data/concordances/country_to_outlook_region.csv` | Country → IEA and OECD outlook region | Written here | CC BY-SA 4.0 | by hand |
 | `data/oecd/economy_gdp.csv` (not committed) | Real GDP by country after 2025, replacing the fallback where present | OECD Economic Outlook 117 long-term scenarios, `BAU1` | the OECD's terms: not redistributed | `just prepare-economy`, from a fetched file |
 | `data/baseline/income_elasticities.csv` | Income elasticity and 2011 budget share, by region and category | Bjelle et al. 2021 supplement; EXIOBASE 3.8.2 for the shares | CC BY 4.0; CC BY-SA 4.0 | `just prepare-spending` |
@@ -773,7 +773,7 @@ eighth, in `data/baseline/technology_costs.csv`.
 | `data/baseline/steel_2011.csv` | Steel made in 2011 by country | US Geological Survey, *Minerals Yearbook 2015*, Table 10 | public domain | by hand |
 | `data/baseline/materials.csv` | The steel and cement rule: stock curves, lifetimes and build speeds | Fitted on the two rows above; one published ceiling | CC BY 4.0 | `just fit-materials` |
 | `data/baseline/intensity_rates.csv` | The crude intensity step's rates by region, group and period | Fitted on `sector_co2.csv` with the walk, and on `material_history.csv`; IEA, *World Energy Outlook 2025*, §3.3 | CC BY 4.0 | `just fit-intensity` |
-| `data/baseline/comparison.csv` | Published headline figures the walk is printed beside. A comparison, never an input | Van Vuuren et al. 2026; IEA, *World Energy Outlook 2025*; the post-2050 band from cited pathways | IIASA's terms (parts quoted, cited); CC BY 4.0 | by hand |
+| `data/baseline/comparison.csv` | Published headline figures the walk is printed beside. A comparison, never an input | Van Vuuren et al. 2026; IEA, *World Energy Outlook 2026* (one figure from 2025's); the post-2050 band from cited pathways | IIASA's terms (parts quoted, cited); CC BY 4.0 | by hand |
 | `data/concordances/exiobase_to_emission_sector.csv` | EXIOBASE product → emitting sector, for the sector check and the crude intensity step | Written here | CC BY-SA 4.0 | by hand |
 | `data/baseline/sector_co2.csv` | Fossil and industrial CO₂ by region, sector group and year, 2011–2023: the sector check and the fit | CEDS v_2025_03_18 | CC BY 4.0 | `just prepare-sector-co2` |
 | `data/concordances/ceds_to_emission_sector.csv` | CEDS sector → sector group | Written here | CC BY-SA 4.0 | by hand |

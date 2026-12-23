@@ -327,11 +327,11 @@ storyline (SSP2), from published paths:
   117, case `BAU1`, which carries the OECD's median climate damage). The OECD's terms
   allow reuse with credit but are not one of the licences this repository commits data
   under, so the file is fetched and the table built from it is not committed. The walk reports which path it used.
-- **Otherwise GDP follows the IEA's printed regional rates to 2050** (WEO 2025, Table 2.2:
-  2024–2035 and 2035–2050, each a constant annual rate). A country takes the rate of the
+- **Otherwise GDP follows the IEA's printed regional rates to 2050** (WEO 2026, Table 2.1:
+  2025–2035 and 2035–2050, each a constant annual rate). A country takes the rate of the
   row that names it (the United States, Brazil, the European Union, South Africa, Russia,
   China, India, Japan, Southeast Asia); every other country takes its region's
-  *remainder*: the region less its named rows, weighted by World Bank GDP in 2024. The
+  *remainder*: the region less its named rows, weighted by World Bank GDP in 2025. The
   IEA's rates are at purchasing power parity and the weights at market rates; the
   remainder is approximate for that reason. These rows are `provisional`.
 - **The same remainder rule fills the OECD file's gaps.** The file names 49 countries; every
@@ -686,7 +686,8 @@ waste cells do. Mainland East Asia's industry needs 8.3% a year; no other cell n
 
 **The rate after 2025.** The IEA Current Policies Scenario's fall in end-use energy per unit of
 GDP: 1.6% a year to 2035, 1.4% from 2035 to 2050 (*World Energy Outlook 2025*, §3.3, p. 125),
-for every group and region. After 2050, half that, 0.7% a year: the plan's fallback for a lever
+for every group and region. The 2026 edition prints no such rate; its growth in end-use energy
+(1.4% a year) and GDP (3%) to 2035 give the same 1.6%, and it says nothing after 2035. After 2050, half that, 0.7% a year: the plan's fallback for a lever
 with no mechanism.
 
 - **It leans high on CO₂.** Energy per unit of GDP leaves out the fall in CO₂ per unit of

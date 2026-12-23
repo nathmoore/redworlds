@@ -189,7 +189,7 @@ work and reports the number to him), or *session* (settle it and note it).
 | 7 | The size of the rest-of-Asia block and its split by GDP | Changes every regional figure and re-bases every tape; little effect on the world | Medium | Session measures in task 1; flag the number |
 | 8 | The data-centre ceiling (2.5, 7 or 12% of electricity) and cooling's ceilings by climate | Up to 1 Gt in 2050; cooling is the larger of the two and its ceilings are unsourced | Medium | With Nathan for the central values |
 | 9 | Electric vehicle sales by region | Road transport is a 3.6 Gt lever; the regional table is mostly estimates | Medium | Nathan downloads the IEA file; then session |
-| 10 | What WEO 2026 changes (19 November) | Every IEA figure in the plan is from the 2025 edition | Medium | Session reads it (R8); flag what moved |
+| 10 | *Read 2026-12-23 (R8): little moves except nuclear.* What WEO 2026 changes (19 November) | Every IEA figure in the plan is from the 2025 edition | Medium | Session reads it (R8); flag what moved |
 | 11 | Where "other transformation" sits in the sector check, and China's 2023 jump in it | A 1.7 to 2.3 Gt group that can make power or fuel supply look wrong | Medium, for the hindcast | Session, before fitting (task 5) |
 | 12 | The hindcast pass mark | The numbers proposed are a judgement; they gate when the game can use the 2050 world | Medium | With Nathan, when he makes the Q10 call |
 | 13 | The fossil plant stock by age | Needed for electricity built from demand and supply (task 10); the unit data is behind a form | Medium, later | Nathan reads the form's licence; else the open summary sheets |
