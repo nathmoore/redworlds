@@ -364,8 +364,8 @@ read at abstract or summary level and their figures are marked there to be confi
 > from the record.
 
 - Our World in Data, CO₂ and greenhouse gas emissions dataset (population and GDP per head
-  columns), used in the cement test on the technology-change page; read locally, not
-  committed. https://github.com/owid/co2-data
+  columns), used in the first cement test on the technology-change page; read locally, not
+  committed. The built step uses the Maddison figures below instead. https://github.com/owid/co2-data
 
 **Technology cost and maturity**
 
@@ -485,6 +485,33 @@ against the record and the CEDS repository (https://github.com/JGCRI/CEDS).
   under the IEA's terms for non-CC material; the 2025 edition's data file is CC BY 4.0
   (both read 2026-11-14). https://www.iea.org/reports/global-ev-outlook-2026
 
+**Steel and cement by tonnes** (the materials step, plan 03, task 9; data read 2026-12-23)
+
+> Andrew, R. M. (2026). *Global CO₂ emissions from cement production*, version 260526
+> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20397304. CC BY 4.0. Cement made and the
+> CO₂ from its chemistry, by country.
+
+- U.S. Geological Survey, *Minerals Yearbook*, Iron and Steel, 2015, 2016, 2019 and 2023
+  editions: crude steel by country, 2011–2023. Public domain.
+  https://www.usgs.gov/centers/national-minerals-information-center/iron-and-steel-statistics-and-information
+- U.S. Geological Survey, Data Series 140, *Historical statistics for mineral and material
+  commodities in the United States*, iron and steel: the world total before 2011. Public
+  domain.
+
+> Bolt, J., & van Zanden, J. L. (2024). Maddison-style estimates of the evolution of the world
+> economy: a new 2023 update. *Journal of Economic Surveys*. The Maddison Project Database
+> 2023: income per head by country. CC BY 4.0 (its release page, read 2026-12-23). Read
+> through Our World in Data.
+
+> Cao, Z., Myers, R. J., Lupton, R. C., Duan, H., Sacchi, R., Zhou, N., Miller, T. R.,
+> Cullen, J. M., Ge, Q., & Liu, G. (2020). The sponge effect and carbon emission mitigation
+> potentials of the global cement cycle. *Nature Communications*, 11, 3777.
+> https://doi.org/10.1038/s41467-020-17583-w. That the stock of cement levels off with income.
+> (Bibliographic details to be confirmed against the record.)
+
+- Population by country: Gapminder (CC BY 4.0) to 1949; United Nations, *World Population
+  Prospects 2024* (CC BY 3.0 IGO) after. Read through Our World in Data.
+
 **Sources found by the survey of 2026-11-14** (plan 03, *Variable inventory*). Licences as
 read on each publisher's page that day; author lists still to be completed from the
 records.
@@ -505,11 +532,6 @@ records.
   CC BY 4.0 under the ICOS data licence. https://doi.org/10.18160/gcp-2026
 - Andrew, R. M., & Peters, G. P., The Global Carbon Project's fossil CO₂ emissions
   dataset. CC BY 4.0. https://zenodo.org/records/7215364
-- Andrew, R. M., Global CO₂ emissions from cement production. CC BY 4.0.
-  https://zenodo.org/records/20397304
-- US Geological Survey, *Minerals Yearbook*: iron and steel, and cement, world production
-  by country. US public domain.
-  https://www.usgs.gov/centers/national-minerals-information-center
 - US Environmental Protection Agency (2025), *Global Non-CO₂ Greenhouse Gas Emission
   Projections & Mitigation Potential* (EPA 430-R-25-002). Terms to be settled before any
   use beyond citation.

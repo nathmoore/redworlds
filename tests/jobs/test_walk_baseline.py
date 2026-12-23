@@ -9,6 +9,7 @@ the snapshot on disk.
 """
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
@@ -16,7 +17,9 @@ import pymrio
 import pytest
 
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
+from redworlds.jobs import materials
 from redworlds.jobs.electricity_forward import FORWARD_LEDGER, ForwardRule
+from redworlds.jobs.materials import MATERIALS, MaterialsInputs
 from redworlds.jobs.sector_groups import CRUDE_INTENSITY, INTENSITY_RATES, SECTOR_CONCORDANCE
 from redworlds.jobs.walk_baseline import (
     ECONOMY_SIZE,
@@ -294,8 +297,49 @@ def test_intensity_step_moves_co2_rates_and_leaves_output_alone(test_mrio: pymri
     assert other_with.to_numpy() == pytest.approx(other_without.to_numpy())
 
 
+def _two_materials(mrio: pymrio.IOSystem) -> MaterialsInputs:
+    """Cement and steel for every region of the test world: tonnes halve and double by 2030; chemistry falls a fifth."""
+    regions = list(mrio.get_regions())
+    history = pd.DataFrame(
+        [
+            {"region": region, "year": year, "cement": 1.0, "cement_process_co2": 0.4 if year < 2021 else 0.32}
+            for region in regions
+            for year in range(2011, 2024)
+        ]
+    )
+    index = pd.MultiIndex.from_product([regions, ["cement", "steel"]], names=["region", "material"])
+    tonnes = pd.DataFrame({2011: 1.0, 2030: [0.5, 2.0] * len(regions)}, index=index)
+    parameters = pd.DataFrame({"variable": ["cement_process_share"], "region": ["World"], "value": [0.6]})
+    return MaterialsInputs(history, parameters, tonnes)
+
+
+def test_materials_step_sets_output_to_the_tonnes_and_cements_chemistry(
+    test_mrio: pymrio.IOSystem, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Output of the two products is 2011's times the change in tonnes, whatever GDP did."""
+    monkeypatch.setattr(materials, "PRODUCTS", {"cement": "mining", "steel": "manufactoring"})
+    world = _with_impacts(test_mrio)
+    inputs = replace(_inputs(), materials=_two_materials(world))
+
+    result = walk_to(world, 2030, inputs, steps=(ECONOMY_SIZE, MATERIALS))
+
+    assert result.x is not None and world.x is not None
+    ratio = result.x.iloc[:, 0] / world.x.iloc[:, 0]
+    assert ratio[("reg1", "mining")] == pytest.approx(0.5)
+    assert ratio[("reg3", "manufactoring")] == pytest.approx(2.0)
+    before, after = _co2_flows(world).loc[CO2_STRESSOR], _co2_flows(result).loc[CO2_STRESSOR]
+    per_unit = 0.6 * 0.8 + 0.4  # three fifths of the CO2 is chemistry, and it falls by a fifth
+    assert after[("reg1", "mining")] == pytest.approx(0.5 * per_unit * before[("reg1", "mining")])
+    assert after[("reg1", "manufactoring")] == pytest.approx(2.0 * before[("reg1", "manufactoring")])
+
+
+def test_materials_step_without_its_inputs_fails_clearly(test_mrio: pymrio.IOSystem) -> None:
+    with pytest.raises(ValueError, match="hold no materials"):
+        walk_to(test_mrio, 2030, _inputs(), steps=(MATERIALS,))
+
+
 def test_the_three_runs_and_the_growth_only_runs_held_rows() -> None:
-    """growth_only walks the first four steps with both electricity steps held at 2025; the others hold nothing."""
+    """growth_only has the economy and electricity steps, the second pair held at 2025; the others hold nothing."""
     runs = {run.name: run for run in RUNS}
 
     assert list(runs)[:3] == ["walk", "walk_fallback_gdp", "growth_only"]

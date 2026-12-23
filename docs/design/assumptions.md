@@ -571,13 +571,67 @@ record each time the walk loads, so a changed ceiling is one edit. The simplific
 - **No fusion and no carbon capture before 2050** (decided 2026-11-15). Heat plants are
   not walked and keep their 2011 emissions per unit.
 
+### The baseline walk: steel and cement by tonnes
+
+*Plan 03 task 9.*
+
+Until this step, steel and cement grew with the economy like everything else. The record says
+otherwise: a country builds once, then mostly replaces. So the walk now sets how many tonnes
+each region makes, and the table is scaled to make exactly that.
+
+**To 2023** the tonnes are the record's: cement from Andrew's dataset, steel from the US
+Geological Survey. Steel in 2011 was typed in from a table in a PDF (84 countries; they sum to
+1,538 Mt where the survey prints 1,540).
+
+**After 2023** they follow a rule with three parts. Income sets the stock of steel or cement a
+person's share of buildings, roads and machines comes to: an S-curve, one for the whole world. A
+build speed sets how much of the gap to that stock is closed each year. What is made is the new
+building plus the replacement of what wears out. A fast builder peaks high and early and then
+falls; a slow one climbs to a low plateau.
+
+- **Income and population are the only drivers.** City growth, investment and age are left out
+  on purpose, and each part of the rule is a separate function so that one can be added
+  ([Start simple, leave a socket](baseline_walk.md#start-simple-leave-a-socket)).
+- **Each region has one build speed, for good.** It is fitted on the region's own tonnes,
+  2011–2023. Regions differ by up to twenty-five times (cement: 0.5% of the gap a year in USA
+  and Canada, 13% in Mainland East Asia). South Asia's own speed for cement, 2.1%, falls
+  between the Latin American pattern (1.0%) and the East Asian one (4.7%), where the designer
+  wanted it, without being set there.
+- **The rule is weak over a decade or two.** Fitted on 29 countries to 2000 and tested on
+  2001–2019, its mean error is 0.35 of a country's cement, where assuming no change gives 0.32.
+  For steel it is 0.62 against 0.38, clearly worse. It is used because "no change" cannot say
+  what happens when a region's income triples, and because its shape (a hump, then a plateau)
+  is the record's. The yearly figures before about 2040 deserve little trust. World cement in
+  2024, which was not fitted, comes out at 3,884 Mt against 3,871 on record; South Asia is 8%
+  high and Mainland East Asia 3% low.
+- **Steel's curve is partly borrowed.** Early steel records are thin, so its ceiling is
+  published (13 tonnes a head; Pauliuk, Wang and Müller 2013), its lifetime of 40 years is a
+  provisional figure from the stock literature, and its climb with income is cement's.
+- **Steel is counted where it is made, not where it is used.** A region that imports its steel
+  looks like one that builds slowly. Africa and the Middle East's speed (0.4% a year) is
+  probably this. Leans low for the regions still to build, and so for the world after 2050.
+- **Mainland East Asia falls very far**: cement from 2,091 Mt in 2023 to 429 in 2050 and 80 in
+  2100. By 2100 that is under 100 kg a head, below any built country today (110 to 400). Its fast
+  speed means the stock is finished early and then outlasts a falling population. Leans low.
+- **Cement lasts 80 years in the rule**, the longest value tried, so the data might prefer
+  longer still. It sets the plateau.
+- **Near-zero steel and cement plants are left out**: under 2% of either to 2050.
+
+**How tonnes reach the table.** A region's output of the steel and cement products is its 2011
+output times its tonnes in the year over its tonnes in 2011. Every buyer's purchases of that
+product are scaled by one factor, so the split between buyers is kept. Prices are 2011's, so
+money moves with tonnes. The money saved on steel is not re-spent.
+
+**Cement's chemistry.** Heating limestone gives off CO₂ whatever the fuel. That is 64% of the
+cement product's CO₂ in the 2011 table. It follows Andrew's record per tonne to 2023 and stays
+level after, out of reach of the crude intensity step, whose rates are about energy.
+
 ### The baseline walk: crude intensity
 
 *Placeholder, plan 03 task 5.*
 
-Most of what lowers CO₂ per unit of output has no step yet: steel and cement that stopped
-growing with China's economy, more efficient engines and boilers, industry moving from coal to
-gas. Until each is built, one rate a year stands in for all of them, for each sector group and
+Much of what lowers CO₂ per unit of output has no step yet: more efficient engines and
+boilers, industry moving from coal to gas, factories making dearer goods from the same inputs. Until each is built, one rate a year stands in for all of them, for each sector group and
 region. It lands in emission rates only (`S` and `S_Y`, the CO₂ row): output is untouched, so
 when a later step models part of the change in recipes or demand, the rate for that part is set
 back to zero and nothing is counted twice.
@@ -597,8 +651,8 @@ CC BY-NC-ND and could not be committed; with CEDS the check runs on a fresh clon
   detailed CEDS file. It lies after the fit years, so no rate rests on it; it shows up only in
   the 2023 test, as most of East Asia's fuel-supply miss. The table keeps it as published.
 - **Process CO₂ is its own group in the record** (cement, lime, chemicals, iron and steel:
-  2.9 Gt in 2011) so that a later step can fit cement apart from fuel use. The walk's table
-  cannot split them, so the check and this step add them back into industry.
+  2.9 Gt in 2011). The walk's table cannot split it from fuel, so the check adds it back into
+  industry; the steel and cement step reads cement's from Andrew's dataset.
 - **Farm, forestry and fishing fuel** (0.43 Gt) is paired with the walk's agricultural
   products, and **waste incineration** (0.04 Gt) with waste treatment. The fuel use CEDS cannot
   assign (0.2 Gt, including military) is put with industry.
@@ -610,8 +664,19 @@ CC BY-NC-ND and could not be committed; with CEDS the check runs on a fresh clon
 **The rate, 2011–2025.** For each region and group but power and heat: the rate a year that,
 applied over 2011–2019, turns the walk's change in that group's CO₂ (every other step on) into
 the record's change. It is then carried to 2025, and tested on 2023 without re-fitting. A cell
-with under 5 Mt on either side, or a fit beyond ±10% a year, takes its group's world rate; three
-waste cells do. No cell needed more than 6% a year.
+with under 5 Mt on either side, or a fit beyond ±10% a year, takes its group's world rate; four
+waste cells do. Mainland East Asia's industry needs 8.3% a year; no other cell needs more than 4%.
+
+- **Steel, and the fuel cement burns, have rates of their own**, measured and not fitted: the
+  world's CO₂ per tonne over 2011–2019, −1.5% a year for steel and −2.9% for cement's fuel, the
+  same in every region. Riding the industry rate would have taken 35% off East Asia's CO₂ per tonne
+  of steel by 2023, where the record has 13 to 20%. Cement's fuel is read from the fuel of cement,
+  glass, brick and lime together, the finest the record gives. Carried on to 2023 it falls too
+  far: 0.23 tonnes of CO₂ per tonne of cement against 0.27 on record.
+- **Setting steel and cement by tonnes made the rest of East Asian industry need a faster fall**
+  (−8.3% a year, from −5.9%). The region made 40% more steel in 2023 than in 2011, so
+  steel is not where its industrial CO₂ stood still: the rest of industry fell. What it was is not known: the lead for the
+  general-productivity task and the industry-energy task (plan 03, tasks 19 and 18).
 
 - **It leans on 2011–2019 continuing.** Where the trend broke after 2019 (Europe's fall in
   industry and power after 2021; China's industry turning back up) the walk misses, by about
@@ -626,9 +691,9 @@ with no mechanism.
 
 - **It leans high on CO₂.** Energy per unit of GDP leaves out the fall in CO₂ per unit of
   energy as industry, buildings and transport switch fuel and electrify.
-- **The handover in 2025 is abrupt.** In 20 of the 35 cells, and in industry in six regions of
-  seven, the fitted rate is faster than the IEA's 1.6% a year, so those cells slow at once in
-  2025 (Mainland East Asia's industry from −5.9% to −1.6%); the other fifteen speed up.
+- **The handover in 2025 is abrupt.** In 19 of the 35 fitted cells, and in industry in five regions
+  of seven, the fitted rate is faster than the IEA's 1.6% a year, so those cells slow at once in
+  2025 (Mainland East Asia's industry from −8.3% to −1.6%); the other sixteen speed up.
 - **One pace for every region.** Regions still building heavy industry would, on the record,
   fall faster; mature ones slower.
 - **Only the CO₂ row moves.** The extension's other rows, the GHG total among them, keep their

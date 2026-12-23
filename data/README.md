@@ -94,6 +94,9 @@ its data may be committed here.
 | `income_elasticities.csv` | Income elasticity of household spending, and 2011 budget share, by game region and consumption category | Bjelle et al. 2021 supplement, CC BY 4.0; budget shares from EXIOBASE 3.8.2, CC BY-SA 4.0 | `just prepare-spending` |
 | `intensity_outliers.csv` | Region-product cells whose emission intensity is far from the world's: a diagnostic, not an input | EXIOBASE 3.8.2 (the cached baseline), CC BY-SA 4.0 | `just diagnose-intensities` |
 | `intensity_rates.csv` | The crude intensity step: annual rate of change in CO₂ per unit of output by game region and sector group, for 2011–2025 (fitted), 2025–2035, 2035–2050 and from 2050. Placeholder | Fitted on `sector_co2.csv` with the walk (EXIOBASE, World Bank, Ember, all open); IEA, *World Energy Outlook 2025*, §3.3, CC BY 4.0 | `just fit-intensity` |
+| `material_history.csv` | Steel and cement made by game region and year from 1900, CO₂ from cement's chemistry, from steelmaking and from the fuel of cement, glass, brick and lime, with population and income per head. Steel before 2011 is an estimate | Andrew, GCP-CEM, CC BY 4.0; USGS Minerals Yearbook and Data Series 140, public domain; CEDS v_2025_03_18, CC BY 4.0; Maddison Project Database 2023, CC BY 4.0; Gapminder and UN population, CC BY | `just prepare-materials` |
+| `steel_2011.csv` | Crude steel by country in 2011, the one year of the USGS record with no workbook | USGS Minerals Yearbook 2015, Table 10 (a PDF), public domain | by hand |
+| `materials.csv` | The materials step's rule: the stock each region wants against income, how fast each builds, the two patterns at the ends of that dial | Fitted on `material_history.csv` and the same sources by country | `just fit-materials` |
 | `sector_co2.csv` | Fossil and industrial CO₂ by game region, sector group and year, 2011–2023, Mt; international aviation and shipping as world-only rows. The record the sector check and the crude intensity step use | CEDS v_2025_03_18 (Hoesly, Smith et al. 2025), CC BY 4.0 | `just prepare-sector-co2` |
 
 The same job writes `concordances/exiobase_to_consumption_category.csv`, which assigns each
@@ -202,6 +205,24 @@ Until November 2026 the sector check read EDGAR's 2025 booklet
 (`EDGAR_2025_GHG_booklet_2025.xlsx`, https://edgar.jrc.ec.europa.eu/report_2025). Its CO₂
 series is built on International Energy Agency data and licensed CC BY-NC-ND 4.0, so it was
 read locally and nothing derived from it was committed. No job reads it now.
+
+### How to get the steel and cement data
+
+`just prepare-materials` and `just fit-materials` read these, all gitignored. The walk itself
+reads only the committed tables.
+
+| File | Folder | From |
+|---|---|---|
+| `0. GCP-CEM.csv`, `1. annual_cement_production.csv` | `data/gcp_cement/` | Zenodo record 20397304 (https://doi.org/10.5281/zenodo.20397304), version 260526 |
+| `myb1-2016-iron-steel.xlsx`, `myb1-2019-iron-steel.xlsx`, `myb1-2023-feste-ert.xlsx` | `data/usgs/` | USGS National Minerals Information Center, Iron and Steel Statistics, *Minerals Yearbook* editions 2016, 2019 and 2023 |
+| `ds140-iron-steel-2021.xlsx` | `data/usgs/` | USGS Data Series 140, Historical Statistics, iron and steel |
+| `owid-co2-data.csv` | `data/owid/` | As above. Only its `population` and `gdp` columns are used here |
+| The CEDS file | `data/ceds/` | As above |
+
+Licences, read at the source: Andrew's dataset is CC BY 4.0 (Zenodo record, 2026-11-14); USGS
+publications are public domain; the Maddison Project Database 2023, behind the `gdp` column, is
+CC BY 4.0 (its release page, 2026-12-23); population is Gapminder's (CC BY 4.0) before 1950 and
+the UN's *World Population Prospects 2024* (CC BY 3.0 IGO) after.
 
 ### The technology tables
 

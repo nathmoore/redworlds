@@ -188,6 +188,7 @@ def apply_intensity(
     household_group: str,
     extension: str = GHG_EXTENSION,
     stressor: str | tuple[str, ...] = CO2_STRESSOR,
+    untouched_shares: Mapping[tuple[str, str], float] | None = None,
 ) -> pymrio.IOSystem:
     """Apply the crude intensity step to a walked, calculated world, and re-solve it.
 
@@ -202,7 +203,11 @@ def apply_intensity(
         household_group: The group households' own fuel follows.
         extension: The satellite account. EXIOBASE: ``"impacts"``.
         stressor: The row to scale. EXIOBASE: the CO2 row.
+        untouched_shares: {(region, product): share of its CO2 the rates do not reach},
+            because another step sets it (cement's chemistry). Only the rest is scaled.
     """
     products, households = intensity_factors(rates, year, product_groups, household_group)
+    for cell, share in (untouched_shares or {}).items():
+        products[cell] = share + (1.0 - share) * products.get(cell, 1.0)
     scaled = scale_emission_rates(world, products, households, extension, stressor)
     return recalculate_from_final_demand(scaled)

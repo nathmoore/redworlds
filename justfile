@@ -82,6 +82,14 @@ hindcast-sectors:
 prepare-sector-co2:
     uv run --python=3.13 python -m redworlds.jobs.prepare_sector_co2
 
+# Rebuild data/baseline/material_history.csv (steel and cement by region) from the raw downloads
+prepare-materials:
+    uv run --python=3.13 python -m redworlds.jobs.prepare_materials
+
+# Baseline walk: fit the steel and cement rule on country histories, print its tests, write materials.csv
+fit-materials:
+    uv run --python=3.13 python -m redworlds.jobs.fit_materials
+
 # Baseline walk: fit the crude intensity step on 2011-2019, test on 2023, print the path to 2100
 fit-intensity:
     uv run --python=3.13 python -m redworlds.jobs.fit_intensity

@@ -1,0 +1,39 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# The materials step of the baseline walk: how steel and cement made in each game region follow
+# income after 2023. Stock wanted per head = ceiling / (1 + (half_income / income) ** steepness);
+# made in a year = stock / lifetime + build_speed x (stock wanted - stock), plus what is left of
+# the gap between the record and that rule in 2023 (redworlds.engine.materials).
+# build_speed by region is fitted on the region's tonnes 2011-2023. The World rows named
+# latin_american and east_asian are the two ends of the dial: the median speed of six and five
+# countries' own histories, 1960-2019. income is GDP per head in 2011 international dollars.
+# Sources: see data/baseline/material_history.csv, whose figures these are fitted on.
+# Written by redworlds.jobs.fit_materials. Do not edit by hand; re-run the job.
+materials,World,2024,cement_stock_ceiling,35.0,tonnes a head,provisional,background,committed,"Best of a grid on 29 countries' cement per head, 1960-2019",CC BY 4.0
+materials,World,2024,cement_half_income,8000.0,2011 international dollars a head,provisional,background,committed,"Best of a grid on 29 countries' cement per head, 1960-2019",CC BY 4.0
+materials,World,2024,cement_steepness,2.5,exponent,provisional,background,committed,"Best of a grid on 29 countries' cement per head, 1960-2019",CC BY 4.0
+materials,World,2024,cement_lifetime,80.0,years,provisional,background,committed,"Best of a grid on 29 countries' cement per head, 1960-2019",CC BY 4.0
+materials,Africa and Middle East,2024,cement_build_speed,0.01614,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 5% of the mean),CC BY 4.0
+materials,Europe and Central Asia,2024,cement_build_speed,0.01113,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 3% of the mean),CC BY 4.0
+materials,Latin America and the Caribbean,2024,cement_build_speed,0.009686,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 5% of the mean),CC BY 4.0
+materials,Mainland East Asia,2024,cement_build_speed,0.1302,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 14% of the mean),CC BY 4.0
+materials,South Asia,2024,cement_build_speed,0.02132,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 13% of the mean),CC BY 4.0
+materials,South East Asia and Pacific Ocean,2024,cement_build_speed,0.01222,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 8% of the mean),CC BY 4.0
+materials,USA and Canada,2024,cement_build_speed,0.005299,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 5% of the mean),CC BY 4.0
+materials,World,2024,cement_build_speed_latin_american,0.01016,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,"Median of BRA, MEX, COL, ARG, CHL, PER, 1960-2019: one end of the dial",CC BY 4.0
+materials,World,2024,cement_build_speed_east_asian,0.04691,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,"Median of JPN, KOR, TWN, CHN, VNM, 1960-2019: one end of the dial",CC BY 4.0
+materials,World,2024,cement_gap_fade,0.1653,share of the gap closed a year,provisional,background,committed,"Median country: share of a gap to the rule left after ten years, 1960-2019",CC BY 4.0
+materials,World,2024,steel_stock_ceiling,13.0,tonnes a head,provisional,background,committed,"Ceiling: Pauliuk, Wang and Müller 2013 (13 +/- 2 t a head); lifetime 40 years, the low end of the stock literature's range (R10); climb with income: cement's",CC BY 4.0
+materials,World,2024,steel_half_income,8000.0,2011 international dollars a head,provisional,background,committed,"Ceiling: Pauliuk, Wang and Müller 2013 (13 +/- 2 t a head); lifetime 40 years, the low end of the stock literature's range (R10); climb with income: cement's",CC BY 4.0
+materials,World,2024,steel_steepness,2.5,exponent,provisional,background,committed,"Ceiling: Pauliuk, Wang and Müller 2013 (13 +/- 2 t a head); lifetime 40 years, the low end of the stock literature's range (R10); climb with income: cement's",CC BY 4.0
+materials,World,2024,steel_lifetime,40.0,years,provisional,background,committed,"Ceiling: Pauliuk, Wang and Müller 2013 (13 +/- 2 t a head); lifetime 40 years, the low end of the stock literature's range (R10); climb with income: cement's",CC BY 4.0
+materials,Africa and Middle East,2024,steel_build_speed,0.004011,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 10% of the mean),CC BY 4.0
+materials,Europe and Central Asia,2024,steel_build_speed,0.04275,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 8% of the mean),CC BY 4.0
+materials,Latin America and the Caribbean,2024,steel_build_speed,0.00461,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 8% of the mean),CC BY 4.0
+materials,Mainland East Asia,2024,steel_build_speed,0.1081,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 18% of the mean),CC BY 4.0
+materials,South Asia,2024,steel_build_speed,0.0128,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 10% of the mean),CC BY 4.0
+materials,South East Asia and Pacific Ocean,2024,steel_build_speed,0.009247,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 5% of the mean),CC BY 4.0
+materials,USA and Canada,2024,steel_build_speed,0.01113,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,Fitted on the region's tonnes 2011-2023 (error 7% of the mean),CC BY 4.0
+materials,World,2024,steel_build_speed_latin_american,0.006856,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,"Median of BRA, MEX, COL, ARG, CHL, PER, 1960-2019: one end of the dial",CC BY 4.0
+materials,World,2024,steel_build_speed_east_asian,0.08575,share of the gap to the wanted stock closed a year,provisional,named assumption,committed,"Median of JPN, KOR, TWN, CHN, VNM, 1960-2019: one end of the dial",CC BY 4.0
+materials,World,2024,steel_gap_fade,0.1362,share of the gap closed a year,provisional,background,committed,"Median country: share of a gap to the rule left after ten years, 1960-2019",CC BY 4.0
+materials,World,2024,cement_process_share,0.6441,share of the cement product's CO2 in 2011,provisional,background,committed,Andrew's world process CO2 in 2011 over the table's CO2 for the cement product,CC BY 4.0

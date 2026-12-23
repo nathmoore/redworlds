@@ -65,25 +65,23 @@ The convention is in [`README.md`](README.md#a-plan-is-workings).
 
 ## Resume here
 
-*Written 2026-12-22, tenth session, after task 27.*
+*Written 2026-12-23, tenth session, after task 9.*
 
-**Where the walk is.** Round 1 is done and the regions are split (task 27): 40 Gt in
-2050 and 57 Gt in 2100, against Medium's 34 and 33. [Scoreboard 1](#scoreboard-1-2026-11-16)
-says what it rests on: two thirds of the fall from growth alone is the crude step. Every
-step and named assumption now has a row (`data/baseline/ledger.csv`, `just ledger`).
-The numbers after the split are in
-the tenth session's entry.
+**Where the walk is.** Round 1 is done, the regions are split (task 27), and steel and cement
+follow tonnes (task 9): 38 Gt in 2050 and 53 Gt in 2100, against Medium's 34 and 33. About half
+of the fall from growth alone still rests on the crude step, down from two thirds. Every step and
+named assumption has a row (`data/baseline/ledger.csv`, `just ledger`).
 
-**Where the plan is.** Checkpoint 1 is passed (Nathan, 2026-11-16). Round 2 runs 27 (done) and
-9 (2A), 32, 10 and a mid-round scoreboard (2B), 11 and 12 (2C), 19 and 13 (2D), then scoreboard 2 and checkpoint 2 (2E).
-Task 4 is on the bench. The reasons are in the
-[ninth session's entry](#ninth-session-2026-11-16-session-1c-the-ledger-and-scoreboard-1).
+**Where the plan is.** Checkpoint 1 is passed (Nathan, 2026-11-16). Session 2A is done. Round 2
+goes on with 32, 10 and a mid-round scoreboard (2B), 11 and 12 (2C), 19 and 13 (2D), then
+scoreboard 2 and checkpoint 2 (2E). Task 4 is on the bench.
 
-**Next.** Task 9, steel and cement. The rule's axis is to confirm with the designer first. Task 9's card has the
-defaults from task 29 (income as the axis, a build-speed dial); its stated rows are in the
-ledger under `industry`, to be moved into the step's own table when it is built.
+**Next.** Session 2B: task 32 (the IEA's 2026 outlook is out and keeps the Current Policies
+Scenario), then task 10, electricity from demand and supply. Task 10 matters more than it did:
+with less heavy industry in the table, the old electricity-use rule takes East Asia to 100 kWh a
+head a day in 2100.
 
-**The prompt.** For 2A, "Plan 03, session 2A". The session follows
+**The prompt.** For 2B, "Plan 03, session 2B". The session follows
 [How a session runs](#how-a-session-runs).
 
 ## How a session runs
@@ -118,6 +116,11 @@ ledger under `industry`, to be moved into the step's own table when it is built.
    [`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md) up to date
    with any step, input or default that changed (`AGENTS.md`, modelling discipline 6);
    rewrite *Resume here* above.
+
+**Build each step in replaceable parts** (Nathan, 2026-12-23). A part that predicts something
+starts as the simplest honest version, a flat number or a trend, behind a function that can be
+swapped for a fuller one later. The pattern and a worked example are in
+[Start simple, leave a socket](../design/baseline_walk.md#start-simple-leave-a-socket).
 
 Two rules from `AGENTS.md` bite hardest in this plan. **Nothing is tuned** to Medium, to
 the IEA's scenario or to the game: a walk that lands away from a published path is a
@@ -565,7 +568,7 @@ checkpoint 1.
     Tapes are re-based once, with task 14.
   - *Read.* R3 (regions), R20, task 1's measurement,
     [`../backlog.md`](../backlog.md).
-- [ ] **Task 9 · Steel and cement by tonnes.** Step 8; deep.
+- [x] **Task 9 · Steel and cement by tonnes.** Step 8; deep. *Done 2026-12-23, tenth session.*
   - *Does.* Observed tonnes for 2011–2023; from the last observed year, production per
     head moves toward a mature level for the region. Applied by scaling the steel and
     cement that construction and machinery buy. Cement's process CO₂ per tonne from
@@ -710,8 +713,9 @@ backlog or cut when the plan closes. In the order the evidence so far suggests.
 |---|---|---|
 | 4 · Growth by kind of demand | 1; medium | *Benched at checkpoint 1, 2026-11-16.* About 0.15 Gt in the hindcast (R5, R6); after 2025 its effect is largely the steel and cement task 9 carries. Card kept in round 2's list |
 | 17 · Aviation and shipping as their own step | 9; medium | The fastest-growing source in Medium after 2050: 1.3 Gt today, 3.8 Gt in 2100. No research chunk has looked at it |
-| 18 · Industry's energy and fuel switching by sector | 8; medium | Needs energy use by sector, which is not open (R26); waits on the tier 3 question |
+| 18 · Industry's energy and fuel switching by sector | 8; medium | *Raised 2026-12-23:* with steel and cement out, the rest of Mainland East Asia's industry needs −8.3% a year, the largest rate in the crude step. Needs energy use by sector, which is not open (R26); waits on the tier 3 question |
 | 16 · Poorer regions' budgets coming to look like rich ones | 2; medium | The task as first written is met: the spending step cannot run away (R16). What is left is a convergence rule, under 0.5 Gt in 2050 |
+| 34 · Steel by where it is used | 8; medium | *New 2026-12-23 (task 9).* The rule reads steel where it is made, so a region that imports it looks like a slow builder (Africa and the Middle East close 0.4% of the gap a year). The table's own trade shares could turn tonnes made into tonnes used. Leans low after 2050 |
 | 21 · Methane and nitrous oxide | 10; assumption, then medium | No effect on CO₂. Needed to compare with Medium in CO₂-equivalent, and for the temperature the game states |
 | 20 · Trade: measure, then state | 13; assumption | Under 1% of world CO₂; moves CO₂ between regions (R22) |
 | 22 · Food and diet | 3; assumption | About ±0.3 Gt in 2050; needed by the diet tapes more than by the baseline (R21) |
@@ -730,6 +734,44 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, continued 2026-12-23: task 9, steel and cement
+
+**Set out to do.** Steel and cement by tonnes, with income as the axis and a build-speed dial, in
+parts that can be replaced one at a time (both decided by the designer the same day).
+
+**Built.** The rule is in `engine/materials.py` and `jobs/materials.py`, the record in
+`jobs/prepare_materials.py`, the fit in `jobs/fit_materials.py`. Steel, and the fuel cement burns,
+left the industry rate of the crude step for measured rates per tonne. The crude step was
+re-fitted and the walk re-run (stamp `d2011ed64de7`).
+
+| CO₂, Gt, before → after | 2025 | 2030 | 2050 | 2100 |
+|---|---|---|---|---|
+| Mainland East Asia | 12.92 → 12.19 | | 12.65 → 10.37 | 12.64 → 10.97 |
+| World | 37.98 → 37.30 | 39.8 → 38.28 | 40.32 → 37.99 | 56.90 → 53.48 |
+
+Industry in the sector check, world, 2011–2023: from −1% to −3%, against +2% on record.
+
+**Found.**
+
+- *The placeholder shrank.* The crude step carried 29 Gt of the fall in 2050 and now carries 23.
+- *The hindcast did not improve.* 2023 went from 0.1% under the record to 0.5% under, and Mainland
+  East Asia from 0.9 to 1.1 Gt under. The step swaps a fitted number for a mechanism; it was not
+  expected to fit better.
+- *The rule loses to "no change" over 2001–2019* (cement 35% against 32%, steel 62% against 38%).
+  It is right about the shape over a century and poor over a decade.
+- *What is left of East Asia's industry falls 8.3% a year.* It was 5.9% with steel and cement
+  inside. Whatever cut that CO₂ was not steel or cement. A lead for tasks 19 and 18.
+- *South Asia's own build speed falls between the two patterns*, where the designer wanted it.
+- *The walk makes less than Medium*: 1,717 Mt of steel against 2,478 in 2050, 3,973 Mt of cement
+  against 4,586. Reported, not adjusted.
+
+**Changed in the plan.** Task 34 on the bench (steel by where it is used). Task 18 raised. A rule in
+*How a session runs*: build each step in replaceable parts.
+
+**Not verified.** The lifetime of steel in use (40 years) is from research notes, not a source read.
+The 2011 steel table was checked against the PDF's text and its printed total, not by eye against
+the page. Steel before 2011 is an estimate from CO₂. The full walk was run once.
 
 ### Tenth session, 2026-12-22: the plan re-read, then session 2A
 

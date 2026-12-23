@@ -31,7 +31,7 @@ are the 2025 edition's and are marked to re-read (R8).
 
 **From session 1A (seventh session, 2026-11-15), to hear and overrule if you disagree:**
 
-- **How many of Medium's figures are committed (Q21).** 28, as decided. To keep to that
+- **How many of Medium's figures are committed (Q21).** *Done 2026-12-23: 34, with steel and cement in 2030, 2050 and 2100 added when task 9 was built, on the default below.* 28, as decided. To keep to that
   number, Medium's steel, cement and final energy (nine figures) were left out, and the
   range across the seven models, the base year and power's CO₂ went in. Task 9 will want
   the steel and cement figures back, which would make 34. *Default: add them when task 9
@@ -63,7 +63,7 @@ none blocks task 7.
   the electric share near 35–40% of car sales after 2035, which leaves 65% of cars burning
   fuel in 2100. *Default: the answer given for solar and wind, a share that keeps climbing
   on an S-curve, with the IEA's level share as the low case.* About 1–2 Gt in 2050.
-- **Steel and cement against income, with a build-speed dial.** The cement test on the
+- **Steel and cement against income, with a build-speed dial.** *Settled 2026-12-23; see Decided.* The cement test on the
   page shows peaks between $13,000 and $32,000 a head and fivefold differences in height.
   *Default: adopt the income axis when task 9 is built, with India between the East Asian
   and Latin American patterns.* About 0.8 Gt in 2050 for India's cement alone.
@@ -182,7 +182,7 @@ work and reports the number to him), or *session* (settle it and note it).
 |---|---|---|---|---|
 | 1 | Where 2050 lands once solar growth, the steel and cement rule and the OECD's GDP are all in | All three push down; a rough sum is 28 to 30 Gt against Medium's range of 29 to 38 | High | Flag, from task 8 |
 | 2 | The ceiling on solar and wind's share (60, 75 or 90%) | Sets power's CO₂ in 2100 at about 23, 11 or 0 Gt. 75% is supported (R29), not proven | High | Flag: run all three in the sensitivity report |
-| 3 | How fast India, South East Asia and Africa build: the speeds in the steel and cement rule outside East Asia are guesses | Those regions carry the growth after 2050; the variants span about 1.9 Gt in 2050 | High | Session: fit on the 2011–2023 tonnes and hindcast (task 9), then flag |
+| 3 | *Fitted 2026-12-23 (task 9).* How fast India, South East Asia and Africa build: the speeds in the steel and cement rule outside East Asia are guesses | Those regions carry the growth after 2050; the variants span about 1.9 Gt in 2050 | High | Session: fit on the 2011–2023 tonnes and hindcast (task 9), then flag |
 | 4 | General productivity: nothing measured | It was the largest step in the precedent study (R23) | High | Session: measure from EXIOBASE's tables (task 19); flag if it re-ranks the list |
 | 5 | Aviation and shipping after 2050 | The fastest-growing source in Medium, 1.3 Gt today to 3.8 Gt in 2100; no chunk has looked at it | Medium to high for 2100 | Session (task 17) |
 | 6 | How the game states its temperature | The walk gives about 2.5 °C on CO₂ alone; the published 2.8 to 2.9 °C and the story's 3.2 to 3.3 °C include methane, lost aerosol cooling and a more sensitive climate | Medium, for the story | With Nathan |
@@ -239,6 +239,18 @@ change course later.
 | Q29 | **Decided 2026-11-15:** growing. The ceiling is to rest on a published source (R29). The same number of solar panels each year, or a number that keeps growing (added 2026-11-14, from R27) | Growing, on an S-curve to a ceiling of 75%: about the IEA's level in 2035 and faster after, in line with the paper the cost curves rest on and with the record since 2010 | Level additions (the IEA's frozen-policy case) keep the baseline beside Medium in 2050, with about 3 Gt more CO₂; the growing path then becomes the high bound. The ceiling (60, 75 or 90%) sets 2100: about 23, 11 or 0 Gt from power | Easy: a rate and a ceiling per region |
 
 ## Decided
+
+- **Steel and cement follow income, with a "how fast does it build" dial** (Nathan,
+  2026-12-23, task 9). Income sets the stock a region wants; the dial sets how fast it closes
+  the gap. India sits between the East Asian and Latin American patterns; fitted on its own
+  record, it does.
+- **Build each step in replaceable parts** (Nathan, 2026-12-23), for the whole walk. Start with
+  the simplest version (flat, equal, or without GDP, population or urban share) behind a
+  function that a fuller one can replace. Written up as
+  [Start simple, leave a socket](../design/baseline_walk.md#start-simple-leave-a-socket).
+- **How far to go in a sitting** (Nathan, 2026-12-23). Carry on down the task list as far as
+  possible, mostly one thing at a time, so that a usage limit never lands in the middle of
+  several.
 
 - **The order of round 2** (Nathan, 2026-11-16, checkpoint 1). As proposed from
   Scoreboard 1: 27 and 9, then 10, then 11 and 12, then general productivity (19, from the

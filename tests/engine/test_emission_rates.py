@@ -128,3 +128,14 @@ def test_apply_intensity_scales_emissions_and_re_solves(test_mrio: pymrio.IOSyst
         1.01**10 * before.F_Y.loc[STRESSOR, "reg1"].astype(float).to_numpy()
     )
     assert after.D_cba is not None
+
+
+def test_a_share_another_step_sets_is_left_alone(test_mrio: pymrio.IOSystem) -> None:
+    """Three tenths of the product's CO2 is out of reach of its rate; the rest falls as before."""
+    cell = ("reg1", "food")
+    shares = {cell: 0.3}
+    result = apply_intensity(
+        test_mrio, RATES, 2021, GROUPS, "moving", extension=EXTENSION, stressor=STRESSOR, untouched_shares=shares
+    )
+    expected = (0.3 + 0.7 * 0.98**10) * _account(test_mrio).F.loc[STRESSOR, cell]
+    assert _account(result).F.loc[STRESSOR, cell] == pytest.approx(expected)

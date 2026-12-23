@@ -24,6 +24,7 @@ from redworlds.jobs.scoreboard import (
     load_medium_regions,
     load_walk_curve,
     load_walk_table,
+    materials_lines,
     past_lines,
     past_table,
     path_table,
@@ -312,6 +313,20 @@ def test_missing_curve_file_gives_a_clear_message(tmp_path) -> None:
     """No walk output yet: the message says what to run."""
     with pytest.raises(SystemExit, match="walk"):
         load_walk_curve(tmp_path)
+
+
+def test_materials_lines_give_kg_per_person_and_world_tonnes_beside_medium() -> None:
+    """400 Mt over 2 billion people is 200 kg each; world tonnes sit beside Medium's committed figure."""
+    index = pd.MultiIndex.from_product([["North", "South"], ["steel", "cement"]], names=["region", "material"])
+    tonnes = pd.DataFrame(400.0, index=index, columns=[2025, 2030, 2050, 2100])
+
+    text = "\n".join(materials_lines(tonnes, ECONOMY, load_comparison(), years=(2025, 2100)))
+
+    assert "Steel made" in text and "Cement made" in text
+    assert "North: 2025 200, 2100 160" in text
+    assert "World: 2025 200, 2100 160" in text
+    assert "2050 walk 800, Medium 2,478" in text
+    assert "2050 walk 800, Medium 4,586" in text
 
 
 def test_committed_comparison_loads_with_a_source_and_licence_on_every_row() -> None:

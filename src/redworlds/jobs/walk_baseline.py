@@ -10,9 +10,11 @@ The steps, in the order they are named in ``STEPS``:
 2. ``spending_mix`` — each household basket moved by growth in income per head.
 3. ``electricity_mix`` — each region's generation moved, source by source, by its change
    since the base year; wind and solar follow recipes from outside the table.
-4. ``electricity_use`` — electricity bought per unit of output set so that each region's
+4. ``materials`` — steel and cement made in each region set to tonnes: the record's to 2023,
+   then a rule on income and build speed (``jobs/materials.py``).
+5. ``electricity_use`` — electricity bought per unit of output set so that each region's
    generation has changed as observed (``jobs/electricity_use.py``).
-5. ``crude_intensity`` — CO2 per unit of output in each sector group of each region moved
+6. ``crude_intensity`` — CO2 per unit of output in each sector group of each region moved
    at one rate a year (``engine/emission_rates.py``). A placeholder for the steps not yet
    built. It lands in emission rates only, on the calculated world, so it comes last and
    changes no output.
@@ -92,8 +94,17 @@ from redworlds.jobs.electricity_forward import use_factors as forward_use_factor
 from redworlds.jobs.electricity_use import apply_electricity_use, electricity_use_factors, set_electricity_use
 from redworlds.jobs.hindcast_electricity import load_generation_targets, shift_all_regions
 from redworlds.jobs.ledger import STATED_LEDGER, load_ledger
+from redworlds.jobs.materials import (
+    MATERIALS,
+    MATERIALS_LEDGER,
+    MaterialsInputs,
+    apply_materials,
+    load_materials_inputs,
+    process_shares,
+)
 from redworlds.jobs.prepare_economy import GDP_SOURCE_FETCHED, OECD_GDP_TABLE, gdp_source, growth_factors, load_economy
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, load_source_concordance
+from redworlds.jobs.prepare_materials import MATERIAL_HISTORY
 from redworlds.jobs.prepare_sector_co2 import LAST_YEAR as SECTOR_RECORD_LAST_YEAR
 from redworlds.jobs.prepare_spending import ELASTICITY_LEDGER, product_elasticities
 from redworlds.jobs.sector_groups import (
@@ -102,7 +113,7 @@ from redworlds.jobs.sector_groups import (
     INTENSITY_RATES,
     SECTOR_CONCORDANCE,
     load_intensity_rates,
-    load_product_groups,
+    load_rate_groups,
     load_sector_concordance,
     model_co2_by_group,
 )
@@ -133,7 +144,14 @@ ECONOMY_SIZE: str = "economy_size"
 SPENDING_MIX: str = "spending_mix"
 ELECTRICITY_MIX: str = "electricity_mix"
 ELECTRICITY_USE: str = "electricity_use"
-STEPS: tuple[str, ...] = (ECONOMY_SIZE, SPENDING_MIX, ELECTRICITY_MIX, ELECTRICITY_USE, CRUDE_INTENSITY)
+STEPS: tuple[str, ...] = (
+    ECONOMY_SIZE,
+    SPENDING_MIX,
+    ELECTRICITY_MIX,
+    MATERIALS,
+    ELECTRICITY_USE,
+    CRUDE_INTENSITY,
+)
 
 ECONOMY_LEDGER = BASELINE_DATA / "economy.csv"
 GENERATION_LEDGER = BASELINE_DATA / "electricity_generation.csv"
@@ -150,6 +168,8 @@ INPUT_FILES: tuple[Path, ...] = (
     TECHNOLOGY_COSTS,
     HELD_STEPS,
     FORWARD_LEDGER,
+    MATERIAL_HISTORY,
+    MATERIALS_LEDGER,
     INTENSITY_RATES,
     SECTOR_CONCORDANCE,
     STATED_LEDGER,
@@ -225,7 +245,8 @@ class WalkInputs:
         technology_class: {electricity product: "clean" or "fossil"}.
         held: The held-step rows, from :func:`load_held_steps`.
         intensity_rates: The crude intensity step's rates by region, group and period.
-        product_groups: {EXIOBASE product: sector group}, which rate each product takes.
+        product_groups: {EXIOBASE product: group}, which rate each product takes.
+        materials: Steel and cement by region and year, or None where the step is not walked.
     """
 
     economy: pd.DataFrame
@@ -237,6 +258,7 @@ class WalkInputs:
     held: pd.DataFrame
     intensity_rates: pd.DataFrame
     product_groups: dict[str, str]
+    materials: MaterialsInputs | None = None
 
 
 def load_held_steps(path: Path = HELD_STEPS) -> pd.DataFrame:
@@ -270,8 +292,9 @@ def held_rows(steps: Collection[str], held_at: int = RECORD_LAST_YEAR, source: s
 
 def load_walk_inputs(force_fallback_gdp: bool = False) -> WalkInputs:
     """Load the driver tables; GDP after 2025 as ``load_economy`` chooses, or the fallback if forced."""
+    economy = load_economy(force_fallback_gdp)
     return WalkInputs(
-        economy=load_economy(force_fallback_gdp),
+        economy=economy,
         elasticities=product_elasticities(),
         generation=load_generation_targets(),
         capacity=load_capacity(),
@@ -279,7 +302,8 @@ def load_walk_inputs(force_fallback_gdp: bool = False) -> WalkInputs:
         technology_class=load_source_concordance().set_index("exiobase_product")["technology_class"].to_dict(),
         held=load_held_steps(),
         intensity_rates=load_intensity_rates(),
-        product_groups=load_product_groups(),
+        product_groups=load_rate_groups(),
+        materials=load_materials_inputs(economy),
     )
 
 
@@ -407,11 +431,39 @@ def walk_to(
         world = recalculate_from_technical_coefficients(world)
     elif world is not base:
         world = recalculate_from_final_demand(world)
+    if MATERIALS in steps:
+        world = apply_materials(world, base, materials_inputs(inputs), materials_year(inputs, year))
     if ELECTRICITY_USE in steps:
         world = electricity_use_step(world, base, year, inputs, steps, base_year, use_factors)
     if CRUDE_INTENSITY in steps:
-        world = apply_intensity(world, inputs.intensity_rates, year, inputs.product_groups, HOUSEHOLD_GROUP)
+        world = apply_intensity(
+            world,
+            inputs.intensity_rates,
+            year,
+            inputs.product_groups,
+            HOUSEHOLD_GROUP,
+            untouched_shares=untouched_shares(inputs, steps, year),
+        )
     return world
+
+
+def materials_inputs(inputs: WalkInputs) -> MaterialsInputs:
+    """Return the materials step's inputs, or fail clearly where a walk names the step without them."""
+    if inputs.materials is None:
+        raise ValueError(f"step {MATERIALS!r} is named but the walk's inputs hold no materials")
+    return inputs.materials
+
+
+def materials_year(inputs: WalkInputs, year: int) -> int:
+    """Return the year whose tonnes the materials step reads: a held year, or ``year`` itself."""
+    return input_year(MATERIALS, year, set(materials_inputs(inputs).tonnes.columns), inputs.held)
+
+
+def untouched_shares(inputs: WalkInputs, steps: tuple[str, ...], year: int) -> dict[tuple[str, str], float]:
+    """Return the shares of CO2 the crude step leaves alone: cement's chemistry, where the materials step sets it."""
+    if MATERIALS not in steps:
+        return {}
+    return process_shares(materials_inputs(inputs), materials_year(inputs, year))
 
 
 def electricity_use_step(

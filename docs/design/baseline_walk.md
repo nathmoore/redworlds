@@ -102,7 +102,7 @@ speed from regions that have already passed this level, re-check every five year
 | 5 | Clean electricity supply | `A`, `Y` | Generation built by source and region; coal and gas retirement by stated plant life (see Electricity) | BUILD operating phase, generalise |
 | 6 | Road transport | `Y`, `F_Y`, `A` | EV share of the fleet on an S-curve fitted to sales, capped by fleet turnover; electricity at about a third of the fuel energy | `apply_swap`, road `F_Y` share |
 | 7 | Heating | `Y`, `F_Y`, `A` | Heat-pump share of heating, capped by boiler turnover; COP about 3 | `apply_swap` |
-| 8 | Industry energy | `A` | Observed efficiency trend by sector; fuel switching; steel and cement demand per head saturating | new |
+| 8 | Industry energy | `A` | Observed efficiency trend by sector; fuel switching; steel and cement by tonnes, a stock per head that saturates with income | steel and cement built; the rest new |
 | 9 | Aviation and shipping | `A`, `S` | Sector trends | new, small |
 | 10 | Methane and nitrous oxide | `S` | Reduction ratios for agriculture, waste and energy | new, small |
 | 11 | Data centres | `A` | TWh, as electricity bought by *Computer and related services (72)* and *Post and telecommunication services (64)* | new, small |
@@ -396,6 +396,8 @@ The walk follows the tapes' pattern, so an assumption can begin as a placeholder
 replaced between game campaigns.
 
 - **One step, one pure function** in `engine/`, with its own test on `pymrio.load_test()`.
+- **Inside a step, one question, one function.** See [Start simple, leave a
+  socket](#start-simple-leave-a-socket).
 - **One ledger**, a committed CSV: step, region, year, value, source, licence, IPCC variable
   name, and a status of `placeholder`, `provisional` or `ready`.
 - **One job** (`jobs/walk_baseline.py`) applies the steps in order and caches each
@@ -407,6 +409,34 @@ replaced between game campaigns.
 Changing an assumption is: edit a ledger row, rebuild the baseline, re-export the tapes. A
 placeholder is acceptable where a wrong value costs accuracy but cannot tilt one wing or tape
 against another, the test `engine/intensity.py` states.
+
+### Start simple, leave a socket
+
+A step that predicts something is built from separate parts, each answering one question, so
+that a part can start crude and be replaced without touching the others. The materials step
+is the worked example:
+
+| Question | Function | Today | Could later read |
+|---|---|---|---|
+| What describes a region in a year? | `region_drivers` | Income per head, population | Urban share, age, investment |
+| How much stock does it want? | `wanted_stock` | An S-curve on income | A ceiling that falls with density |
+| How fast does it build? | `build_speeds` | One flat number per region | Any of the drivers, year by year |
+| What is made? | `production_path` | New building plus replacement | Repair, longer-lived buildings |
+| How does it reach the table? | `set_product_output` | Purchases scaled to the tonnes | Fewer tonnes per building |
+
+Four habits make this work:
+
+1. **The first version of a part is the simplest honest one**: a flat number, a trend, an
+   equal split. It is a row in the ledger with a source, like any other value.
+2. **A part takes the drivers it might need and returns the same shape whatever it does
+   inside**: a value for each year, say. A flat number is returned as a flat series.
+3. **A driver left out is said to be left out**, in the step's table on
+   [How we predict the future](how_we_predict_the_future.md), with which way that leans.
+4. **A part is made fuller when a scoreboard shows it matters**, and the simple version is
+   kept as the thing to beat.
+
+This is for the questions a step really asks. A step with one question is one function, and
+no part is split off in case it is wanted.
 
 ## Checking the walk
 

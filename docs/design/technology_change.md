@@ -152,17 +152,17 @@ source at abstract or summary level and are to be confirmed.
 
 | Need | Lands in the walk | Low | **Central (ours)** | High | Not yet researched |
 |---|---|---|---|---|---|
-| **Steel**, Mt a year | Step 8 (task 9): tonnes per head | 1,585 in 2050. Grubler et al.: total materials fall about 15% by 2050 | **1,949 in 2050 (about 200 kg a head); 1,923 in 2100.** Each region moves toward a mature 300–400 kg a head | 2,361 in 2050. The IEA (about 2,400) and *Medium* (2,478) tie it more to GDP | The income axis (see below); a steel stock of 13 ± 2 t a head (Pauliuk et al. 2013) † as the ceiling |
-| **Cement**, Mt a year | Step 8 (task 9) | 3,355 in 2050 | **3,932 in 2050; 4,199 in 2100** | 4,677 in 2050. IEA about 4,400, *Medium* 4,586 | The same |
+| **Steel**, Mt a year | Step 8 (task 9): tonnes per head | Grubler et al.: total materials fall about 15% by 2050 | **1,717 in 2050 (178 kg a head); 1,938 in 2100.** Built 2026-12-23: a stock that saturates with income at 13 t a head (Pauliuk et al. 2013 †), a build speed per region | The IEA (about 2,400) and *Medium* (2,478) tie it more to GDP | Steel by where it is used, not made; how long it lasts |
+| **Cement**, Mt a year | Step 8 (task 9) | The Latin American speed everywhere | **3,973 in 2050; 4,283 in 2100.** Built: the same rule, ceiling 35 t a head fitted on 29 countries | IEA about 4,400, *Medium* 4,586 in 2050 | What sets the speed: cities, investment |
 | **Cooling** | Step 7 | Andrijevic et al. 2021 under SSP2: about 60% of South Asia and 40% of Sub-Saharan Africa with air conditioning in 2100 † | **Ownership rises with income to a ceiling set by climate**: nearly every household where it is hot. Pace to set in task 12 | Every household in hot regions within a few decades (Davis and Gertler 2015, Mexico) | Sufficiency: fans, building design, shade |
 | **Data centres**, share of world electricity | Step 11 | Ceiling 2.5%: 2,570 TWh in 2100. Efficiency wins again, as in 2010–2018 | **Ceiling 7%: 2,260 TWh in 2050, 6,730 in 2100.** The IEA's base case to 2035 (1,200 TWh) | Ceiling 12%: 11,900 TWh in 2100. BloombergNEF's 3,700 TWh in 2050 † | Sufficiency and integrated models |
 | **Floor area** | Step 7 | Grubler et al.: homes converge on 30 m² a head by 2050 | Not set (R13 partial) | US homes: 69 m² a head | Levels homes settle at by region |
 | **Cars per head** | Step 6 | Dargay et al. 2007: the ceiling is lower where density and urbanisation are higher | Not set | Dargay's ceiling of about 850 per 1,000 people † | Everything: no row yet |
 | **Food** | Step 3 | Grubler et al.: 3,130 kcal a head a day | Not set (diet by income, Zhao et al. 2022) | — | Small in fossil CO₂ (R21) |
 
-The ceilings for data centres and the speeds for steel and cement outside East Asia are
-a research agent's proposals, not published figures. They are named assumptions because
-no source sets them.
+The ceilings for data centres are a research agent's proposals, not published figures. They
+are named assumptions because no source sets them. The speeds for steel and cement were
+proposals too, and are now fitted on each region's own tonnes.
 
 ## Testing it
 
@@ -198,6 +198,17 @@ What it shows:
   East Asian pattern (about 1,000 kg) rather than the Latin American (about 350) is
   roughly a billion tonnes of cement a year more, about 0.8 Gt of CO₂ a year, before
   steel.
+
+**The rule built from it** (task 9, 2026-12-23) was fitted on 29 countries, 1960–2019, with one
+curve of stock against income for all of them and one build speed each. The best curve levels
+off at 35 tonnes of cement a head, is half way there at $8,000, and cement lasts 80 years. The
+speeds make the two patterns numbers: the median Latin American country closes 1.0% of the gap to
+its wanted stock each year, the median East Asian one 4.7%. China and Vietnam close 14%.
+India's own speed is 2.3%.
+
+The rule describes sixty years well (a mean error of 21%) and predicts twenty badly. Fitted to
+2000 and tested on 2001–2019, its error is 35% for cement where "no change" gives 32%; for steel,
+62% against 38%. Its use is the shape over a century, not the next decade.
 
 ### Testing it: how fast wind and solar have grown
 
@@ -245,7 +256,7 @@ runs. 2050 unless stated.
 | Choice | Size |
 |---|---|
 | Solar and wind ceiling, 60% against 90% | Power's CO₂ about 13.6 against 0 in 2050; about 23 against 0 in 2100 |
-| Steel and cement saturating, against growing with GDP | About 4.8 in 2050 |
+| Steel and cement saturating, against growing with GDP | About 4.8 in 2050 (R10's estimate; the scoreboard has the built step's weight) |
 | How fast CO₂ per unit of GDP falls after 2050 | About 3.5 in 2100 for each 0.2 points of the yearly rate |
 | Heating after 2050: boilers replaced, against the halving fallback | About 1.4 in 2100 |
 | India building the East Asian way, against the Latin American way (cement only) | About 0.8 |
@@ -283,12 +294,10 @@ Each has a recommended default. The first is settled.
    2026-11-15. *Default: the same answer, a sales share that keeps climbing along an
    S-curve, with the IEA's level share as the low case.* It moves about 1 to 2 Gt in 2050
    and more after.
-2. **Steel and cement against income, with a build-speed dial.** The current rule moves
-   each region a fixed step a year toward a mature level. The test above suggests
-   income as the axis and the speed of building as the dial that separates the East Asian
-   and Latin American patterns. *Default: adopt it when task 9 is built, with India's
-   central path between the two patterns.* It moves about 0.8 Gt in 2050 for cement in
-   India alone.
+2. **Steel and cement against income, with a build-speed dial.** *Chosen 2026-12-23 (Nathan),
+   and built.* Income sets the stock a region wants; the build speed separates the East Asian
+   and Latin American patterns. Each region's speed is fitted on its own record, and South
+   Asia's falls between the two.
 3. **Clean steel and cement routes.** *Default: treat them as unproven, like capture:
    the IEA's Stated Policies amount (under 2%) to 2050, modest after.*
 4. **The speed check.** *Default: report every path's yearly addition beside the record
@@ -299,7 +308,8 @@ Each has a recommended default. The first is settled.
 - Vinichenko et al.'s decline rates for fossil generation.
 - Wilson and Grubler's numbers linking how large a technology gets to how long it takes.
 - The IEA's, BloombergNEF's and REMIND's methods, read at the source.
-- Ceilings for cars per head, floor area by region and cement stock, read in full.
+- Ceilings for cars per head and floor area by region, read in full.
+- Published values for how long steel and cement stay in use, against the 40 and 80 years here.
 - The sufficiency school on cars, cooling and data centres.
 
 ## Sources

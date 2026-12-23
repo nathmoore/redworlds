@@ -66,6 +66,14 @@ OBSERVED_GROUPS: dict[str, str] = {
 HOUSEHOLD_GROUP: str = MODEL_GROUPS[HOUSEHOLDS]
 GT_PER_GG: float = 1e-6
 
+# EXIOBASE-specific: the two products made by tonnes, and the group whose rate each takes in the
+# crude intensity step. Their CO2 per tonne is measured, so they do not take Industry's rate.
+CEMENT_PRODUCT: str = "Cement, lime and plaster"
+STEEL_PRODUCT: str = "Basic iron and steel and of ferro-alloys and first products thereof"
+STEEL_RATE: str = "Steel"
+CEMENT_RATE: str = "Cement, fuel"
+TONNE_RATES: dict[str, str] = {STEEL_PRODUCT: STEEL_RATE, CEMENT_PRODUCT: CEMENT_RATE}
+
 
 def load_sector_concordance(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
     """Return {EXIOBASE product: emitting sector}."""
@@ -81,6 +89,14 @@ def product_groups(product_sector: dict[str, str]) -> dict[str, str]:
 def load_product_groups(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
     """Return {EXIOBASE product: group} from the committed sector concordance."""
     return product_groups(load_sector_concordance(path))
+
+
+def load_rate_groups(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
+    """Return {EXIOBASE product: whose rate it takes in the crude intensity step}.
+
+    Its sector group, except steel and cement, which each have a rate of their own.
+    """
+    return load_product_groups(path) | TONNE_RATES
 
 
 def load_intensity_rates(path: Path = INTENSITY_RATES) -> pd.DataFrame:

@@ -3,7 +3,7 @@
 One short report in a fixed form, so that two rounds of work can be set side by side. Seven
 sections: 1 the past, 2 the path, 3 the regions, 4 each step's weight, 5 how much is still
 crude, 6 what changed (a pointer: the session that runs the scoreboard writes it in the plan),
-7 the physical check, electricity per person.
+7 the physical check, electricity, steel and cement per person.
 
 Reads:
 
@@ -56,6 +56,7 @@ import pandas as pd
 
 from redworlds.config import load_config
 from redworlds.jobs.hindcast_sectors import CHECK_YEAR, observed_co2_by_group
+from redworlds.jobs.materials import CEMENT, STEEL, load_materials_inputs
 from redworlds.jobs.prepare_economy import GDP_SOURCE_FALLBACK, load_economy
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT
 from redworlds.jobs.prepare_sector_co2 import load_sector_co2
@@ -629,6 +630,45 @@ def physical_lines(
     return lines
 
 
+def materials_lines(
+    tonnes: pd.DataFrame | None,
+    economy: pd.DataFrame,
+    comparison: pd.DataFrame,
+    years: Collection[int] = PER_PERSON_YEARS,
+) -> list[str]:
+    """Section 7, continued: steel and cement made, kg per person per year, and world tonnes beside Medium.
+
+    Args:
+        tonnes: Mt made by (region, material) and year, or None if the step has not run.
+        economy: GDP and population by region and year.
+        comparison: The hand-entered comparison table; only Medium's production rows are read.
+        years: The years to give.
+    """
+    if tonnes is None:
+        return ["  Steel and cement: no tonnes to show."]
+    people = economy[economy["variable"] == "Population"].pivot(index="region", columns="year", values="value")
+    lines = []
+    for material in (STEEL, CEMENT):
+        made = tonnes.xs(material, level="material")
+        lines.append(f"  {material.capitalize()} made, kg per person per year (made there, not used there):")
+        for region in made.index:
+            lines.append("    " + materials_entry(region, made.loc[region], people.loc[region], years))
+        lines.append("    " + materials_entry(WORLD, made.sum(), people.sum(), years))
+        medium = comparison[
+            (comparison["scenario"] == MEDIUM) & (comparison["variable"] == f"{material}_production")
+        ].set_index("year")["value"]
+        beside = ", ".join(
+            f"{year} walk {made[year].sum():,.0f}, Medium {value:,.0f}" for year, value in medium.items()
+        )
+        lines.append(f"    World, Mt: {beside}")
+    return lines
+
+
+def materials_entry(name: str, tonnes: pd.Series, people: pd.Series, years: Collection[int]) -> str:
+    """One region's kg per person at each year: Mt x 1e9 / people."""
+    return f"{name}: " + ", ".join(f"{year} {tonnes[year] * 1e9 / people[year]:,.0f}" for year in years)
+
+
 def path_lines(curve: pd.DataFrame, comparison: pd.DataFrame, economy: pd.DataFrame, record: dict) -> list[str]:
     """Section 2: the path, the run lines, the band, growth and warming."""
     lines = ["2. The path (Gt of CO2; Medium is the marker run, IMAGE 3.4)"]
@@ -650,6 +690,7 @@ def scoreboard_report(
     sector_record: pd.DataFrame | None = None,
     electricity: pd.DataFrame | None = None,
     medium_regions: pd.DataFrame | None = None,
+    tonnes: pd.DataFrame | None = None,
 ) -> str:
     """The scoreboard as text, in its seven sections.
 
@@ -662,6 +703,7 @@ def scoreboard_report(
         sector_record: The committed sector record, for section 1.
         electricity: ``walk_electricity.csv``, or None if absent (section 7).
         medium_regions: Medium's regional figures, or None where the local file is absent (section 3).
+        tonnes: Steel and cement made by region and year, or None if absent (section 7).
     """
     lines = [
         "THE SCOREBOARD",
@@ -678,6 +720,7 @@ def scoreboard_report(
         crude_lines(curve),
         changed_lines(),
         physical_lines(electricity, economy),
+        materials_lines(tonnes, economy, comparison),
     ]
     for section in sections:
         lines.extend(section)
@@ -705,6 +748,7 @@ def main() -> None:
         sector_record=load_sector_co2(),
         electricity=load_walk_table(ELECTRICITY_FILE),
         medium_regions=load_medium_regions(),
+        tonnes=load_materials_inputs(economy).tonnes,
     )
     print(report)
 

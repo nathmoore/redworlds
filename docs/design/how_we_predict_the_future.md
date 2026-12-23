@@ -15,13 +15,14 @@ The method and the plan for the steps not yet built are in
 an input table or a default. A step that exists in code and not in the tables below is a
 bug in this page.
 
-**Status, 2026-11-16.** Three of thirteen steps are built: economy size, spending mix and
-electricity. Electricity includes recipes for wind and solar and a temporary step for
-electricity use, and both electricity steps follow a crude rule after 2025. A fifth step,
-*crude intensity*, stands in for most of the steps not yet built: one rate a year for CO₂
+**Status, 2026-12-23.** Three of thirteen steps are built (economy size, spending mix and
+electricity) and part of a fourth (steel and cement, by tonnes). Electricity includes recipes for
+wind and solar and a temporary step for electricity use, and both electricity steps follow a
+crude rule after 2025. One more step, *crude intensity*, stands in for most of the steps not yet
+built: one rate a year for CO₂
 per unit of output in each sector group and region, fitted on 2011–2019. The walk runs to
 2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)). It is a first whole curve,
-resting heavily on placeholders, not yet a baseline to play against: two thirds of its fall
+resting heavily on placeholders, not yet a baseline to play against: about half of its fall
 from growth alone rests on the crude intensity step. The steps not yet built, and the named
 assumptions, are each stated in a ledger row (see
 [The steps stated, not built](#the-steps-stated-not-built)). Nothing here feeds a
@@ -161,7 +162,7 @@ The walk's thirteen steps, grouped by what they do to emissions. Bold steps are 
 |---|---|---|
 | **How much is bought** | **1 Economy size**: more people, higher incomes | Up, strongly. The engine of the whole curve |
 | **What is bought** | **2 Spending mix**; 3 Food and diet | Small on the world total; shifts which products and regions |
-| **How things are made** | 4 General productivity; 8 Industry energy; 12 Capital | Down. The largest brake in Cap et al. 2024's test of leaving each step out |
+| **How things are made** | 4 General productivity; 8 Industry energy (**steel and cement built**); 12 Capital | Down. The largest brake in Cap et al. 2024's test of leaving each step out |
 | **Where energy comes from** | **5 Electricity mix**; 6 Road transport; 7 Heating | Down. Clean power, then moving cars and heat onto it |
 | **Smaller sources** | 9 Aviation and shipping; 10 Methane and nitrous oxide; 11 Data centres | Mixed |
 | **Where things are made** | 13 Trade | Moves emissions between regions more than it changes the total |
@@ -180,12 +181,13 @@ step 10 is built.
 | Year | Growth only | With electricity | With crude intensity | Observed |
 |---|---|---|---|---|
 | 2011 | 32.5 Gt | 32.5 Gt | 32.5 Gt | 34.5 Gt |
-| 2015 | 37.6 | 36.4 | 34.2 | 35.5 |
-| 2019 | 43.5 | 41.0 | 36.0 | 37.1 |
-| 2025 | 52.0 | 47.5 | 37.9 | 39.0 |
+| 2015 | 37.6 | 36.4 | 34.0 | 35.5 |
+| 2019 | 43.4 | 41.0 | 36.0 | 37.1 |
+| 2025 | 51.8 | 47.4 | 37.3 | 39.0 |
 
-"With electricity" is the first four steps; the crude intensity step is fitted on
-2011–2019, so only 2025 is a test of it. What stands out (the bullets describe the first
+"With electricity" is economy size, spending and the two electricity steps. The last column adds
+steel and cement by tonnes and the crude intensity step, which is fitted on 2011–2019, so only
+2025 is a test of it. What stands out (the bullets describe the first
 four steps unless they say otherwise):
 
 - **If the world had only grown, emissions would be up 60% since 2011. They are up 13%.**
@@ -211,10 +213,10 @@ four steps unless they say otherwise):
   economy in the model and barely grew in the record. About 5 Gt of the gap is industry,
   3.5 Gt of it in Mainland East Asia, where industrial CO₂ was flat while the economy more
   than doubled. About 3 Gt is transport, buildings and households' own fuel.
-- **The remaining 8.5 Gt is the unbuilt steps:** productivity, industry, and
-  electrification of transport and heat. The crude intensity step closes it by
-  construction, measuring the gap rather than explaining it: with it the walk is 37.9 Gt in
-  2025, 3% under the record.
+- **The remaining 8.5 Gt is the later steps:** productivity, industry, and
+  electrification of transport and heat. Steel and cement by tonnes explains about 3 Gt of it.
+  The crude intensity step closes the rest by construction, measuring the gap rather than
+  explaining it: with it the walk is 37.3 Gt in 2025, 4% under the record.
 - **Three regions hold most of the overshoot.** In 2025 the walk is 5.1 Gt high in
   Mainland East Asia, 2.3 Gt in Europe and Central Asia and 1.1 Gt in USA and Canada:
   about 90% of the regional total. These are the regions where the economy changed most
@@ -257,51 +259,48 @@ Gt:
 
 | Year | `walk` (OECD GDP, fetched) | `walk_fallback_gdp` (committed fallback GDP) | `growth_only` (OECD GDP) | Medium, marker run |
 |---|---|---|---|---|
-| 2025 | 37.9 | 37.9 | 47.5 | |
-| 2030 | 39.8 | 40.3 | 55.0 | 39.1 |
-| 2050 | 40.0 | 45.1 | 84.0 | 33.9 |
-| 2100 | 55.7 | 64.0 | 154.9 | 32.9 |
-| Total 2024–2100 | 3,420 | 3,790 | 7,680 | 2,646 |
+| 2025 | 37.3 | 37.3 | 47.4 | |
+| 2030 | 38.3 | 38.8 | 54.9 | 39.1 |
+| 2050 | 38.0 | 42.4 | 83.9 | 33.9 |
+| 2100 | 53.5 | 61.0 | 155.2 | 32.9 |
+| Total 2024–2100 | 3,270 | 3,590 | 7,680 | 2,646 |
 
-Run 2026-12-22 with `just walk-baseline` (stamps `8490eaac155a`, `91f2f9848af1` and
-`bcd93409b4b8`), the first run with the rest-of-Asia block split between four regions
-([`assumptions.md`](assumptions.md), "The rest-of-Asia block is split"). The world moved by
-0.3 Gt in 2050 and 1.2 in 2100, because more of Asia now sits in the regions that grow and
-emit most. The same command
-makes five more runs, each with one step left out, and `just scoreboard` prints the walk
+Run 2026-12-23 with `just walk-baseline` (stamps `d2011ed64de7`, `3fbf080e2dcf` and
+`983280723be1`), the first run with steel and cement by tonnes. That took the world from 40.3 Gt
+to 38.0 in 2050 and from 56.9 to 53.5 in 2100, most of it in Mainland East Asia. The same command
+makes six more runs, each with one step left out, and `just scoreboard` prints the walk
 against the record of 2023, by region against Medium, each step's weight and the physical
 check below. Medium's figures are harmonised to 2023 (`data/baseline/comparison.csv`).
 
-- **The walk is level to 2050 and rises after it.** About 40 Gt from 2030 to 2050, near
-  Medium's 39 in 2030 and 6 Gt above its 34 in 2050 (the seven models that ran Medium:
-  29 to 38). After 2050 it climbs to 57 Gt in 2100, where Medium stays near 33.
+- **The walk is level to 2050 and rises after it.** About 38 Gt from 2030 to 2050, near
+  Medium's 39 in 2030 and 4 Gt above its 34 in 2050, at the top of the seven models that ran
+  Medium (29 to 38). After 2050 it climbs to 53 Gt in 2100, where Medium stays near 33.
 - **CO₂ per unit of GDP falls 0.56% a year from 2050 to 2100**, against the 1.4 to 1.85% a
   year of published frozen-policy pathways. After 2050 the intensity step runs at 0.7% a
   year, the electricity mix approaches its ceiling, and growth shifts toward the regions
   that emit most per unit of output.
-- **By region, on run `walk`**, in Gt for 2025, 2050 and 2100: Mainland East Asia 12.9,
-  12.7 and 12.6; Europe and Central Asia 6.6, 6.6 and 9.0; USA and Canada 5.7, 4.6 and
-  6.0; Africa and Middle East 3.8, 5.3 and 11.5; South Asia 3.7, 6.0 and 10.3; South East
-  Asia and Pacific Ocean 3.5, 3.5 and 5.0; Latin America and the Caribbean 1.7, 1.7 and 2.5.
+- **By region, on run `walk`**, in Gt for 2025, 2050 and 2100: Mainland East Asia 12.2,
+  10.4 and 11.0; Europe and Central Asia 6.7, 6.5 and 8.6; USA and Canada 5.7, 4.5 and
+  5.9; Africa and Middle East 3.8, 5.4 and 11.5; South Asia 3.8, 6.1 and 9.3; South East
+  Asia and Pacific Ocean 3.5, 3.3 and 4.7; Latin America and the Caribbean 1.7, 1.7 and 2.5.
 - **The fallback GDP path gives more CO₂**, mainly through Mainland East Asia, whose
-  economy keeps growing after 2050 on the fallback and is flat on the OECD path (15.5 Gt in
-  2050 against 12.2).
+  economy keeps growing after 2050 on the fallback and is flat on the OECD path (13.0 Gt in
+  2050 against 10.4).
 - **Growth alone** gives 84 Gt in 2050 and 155 in 2100, and CO₂ per unit of GDP that does
   not fall after 2050. The distance between it and run `walk` is what the electricity
   rule and the crude intensity step add up to.
-- **Most of the fall from growth alone rests on placeholders.** Left out one at a time,
-  the crude intensity step is worth 29 Gt in 2050 and 67 in 2100, and the electricity mix
-  22 and 44, of a fall of 44 and 98 Gt. The two steps whose forward rows are all marked
-  `placeholder` (crude intensity and electricity use) carry 63% of the fall in 2050 and
-  65% in 2100.
-- **Against the record of 2023** the walk is within 0.1% for the world and within 10% for
+- **About half of the fall from growth alone rests on placeholders.** Left out one at a time,
+  the crude intensity step is worth 23 Gt in 2050 and 54 in 2100, the electricity mix 22 and
+  46, and steel and cement 3 and 4, of a fall of 46 and 102 Gt. Before steel and cement had
+  their own step the crude step was worth 29 and 67.
+- **Against the record of 2023** the walk is within 0.5% for the world and within 10% for
   the large sector groups, as a step fitted on 2011–2019 should be. Agriculture and waste
-  are well over but small (0.4 Gt together). South East Asia and Pacific Ocean
-  (10% over) and Europe and Central Asia (9% over) are the worst regions. Europe's figure
+  are well over but small (0.4 Gt together). Europe and Central Asia (9% over) and South East
+  Asia and Pacific Ocean (8% over) are the worst regions. Europe's figure
   flatters it: Central Asia is given too little CO₂, which hides half of an 18% excess.
 - **By region against Medium**, the walk is close in 2025 and in the poorer regions
-  throughout. The 24 Gt between them in 2100 is mostly in Mainland East Asia (12.6 against
-  3.0), Europe and Central Asia (9.0 against 2.5) and USA and Canada (6.0 against 1.8).
+  throughout. The 20 Gt between them in 2100 is mostly in Mainland East Asia (11.0 against
+  3.0), Europe and Central Asia (8.6 against 2.5) and USA and Canada (5.9 against 1.8).
 
 **Known weaknesses of this curve.** Each is stated in its step below; together:
 
@@ -320,7 +319,7 @@ check below. Medium's figures are harmonised to 2023 (`data/baseline/comparison.
 6. **The fitted rates depend on the other steps,** and must be re-fitted (`just
    fit-intensity`) when another step or its inputs change before 2019.
 7. **The handover in 2025 from fitted rates to one published rate is abrupt.** Mainland
-   East Asia's industry goes from −5.9% a year to −1.6%.
+   East Asia's industry goes from −8.3% a year to −1.6%.
 8. **The forward electricity rule grows each region's generation with its GDP on its own.**
    Electricity is not yet a result of what the walked economy buys. One sign: leave the
    economy-size step out, and 2100's CO₂ rises, because 2100's electricity is then made for
@@ -328,38 +327,38 @@ check below. Medium's figures are harmonised to 2023 (`data/baseline/comparison.
 
 ### Electricity forward: the three ceilings
 
-Run 2026-11-16, before the rest-of-Asia block was split, with `just forward-electricity` on the default GDP path, every other step as
+Run 2026-12-23 with `just forward-electricity` on the default GDP path, every other step as
 in run `walk`. World, shares of generation as the walk's table ends up (the rule's own
 shares are within a point); generation at the record's scale; power-and-heat CO₂ with the
 unwalked heat product inside it:
 
 | Ceiling (rate) | Year | Solar and wind | Fossil | Generation, TWh | Power and heat CO₂, Gt | of which heat |
 |---|---|---|---|---|---|---|
-| 60% (0.10) | 2035 | 31% | 46% | 40,600 | 16.3 | 2.6 |
-| | 2050 | 47% | 33% | 52,800 | 16.5 | 3.2 |
-| | 2100 | 59% | 29% | 96,300 | 25.9 | 5.2 |
-| 75% (0.12), central | 2035 | 37% | 40% | 40,500 | 14.7 | 2.6 |
-| | 2050 | 60% | 21% | 52,600 | 11.7 | 3.2 |
-| | 2100 | 73% | 16% | 95,700 | 16.8 | 5.2 |
-| 90% (0.155) | 2035 | 46% | 31% | 40,400 | 12.0 | 2.6 |
-| | 2050 | 74% | 6% | 52,300 | 5.9 | 3.2 |
-| | 2100 | 86% | 3% | 95,200 | 7.9 | 5.1 |
+| 60% (0.10) | 2035 | 31% | 46% | 40,700 | 16.4 | 2.5 |
+| | 2050 | 48% | 34% | 54,600 | 17.2 | 3.2 |
+| | 2100 | 60% | 31% | 104,100 | 28.9 | 5.1 |
+| 75% (0.12), central | 2035 | 37% | 41% | 40,600 | 14.8 | 2.5 |
+| | 2050 | 60% | 22% | 54,400 | 12.2 | 3.2 |
+| | 2100 | 73% | 17% | 103,500 | 18.6 | 5.1 |
+| 90% (0.155) | 2035 | 46% | 32% | 40,500 | 12.1 | 2.5 |
+| | 2050 | 75% | 7% | 54,000 | 6.2 | 3.1 |
+| | 2100 | 86% | 4% | 102,900 | 8.7 | 5.1 |
 
-In 2025 power and heat is 14.3 Gt, of which heat 2.1 (2011: 11.3 and 1.4).
+In 2025 power and heat is 14.3 Gt, of which heat about 2 (2011: 11.3 and 1.4).
 
 Beside the published figures, which are a comparison and not a target: the IEA's Current
-Policies Scenario has world generation of about 37,800 TWh in 2035 (the walk: about 40,500),
+Policies Scenario has world generation of about 37,800 TWh in 2035 (the walk: about 40,600),
 a fossil share of about 40% in 2035 and 30% in 2050, and power-sector CO₂ under 14 Gt in
 2050. Medium's marker run has 11.1 Gt from electricity supply in 2050 and a fossil share of
 generation of 30% in 2050 and 19% in 2100. The central case matches the IEA's fossil share
 in 2035, is below both in 2050, and lands near Medium's 11 Gt in 2050 only because heat
-plants, which are not walked, add 3.2 Gt; without heat it is 8.5 Gt. The ceiling is the
+plants, which are not walked, add 3.2 Gt; without heat it is 9.1 Gt. The ceiling is the
 largest single choice in the walk after 2050.
 
 By region in the central case, the fossil share of generation (the walk's table) in 2050
-and 2100: Africa and Middle East 45% and 22%; South Asia 32% and 22%; South East Asia and
-Pacific Ocean 26% and 17%; Mainland East Asia 21% and 16%; Latin America and the Caribbean
-6% and 10%; Europe and Central Asia, and USA and Canada, 0% in both (weakness 2 above).
+and 2100: Africa and Middle East 45% and 22%; South Asia 32% and 23%; South East Asia and
+Pacific Ocean 27% and 18%; Mainland East Asia 23% and 18%; Latin America and the Caribbean
+6% and 11%; Europe and Central Asia, and USA and Canada, 0% in both (weakness 2 above).
 
 ### From tonnes to temperature
 
@@ -601,6 +600,47 @@ What it assumes, and which way each assumption leans:
 The world's solar fleet comes out at about 175 EUR per MWh in 2011 and 39 in 2025; wind at
 48 and 33 (2011 euros). `just technology-recipes` prints them by region.
 
+### 8. Industry: steel and cement
+
+The first part of step 8. The rest of industry's energy is still in the crude intensity step.
+
+| | |
+|---|---|
+| **Says** | Each region makes as many tonnes of steel and cement as it was observed to, and after 2023 as many as building its stock up, and then replacing it, takes |
+| **Lands in** | `A` and `Y`: every purchase of the region's steel, and of its cement, by one factor each. `S` for the CO₂ that cement's chemistry gives off |
+| **Inputs** | Tonnes, population and income per head since 1900: `data/baseline/material_history.csv`. The rule's numbers: `data/baseline/materials.csv` |
+| **Source** | Andrew 2026, cement (CC BY 4.0). US Geological Survey, steel (public domain). CEDS, steel before 2011 (CC BY 4.0). Maddison Project 2023, income (CC BY 4.0). Pauliuk, Wang and Müller 2013, steel's ceiling (a cited figure) |
+| **Code** | `engine/materials.py`, `jobs/materials.py`; fitted by `jobs/fit_materials.py`; the record by `jobs/prepare_materials.py` |
+| **Formula** | wanted stock per head = ceiling ÷ (1 + (half income ÷ income)^2.5). Made in a year = stock ÷ lifetime + build speed × (wanted − stock) |
+
+| | Ceiling, a head | Half way at | Lasts | Slowest and fastest region, share of the gap built a year |
+|---|---|---|---|---|
+| Cement | 35 t | $8,000 a head | 80 years | USA and Canada 0.5%; Mainland East Asia 13% |
+| Steel | 13 t | $8,000 a head | 40 years | Africa and Middle East 0.4%; Mainland East Asia 11% |
+
+- **Income says how much, build speed says how fast.** A fast builder peaks early and falls. A
+  slow one climbs to a plateau. South Asia's own speed for cement (2.1%) falls between the Latin
+  American pattern (1.0%) and the East Asian (4.7%).
+- **Income and population are the only drivers.** Cities, investment and age are left out for
+  now, and the build speed is one flat number per region. Each part can be replaced without
+  touching the rest ([Start simple, leave a socket](baseline_walk.md#start-simple-leave-a-socket)).
+- **It is good over a lifetime and poor over a decade.** Tested on years it had not seen
+  (2001–2019), it did a little worse than "no change" for cement and clearly worse for steel.
+  Trust the shape to 2100, not the figure for 2030.
+- **Steel is counted where it is made.** A region that buys its steel abroad looks like a slow
+  builder. Leans low for Africa and the Middle East, and so for the world after 2050.
+- **Mainland East Asia falls to very little** by 2100, because its stock is finished early and its
+  population shrinks. Leans low.
+- **Clean steel and cement plants are left out** (under 2% of either to 2050; a ledger row).
+
+| Made, Mt a year | 2011 | 2023 | 2030 | 2050 | 2100 | Medium, 2050 and 2100 |
+|---|---|---|---|---|---|---|
+| Cement | 3,625 | 4,057 | 3,502 | 3,973 | 4,283 | 4,586 and 4,885 |
+| Steel | 1,538 | 1,885 | 1,634 | 1,717 | 1,938 | 2,478 and 3,033 |
+
+The rule lands under Medium, and under the IEA's roughly 4,400 and 2,400 Mt for 2050. Nothing is
+adjusted to close that. `just fit-materials` prints every region.
+
 ### Electricity use (temporary; stands in for parts of steps 4, 6, 7, 8 and 11)
 
 | | |
@@ -637,7 +677,7 @@ The world's solar fleet comes out at about 175 EUR per MWh in 2011 and 39 in 202
 | **Input** | `data/baseline/intensity_rates.csv`: a rate by region, group and period. Products are put in groups by `data/concordances/exiobase_to_emission_sector.csv` |
 | **Source** | Fitted on CEDS v_2025_03_18 (`data/baseline/sector_co2.csv`, CC BY 4.0); IEA, *World Energy Outlook 2025*, §3.3, p. 125 (CC BY 4.0) |
 | **Code** | `engine.emission_rates.apply_intensity`; fitted by `jobs.fit_intensity` |
-| **Formula** | 2011–2025: rate = ((record 2019 ÷ record 2011) ÷ (walk 2019 ÷ walk 2011))^(1/8) − 1, with the walk's other steps on. Then −1.6% a year to 2035, −1.4% to 2050, −0.7% after |
+| **Formula** | 2011–2025: rate = ((record 2019 ÷ record 2011) ÷ (walk 2019 ÷ walk 2011))^(1/8) − 1, with the walk's other steps on. Steel, and cement's fuel: the world's measured CO₂ per tonne, −1.5% and −2.9% a year. Then −1.6% a year to 2035, −1.4% to 2050, −0.7% after |
 
 The groups are those of the sector check: industry, fuel supply, transport-buildings-households,
 agriculture and waste. Power and heat has no rate: the electricity steps govern it.
@@ -645,9 +685,10 @@ Households' own fuel follows transport and buildings, as in the check.
 
 - **It measures what is missing; it explains nothing.** Before 2025 the rate is whatever
   closes the gap between the walk and the record over 2011–2019, so it carries every trend
-  not yet built as a step: steel and cement that did not grow with China's economy, more
-  efficient engines and boilers, coal giving way to gas in industry. Mainland East Asia's
-  industry needs −5.9% a year, the largest rate; most cells are −1% to −3%.
+  not yet built as a step: more efficient engines and boilers, coal giving way to gas in
+  industry, factories turning to dearer goods. Mainland East Asia's industry needs −8.3% a year,
+  the largest rate by far; most cells are −1% to −3%. With steel and cement now set by tonnes,
+  that rate is about everything else China makes, and nothing here explains it.
 - **It depends on the other steps.** A rate is fitted against the walk with every other step
   on, so it is re-fitted whenever one of them, or an input before 2019, changes.
 - **The rate after 2025 is energy, not CO₂.** It is the IEA Current Policies Scenario's fall in
@@ -656,18 +697,18 @@ Households' own fuel follows transport and buildings, as in the check.
   every region the world's pace, which leans high where industry is still being built and
   low where it is not.
 - **The handover in 2025 is abrupt.** Most industry cells were falling faster than 1.6% a
-  year and slow at once (Mainland East Asia's from −5.9% to −1.6%); others speed up.
+  year and slow at once (Mainland East Asia's from −8.3% to −1.6%); others speed up.
 - **After 2050 it halves** (−0.7% a year), the fallback for a lever with no mechanism.
-- **One rate for all of a group.** Cement and machinery, lorries and offices move together;
-  process CO₂ is in the record apart from fuel use but the table cannot separate them.
+- **One rate for all of a group.** Chemicals and machinery, lorries and offices move together.
+  Steel and cement have their own, and the CO₂ from cement's chemistry is left alone.
 - **Only the CO₂ row moves.** The GHG total and other rows keep their 2011 rates, so
   CO₂-equivalent read from a walked world disagrees with its CO₂.
-- **Waste, in three regions, takes the world rate**: Europe and Central Asia, South Asia, and
-  USA and Canada record under 5 Mt, too little to fit on.
+- **Waste, in four regions, takes the world rate**: Europe and Central Asia, South Asia, South
+  East Asia and Pacific Ocean, and USA and Canada are under 5 Mt, too little to fit on.
 
 ## The steps stated, not built
 
-Steps 3, 4 and 6 to 13 are designed in [`baseline_walk.md`](baseline_walk.md#the-steps)
+Steps 3, 4, 6, 7, 9 to 13 and most of 8 are designed in [`baseline_walk.md`](baseline_walk.md#the-steps)
 and not built. Each still has a row in `data/baseline/ledger.csv` saying what the walk
 assumes about it today, so every one of the thirteen is written down somewhere. A row
 marked `stated` is read by no step: it describes the walk, or the step to come. `just
@@ -680,7 +721,7 @@ ledger` checks every input table's shape and prints the thirteen steps with thei
 | 4 General productivity | Inputs per unit of output other than electricity stay at 2011; the crude intensity step stands in | Unknown; the largest step in Cap et al. 2024 | Bench task 19 |
 | 6 Road transport | Through the crude intensity step | See the named assumptions below | Task 11 |
 | 7 Heating and buildings | Through the crude intensity step | See below | Task 12 |
-| 8 Industry: steel and cement | Through the crude intensity step. Stated for task 9: steel 1,949 Mt and cement 3,932 Mt in 2050, levelling off once a region is built; near-zero routes under 2% to 2050 | Medium ties both to GDP: about 4.8 Gt more in 2050 | Task 9 |
+| 8 Industry, other than steel and cement tonnes | Through the crude intensity step. Near-zero steel and cement routes: under 2% to 2050 | Unknown: East Asia's industry is the largest rate in the crude step | Bench task 18; task 19 |
 | 9 Aviation and shipping | No step of its own: they take the transport group's crude intensity rate | Medium's fastest-growing source after 2050 | Bench task 17 |
 | 10 Methane and nitrous oxide | Their rates per unit of output stay at 2011 | No effect on CO₂ | Bench task 21 |
 | 11 Data centres | Grow with the output of computer services in the table | See below | No task yet; task 15 varies it |
@@ -728,7 +769,10 @@ eighth, in `data/baseline/technology_costs.csv`.
 | `data/baseline/technology_cards.csv` | Market status and deployment in three IEA scenarios, eighteen technologies. Not yet read by any step | IEA, *Energy Technology Perspectives 2026*, chapter 3 | CC BY 4.0 | by hand |
 | `data/baseline/held_steps.csv` | Steps held at a past year from a stated year; a held row wins over a forward rule. Empty at present | Written here | CC BY-SA 4.0 | by hand |
 | `data/baseline/ledger.csv` | A row for every step not yet built, and the named assumptions no built step reads yet, each curve as start, speed and ceiling in three cases. Read by no step; in the walk's stamp | Written here, from [`technology_change.md`](technology_change.md) and plan 03's research | CC BY-SA 4.0; a few CC BY 4.0 figures | by hand |
-| `data/baseline/intensity_rates.csv` | The crude intensity step's rates by region, group and period | Fitted on `sector_co2.csv` with the walk; IEA, *World Energy Outlook 2025*, §3.3 | CC BY 4.0 | `just fit-intensity` |
+| `data/baseline/material_history.csv` | Steel and cement made since 1900, with the CO₂ of each, population and income per head, by region | Andrew 2026; US Geological Survey; CEDS v_2025_03_18; Maddison Project 2023; Gapminder and the UN | CC BY 4.0, public domain, CC BY 3.0 IGO | `just prepare-materials` |
+| `data/baseline/steel_2011.csv` | Steel made in 2011 by country | US Geological Survey, *Minerals Yearbook 2015*, Table 10 | public domain | by hand |
+| `data/baseline/materials.csv` | The steel and cement rule: stock curves, lifetimes and build speeds | Fitted on the two rows above; one published ceiling | CC BY 4.0 | `just fit-materials` |
+| `data/baseline/intensity_rates.csv` | The crude intensity step's rates by region, group and period | Fitted on `sector_co2.csv` with the walk, and on `material_history.csv`; IEA, *World Energy Outlook 2025*, §3.3 | CC BY 4.0 | `just fit-intensity` |
 | `data/baseline/comparison.csv` | Published headline figures the walk is printed beside. A comparison, never an input | Van Vuuren et al. 2026; IEA, *World Energy Outlook 2025*; the post-2050 band from cited pathways | IIASA's terms (parts quoted, cited); CC BY 4.0 | by hand |
 | `data/concordances/exiobase_to_emission_sector.csv` | EXIOBASE product → emitting sector, for the sector check and the crude intensity step | Written here | CC BY-SA 4.0 | by hand |
 | `data/baseline/sector_co2.csv` | Fossil and industrial CO₂ by region, sector group and year, 2011–2023: the sector check and the fit | CEDS v_2025_03_18 | CC BY 4.0 | `just prepare-sector-co2` |
@@ -787,19 +831,19 @@ each quantity per person per day and ask whether it is believable.
 
 | Electricity generated, kWh per person per day | 2011 | 2025 | 2050 | 2100 |
 |---|---|---|---|---|
-| USA and Canada | 37 | 37 | 33 | 36 |
-| Europe and Central Asia | 16 | 16 | 14 | 17 |
-| Mainland East Asia | 11 | 21 | 44 | 83 |
-| Latin America and the Caribbean | 7 | 8 | 13 | 28 |
-| South East Asia and Pacific Ocean | 8 | 9 | 13 | 31 |
+| USA and Canada | 37 | 37 | 34 | 37 |
+| Europe and Central Asia | 16 | 16 | 15 | 18 |
+| Mainland East Asia | 11 | 21 | 49 | 101 |
+| Latin America and the Caribbean | 7 | 8 | 13 | 30 |
+| South East Asia and Pacific Ocean | 8 | 9 | 14 | 33 |
 | Africa and Middle East | 3 | 4 | 6 | 19 |
-| South Asia | 2 | 3 | 8 | 22 |
-| World | 8.5 | 10.6 | 15.3 | 27.1 |
+| South Asia | 2 | 3 | 8 | 21 |
+| World | 8.5 | 10.6 | 16.1 | 29.0 |
 
 Up to 2025 from the committed Ember and World Bank tables; after 2025 the walk's forward
 electricity rule (run `walk`, printed by `just scoreboard`). Rich regions stay flat to
 2100, because no step yet moves cars or heating onto electricity. Mainland East Asia's
-83 kWh in 2100 is the electricity-use rule carrying forward fifteen years in which China
+101 kWh in 2100 is the electricity-use rule carrying forward fifteen years in which China
 electrified faster than it grew; it is an artefact of the rule, not a projection. MacKay puts Britain's electricity at
 18 kWh per person per day, inside a total energy use of 125, and his plans for a Britain
 that has electrified transport and heating need 48. So the steps still to come (electric
@@ -812,17 +856,18 @@ has lost energy somewhere.
 World CO₂ in Gt, each column adding one step. Observed is the Global Carbon Budget's fossil
 and industrial series.
 
-| Year | Economy size | + spending mix | + electricity mix | + electricity use | + crude intensity | Observed | Over observed |
-|---|---|---|---|---|---|---|---|
-| 2011 (table as it stands) | 32.5 | 32.5 | 32.5 | 32.5 | 32.5 | 34.5 | −6% |
-| 2015 | 37.59 | 37.58 | 36.9 | 36.4 | 34.2 | 35.5 | −4% |
-| 2019 | 43.38 | 43.34 | 41.5 | 41.0 | 36.0 | 37.1 | −3% |
-| 2025 | 51.79 | 51.72 | 47.5 | 47.4 | 38.0 | 39.0 | −3% |
+| Year | Economy size | + spending mix | + electricity mix | + steel and cement | + electricity use | + crude intensity | Observed | Over observed |
+|---|---|---|---|---|---|---|---|---|
+| 2011 (table as it stands) | 32.5 | 32.5 | 32.5 | 32.5 | 32.5 | 32.5 | 34.5 | −6% |
+| 2015 | 37.59 | 37.58 | 36.9 | 36.2 | 35.9 | 34.0 | 35.5 | −4% |
+| 2019 | 43.38 | 43.34 | 41.5 | 40.4 | 40.1 | 36.0 | 37.1 | −3% |
+| 2025 | 51.79 | 51.72 | 47.5 | 44.3 | 44.6 | 37.3 | 39.0 | −4% |
 
-Run 2026-12-22 with `just hindcast-walk`, after the rest-of-Asia block was split. "Over observed" is for the last column of the
+Run 2026-12-23 with `just hindcast-walk`. "Over observed" is for the last column of the
 walk. The crude intensity step is fitted on 2011–2019, so 2015 and 2019 show the fit; 2025
-is a test. The bullets below are about the first four steps and quote the run before the
-split; world figures moved by under 0.2 Gt, and regional figures for Asia by more.
+is a test. Steel and cement by tonnes is worth 3.2 Gt in 2025, nearly all of it in Mainland East
+Asia (2.9 Gt). The other bullets below are about the steps without it and quote an older run,
+before the rest-of-Asia block was split; world figures moved by under 0.2 Gt.
 
 - **Growth alone overshoots by a third.** That is the size of what the other steps must
   explain.
@@ -858,30 +903,30 @@ Asia, about 3 Gt in transport, buildings and households' own fuel, 1 Gt in fuel 
 
 **With the crude intensity step** (fitted on 2011–2019, tested on 2023 without re-fitting).
 The sector record is now CEDS (`data/baseline/sector_co2.csv`), which ends in 2023. The
-world comes out at 37.3 Gt in 2023 against the record's 38.7: up 14.6% since 2011 where the
-record is up 11.4%. With the step off it is 45.2 Gt, up 39%. `just hindcast-sectors`, all
-five steps, run 2026-11-16:
+world comes out at 37.1 Gt in 2023 against the record's 38.7: up 14.1% since 2011 where the
+record is up 11.4%. With the step off it is 43.3 Gt, up 33%. `just hindcast-sectors`, every
+built step, run 2026-12-23:
 
 | Group, 2011 → 2023 | Walk | Record | Walk above the record's change |
 |---|---|---|---|
 | Power and heat (not this step) | +24% | +13% | 0.8 Gt |
-| Industry | −1% | +2% | −0.2 Gt |
-| Fuel supply | +20% | +36% | −0.4 Gt |
-| Transport, buildings and households | +17% | +14% | 0.4 Gt |
+| Industry | −3% | +2% | −0.4 Gt |
+| Fuel supply | +19% | +36% | −0.5 Gt |
+| Transport, buildings and households | +18% | +14% | 0.4 Gt |
 | Agriculture | −1% | +3% | 0.0 Gt |
 | Waste | +24% | +24% | 0.0 Gt |
 
-By region the largest misses are Europe and Central Asia (walk +1%, record −17%: 0.9 Gt
-over, of which 0.4 Gt in power and 0.25 Gt in industry, where Europe's fall after 2021 is
-not in the 2011–2019 trend), and Mainland East Asia (walk +24%, record +32%: 0.9 Gt under).
-East Asia's under-shoot is almost all one thing: CEDS's "other transformation" in China rose
+By region the largest misses are Europe and Central Asia (walk level, record −15%: 0.8 Gt
+over, of which 0.4 Gt in power and 0.2 Gt in industry, where Europe's fall after 2021 is
+not in the 2011–2019 trend), and Mainland East Asia (walk +22%, record +32%: 1.1 Gt under).
+East Asia's under-shoot is two things. The larger is in the record: CEDS's "other transformation" in China rose
 from 0.35 Gt in 2019 to 0.91 Gt in 2023 (see [`assumptions.md`](assumptions.md)), and its
-industry, which fell 3.5% in the record, falls 13% in the walk because the 2011–2019 rate is
-carried on.
+industry, which fell 3.5% in the record, falls 17% in the walk because the 2011–2019 rate is
+carried on (0.6 Gt).
 
-In 2025 the five steps give 38.0 Gt against the Global Carbon Budget's 39.0 (3% under).
-By region: Europe and Central Asia 12% over, South Asia 4%, USA and Canada 2%, South East
-Asia and Pacific Ocean 2%, and the other three 3 to 6% under. Europe's figure was 23%
+In 2025 the built steps give 37.3 Gt against the Global Carbon Budget's 39.0 (4% under).
+By region: Europe and Central Asia 13% over, South Asia 7%, USA and Canada 2%, South East
+Asia and Pacific Ocean level, and the other three 5 to 9% under. Europe's figure was 23%
 before the Caucasus and Central Asia joined it with too little CO₂.
 
 On the tapes, switching the re-spend from flat to income elasticity changes the two
@@ -893,11 +938,12 @@ freed money leans toward transport and eating out) and +0.2% (the household gas 
 - **Growth that is not the same for every product.** The economy-size step scales
   households, government and investment by one factor. The sector check says investment
   goods and heavy materials grew far more slowly than GDP where growth was fastest.
-  Candidates: scale investment by observed capital formation instead of GDP; set steel and
-  cement by tonnes produced. Both need an open data source.
+  Steel and cement are now set by tonnes. What is left is investment in other goods, scaled by
+  observed capital formation instead of GDP.
+- **Steel by where it is used**, not where it is made, so that a region that imports its steel is
+  not read as a slow builder.
 - **The steam product** in Europe and Central Asia: walk its heat-and-power plants.
-- **Mechanisms in place of the crude intensity step**: heavy materials by tonnes,
-  road transport and buildings by stock, each taking over its share of the rate.
+- **Mechanisms in place of the crude intensity step**: road transport and buildings by stock, each taking over its share of the rate.
 
 - **A saturation rule for elasticities** before step 2 is used past 2050: the
   reference-region method of Chen et al. 2022 (a region takes the elasticities of regions

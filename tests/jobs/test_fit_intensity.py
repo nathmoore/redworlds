@@ -10,16 +10,24 @@ import pytest
 
 from redworlds.engine.emission_rates import group_factors
 from redworlds.jobs.fit_intensity import (
-    FITTED_GROUPS,
     IEA_RATE_2035_TO_2050,
     IEA_RATE_TO_2035,
     RATE_AFTER_2050,
+    RATE_GROUPS,
     fit_rates,
     fitted_rate,
     rate_rows,
+    tonne_rates,
     unfit_reason,
 )
-from redworlds.jobs.sector_groups import END_USE, INDUSTRY, POWER, load_intensity_rates
+from redworlds.jobs.sector_groups import (
+    CEMENT_RATE,
+    END_USE,
+    INDUSTRY,
+    POWER,
+    STEEL_RATE,
+    load_intensity_rates,
+)
 
 LEDGER_COLUMNS = ["step", "region", "year", "variable", "value", "unit", "status", "kind", "tier", "source", "licence"]
 
@@ -53,6 +61,34 @@ def test_fit_rates_gives_an_unfittable_cell_its_groups_world_rate() -> None:
     world = fitted_rate(1.001, 1.002, 1.001, 2.002, years=8)
     assert fitted.loc[("South", INDUSTRY), "rate"] == pytest.approx(world)
     assert "world rate" in fitted.loc[("South", INDUSTRY), "note"]
+
+
+def test_a_groups_rate_is_fitted_on_what_steel_and_cement_leave() -> None:
+    """Half the group is set by its own rate; the other half must make up the rest of the record's change."""
+    index = pd.MultiIndex.from_tuples([("North", INDUSTRY)])
+    observed = pd.DataFrame({2011: [2.0], 2019: [1.8]}, index=index)  # down 10%
+    start, end = pd.Series([1.0], index=index), pd.Series([1.4], index=index)
+    before, after = pd.Series([0.6], index=index), pd.Series([0.5], index=index)
+
+    rate = fit_rates(start, end, observed, groups=(INDUSTRY,), set_before=before, set_after=after)["rate"].iloc[0]
+
+    assert 0.5 + (1.4 - 0.6) * (1.0 + rate) ** 8 == pytest.approx(0.9)
+
+
+def test_tonne_rates_are_the_worlds_change_in_co2_per_tonne() -> None:
+    history = pd.DataFrame(
+        {
+            "region": ["North", "South"] * 2,
+            "year": [2011, 2011, 2019, 2019],
+            "steel": [1.0, 1.0, 2.0, 2.0],
+            "steel_co2": [2.0, 2.0, 4.0, 4.0 * 0.99**8 * 2 - 4.0],
+            "cement": [1.0, 1.0, 1.0, 1.0],
+            "minerals_fuel_co2": [0.3, 0.3, 0.3, 0.3],
+        }
+    )
+    rates = tonne_rates(history)
+    assert rates[STEEL_RATE] == pytest.approx(-0.01)
+    assert rates[CEMENT_RATE] == pytest.approx(0.0)
 
 
 def _rates(fitted_rate_value: float = -0.02) -> pd.DataFrame:
@@ -98,11 +134,11 @@ def test_the_ledger_gives_each_periods_rate_over_its_years(year: int, expected: 
 
 
 def test_committed_ledger_covers_every_region_and_fitted_group() -> None:
-    """Seven regions, the fitted groups, four periods each; no power and heat."""
+    """Seven regions, the fitted groups and the two per-tonne ones, four periods each; no power and heat."""
     rates = load_intensity_rates()
 
     assert list(rates.columns) == LEDGER_COLUMNS
-    assert len(rates) == 7 * len(FITTED_GROUPS) * 4
-    assert set(rates["variable"]) == set(FITTED_GROUPS)
+    assert len(rates) == 7 * len(RATE_GROUPS) * 4
+    assert set(rates["variable"]) == set(RATE_GROUPS)
     assert POWER not in set(rates["variable"])
     assert rates["value"].abs().max() <= 0.10

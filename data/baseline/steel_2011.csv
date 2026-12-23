@@ -1,0 +1,89 @@
+iso3,country,thousand_tonnes
+# Crude steel made in 2011 by country, thousand tonnes. The one year of the USGS record with no
+# workbook: transcribed from U.S. Geological Survey, Minerals Yearbook 2015, Iron and Steel,
+# Table 10 (a PDF), public domain. The rows sum to 1,538 Mt; the table prints 1,540 as its
+# rounded world total. Read by redworlds.jobs.prepare_materials.
+ALB,Albania,464
+DZA,Algeria,551
+ARG,Argentina,5611
+AUS,Australia,6404
+AUT,Austria,7474
+AZE,Azerbaijan,234
+BLR,Belarus,2614
+BEL,Belgium,8026
+BIH,Bosnia Herzegovina,649
+BRA,Brazil,35220
+BGR,Bulgaria,835
+CAN,Canada,12891
+CHL,Chile,1615
+CHN,China,701968
+COL,Colombia,1287
+HRV,Croatia,96
+CUB,Cuba,282
+CZE,Czechia,5583
+ECU,Ecuador,463
+EGY,Egypt,6485
+SLV,El Salvador,97
+FIN,Finland,3989
+FRA,France,15780
+DEU,Germany,44284
+GRC,Greece,1993
+GTM,Guatemala,294
+HUN,Hungary,1746
+IND,India,73471
+IDN,Indonesia,3621
+IRN,Iran,13197
+ISR,Israel,300
+ITA,Italy,28735
+JPN,Japan,107601
+JOR,Jordan,150
+KAZ,Kazakhstan,4699
+KEN,Kenya,20
+LVA,Latvia,568
+LBY,Libya,100
+LUX,Luxembourg,2521
+MYS,Malaysia,5941
+MEX,Mexico,18110
+MDA,Moldova,313
+MNE,Montenegro,140
+MAR,Morocco,460
+NLD,Netherlands,6937
+NZL,New Zealand,844
+PRK,North Korea,1300
+MKD,North Macedonia,386
+NOR,Norway,610
+OMN,Oman,200
+PAK,Pakistan,1592
+PRY,Paraguay,30
+PER,Peru,877
+POL,Poland,8779
+PRT,Portugal,1942
+QAT,Qatar,2038
+ROU,Romania,3828
+RUS,Russia,68852
+SAU,Saudi Arabia,5275
+SRB,Serbia,1324
+SGP,Singapore,752
+SVK,Slovakia,4236
+SVN,Slovenia,648
+ZAF,South Africa,7546
+KOR,South Korea,68519
+ESP,Spain,15504
+SWE,Sweden,4867
+CHE,Switzerland,1400
+SYR,Syria,70
+TWN,Taiwan (China),20178
+THA,Thailand,4238
+PHL,The Philippines,1200
+TTO,Trinidad and Tobago,603
+TUN,Tunisia,150
+TUR,Türkiye,34107
+UGA,Uganda,30
+UKR,Ukraine,35332
+ARE,United Arab Emirates,2000
+GBR,United Kingdom,9478
+USA,United States,86400
+URY,Uruguay,81
+UZB,Uzbekistan,733
+VEN,Venezuela,2980
+VNM,Viet Nam,4900
