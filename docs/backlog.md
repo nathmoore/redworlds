@@ -369,7 +369,7 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       anchor. First number the engine should return; every REDUCE sizing hangs off it.
       *2011 table, 2026-09-17:* 9.2 Gt CO₂e/yr consumption-based, with Russia and Turkey
       inside the region (world 44.5 Gt). The 2050 figure waits on the baseline.
-- [ ] **Per-region brick calibration** (one 10-reactor block's abatement on that region's
+- [ ] **Per-region brick calibration** (one reactor's abatement on that region's
       grid), and later a global-grid-average anchor.
 - [ ] **Rebalancing weighting scheme.** *Rung 2 built 2026-11-12:* `rebalance_economy`
       takes per-product weights, and the tape export passes income elasticities (Bjelle et
@@ -480,7 +480,8 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       tape's whole magnitude. The cover (+1 year) and the ceiling (+4) are also related
       non-linearly, so the linear deployment curve understates partial rollouts slightly; the
       endpoints are exact.
-- [ ] **Remote work's cover needs re-sizing, or its ceiling re-checking.** The engine says 3
+- [ ] **Remote work's ceiling wants re-checking.** *Its cover was re-sized 2026-12-23: 39 million commuter-days a week is one brick, with
+      18 copies.* What is left is the ceiling. As written in September: the engine says 3
       copies where the game sized ~9. The difference is the teleworkable share: a sourced
       ~35% of workers times commuting's ~30% of household car distance gives an 11% ceiling
       on the basket, where the earlier working figure was 28%. Either the cover moves (the
@@ -513,7 +514,8 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       is a thumb on a ceiling, which would treat a sizing artefact as a physical finding.
       Keep the flat figure as a wing-neutral comparison and label it as that.
       *Done when:* the export carries a curve-corrected cumulative alongside the flat one.
-- [ ] **Decide whether the brick is CO₂ or CO₂e.** The anchor is denominated in CO₂e; the
+- [x] ~~**Decide whether the brick is CO₂ or CO₂e.**~~ Decided 2026-12-23 (Nathan): CO₂e. The export carries CO₂ beside it. The
+      argument, for the record: the anchor is denominated in CO₂e; the
       game's temperature reading uses TCRE, which is defined on CO₂ alone. Measured per tape,
       CO₂ is 88.0% of CO₂e for remote work, 80.8% for buy-less and 79.6% for lifetimes — so
       **two tapes worth the same CO₂e brick differ by about a tenth in their effect on 2100
@@ -603,6 +605,36 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       engine score against baseline plus the day's other tapes?
 - [ ] **Net-zero threshold and scope** if the game ever displays "reached net zero":
       regional or global, and how close counts.
+
+---
+
+## The baseline walk: what it leaves out
+
+*Moved here on 2026-12-23 when [plan 03](plans/03-baseline-walk.md) closed, in the order its evidence suggests. Electricity supply is not
+here: it is [plan 04](plans/04-power-pathways.md). Task numbers are plan 03's; its [research file](plans/03-research.md) has what each R number found.*
+
+- [ ] **Home heating in Russia and Central Asia.** Eurostat's survey leaves them out, and they heat with more gas, so the gas ban leans low.
+      *Done when:* an open source of household fuel use covers them.
+- [ ] **Methane and nitrous oxide after 2011** (task 21). The entry is under *Modelling decisions*. No effect on CO₂. It decides how every tape
+      compares in CO₂e, which is what a brick is measured in, and any temperature the game states. The US EPA's projections are the open source to start from (R19).
+- [ ] **How the game states its temperature.** The walk gives about 2.5 °C on CO₂ alone. The published 2.8 to 2.9 °C for this kind of world
+      includes methane, lost aerosol cooling and a more sensitive climate. For Nathan, once methane is in.
+- [ ] **Central Asia's own emissions** (task 33). The rest-of-Asia block is split at one rate of emissions per euro, so the Caucasus and Central Asia get
+      0.20 Gt in 2011 against 0.52 on record. That hides about 0.4 Gt of Europe and Central Asia's excess, in the region the tapes are set in.
+      *Done when:* the block's emissions are split by the CEDS record, sector by sector.
+- [ ] **Europe and Central Asia's power** (task 13). It reads 20% under the record from 2011, which is the table's own booking. The region is inside its pass mark.
+- [ ] **Steel by where it is used** (task 34). The rule reads steel where it is made, so a region that imports it looks like a slow builder.
+      The table's trade shares could turn tonnes made into tonnes used. Leans low after 2050.
+- [ ] **Food and diet** (task 22). About ±0.3 Gt in 2050. Diet tapes need it more than the baseline does (R21).
+- [ ] **Growth by kind of demand** (task 4). China's investment share falls as its growth does. About 0.15 Gt in the hindcast, and steel and cement already carry most of it (R5, R6).
+- [ ] **Poorer regions' budgets coming to look like rich ones** (task 16). Under 0.5 Gt in 2050 (R16).
+- [ ] **Trade** (task 20). Who buys from whom stays as in 2011. Under 1% of world CO₂, and it moves CO₂ between regions (R22).
+- [ ] **Seven regions or 49** (task 25, Q1). Inputs are kept by country, so 49 can be switched on. Published walks run at 49.
+- [ ] **Who lives in a household** (tasks 23 and 30). Age is in the population file; household size has no source; town and country differ most in China.
+- [ ] **Capital by kind** (task 24). Capital coefficients stored apart, and 2011's trough in construction.
+- [ ] **A guide to using your own data for a step** (task 28), now that the steps have settled.
+- [ ] **Licences nobody has read:** Global Energy Monitor's download form, the IPCC emission factor database, the Energy Institute's *Statistical Review*, and the
+      US EIA's public-domain statement on shares it estimated from the IEA's balances. Each needs a person with a browser, only when a task wants the source.
 
 ---
 

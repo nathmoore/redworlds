@@ -1,6 +1,6 @@
 # 03 — The baseline walk: 2011 → 2025 → 2050 → 2100
 
-**Status: OPEN** (opened 2026-11-11).
+**Status: CLOSED 2026-12-23** (opened 2026-11-11).
 
 The design this plan builds is in [`../design/baseline_walk.md`](../design/baseline_walk.md):
 the method, the steps, the inputs and their sources. This file is what a session reads
@@ -8,18 +8,22 @@ first: the intent, where to resume, the task list and the log of sessions. Decis
 research and the record of earlier sessions are in three companion files, listed under
 [The files of this plan](#the-files-of-this-plan).
 
-## For Nathan
+**Outcome: met** (Nathan, 2026-12-23). The walk lands 4.6% under the record in 2023, and at 34.4 Gt in 2050 and 31.2 Gt in 2100 beside *Medium*'s
+34 and 33. Every assumption is a row with a source. All nine tapes are solved on the walked worlds. The evidence for each criterion is in
+[Checkpoint 3](#checkpoint-3-is-the-intent-met).
 
-*What needs a call from you, newest first. Work carries on with the default, so nothing here blocks.*
+> **Unticked boxes below are history, not work.** This plan is closed: do not treat it as a to-do list or try to finish it. What it left
+> open is in [`../backlog.md`](../backlog.md) § *The baseline walk: what it leaves out*, and electricity carries on in [plan 04](04-power-pathways.md).
 
-| | Question | Default we are using |
-|---|---|---|
-| 1 | **Checkpoint 3: is the intent met?** All four success criteria are, on our reading: [the case for it](#checkpoint-3-is-the-intent-met). If yes, the plan closes and deeper work on power carries on in [plan 04](04-power-pathways.md) | The plan stays open until you say |
-| 2 | **Is ten reactors still the right brick?** It is now worth 1.79 Gt and was 0.555, because a reactor now replaces the energy it makes. So one tape is bigger (26 million homes, 39 million cars), and fewer fit in the region: 5 of nuclear, 1 of remote work. Three reactors would bring back about the old size, with covers and copies as before | Ten, as the contract says. One number and a re-sizing either way |
-| 3 | **Does a brick count CO₂, or all greenhouse gases?** Nuclear is 93% CO₂, Buy Less 55%. The game's temperature reads CO₂ alone | All of them (CO₂e) |
-| 4 | **Does Smart Grid take five years to build?** Its record says so; the engine has always scored it as ramping up from the first year | No build years |
+**Deferred topics.** What else was in play, one line each, written to be pasted into a new conversation:
 
-Your answers of 2026-12-23 are in [Decided](03-decisions.md#decided).
+- Methane and nitrous oxide after 2011: every tape is measured in CO₂e, and these gases have no rule yet, which favours tapes that cut goods.
+- What a TWh from a new plant really replaces, by season and hour (plan 04, task 14).
+- Splitting the rest-of-Asia block's emissions by the CEDS record: it moves Europe and Central Asia's total by about 0.3 Gt.
+- Cars and trucks apart in the road step: it brings down the electric-car and remote-work tapes.
+- How the game states a temperature, when the walk alone gives about 2.5 °C and the published figure is 2.8 to 2.9.
+- Whether the game opens in 2040 or 2050. Both tables are built, and the same covers serve both.
+- Whether Smart Grid takes five years to build. Scored as ramping up from the first year until Nathan says.
 
 ## The sessions left
 
@@ -36,7 +40,7 @@ One row is one sitting.
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | **Done** 2026-12-23 | Nothing |
 | **S5b** | Tapes swap energy, not money | [36, 37](#s5b-tapes-swap-energy-not-money) | **Done** 2026-12-23 | Nothing |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | **Done** 2026-12-23, ahead of S5's end | Nothing |
-| **S7** | Close | [closing steps](#s7-close) | **Next**, when Checkpoint 3 is answered | **Checkpoint 3.** Is the intent met |
+| **S7** | Close | [closing steps](#s7-close) | **Done** 2026-12-23 | Checkpoint 3, answered 2026-12-23 |
 
 **The finish line** is a walk that is workable and can be defended: the four success criteria below,
 with every domain at its level in [the table of levels](#levels-one-pass-across-every-domain) and
@@ -55,7 +59,7 @@ Every use of fuel has a rule with a driver. Under a tenth of the fall from growt
 replaces a TWh. The game's own code was run on both tables and its totals agree on every tape; it would need to read the opening year from the
 table for 2040, and `effect_profile` to draw the yearly line.
 
-**Next.** Checkpoint 3 is with Nathan. If the intent is met, S7 closes the plan. Deeper work on electricity is [plan 04](04-power-pathways.md), task 1.
+**Next.** Nothing here. Deeper work on electricity is [plan 04](04-power-pathways.md).
 
 ## The intent
 
@@ -489,7 +493,7 @@ Done 2026-12-23: [what each named assumption is worth](../design/how_we_predict_
 
 ### S7: close
 
-- [ ] **Close.** Harvest decisions into `assumptions.md`, migrate what is open and the bench to the
+- [x] **Close.** Harvest decisions into `assumptions.md`, migrate what is open and the bench to the
   backlog, write the deferred topics, stamp the header (`AGENTS.md`, modelling
   discipline 5). The designer says whether the intent is met.
 
@@ -535,6 +539,19 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the tenth are in
 [`03-history.md`](03-history.md), as written.
+
+### Twelfth session, 2026-12-23: the brick becomes one reactor, and the plan closes
+
+**Set out to do.** Nathan's answers: the intent is met; the brick is one reactor and not ten; it stays on CO₂e.
+
+**Found.** One reactor is worth 0.179 Gt from 2050 and 0.231 from 2040, a tenth of ten to three figures, so the bend in the build solve is too small to
+matter. Every other cover was solved again. The same rounded covers hold for both openings, within 7 and 8% of a brick. Smart Grid used to fall short of a brick
+and now has two in it.
+
+**Changed.** Covers, `BRICK_TONNES`, the contract, tape records and tests. The bench and the open questions are in the backlog. The source register has the
+licences read since 14 November.
+
+**Not verified.** The notebooks in `examples/`.
 
 ### Eleventh session, 2026-12-23: the tapes move to the walked world
 
