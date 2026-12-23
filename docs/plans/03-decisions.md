@@ -26,13 +26,9 @@ answer.*
 1. **Is the walk close enough to the record? (Q2)** Marks: the world within 10%, sector groups 15 to 30%, large regions
    25%. *Default: accept, with any group that misses explained.*
 2. **Does the game start using the 2050 world now? (Q10)** *Default: yes, in S5.* The longer note is just below.
-3. **How fast do electric cars spread in China and Europe?** You chose one pace, 0.06 a year, because it sat near the
-   IEA's Current Policies. That has moved: the IEA's 2026 outlook has over 90% of car sales in China and the EU by 2035, and ours
-   has 66% and 39%. Matching it takes about 0.7 Gt off road CO₂ in 2050. *Default: leave your pace, and say
-   so.*
-4. **Should solar and wind have a ceiling for each region?** One 75% ceiling leaves almost no fossil power in Europe and Latin America by 2050,
-   and 16% in the world, where the IEA and Medium have about 30%. *Default: leave it, and show the 60% case beside it.*
-5. **Is there one thing worth going deeper on** before the 2050 world is fixed? *Default: no.*
+3. **Should solar and wind have a ceiling for each region?** One 75% ceiling leaves almost no fossil power in Europe and Latin America by 2050,
+   and 17% in the world, where the IEA and Medium have about 30%. *Default: leave it, and show the 60% case beside it.*
+4. **Is there one thing worth going deeper on** before the 2050 world is fixed? *Default: no.*
 
 **From session 2B (tenth session, 2026-12-23): should the game start using the 2050 world now?
 (Q10)** The default asks for two things, and one is met.
@@ -279,6 +275,10 @@ change course later.
 
 ## Decided
 
+- **Electric cars follow the IEA's latest outlook where it speaks for a region** (Nathan, 2026-12-23). The one pace
+  chosen on 2026-11-16 sat near the IEA's Current Policies of the time, and its 2026 outlook moved. So
+  Mainland East Asia, Europe and Central Asia, and South East Asia and Pacific Ocean now head for its shares for 2035 (90, 80
+  and 25% of car sales; 60% of trucks in East Asia). The other four regions keep 0.06 a year, and the ceiling stays at 95%.
 - **The rest of the plan goes level by level, to a workable and defensible walk** (Nathan, 2026-12-23).
   Every domain that matters reaches a simple rule before any more go deeper; domains may
   finish at different levels. Extras go to the bench. Between checkpoints the work runs without Nathan where it can: seven

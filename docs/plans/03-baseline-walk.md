@@ -19,7 +19,7 @@ One row is one sitting.
 | **S1** | Buildings, the simple version | [12](#s1-buildings) | **Next** | Nothing |
 | **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | To do | Nothing |
 | **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | To do | Nothing |
-| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | To do | **Checkpoint 2.** Five calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
+| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | To do | **Checkpoint 2.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | To do | Nothing, once checkpoint 2 is answered |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | To do | Nothing |
 | **S7** | Close | [closing steps](#s7-close) | To do | **Checkpoint 3.** Is the intent met |
@@ -31,9 +31,9 @@ every loose connection either closed or stated with which way it leans. Anything
 
 ## Resume here
 
-*Written 2026-12-23, tenth session, after task 11 and the reorder.*
+*Written 2026-12-23, tenth session, after task 11, the reorder and the regional electric-car pace.*
 
-**Where the walk is.** 35.4 Gt in 2050 and 41.3 Gt in 2100, against Medium's 34 and 33, and inside the
+**Where the walk is.** 35.0 Gt in 2050 and 41.1 Gt in 2100, against Medium's 34 and 33, and inside the
 range of the seven Medium runs in both years. Electricity, steel and cement, and road transport have
 mechanisms of their own. About a third of the fall from growth alone still rests on the crude
 step. Stamps and tables are in
@@ -174,7 +174,7 @@ level is a fine place to finish where the domain moves little; the last column s
 | 3 Food and diet | 1 | 1 | – | About 0.3 Gt either way in 2050 (R21) |
 | 4 General productivity | 1 | 2 | S3 | Sets the pace after 2050 |
 | 5 Electricity | 3 | 3 | done | The largest step |
-| 6 Road transport | 3 | 3 | done | 4 Gt in 2050, 18 in 2100 |
+| 6 Road transport | 3 | 3 | done | 5 Gt in 2050, 18 in 2100 |
 | 7 Buildings | 1 | 2 | S1 | Most of what separates Europe and North America from Medium, with industry |
 | 8 Steel and cement | 3 | 3 | done | |
 | 8 Other industry, and fuel supply | 1 | 2 | S3 | The largest rate in the crude step |
@@ -475,10 +475,9 @@ go to the backlog when the plan closes. In the order the evidence so far suggest
 | 23 · Demographic inputs to step 2 | 2; assumption | Age is in KC's file (R2); household size has no source |
 | 24 · Capital coefficients stored separately; the 2011 construction trough | 12; medium | |
 | 25 · The economy-size step at 7 and at 49 regions | | Closes Q1 |
-| 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. The walk's world fossil share in 2050 is 16% against the IEA's and Medium's 30%, worth 4 to 5 Gt. A ceiling on what is left after hydro and nuclear is the simplest form |
+| 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. The walk's world fossil share in 2050 is 17% against the IEA's and Medium's 30%, worth 4 to 5 Gt. A ceiling on what is left after hydro and nuclear is the simplest form |
 | 33 · Central Asia's own emissions | 1; medium | *New 2026-12-22 (task 27).* The split gives each part of the rest-of-Asia block the same emissions per euro. The Caucasus and Central Asia get 0.20 Gt in 2011 against 0.52 on record. It hides about 0.4 Gt of Europe's excess in the region the tapes are set in, so take it beside task 13. Splitting the block's emissions by the CEDS record, sector by sector, would fix it |
 | 13 · Europe and Central Asia's steam product | 5; medium | *Benched 2026-12-23.* 0.4 Gt in the region the tapes are set in. The region is inside its pass mark (8% over); power in it reads 20% under the record from 2011, which is the table's own booking |
-| 36 · A pace of electric-car sales for each region | 6; small | *New 2026-12-23 (task 11).* One pace gives 66% of sales in East Asia and 39% in Europe in 2035; the IEA's 2026 outlook has over 90% in China and the EU. About 0.7 Gt in 2050. Nathan's call at checkpoint 2 |
 | 26 · Tapes after 2050 re-solved at later years | | *Benched 2026-12-23.* Scaled along the baseline until then (Q14) |
 | 28 · The page "Using your own data for a step" | | *Benched 2026-12-23.* Wanted, and easier to write once the steps have settled |
 | 30 · Urban and rural households | 2; medium | *New 2026-11-16 (task 29, R34).* Second order for the world total; the gap is large in China (about 2.6×, mostly income) and small in India. Urban form already enters as a ceiling on cars and floor area (tasks 11, 12) |
@@ -493,7 +492,23 @@ Newest first. One entry per session: what it set out to do, how it went, what it
 what changed in the plan, and what it did not verify. Entries before the tenth are in
 [`03-history.md`](03-history.md), as written.
 
-### Tenth session, last entry 2026-12-23: the order of what is left
+### Tenth session, after the reorder, 2026-12-23: electric cars follow the IEA by region
+
+**Set out to do.** Nathan's call: take the pace of electric-car sales from the IEA's 2026 outlook, by region.
+
+**Built.** A region with a published share for 2035 climbs at the speed that gets it there (`sales_curve` in
+`jobs/road_transport.py`): Mainland East Asia, Europe and Central Asia, South East Asia and Pacific Ocean. The other four keep 0.06.
+
+**Found.** The world goes from 35.4 to 35.0 Gt in 2050 and from 41.3 to 41.1 in 2100 (run `walk`, stamp
+`35043f694ba4`). The faster cars also need more electricity, so the walk falls by less than road CO₂ does. Nothing before 2023 moved, so
+the crude step was not re-fitted.
+
+**Changed in the plan.** Task 36 is done and off the bench. Checkpoint 2 has four questions, from five.
+
+**Not verified.** Europe and Central Asia's 80% is our reading of the IEA's "over 90%" for the European Union, lowered for the
+countries outside it. The integration tests were not run.
+
+### Tenth session, 2026-12-23: the order of what is left
 
 **Set out to do.** Nathan asked whether the walk should go level by level across every domain,
 and then for an order that a session can be pointed at and left to follow, kept to a workable,

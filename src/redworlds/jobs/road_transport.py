@@ -7,8 +7,9 @@ After it, four questions, each a function that can be replaced on its own:
    (``engine/need.py``), as if every vehicle burnt fuel. Fitted by ``jobs/fit_road_transport.py``.
 2. **How much fuel that takes**: a little less each year, fitted with the curve.
 3. **How much of it is electric** (:func:`electric_share`): the electric share of sales follows an
-   S-curve from each region's 2025, and the fleet follows as vehicles are replaced
-   (``engine/fleet.py``). Cars and trucks are counted apart and then weighed together.
+   S-curve from each region's 2025, toward a published 2035 share where there is one, and the
+   fleet follows as vehicles are replaced (``engine/fleet.py``). Cars and trucks
+   are counted apart and then weighed together.
 4. **What electricity it draws** (:func:`road_electricity`), handed to the electricity steps as a part of
    the region's need (``jobs/electricity_demand.py``).
 
@@ -28,7 +29,7 @@ from dataclasses import dataclass
 import pandas as pd
 import pymrio
 
-from redworlds.engine.electricity import logistic_share
+from redworlds.engine.electricity import logistic_share, logistic_speed
 from redworlds.engine.emission_rates import scale_part
 from redworlds.engine.fleet import electric_share_of_fleet
 from redworlds.engine.io_tables import recalculate_from_final_demand
@@ -49,6 +50,7 @@ BASE_YEAR: int = 2011
 RECORD_LAST_YEAR: int = 2023
 ELECTRICITY_RECORD_LAST_YEAR: int = 2025
 SALES_YEAR: int = 2025  # the year of the regional sales shares
+OUTLOOK_YEAR: int = 2035  # the year of the published outlook some regions head for
 ALL_REGIONS: str = "World"
 
 CARS: str = "car"
@@ -61,7 +63,7 @@ PEOPLE_PER_MILLION: float = 1e6
 
 @dataclass(frozen=True)
 class SalesCurve:
-    """The electric share of sales: an S-curve every region climbs from its own 2025."""
+    """The electric share of sales: an S-curve climbed from a region's own 2025."""
 
     speed: float
     ceiling: float
@@ -97,9 +99,26 @@ def parameter(ledger: pd.DataFrame, variable: str, region: str = ALL_REGIONS) ->
     return float(rows[region] if region in rows.index else rows[ALL_REGIONS])
 
 
-def sales_curve(ledger: pd.DataFrame, case: str = CENTRAL) -> SalesCurve:
-    """Return the named assumption for one case: low, central or high."""
-    return SalesCurve(parameter(ledger, f"ev_sales_speed_{case}"), parameter(ledger, f"ev_sales_ceiling_{case}"))
+def outlook_share(ledger: pd.DataFrame, region: str, vehicle: str) -> float | None:
+    """Return the electric share of sales the published outlook gives a region in 2035, or None."""
+    rows = ledger[(ledger["variable"] == f"ev_{vehicle}_sales_share_{OUTLOOK_YEAR}") & (ledger["region"] == region)]
+    return None if rows.empty else float(rows["value"].iloc[0])
+
+
+def sales_curve(
+    ledger: pd.DataFrame, case: str = CENTRAL, region: str = ALL_REGIONS, vehicle: str = CARS
+) -> SalesCurve:
+    """Return the named assumption for one case (low, central or high), region and kind of vehicle.
+
+    In the central case, a region with a published share for 2035 climbs at the pace that gets
+    it there from its 2025. Everyone else, and the other two cases, take the world's pace.
+    """
+    speed, ceiling = parameter(ledger, f"ev_sales_speed_{case}"), parameter(ledger, f"ev_sales_ceiling_{case}")
+    heading_for = outlook_share(ledger, region, vehicle) if case == CENTRAL else None
+    if heading_for is not None:
+        start = parameter(ledger, f"ev_{vehicle}_sales_share", region)
+        speed = logistic_speed(start, heading_for, ceiling, OUTLOOK_YEAR - SALES_YEAR)
+    return SalesCurve(speed, ceiling)
 
 
 def driving(ledger: pd.DataFrame, drivers: pd.DataFrame, start_mt: float) -> pd.Series:
@@ -121,7 +140,7 @@ def driving(ledger: pd.DataFrame, drivers: pd.DataFrame, start_mt: float) -> pd.
     return per_head * people / KG_PER_MT
 
 
-def electric_fleets(ledger: pd.DataFrame, driven: pd.Series, region: str, sales: SalesCurve) -> pd.DataFrame:
+def electric_fleets(ledger: pd.DataFrame, driven: pd.Series, region: str, case: str = CENTRAL) -> pd.DataFrame:
     """Return the electric share of the fleet by year, for cars and for trucks.
 
     Each fleet grows as the driving does.
@@ -129,6 +148,7 @@ def electric_fleets(ledger: pd.DataFrame, driven: pd.Series, region: str, sales:
     fleets = {}
     for vehicle in VEHICLES:
         start = parameter(ledger, f"ev_{vehicle}_sales_share", region)
+        sales = sales_curve(ledger, case, region, vehicle)
         sold = pd.Series({year: sales.share(start, year) for year in driven.index})
         fleets[vehicle] = electric_share_of_fleet(
             driven,
@@ -153,11 +173,11 @@ def road_electricity(ledger: pd.DataFrame, fuel_replaced_mt: pd.Series) -> pd.Se
     return fuel_replaced_mt * parameter(ledger, "ev_kwh_per_kg_co2")
 
 
-def region_path(ledger: pd.DataFrame, record: pd.Series, drivers: pd.DataFrame, region: str, sales: SalesCurve):
+def region_path(ledger: pd.DataFrame, record: pd.Series, drivers: pd.DataFrame, region: str, case: str = CENTRAL):
     """Return one region's (road CO2 in Mt, TWh drawn, electric share of cars), by year from the record's last."""
     # The fleets need only how driving grows, which does not depend on the level it starts from.
     growth = driving(ledger, drivers, float(record[RECORD_LAST_YEAR]))
-    fleets = electric_fleets(ledger, growth, region, sales)
+    fleets = electric_fleets(ledger, growth, region, case)
     electric = electric_share(ledger, fleets)
     years_on = growth.index.to_numpy(dtype=float) - RECORD_LAST_YEAR
     less_fuel = (1.0 - parameter(ledger, "road_fuel_yearly_fall")) ** years_on
@@ -176,10 +196,9 @@ def road_path(
         drivers: {region: income and population by year}, from the record's last year.
         case: The case of the electric share of sales.
     """
-    sales = sales_curve(ledger, case)
     co2, electricity, cars = {}, {}, {}
     for region, table in drivers.items():
-        burnt, drawn, cars[region] = region_path(ledger, record[region], table, region, sales)
+        burnt, drawn, cars[region] = region_path(ledger, record[region], table, region, case)
         co2[region] = pd.concat([record[region].loc[: RECORD_LAST_YEAR - 1], burnt])
         electricity[region] = (drawn - drawn[ELECTRICITY_RECORD_LAST_YEAR]).loc[ELECTRICITY_RECORD_LAST_YEAR:]
     return RoadPath(pd.DataFrame(co2), pd.DataFrame(electricity), pd.DataFrame(cars))

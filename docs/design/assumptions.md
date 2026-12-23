@@ -673,10 +673,12 @@ four parts, each a function that can be replaced on its own (`jobs/road_transpor
   million people or more, 1980–2022. The record cannot tell the two apart well: ceilings from 3,000 to
   8,000 kg, with yearly falls from 0 to 0.75%, fit almost equally. On years held back (2011–2019) the
   curve missed by 11% weighted by size, against 17% for no change and 13% for growing with income.
-- **Electric shares of sales climb an S-curve** from each region's own 2025. The speed (0.06 a year)
-  and ceiling (95%) are the designer's choice of 2026-11-16 and the same everywhere, for trucks as
-  for cars. Leans high on fuel in Mainland East Asia and in Europe, where it gives 66% and 39% of car sales in 2035;
-  the IEA's 2026 outlook has over 90% in China and in the European Union. A speed for each region is the socket. Sales shares outside the three
+- **Electric shares of sales climb an S-curve** from each region's own 2025. The ceiling (95%)
+  is the designer's choice and the same everywhere. The speed is set by region where the IEA's *Global EV Outlook
+  2026* gives a share for 2035 on current policies, and is 0.06 a year elsewhere. Those shares are inputs here,
+  so agreement with the IEA on electric cars is no check on the walk. For Europe and Central Asia the European Union's "over 90%"
+  is lowered to 80% for the countries outside it, by our estimate. Trucks have a figure of their own
+  in Mainland East Asia (60%) and take 0.06 elsewhere. Sales shares outside the three
   big markets are our estimates from a few countries' published figures.
 - **The fleet follows as vehicles are replaced.** Cars last 13 to 20 years by region, trucks 15. A
   car scrapped is as likely to be electric as any other on the road. The trade in used cars is left out: it would

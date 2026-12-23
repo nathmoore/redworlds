@@ -158,6 +158,17 @@ def test_every_case_leaves_from_the_regions_own_share() -> None:
     assert SalesCurve(0.06, 0.95).share(0.53, 2100) < 0.95
 
 
+def test_a_region_with_a_published_share_for_2035_gets_there_and_the_others_take_the_worlds_pace() -> None:
+    ledger = load_road_ledger()
+    start = parameter(ledger, "ev_car_sales_share", "Mainland East Asia")
+
+    assert sales_curve(ledger, region="Mainland East Asia").share(start, 2035) == pytest.approx(0.90)
+    assert sales_curve(ledger, region="South Asia") == sales_curve(ledger)
+    assert sales_curve(ledger, "high", "Mainland East Asia") == sales_curve(ledger, "high")
+    # Trucks do not follow a region's cars: Europe has a figure for cars only.
+    assert sales_curve(ledger, region="Europe and Central Asia", vehicle="truck") == sales_curve(ledger)
+
+
 def test_the_committed_record_gives_every_region_its_road_co2() -> None:
     record = road_record(load_sector_co2())
 

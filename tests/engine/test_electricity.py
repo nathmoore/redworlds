@@ -16,6 +16,7 @@ from redworlds.engine.electricity import (
     implied_prices,
     install_recipe,
     logistic_share,
+    logistic_speed,
     mix_from_change_ratios,
     reliable_technologies,
     scale_electricity_use,
@@ -355,3 +356,11 @@ def test_forward_mix_needs_a_rule_for_every_source() -> None:
     """A source in no group is an error, not silently dropped."""
     with pytest.raises(ValueError, match="no forward rule"):
         _mix_ahead(100.0, 30.0, {"nuclear": 20.0, "hydro": 20.0}, START | {"tidal": 1.0})
+
+
+def test_logistic_speed_is_the_rate_that_joins_two_shares() -> None:
+    speed = logistic_speed(0.26, 0.80, ceiling=0.95, years=10)
+
+    assert logistic_share(0.26, 0.95, speed, 10) == pytest.approx(0.80)
+    with pytest.raises(ValueError, match="between 0 and the ceiling"):
+        logistic_speed(0.26, 0.96, ceiling=0.95, years=10)

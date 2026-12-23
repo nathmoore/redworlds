@@ -3,9 +3,10 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # redworlds.jobs.road_transport, which says what is done with each row.
 #
 # The electric share of car sales is a named assumption with three dials, each in three cases (low,
-# central, high): start, speed (the logistic rate a year) and ceiling. Speed and ceiling are the same for
-# every region and for trucks. Each region leaves from its own 2025 share (ev_car_sales_share,
-# ev_truck_sales_share); ev_sales_start is the world's, for reference.
+# central, high): start, speed (the logistic rate a year) and ceiling. Each region leaves from its own 2025
+# share (ev_car_sales_share, ev_truck_sales_share); ev_sales_start is the world's, for reference. In the
+# central case a region with a share for 2035 (ev_car_sales_share_2035, ev_truck_sales_share_2035) climbs at the
+# pace that gets it there; the others take ev_sales_speed_central. The low and high cases are one pace for all.
 #
 # A region without a row of its own takes the World row.
 # status: provisional = a published figure, used as stated or nearly; placeholder = our estimate.
@@ -36,10 +37,14 @@ road_transport,Europe and Central Asia,2024,car_life,18,years,provisional,backgr
 road_transport,Mainland East Asia,2024,car_life,13,years,provisional,background,read off,"China median 12.9 in 2016, Energy Policy 129 (2019) (cited in R12)",CC BY-SA 4.0
 road_transport,World,2024,truck_life,15,years,placeholder,background,read off,"India's heavy trucks retire at 15 on average (ICCT, cited in R12); one figure for every region",CC BY-SA 4.0
 road_transport,World,2024,ev_kwh_per_kg_co2,1.1,kWh drawn per kg of road CO2 replaced,provisional,background,read off,"IEA Global EV Outlook 2026, outlook chapter (CC BY 4.0): 250 TWh for 1.7 million barrels a day in 2025 is 1.0; 1 500 TWh for 9 in 2035 is 1.2",CC BY-SA 4.0
+road_transport,Mainland East Asia,2035,ev_car_sales_share_2035,0.9,electric share of car sales in 2035,provisional,named assumption,read off,"China over 90% on current policies: IEA Global EV Outlook 2026, executive summary (report text, CC BY 4.0). Chosen 2026-12-23",CC BY-SA 4.0
+road_transport,Europe and Central Asia,2035,ev_car_sales_share_2035,0.8,electric share of car sales in 2035,provisional,named assumption,read off,"European Union over 90% on current policies: IEA Global EV Outlook 2026, executive summary (report text, CC BY 4.0); lower for the rest of the region, about one car in eight sold, at 20 to 30%. Chosen 2026-12-23",CC BY-SA 4.0
+road_transport,South East Asia and Pacific Ocean,2035,ev_car_sales_share_2035,0.25,electric share of car sales in 2035,placeholder,named assumption,read off,"Estimate: up to three times 2025's in Southeast Asia: IEA Global EV Outlook 2026, executive summary (report text, CC BY 4.0); less for Japan and Australia, which it does not give. Chosen 2026-12-23",CC BY-SA 4.0
+road_transport,Mainland East Asia,2035,ev_truck_sales_share_2035,0.6,electric share of truck sales in 2035,provisional,named assumption,read off,"China 60% on current policies: IEA Global EV Outlook 2026, executive summary (report text, CC BY 4.0). Chosen 2026-12-23",CC BY-SA 4.0
 road_transport,World,2026,ev_sales_start_central,0.25,share of car sales in 2025,provisional,named assumption,read off,"The world's 2025 share, for reference; regions leave from their own (ev_car_sales_share): 25% of car sales in IEA Global EV Outlook 2026, Trends in electric cars (report text, CC BY 4.0)",CC BY-SA 4.0
 road_transport,World,2026,ev_sales_start_low,0.25,share of car sales in 2025,provisional,named assumption,read off,"The world's 2025 share, for reference; regions leave from their own (ev_car_sales_share): 25% of car sales in IEA Global EV Outlook 2026, Trends in electric cars (report text, CC BY 4.0)",CC BY-SA 4.0
 road_transport,World,2026,ev_sales_start_high,0.25,share of car sales in 2025,provisional,named assumption,read off,"The world's 2025 share, for reference; regions leave from their own (ev_car_sales_share): 25% of car sales in IEA Global EV Outlook 2026, Trends in electric cars (report text, CC BY 4.0)",CC BY-SA 4.0
-road_transport,World,2026,ev_sales_speed_central,0.06,logistic rate per year,provisional,named assumption,committed,"Chosen, not fitted, as for solar and wind: about 37% of sales in 2035, near the IEA's Current Policies (35-40%), then still climbing: 58% in 2050, near the IEA's Stated Policies (59%, technology_change.md), 92% in 2100. Chosen by the designer 2026-11-16 (session 1C), on the task 29 default of a share that keeps climbing",CC BY-SA 4.0
+road_transport,World,2026,ev_sales_speed_central,0.06,logistic rate per year,provisional,named assumption,committed,"Chosen, not fitted, 2026-11-16; since 2026-12-23 for regions with no published 2035 share of their own. With those, the world comes to about half of car sales in 2035, as in the IEA's Global EV Outlook 2026",CC BY-SA 4.0
 road_transport,World,2026,ev_sales_speed_low,0.25,logistic rate per year,provisional,named assumption,committed,"Reaches the low ceiling by the mid-2030s, as the IEA's Current Policies does",CC BY-SA 4.0
 road_transport,World,2026,ev_sales_speed_high,0.25,logistic rate per year,provisional,named assumption,committed,About the world's pace of 2020-2025 kept up: 80% of sales in 2035. The IEA's Net Zero has all sales by 2035,CC BY-SA 4.0
 road_transport,World,2026,ev_sales_ceiling_central,0.95,share of car sales,provisional,named assumption,committed,"Nearly all car sales, with a remainder of fuel cars for uses electric cars do not yet serve; a judgement (technology_change.md, choices still open 1)",CC BY-SA 4.0

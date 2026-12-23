@@ -401,6 +401,14 @@ def electricity_use_factor(model_twh: float, base_twh: float, observed_base: flo
     return base_twh * observed_target / observed_base / model_twh
 
 
+def logistic_speed(start_share: float, end_share: float, ceiling: float, years: float) -> float:
+    """Return the yearly rate at which :func:`logistic_share` goes from one share to another in ``years``."""
+    if not 0.0 < start_share < ceiling or not 0.0 < end_share < ceiling or years <= 0.0:
+        raise ValueError(f"both shares must lie between 0 and the ceiling, {ceiling}, and years be positive")
+    start_gap, end_gap = ceiling / start_share - 1.0, ceiling / end_share - 1.0
+    return float(np.log(start_gap / end_gap)) / years
+
+
 def logistic_share(start_share: float, ceiling: float, rate: float, years: float) -> float:
     """Return a share ``years`` after a start, on an S-curve (logistic) toward a ceiling.
 
