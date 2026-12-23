@@ -38,9 +38,10 @@ final_demand_categories = ["Final consumption expenditure by households"]
 max_reducible_fraction = 0.25
 deployment_curve = "reduce_default"
 build_years_reference = 0
-# Covers are sized once, for a game that opens in 2050, to deliver about one brick (1.787 Gt CO2e) on the
-# baseline walk's world. The export says what magnitude would be exactly one brick for either opening.
-cover_magnitude = { basket_fraction = 0.03 }
+# A brick is what one reactor delivers. Every cover is sized once, for a game that opens in 2050, to deliver about
+# one brick (0.179 Gt CO2e) on the baseline walk's world, and rounded to a number that can be said aloud. The
+# export says what magnitude would be exactly one brick for either opening.
+cover_magnitude = { basket_fraction = 0.003 }
 ceiling_cover_key = "basket_fraction"
 regional_ceiling = 0.25
 regional_ceiling_unit = "fraction of basket A final demand"
@@ -73,9 +74,9 @@ matrix_target = ["Y"]
 max_reducible_fraction = 1.0
 deployment_curve = "reduce_default"
 build_years_reference = 0
-# An eighth of a year, "a month and a half" to a player. Demand removed is N / (life + N), so sizing it is a
-# solve and not a division. The basket does not change with N: the same eight rows, cut less deeply.
-cover_magnitude = { extra_years_of_life = 0.45 }
+# Fifteen days. Demand removed is N / (life + N), so sizing it is a solve and not a division. The basket does not
+# change with N: the same eight rows, cut less deeply.
+cover_magnitude = { extra_years_of_life = 0.041 }
 cover_calibration = "brick"
 # No ceiling_cover_key: demand removed is N / (life + N), so the cover is NOT the ceiling
 # (+4 yr) scaled down. Going from one to the other needs a second solve with weights
@@ -127,7 +128,7 @@ fuel_use = "road"
 direct_emissions_share_co2e = 0.5365000495
 direct_emissions_share_co2 = 0.5422926887
 final_demand_categories = ["Final consumption expenditure by households"]
-cover_magnitude = { people = 130_000_000, commute_days_avoided_per_week = 3, worker_days_per_week = 390_000_000 }
+cover_magnitude = { people = 13_000_000, commute_days_avoided_per_week = 3, worker_days_per_week = 39_000_000 }
 ceiling_cover_key = "worker_days_per_week"
 regional_ceiling = 700_000_000
 regional_ceiling_unit = "commuter-days per week avoided (140 M teleworkable workers x 5 days)"
@@ -185,10 +186,10 @@ scenario_category = "electricity_generation"
 technology = "nuclear"
 technology_sector = "Electricity by nuclear"
 matrix_target = ["GFCF_construction_phase", "A_post_build_energy_mix"]
-budget_musd_2026_purchaser = 100_000
+budget_musd_2026_purchaser = 10_000
 build_years_reference = 10
 deployment_curve = "build_default"
-cover_magnitude = { reactors = 10, gw = 12, capacity_factor = 0.9, twh_per_year = 95 }
+cover_magnitude = { reactors = 1, gw = 1.2, capacity_factor = 0.9, twh_per_year = 9.5 }
 ceiling_cover_key = "reactors"
 regional_ceiling = 650
 regional_ceiling_unit = "reactors commissioned in a ten-year mobilisation"
@@ -222,11 +223,11 @@ scenario_category = "electricity_generation"
 technology = "geothermal"
 technology_sector = "Electricity by Geothermal"
 matrix_target = ["GFCF_construction_phase", "A_post_build_energy_mix"]
-budget_musd_2026_purchaser = 100_000
+budget_musd_2026_purchaser = 10_000
 build_years_reference = 6
 deployment_curve = "build_default"
 # The plant's own 129 g CO2/kWh is the table's 2011 figure and counts against it.
-cover_magnitude = { gw = 17, capacity_factor = 0.8, twh_per_year = 119 }
+cover_magnitude = { gw = 1.7, capacity_factor = 0.8, twh_per_year = 11.9 }
 ceiling_cover_key = "twh_per_year"
 regional_ceiling = 180
 regional_ceiling_unit = "TWh/yr of new geothermal generation"
@@ -237,7 +238,7 @@ hotspot floor with enhanced geothermal systems left out. If EGS
 is later admitted the ceiling rises by an order of magnitude and stops being the binding
 constraint, which is why the basis matters more than the number.
 """
-beta_day_assumption = "Construction uses the nuclear SI1 capex split as a proxy. Operation moves Region 3 fossil-electricity A and Y coefficients to geothermal. EXIOBASE's geothermal coefficient is reported with the export diagnostic because pymrio issue #72 flags surprising values for this sector and solar PV. The full ceiling delivers under a tenth of a brick on the walked grid."
+beta_day_assumption = "Construction uses the nuclear SI1 capex split as a proxy. Operation moves Region 3 fossil-electricity A and Y coefficients to geothermal. EXIOBASE's geothermal coefficient is reported with the export diagnostic because pymrio issue #72 flags surprising values for this sector and solar PV. The full ceiling, 180 TWh, is worth about 15 reactors."
 
 [[build]]
 key = "eca_fusion"
@@ -248,10 +249,10 @@ scenario_category = "electricity_generation"
 technology = "fusion"
 technology_sector = "Electricity by nuclear"
 matrix_target = ["GFCF_construction_phase", "A_post_build_energy_mix"]
-budget_musd_2026_purchaser = 200_000
+budget_musd_2026_purchaser = 20_000
 build_years_reference = 20
 deployment_curve = "build_default"
-cover_magnitude = { plants = 14, gw = 17, capacity_factor = 0.9, twh_per_year = 132 }
+cover_magnitude = { plants = 1.4, gw = 1.7, capacity_factor = 0.9, twh_per_year = 13.2 }
 ceiling_cover_key = "plants"
 regional_ceiling = 650
 regional_ceiling_unit = "plants commissioned in a ten-year mobilisation"
@@ -294,7 +295,8 @@ energy_extension = "satellite"
 energy_stressor = "Energy Carrier Supply: Total"
 energy_source_products = ["Motor Gasoline", "Gas/Diesel Oil"]
 matrix_target = ["Y", "F_Y"]
-budget_musd_2026_purchaser = 330_000
+# 30,000 dollars a car, the same as when the cover was 11 M cars.
+budget_musd_2026_purchaser = 120_000
 build_years_reference = 0
 max_replaceable_fraction = 0.8
 direct_emissions_extension = "impacts"
@@ -305,7 +307,7 @@ direct_emissions_share_co2 = 0.5422926887
 deployment_curve = "swap_default"
 # The solve is linear in the fleet, so a brick is a plain share of the ceiling. The ceiling counts today's cars;
 # in the walked 2050 many of them are electric already, and the tape converts only the fuel still burnt.
-cover_magnitude = { cars = 39_000_000, tonnes_saved_per_car_year = 1.2 }
+cover_magnitude = { cars = 4_000_000, tonnes_saved_per_car_year = 1.2 }
 ceiling_cover_key = "cars"
 cover_calibration = "brick"
 regional_ceiling = 320_000_000
@@ -334,7 +336,8 @@ service_energy_ratio = 0.30
 energy_extension = "satellite"
 energy_stressor = "Energy Carrier Supply: Total"
 matrix_target = ["Y", "F_Y"]
-budget_musd_2026_purchaser = 150_000
+# 12,500 dollars a home, the same as when the cover was 12 M homes.
+budget_musd_2026_purchaser = 31_000
 build_years_reference = 0
 max_replaceable_fraction = 0.9
 deployment_curve = "swap_default"
@@ -343,7 +346,7 @@ direct_emissions_driver = "Distribution services of gaseous fuels through mains"
 fuel_use = "home"
 direct_emissions_share_co2e = 0.2937990471
 direct_emissions_share_co2 = 0.3038169401
-cover_magnitude = { homes = 26_000_000, tonnes_saved_per_home_year = 2.3 }
+cover_magnitude = { homes = 2_500_000, tonnes_saved_per_home_year = 2.3 }
 ceiling_cover_key = "homes"
 regional_ceiling = 95_000_000
 regional_ceiling_unit = "gas-heated homes that could be converted"
@@ -365,16 +368,17 @@ from_technology = "legacy_grid"
 to_technology = "smart_grid"
 mechanism = "grid_efficiency"
 matrix_target = ["A"]
-budget_musd_2026_purchaser = 200_000
+budget_musd_2026_purchaser = 100_000
 build_years_reference = 5
 max_replaceable_fraction = 1.0
 deployment_curve = "swap_default"
 baseline_loss_fraction = 0.062
 target_loss_fraction = 0.040
 demand_response_fraction = 0.020
-cover_magnitude = { grid_fraction = 1.0 }
+# Half the grid is worth about one reactor, so the region has two of these.
+cover_magnitude = { grid_fraction = 0.5 }
 ceiling_cover_key = "grid_fraction"
-cover_calibration = "physical_ceiling"
+cover_calibration = "brick"
 regional_ceiling = 1.0
 regional_ceiling_unit = "fraction of the regional grid upgraded"
 regional_ceiling_basis = """

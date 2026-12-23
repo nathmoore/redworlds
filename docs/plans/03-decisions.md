@@ -16,7 +16,7 @@ decisions of 14 and 15 November. Ordered by when the work reaches each one. Each
 open a conversation: "Plan 03 decisions, item N, and the results it names."*
 
 **Checkpoint 2 was answered on 2026-12-23**; the answers are the first entries under [Decided](#decided).
-What is waiting now is at the top of [the plan](03-baseline-walk.md#for-nathan).
+The plan closed the same day; what is still open is in the [backlog](../backlog.md).
 
 ### Checkpoint 2: what you will be asked
 
@@ -293,6 +293,10 @@ change course later.
 
 ## Decided
 
+- **Checkpoint 3: the intent is met** (Nathan, 2026-12-23), and the plan closes.
+- **A brick is one nuclear reactor, not ten** (Nathan, 2026-12-23). It is a size a person can picture being responsible for. Every cover was sized again to match
+  ([the records](../design/tape_records.md)).
+- **The brick counts all greenhouse gases, in CO₂e** (Nathan, 2026-12-23). The export carries CO₂ beside it.
 - **Tapes swap energy, not money** (Nathan, 2026-12-23). A build that makes a TWh replaces a TWh. Until now it replaced a TWh's
   worth of euros, and fossil power costs more per TWh than nuclear in the 2011 table for Europe, so a reactor replaced about half
   of what it made. The conversion follows MacKay's *Sustainable Energy — Without the Hot Air*, already this project's reference for

@@ -72,16 +72,16 @@ SCHEMA_PATH = _REPO_ROOT / "data" / "tech_choices" / "tape_table.schema.json"
 SCHEMA_VERSION: int = 2
 # A brick is what the peg delivers, not a round billion.
 #
-# eca_nuclear's ten-reactor cover is the peg (red_carbon_contract.md §2): brick-calibrated
-# covers are sized to match it, so the unit has to *be* it. What ten reactors deliver depends on
-# the grid they join, so there is one brick for each year the game may open in. A record may
+# eca_nuclear's cover, one reactor, is the peg (red_carbon_contract.md §2): brick-calibrated
+# covers are sized to match it, so the unit has to *be* it. What a reactor delivers depends on
+# the grid it joins, so there is one brick for each year the game may open in. A record may
 # instead name a physical-ceiling cover when one brick is not physically available.
 #
 # Declared rather than derived from nuclear's solve, to keep the unit from moving underfoot
 # whenever the walk is re-run: a brick that silently re-based itself would re-scale every
 # other tape's copies with nothing failing. `test_the_brick_is_the_peg` asserts the two agree,
 # so a genuine change to nuclear breaks the build and the constant is updated deliberately.
-BRICK_TONNES: dict[int, float] = {2050: 1.787e9, 2040: 2.305e9}
+BRICK_TONNES: dict[int, float] = {2050: 1.788e8, 2040: 2.306e8}
 SOLVABLE_STATUSES: tuple[str, ...] = ("ready", "provisional")
 # An intensity scalar turned 2011 tonnes into 2050 tonnes until the tapes were solved on the walked world.
 # The field stays, at 1.0, so that a reader which still multiplies by it gets the right answer.

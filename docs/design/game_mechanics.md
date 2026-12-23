@@ -61,8 +61,8 @@ region_id = 3
 scenario_category = "electricity_generation"   # key into concordances/exiobase_to_scenario.csv
 technology = "nuclear"
 matrix_target = ["GFCF_construction_phase", "A_post_build_energy_mix"]
-capacity_gw = 12.0                                # 10 reactors × 1.2 GW
-budget_musd_2026_purchaser = 100000               # reference capex, purchaser prices
+capacity_gw = 1.2                                 # one reactor
+budget_musd_2026_purchaser = 10000                # reference capex, purchaser prices
 build_years_reference = 10
 capex_split = { construction = 0.40, machinery = 0.42, electrical_machinery = 0.09, business_services = 0.09 }
 deployment_curve = "s_curve"                      # how the effect ramps over the remaining years
@@ -127,7 +127,7 @@ For the first scored playtest these results are generated offline by
 `just export-tapes`. The JSON schema is
 [`data/tech_choices/tape_table.schema.json`](../../data/tech_choices/tape_table.schema.json).
 The file carries both CO₂e and CO₂ in the walked worlds' tonnes, the opening year, its
-`brick_co2e_t` peg (1.787 Gt from 2050), flat and real-curve cumulatives, how each tape's effect changes to 2100, and
+`brick_co2e_t` peg (one reactor: 0.179 Gt from 2050), flat and real-curve cumulatives, how each tape's effect changes to 2100, and
 all nine tape records.
 Status has three meanings:
 

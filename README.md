@@ -50,7 +50,7 @@ dataset — and a model of an economy in **2011**, with everything that implies.
 Every intervention is one of three kinds. They differ in **what happens to the money**,
 and that turns out to decide the answer.
 
-**BUILD — construct new low-carbon capacity**, say a ten-reactor nuclear block. The money
+**BUILD — construct new low-carbon capacity**, say a nuclear reactor. The money
 is *moved* into investment: concrete, steel, machinery, electrical equipment, all emitting
 now, years before the thing generates anything. So emissions rise before they fall — the
 J-curve. That hump against the eventual fall is the whole argument about building your

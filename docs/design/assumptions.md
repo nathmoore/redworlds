@@ -256,7 +256,7 @@ those products in that region.
 
 ### BUILD: all units are built in parallel
 
-The build period is the same whether the player builds one reactor or ten — all units are
+The build period is the same whether one reactor is built or fifty — all units are
 assumed to be constructed simultaneously by a large coordinated workforce. The game is
 exploring what collective action *could* achieve, and large ambitions should not feel
 mechanically punishing just because the numbers are bigger. Overrun risk is handled by
@@ -309,7 +309,7 @@ The action does not add solar, change technology shares, or credit avoided curta
 EXIOBASE has neither dispatch nor hourly capacity constraints, so curtailment cannot be
 derived from this model. On the walked world, the loss-only case is −0.047 Gt CO₂e over
 2050–2100; 2% demand response makes the result −0.380 Gt, and 3% makes it −0.547 Gt. The
-full grid programme is therefore usable as a provisional 0.74-brick result, with the demand-response saving as its material limitation.
+full grid programme is therefore usable as a provisional 2.1-brick result, with the demand-response saving as its material limitation.
 
 ### Regions are amalgamated into 7 game regions
 
@@ -1013,9 +1013,9 @@ those and returns the cumulative delta, the annual curve and the GDP impact. Ful
 [`red_carbon_contract.md`](red_carbon_contract.md) §4; data shapes:
 [`game_mechanics.md`](game_mechanics.md).
 
-The shared abatement unit is a ten-reactor nuclear block. On the walked world that is
-**1.787 Gt CO₂e** for a game that opens in 2050 and 2.305 for one that opens in 2040; “about 1 Gt”
-remains the contract's order-of-magnitude description, not the arithmetic divisor. **How much of each
+The shared abatement unit, the brick, is **one nuclear reactor** (Nathan, 2026-12-23; ten until then): 1.2 GW, 9.5 TWh a year.
+One plant is a thing a person can picture and be for or against, where ten are a programme. On the walked world it is worth
+**0.179 Gt CO₂e** for a game that opens in 2050 and 0.231 for one that opens in 2040. **How much of each
 intervention equals a brick is a question this engine answers**, per region.
 
 ---
@@ -1033,17 +1033,15 @@ one is a question about *how you want to act* rather than arithmetic.
 Balance here is not a per-tape dial. It is one shared anchor plus a deliberate spread.
 
 **The anchor is the golden tape.** Brick-calibrated tapes use the same reference value — one
-ten-reactor block, currently 1.787 Gt CO₂e over 2050–2100. A tape's cover magnitude is then
-*derived* from that: ten reactors, millions of homes, a percentage of a basket are
+reactor, currently 0.179 Gt CO₂e over 2050–2100. A tape's cover magnitude is then
+*derived* from that: 1.7 GW of geothermal, 2.5 million homes, 0.3% of a basket are
 answers to "what equals a brick?", not numbers anyone picked. They land on unrelated-looking
 figures precisely because that is what equal climate effect across unlike interventions looks
-like. A tape may honestly fall short: Smart Grid cannot exceed one complete regional grid
-programme, worth a fifth of a brick. Its
-cover is the whole of what is possible, and the table marks it so.
+like. A tape's supply may honestly be short: Smart Grid's cover is half the region's grid, so there are only two of them.
 
 Covers are sized once, for a 2050 opening. The table also says what magnitude would be exactly one brick, for
-each tape and either opening, so a 2040 opening needs no re-sizing by hand. Sized for 2050,
-every cover that aims at a brick is within 8% of one in 2040.
+each tape and either opening, so a 2040 opening needs no re-sizing by hand. They are rounded to numbers that can be said aloud,
+which leaves each within 7% of a brick in 2050 and 8% in 2040.
 
 **The spread is what distinguishes tapes.** With expected value held equal, what makes one
 tape different from another is the *distribution* around it — how wide the outcome band is,

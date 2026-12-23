@@ -375,7 +375,7 @@ def test_cover_reading_states_which_deployment_it_was_solved_at() -> None:
     build = _cover_reading(records["eca_nuclear"], -1.0e9, 5e8)
     assert build["cumulative_at_cover_co2e_t"] == -1.0e9, "a BUILD tape is already at its cover"
     assert build["bricks_at_cover"] == pytest.approx(2.0)
-    assert build["regional_ceiling_scale"] == pytest.approx(65.0)
+    assert build["regional_ceiling_scale"] == pytest.approx(650.0)
     assert "solved at cover" in build["cover_basis"]
 
     buy_less = records["eca_buy_less"]
@@ -401,7 +401,7 @@ def test_a_cover_solved_apart_is_reported_and_not_scaled() -> None:
 @pytest.mark.integration
 @pytest.mark.parametrize("opening_year", sorted(BRICK_TONNES))
 def test_the_brick_is_the_peg(opening_year: int) -> None:
-    """A brick is what ten reactors deliver, so each opening year's constant must match nuclear's solve.
+    """A brick is what one reactor delivers, so each opening year's constant must match nuclear's solve.
 
     The unit is declared rather than derived so it cannot move underfoot when the walk is
     re-run — a brick that silently re-based itself would re-scale every other tape's copies
@@ -411,27 +411,23 @@ def test_the_brick_is_the_peg(opening_year: int) -> None:
     nuclear = _real_table(opening_year)["tapes"]["eca_nuclear"]
 
     assert nuclear["bricks_at_cover"] == pytest.approx(1.0, abs=0.02)
-    assert nuclear["one_brick"]["magnitude"] == pytest.approx(10.0, abs=0.2)
+    assert nuclear["one_brick"]["magnitude"] == pytest.approx(1.0, abs=0.02)
     if opening_year == WINDOW_START:  # red_carbon_contract.md §2 gives its range for 2050 to 2100
-        assert 0.5e9 <= -nuclear["cumulative_at_cover_co2e_t"] <= 1.8e9
+        assert 0.05e9 <= -nuclear["cumulative_at_cover_co2e_t"] <= 0.18e9
 
 
 @pytest.mark.integration
 def test_every_brick_calibrated_cover_lands_on_the_peg() -> None:
-    """Covers are sized once, for the default opening, and each should measure one brick.
+    """Covers are sized once, for the default opening, and rounded to a number that can be said aloud.
 
-    A physical-ceiling cover is skipped: it reports what is available, even when that is under a brick.
+    So each should measure about one brick, and none may be a physical ceiling that falls short of one.
     """
     tapes = _real_table(2050)["tapes"]
-    ceilings = {key for key, tape in tapes.items() if tape["cover_calibration"] == "physical_ceiling"}
 
-    assert ceilings == {"eca_smart_grid"}
     for key, tape in tapes.items():
-        if key in ceilings:
-            assert "not calibrated to one brick" in tape["cover_basis"]
-            assert not tape["one_brick"]["within_regional_ceiling"], f"{key} could reach a brick after all"
-        else:
-            assert tape["bricks_at_cover"] == pytest.approx(1.0, abs=0.05), key
+        assert tape["cover_calibration"] == "brick", key
+        assert tape["one_brick"]["within_regional_ceiling"], key
+        assert tape["bricks_at_cover"] == pytest.approx(1.0, abs=0.1), key
 
 
 @pytest.mark.integration
