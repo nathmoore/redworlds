@@ -18,10 +18,12 @@ The steps, in the order they are named in ``STEPS``:
 6. ``road_transport`` — the CO2 of road fuel, wherever it is burnt: the record's to 2023, then a rule
    on driving, fuel per km and electric vehicles (``jobs/road_transport.py``). Emission rates only.
    What electric vehicles draw joins the need for electricity after 2025.
-7. ``crude_intensity`` — CO2 per unit of output in each sector group of each region moved
-   at one rate a year (``engine/emission_rates.py``). A placeholder for the steps not yet
-   built. It leaves road fuel alone. It lands in emission rates only, on the calculated world,
-   so it comes last and changes no output.
+7. ``buildings``, ``aviation_shipping`` and ``other_fuel`` — the same for fuel burnt in homes and services
+   (``jobs/buildings.py``), by aircraft and ships (``jobs/aviation_shipping.py``), and by the rest of industry,
+   heat plants, farms, railways and waste (``jobs/other_fuel.py``).
+8. ``crude_intensity`` — what is left: CO2 per tonne of steel and per tonne of cement's fuel, and per unit
+   of fuel supply, each moved at one rate a year (``engine/emission_rates.py``). Refineries, mines and gas networks then
+   emit only for the fuel still burnt (``jobs/fuel_supply.py``), so it comes last. It changes no output.
 
 A call may name any subset, which is how the hindcast shows what each step adds and how a
 leave-one-out test is run. Whatever is named is always applied in the order above.
@@ -116,6 +118,7 @@ from redworlds.jobs.electricity_forward import (
     start_totals,
 )
 from redworlds.jobs.electricity_use import apply_electricity_use, electricity_use_factors, set_electricity_use
+from redworlds.jobs.fuel_supply import follow_fuel_burnt
 from redworlds.jobs.hindcast_electricity import load_generation_targets, shift_all_regions
 from redworlds.jobs.ledger import STATED_LEDGER, load_ledger
 from redworlds.jobs.materials import (
@@ -125,6 +128,13 @@ from redworlds.jobs.materials import (
     apply_materials,
     load_materials_inputs,
     process_shares,
+)
+from redworlds.jobs.other_fuel import (
+    OTHER_FUEL,
+    OTHER_FUEL_NEED,
+    OtherFuelPath,
+    apply_other_fuel,
+    load_other_fuel_path,
 )
 from redworlds.jobs.prepare_economy import GDP_SOURCE_FETCHED, OECD_GDP_TABLE, gdp_source, growth_factors, load_economy
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, load_source_concordance
@@ -189,6 +199,7 @@ STEPS: tuple[str, ...] = (
     ROAD_TRANSPORT,
     BUILDINGS_STEP,
     AVIATION_SHIPPING,
+    OTHER_FUEL,
     CRUDE_INTENSITY,
 )
 
@@ -218,6 +229,7 @@ INPUT_FILES: tuple[Path, ...] = (
     BUILDINGS_LEDGER,
     AVIATION_SHIPPING_NEED,
     AVIATION_SHIPPING_LEDGER,
+    OTHER_FUEL_NEED,
     INTENSITY_RATES,
     SECTOR_CONCORDANCE,
     STATED_LEDGER,
@@ -314,6 +326,7 @@ class WalkInputs:
         road: Road transport's path by region and year, or None where the step is not walked.
         buildings: The path of fuel burnt in buildings, or None where the step is not walked.
         aviation_shipping: The path of aircraft and ships, or None where the step is not walked.
+        other_fuel: The paths of the other uses of fuel, or None where the step is not walked.
     """
 
     economy: pd.DataFrame
@@ -330,6 +343,7 @@ class WalkInputs:
     road: RoadPath | None = None
     buildings: BuildingsPath | None = None
     aviation_shipping: AviationShippingPath | None = None
+    other_fuel: OtherFuelPath | None = None
 
 
 def load_walk_base(worlds_path: Path | None = None) -> pymrio.IOSystem:
@@ -389,6 +403,7 @@ def load_walk_inputs(force_fallback_gdp: bool = False) -> WalkInputs:
         road=load_road_path(materials.history, economy),
         buildings=load_buildings_path(materials.history, economy),
         aviation_shipping=load_aviation_shipping_path(materials.history, economy),
+        other_fuel=load_other_fuel_path(materials.history, economy),
     )
 
 
@@ -458,7 +473,7 @@ def held_use_factors(
     finds this once and passes it to :func:`walk_to` for every held year. The steps
     that change emission rates and not output are left out too, since the factors are the same without them.
     """
-    rate_steps = (ROAD_TRANSPORT, BUILDINGS_STEP, AVIATION_SHIPPING, CRUDE_INTENSITY)
+    rate_steps = (ROAD_TRANSPORT, BUILDINGS_STEP, AVIATION_SHIPPING, OTHER_FUEL, CRUDE_INTENSITY)
     other_steps = tuple(step for step in steps if step not in (ELECTRICITY_USE, *rate_steps))
     world = walk_to(base, held_at, inputs, other_steps, base_year)
     products = list(inputs.technology_class)
@@ -535,17 +550,43 @@ def walk_to(
         world = apply_aviation_shipping(
             world, base, trips, input_year(AVIATION_SHIPPING, year, set(trips.aviation.index), inputs.held)
         )
+    if OTHER_FUEL in steps:
+        other_fuel = other_fuel_inputs(inputs)
+        known = set(next(iter(other_fuel.values())).index)
+        world = apply_other_fuel(world, base, other_fuel, input_year(OTHER_FUEL, year, known, inputs.held))
     if CRUDE_INTENSITY in steps:
-        world = apply_intensity(
-            world,
-            inputs.intensity_rates,
-            year,
-            inputs.product_groups,
-            HOUSEHOLD_GROUP,
-            untouched_shares=untouched_shares(inputs, steps, year),
-            untouched_part=road_part(world),
-        )
+        world = apply_crude_step(world, base, inputs.intensity_rates, year, inputs, steps)
     return world
+
+
+def apply_crude_step(
+    world: pymrio.IOSystem,
+    base: pymrio.IOSystem,
+    rates: pd.DataFrame,
+    year: int,
+    inputs: WalkInputs,
+    steps: tuple[str, ...] = STEPS,
+) -> pymrio.IOSystem:
+    """Apply the last step to a calculated world with every other step on: the rates, then the fuel chain.
+
+    Args:
+        world: The world without this step. Not mutated.
+        base: The calculated base-year table.
+        rates: Rate rows, as ``engine.emission_rates.group_factors`` reads them.
+        year: The year being built.
+        inputs: The driver tables.
+        steps: The run's steps.
+    """
+    world = apply_intensity(
+        world,
+        rates,
+        year,
+        inputs.product_groups,
+        HOUSEHOLD_GROUP,
+        untouched_shares=untouched_shares(inputs, steps, year),
+        untouched_part=road_part(world),
+    )
+    return follow_fuel_burnt(world, base, inputs.product_groups)
 
 
 def materials_inputs(inputs: WalkInputs) -> MaterialsInputs:
@@ -581,6 +622,13 @@ def aviation_shipping_inputs(inputs: WalkInputs) -> AviationShippingPath:
             f"step {AVIATION_SHIPPING!r} is named but the walk's inputs hold no aviation and shipping path"
         )
     return inputs.aviation_shipping
+
+
+def other_fuel_inputs(inputs: WalkInputs) -> OtherFuelPath:
+    """Return the paths of other fuel, or fail clearly where a walk names the step without them."""
+    if inputs.other_fuel is None:
+        raise ValueError(f"step {OTHER_FUEL!r} is named but the walk's inputs hold no path for other fuel")
+    return inputs.other_fuel
 
 
 def untouched_shares(inputs: WalkInputs, steps: tuple[str, ...], year: int) -> dict[tuple[str, str], float]:

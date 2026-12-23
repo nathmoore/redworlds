@@ -1299,6 +1299,20 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     its own curve, with a ceiling that falls with density (Dargay et al. 2007; R34): the
     dial a compact-cities tape would move.
 
+#### From session S3
+
+- [x] **Tasks 18 and 19 · What is left of the crude step.** Steps 4 and 8; level 2, taken as one. *18 from the
+  bench, 2026-12-23. Done the same day, tenth session.*
+  - *Does.* Gives other industry, fuel supply and farming a rule after 2025 that rests on
+    a measured or published figure for each, in place of one borrowed rate that halves in 2050. Refineries and fuel
+    supply follow the fuel that road and buildings burn.
+  - *Done when* the CO₂ per unit of output of each group after 2050 has a stated reason, refining
+    falls as cars go electric, and the scoreboard shows the crude step's weight before and after.
+  - *Known.* Mainland East Asia's other industry needs −9.1% a year to 2019 and nobody knows why. If an hour
+    does not explain it, state it and move on: the years after 2025 do not rest on it.
+  - *Read.* R23 (Cap et al. 2024; De Koning et al. 2016's 0.02 to 0.9% a year), R17, R26. Energy use by
+    sector is not open data, so do without it.
+
 #### From session S2
 
 - [x] **Task 17 · Aviation and shipping as their own step.** Step 9; level 2. *From the bench, 2026-12-23. Done the same day, tenth session.*

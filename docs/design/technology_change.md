@@ -253,7 +253,7 @@ runs. 2050 unless stated.
 
 | Choice | Size |
 |---|---|
-| Solar and wind ceiling, 60% against 90% | Power and heat's CO₂ 14.4 against 4.5 in 2050; 18.3 against 6.3 in 2100 |
+| Solar and wind ceiling, 60% against 90% | Power and heat's CO₂ 12.8 against 2.9 in 2050; 14.5 against 2.5 in 2100 |
 | Steel and cement saturating, against growing with GDP | About 4.8 in 2050 (R10's estimate; the scoreboard has the built step's weight) |
 | How fast CO₂ per unit of GDP falls after 2050 | About 3.5 in 2100 for each 0.2 points of the yearly rate |
 | Heating off fuel after 2050: low, central and high case | Buildings' CO₂ 1.4, 1.1 and 0.7 in 2100 |

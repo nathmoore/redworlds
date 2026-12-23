@@ -81,7 +81,7 @@ def test_committed_concordance_names_every_group_the_job_uses() -> None:
     assert len(product_sector) == 200
     sectors = set(product_sector.values())
     assert sectors == set(MODEL_GROUPS) - {"Households' own fuel"}
-    assert product_sector["Steam and hot water supply services"] == "Power and heat"
+    assert product_sector["Steam and hot water supply services"] == "Heat plants"
     assert product_sector["Cement, lime and plaster"] == "Industry"
 
 

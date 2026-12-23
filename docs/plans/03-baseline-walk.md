@@ -18,8 +18,8 @@ One row is one sitting.
 | | Growth, spending, electricity, steel and cement, road | [done cards](03-history.md#task-cards-that-are-done-moved-2026-12-23) | **Done** | |
 | **S1** | Buildings, the simple version | [12](#s1-buildings) | **Done** 2026-12-23 | Nothing |
 | **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | **Done** 2026-12-23 | Nothing |
-| **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Next** | Nothing |
-| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | To do | **Checkpoint 2.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
+| **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Done** 2026-12-23 | Nothing |
+| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Next** | **Checkpoint 2.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | To do | Nothing, once checkpoint 2 is answered |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | To do | Nothing |
 | **S7** | Close | [closing steps](#s7-close) | To do | **Checkpoint 3.** Is the intent met |
@@ -31,18 +31,15 @@ every loose connection either closed or stated with which way it leans. Anything
 
 ## Resume here
 
-*Written 2026-12-23, tenth session, after S2.*
+*Written 2026-12-23, tenth session, after S3.*
 
-**Where the walk is.** 34.0 Gt in 2050 and 36.5 Gt in 2100, against Medium's 34 and 33, and inside the
-range of the seven Medium runs in both years. Electricity, steel and cement, road transport, buildings,
-aviation and shipping have steps of their own. About a quarter of the fall from growth alone still rests on the crude
-step. Stamps and tables are in
+**Where the walk is.** 31.5 Gt in 2050 and 27.8 Gt in 2100, against Medium's 34 and 33, and inside the
+range of the seven Medium runs in both years, near the foot of it in 2100. Every use of fuel has a rule with a driver. Under a tenth of
+the fall from growth alone rests on the crude step. Stamps and tables are in
 [`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md#the-walk-to-2100-three-runs).
 
-**Next.** S2, aviation and shipping. [Road transport](../design/how_we_predict_the_future.md#6-road-transport)
-is the pattern to copy: split the fuel out of the table into an account of its own, follow the
-record to 2023, then a rule in replaceable parts, with its electricity handed to
-`electricity_demand.demand_parts`. The country fit is ready to reuse (`jobs/country_need.py`).
+**Next.** S4, scoreboard 2 and [checkpoint 2](03-decisions.md#checkpoint-2-what-you-will-be-asked). The walk sits under Medium
+because its power is cleaner than Medium's, so call 3 (a ceiling on solar and wind for each region) now matters most.
 
 ## The intent
 
@@ -171,13 +168,13 @@ level is a fine place to finish where the domain moves little; the last column s
 |---|---|---|---|---|
 | 1 Economy size | 2 | 2 | done | Follows a published path |
 | 2 Spending mix | 2 | 2 | done | 0.1 Gt |
-| 3 Food and diet | 1 | 1 | – | About 0.3 Gt either way in 2050 (R21) |
-| 4 General productivity | 1 | 2 | S3 | Sets the pace after 2050 |
+| 3 Food and diet | 1 | 1 | – | About 0.3 Gt either way in 2050 (R21). Fuel burnt on farms follows people |
+| 4 General productivity | 2 | 2 | done | Inside each use of fuel's yearly fall. Materials and services per unit of output stay at 2011 |
 | 5 Electricity | 3 | 3 | done | The largest step |
 | 6 Road transport | 3 | 3 | done | 5 Gt in 2050, 18 in 2100 |
 | 7 Buildings | 2 | 2 | done | 5 Gt in 2050, 15 in 2100 |
 | 8 Steel and cement | 3 | 3 | done | |
-| 8 Other industry, and fuel supply | 1 | 2 | S3 | The largest rate in the crude step |
+| 8 Other industry, heat plants, fuel supply | 2 | 2 | done | 12 Gt in 2050, 28 in 2100, with farms and railways |
 | 9 Aviation and shipping | 2 | 2 | done | 1.4 Gt in 2050, 3.5 in 2100 |
 | 10 Methane and nitrous oxide | 0 | 0 | – | No effect on CO₂ |
 | 11 Data centres | 2 | 2 | done | A named assumption |
@@ -194,7 +191,7 @@ level is a fine place to finish where the domain moves little; the last column s
 | Electricity need | Power plants | What must be generated; fossil fills the gap | Connected |
 | Power plants | Coal, gas and oil supply | The fuel they buy | Connected, through the table's recipes |
 | Buildings | Electricity need | Heating moved off fuel | Connected. Cooling is in the need curve already: hot countries have not outgrown it |
-| Road, buildings, aircraft and ships | Fuel supply | Fuel no longer burnt is no longer refined | **Open: S3.** Leans high until then |
+| Road, buildings, aircraft and ships | Fuel supply | Fuel no longer burnt is no longer refined | Connected, for every use of fuel. The money still flows |
 | Aviation and shipping | The record | International flights and ships counted on both sides | Connected. Each region takes a fixed share of the world's, from the 2011 table |
 | Every step | The crude rates | Rates re-fitted when a step before 2019 changes | By hand: `just fit-intensity` |
 | Power, cars, buildings | Steel and cement | The materials they are built of | Open, and staying so: tonnes follow income. Not sized |
@@ -383,17 +380,9 @@ built in [step 9](../design/how_we_predict_the_future.md#9-aviation-and-shipping
 
 ### S3: the rest of industry
 
-- [ ] **Tasks 18 and 19 · What is left of the crude step.** Steps 4 and 8; level 2, taken as one. *18 from the
-  bench, 2026-12-23.*
-  - *Does.* Gives other industry, fuel supply and farming a rule after 2025 that rests on
-    a measured or published figure for each, in place of one borrowed rate that halves in 2050. Refineries and fuel
-    supply follow the fuel that road and buildings burn.
-  - *Done when* the CO₂ per unit of output of each group after 2050 has a stated reason, refining
-    falls as cars go electric, and the scoreboard shows the crude step's weight before and after.
-  - *Known.* Mainland East Asia's other industry needs −9.1% a year to 2019 and nobody knows why. If an hour
-    does not explain it, state it and move on: the years after 2025 do not rest on it.
-  - *Read.* R23 (Cap et al. 2024; De Koning et al. 2016's 0.02 to 0.9% a year), R17, R26. Energy use by
-    sector is not open data, so do without it.
+Done 2026-12-23; the card is in [the history file](03-history.md#task-cards-that-are-done-moved-2026-12-23), what was
+built in [step 8](../design/how_we_predict_the_future.md#8-the-rest-of-industry-and-other-fuel) and
+[the fuel chain](../design/how_we_predict_the_future.md#crude-intensity-steel-cement-and-fuel-supply).
 
 ### S4: scoreboard 2
 
@@ -459,7 +448,7 @@ go to the backlog when the plan closes. In the order the evidence so far suggest
 | 25 · The economy-size step at 7 and at 49 regions | | Closes Q1 |
 | 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. The walk's world fossil share in 2050 is 17% against the IEA's and Medium's 30%, worth 4 to 5 Gt. A ceiling on what is left after hydro and nuclear is the simplest form |
 | 33 · Central Asia's own emissions | 1; medium | *New 2026-12-22 (task 27).* The split gives each part of the rest-of-Asia block the same emissions per euro. The Caucasus and Central Asia get 0.20 Gt in 2011 against 0.52 on record. It hides about 0.4 Gt of Europe's excess in the region the tapes are set in, so take it beside task 13. Splitting the block's emissions by the CEDS record, sector by sector, would fix it |
-| 13 · Europe and Central Asia's steam product | 5; medium | *Benched 2026-12-23.* 0.4 Gt in the region the tapes are set in. The region is inside its pass mark (8% over); power in it reads 20% under the record from 2011, which is the table's own booking |
+| 13 · Europe and Central Asia's steam product | 5; medium | *Largely met 2026-12-23: S3 set heat plants to the record in every region.* *Benched 2026-12-23.* 0.4 Gt in the region the tapes are set in. The region is inside its pass mark (8% over); power in it reads 20% under the record from 2011, which is the table's own booking |
 | 26 · Tapes after 2050 re-solved at later years | | *Benched 2026-12-23.* Scaled along the baseline until then (Q14) |
 | 28 · The page "Using your own data for a step" | | *Benched 2026-12-23.* Wanted, and easier to write once the steps have settled |
 | 30 · Urban and rural households | 2; medium | *New 2026-11-16 (task 29, R34).* Second order for the world total; the gap is large in China (about 2.6×, mostly income) and small in India. Urban form already enters as a ceiling on cars and floor area (tasks 11, 12) |
@@ -473,6 +462,32 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the tenth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, S3, 2026-12-23: tasks 18 and 19, the rest of industry
+
+**Set out to do.** A stated reason for every rate after 2025, and refineries that follow the fuel burnt.
+
+**Built.** `jobs/other_fuel.py` with its fit: industry other than steel and cement against income, and heat plants, farms, railways and
+waste by the number of people, each after its record to 2023. `engine/fuel_chain.py` and `jobs/fuel_supply.py`: fuel products emit for the fuel
+still burnt, followed up the chain. The crude step keeps steel and cement per tonne, and fuel supply.
+
+**Found.**
+
+1. **The world is at 31.5 Gt in 2050 and 27.8 in 2100,** from 34.0 and 36.5 (run `walk`, stamp `bd92c587825c`). Warming in 2100, CO₂ only, is 2.4 °C.
+2. **The crude step's weight fell from 11.8 Gt to 4.0 in 2050, and from 25.6 to 9.5 in 2100:** 8% and 7% of the fall.
+3. **Heat plants had no rule at all,** and grew with the economy to 5.1 Gt in 2100, 14% of the world. Not on the card; taken because it was larger than most of what
+   was. They follow people now: 1.3 Gt.
+4. **The past fits better without tuning.** Europe and Central Asia's miss in 2023 went from 0.6 Gt to 0.1, and fuel supply needs a rate of about 1% a year either way, not 2% down, everywhere but
+   South Asia.
+5. **East Asia's −9.1% a year was never explained,** and is no longer used: its other industry did not grow, and the step follows the record.
+6. **CO₂ per unit of GDP falls 1.48% a year after 2050,** inside the published band for the first time. No rule was set to reach it.
+7. **The walk now sits under Medium, as scoreboard 1b said it might.** Power is why. With the 60% ceiling it is over Medium (36.3 and 35.0).
+8. **Industry leans low beside the IEA** (down 9% to 2050, against up 27%), and its curve lost to "nothing changes" on held-back years. For Nathan to hear.
+
+**Changed in the plan.** Task 13 is largely met. Call 3 at checkpoint 2 is the one that matters most.
+
+**Not verified.** The IEA's figures by sector are from its Annex A, which is not openly licensed; they are quoted and not in any input. The
+integration tests were not run; S4 runs them.
 
 ### Tenth session, S2, 2026-12-23: task 17, aviation and shipping
 

@@ -37,6 +37,7 @@ KT_PER_MT: float = 1e3
 
 # The record's sector groups, as named in the concordance.
 POWER_AND_HEAT: str = "Power and heat"
+HEAT_PLANTS: str = "Heat plants"
 INDUSTRY_FUEL: str = "Industry, fuel use"
 INDUSTRY_PROCESSES: str = "Industry, processes"
 FUEL_SUPPLY: str = "Fuel supply"

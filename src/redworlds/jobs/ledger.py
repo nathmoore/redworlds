@@ -81,6 +81,7 @@ LEDGER_TABLES: tuple[Path, ...] = tuple(
         "buildings.csv",
         "aviation_shipping_need.csv",
         "aviation_shipping.csv",
+        "other_fuel_need.csv",
         "intensity_rates.csv",
         "ledger.csv",
     )
@@ -119,6 +120,7 @@ STEP_IDS: dict[str, tuple[int, ...]] = {
     "industry": (8,),
     "materials": (8,),
     "aviation_shipping": (9,),
+    "other_fuel": (4, 8),  # the rest of industry, heat plants, farms, rail and waste
     "other_gases": (10,),
     "data_centres": (11,),
     "capital": (12,),

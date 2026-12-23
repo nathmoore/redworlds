@@ -17,6 +17,7 @@ region's households use, and :func:`split_road_co2` puts the CO2 of it in an acc
 international ones for the world only; ``jobs/aviation_shipping.py`` shares them out between regions.
 """
 
+from collections.abc import Collection
 from pathlib import Path
 
 import pandas as pd
@@ -30,6 +31,7 @@ from redworlds.jobs.prepare_sector_co2 import (
     AVIATION,
     BUILDINGS,
     FUEL_SUPPLY,
+    HEAT_PLANTS,
     INDUSTRY_FUEL,
     INDUSTRY_PROCESSES,
     POWER_AND_HEAT,
@@ -53,6 +55,7 @@ RAIL_AND_PIPELINES: str = "Rail and pipelines"
 # How the model's sectors and the record's sectors are grouped.
 MODEL_GROUPS: dict[str, str] = {
     "Power and heat": POWER,
+    HEAT_PLANTS: POWER,
     "Industry": INDUSTRY,
     "Fuel supply": FUEL_SUPPLY,
     "Transport": RAIL_AND_PIPELINES,
@@ -65,6 +68,7 @@ MODEL_GROUPS: dict[str, str] = {
 }
 OBSERVED_GROUPS: dict[str, str] = {
     POWER_AND_HEAT: POWER,
+    HEAT_PLANTS: POWER,
     INDUSTRY_FUEL: INDUSTRY,
     INDUSTRY_PROCESSES: INDUSTRY,
     FUEL_SUPPLY: FUEL_SUPPLY,
@@ -144,7 +148,7 @@ def split_road_co2(mrio: pymrio.IOSystem, product_sector: dict[str, str] | None 
     for name in ("F", "F_Y"):
         burnt = getattr(energy, name).loc[ROAD_ENERGY_ROW[1]] * ROAD_CO2_GG_PER_TJ
         flows[name] = burnt.clip(lower=0.0, upper=getattr(total, name).loc[CO2_STRESSOR].clip(lower=0.0))
-    power = flows["F"].index.get_level_values(1).map(sectors) == POWER
+    power = flows["F"].index.get_level_values(1).map(sectors).isin([POWER, HEAT_PLANTS])
     flows["F"] = flows["F"].where(~power, 0.0)
     account = pymrio.Extension(
         name=ROAD_PART[0],
@@ -212,23 +216,48 @@ def set_group_co2(
     change: pd.Series,
     product_sector: dict[str, str],
 ) -> pymrio.IOSystem:
-    """Set each region's CO2 of one group to its base-year figure in the table times a change.
+    """Set each region's CO2 of one comparison group to its base-year figure in the table times a change.
 
-    Emission rates move, by one factor per region, and output does not. Road fuel burnt in the group is
+    As :func:`set_products_co2`. Households' own fuel moves with the group it belongs to.
+    """
+    products = [product for product, its_group in product_groups(product_sector).items() if its_group == group]
+    return set_products_co2(world, base, products, change, households=group == HOUSEHOLD_GROUP)
+
+
+def set_products_co2(
+    world: pymrio.IOSystem,
+    base: pymrio.IOSystem,
+    products: Collection[str],
+    change: pd.Series,
+    households: bool = False,
+) -> pymrio.IOSystem:
+    """Set each region's CO2 from making some products to its base-year figure in the table times a change.
+
+    Emission rates move, by one factor per region, and output does not. Road fuel burnt in making them is
     left as it is. Call ``recalculate_from_final_demand`` before reading footprints from the result.
 
     Args:
         world: A calculated world with the earlier steps applied. Not mutated.
         base: The calculated base-year table, with the same road account.
-        group: The comparison group. Households' own fuel moves with the group it belongs to.
+        products: The products. One the table does not have is passed over.
         change: {region: wanted CO2 over the base year's}.
-        product_sector: {EXIOBASE product: emitting sector}.
+        households: Whether households' own fuel is part of it.
     """
-    wanted = group_co2_gt(base, group, product_sector) * change
-    factors = (wanted / group_co2_gt(world, group, product_sector)).to_dict()
-    in_group = [product for product, its_group in product_groups(product_sector).items() if its_group == group]
-    products = {(region, product): factor for region, factor in factors.items() for product in in_group}
-    households = factors if group == HOUSEHOLD_GROUP else None
-    scaled = scale_emission_rates(without_road(world), products, households)
+    products = set(products) & set(world.get_sectors())
+    plain = without_road(world)
+    now, then = (products_co2_gt(mrio, products, households) for mrio in (plain, without_road(base)))
+    factors = (then * change / now.where(now > 0.0)).fillna(1.0).to_dict()
+    cells = {(region, product): factor for region, factor in factors.items() for product in products}
+    scaled = scale_emission_rates(plain, cells, factors if households else None)
     road = road_part(world)
     return scaled if road is None else add_part(scaled, road, 1.0)
+
+
+def products_co2_gt(mrio: pymrio.IOSystem, products: Collection[str], households: bool = False) -> pd.Series:
+    """Return {region: CO2 in Gt} from making some products, and from households' own fuel where asked."""
+    account = getattr(mrio, GHG_EXTENSION)
+    industry = account.F.loc[CO2_STRESSOR]
+    total = industry[industry.index.get_level_values(1).isin(list(products))].groupby(level=0).sum()
+    if households:
+        total = total.add(account.F_Y.loc[CO2_STRESSOR].groupby(level=0).sum(), fill_value=0.0)
+    return total * GT_PER_GG

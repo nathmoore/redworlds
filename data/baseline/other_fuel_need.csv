@@ -1,0 +1,11 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# How the CO2 of industry other than steel and cement moves with income, in the baseline walk after 2023: kg a
+# head = the region's own 2023 level, times the change since in 1 / (1 + (half_income / income) **
+# steepness), times the change a year in fuel for the same goods (industry_fuel_rate, from the row's year to
+# the next row's; -0.02 is a fall of 2% a year). Read by redworlds.jobs.other_fuel.
+# Written by redworlds.jobs.fit_other_fuel from CEDS v_2025_03_18 (CC BY 4.0), the Maddison Project
+# Database 2023 (CC BY 4.0) and UN population (CC BY 3.0 IGO). Do not edit by hand; re-run the job.
+other_fuel,World,2024,industry_need_half_income,40000.0,2011 international dollars a head,provisional,background,committed,"Best of a grid on countries of ten million people or more that emit 50 kg a head or more, 1980-2022 (error 33%, weighted by CO2; 34% on 2011-2019 when fitted to 2011, where no change per head gives 18%)",CC BY 4.0
+other_fuel,World,2024,industry_need_steepness,1.0,exponent,provisional,background,committed,"Best of a grid on countries of ten million people or more that emit 50 kg a head or more, 1980-2022 (error 33%, weighted by CO2; 34% on 2011-2019 when fitted to 2011, where no change per head gives 18%)",CC BY 4.0
+other_fuel,World,2023,industry_fuel_rate,-0.02,change a year,provisional,background,committed,"Best of a grid on countries of ten million people or more that emit 50 kg a head or more, 1980-2022 (error 33%, weighted by CO2; 34% on 2011-2019 when fitted to 2011, where no change per head gives 18%)",CC BY 4.0
+other_fuel,World,2050,industry_fuel_rate,-0.01,change a year,placeholder,background,committed,Half the rate before 2050: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0

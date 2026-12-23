@@ -15,7 +15,7 @@ After it, four questions, each a function that can be replaced on its own:
 
 It reaches the table as one factor per region on the CO2 of road fuel, wherever it is burnt:
 households' cars and every industry's vans and trucks (``sector_groups.split_road_co2``). Purchases of fuel
-are not changed, so refineries still make the fuel that is no longer burnt (leans high).
+are not changed. Refineries emit for the fuel still burnt all the same (``jobs/fuel_supply.py``).
 
 References:
   - docs/design/how_we_predict_the_future.md — "Road transport"

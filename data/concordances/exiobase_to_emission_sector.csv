@@ -1,10 +1,11 @@
 exiobase_product,emission_sector
-# Maps EXIOBASE 3.8.2 (pxp) products to nine broad emitting sectors, so that the baseline
+# Maps EXIOBASE 3.8.2 (pxp) products to ten broad emitting sectors, so that the baseline
 # walk's CO2 can be set beside sector inventories (docs/design/baseline_walk.md, "Checking
 # the walk"). Read by redworlds.jobs.hindcast_sectors.
 #
 # The sectors follow the groups common to national inventories and to EDGAR:
-#   Power and heat          electricity generation, and steam and hot water
+#   Power and heat          electricity generation
+#   Heat plants             steam and hot water, sold to homes and factories; checked together with power
 #   Industry                mining of ores, manufacturing, construction, water supply
 #   Fuel supply             extraction, refining and distribution of fuels
 #   Transport               transport services on land: rail, buses and lorries for hire, pipelines, and agencies
@@ -165,7 +166,7 @@ Oxygen Steel Furnace Gas,Fuel supply
 Gas Works Gas,Fuel supply
 Biogas,Fuel supply
 Distribution services of gaseous fuels through mains,Fuel supply
-Steam and hot water supply services,Power and heat
+Steam and hot water supply services,Heat plants
 "Collected and purified water, distribution services of water (41)",Industry
 Construction work (45),Industry
 "Secondary construction material for treatment, Re-processing of secondary construction material into aggregates",Waste

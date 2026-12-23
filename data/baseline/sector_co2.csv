@@ -60,6 +60,19 @@ Africa and Middle East,Fuel supply,2020,413.152
 Africa and Middle East,Fuel supply,2021,428.688
 Africa and Middle East,Fuel supply,2022,425.995
 Africa and Middle East,Fuel supply,2023,431.984
+Africa and Middle East,Heat plants,2011,0.064
+Africa and Middle East,Heat plants,2012,0.087
+Africa and Middle East,Heat plants,2013,0.096
+Africa and Middle East,Heat plants,2014,0.106
+Africa and Middle East,Heat plants,2015,0.108
+Africa and Middle East,Heat plants,2016,0.128
+Africa and Middle East,Heat plants,2017,0.112
+Africa and Middle East,Heat plants,2018,1.868
+Africa and Middle East,Heat plants,2019,2.233
+Africa and Middle East,Heat plants,2020,2.528
+Africa and Middle East,Heat plants,2021,2.857
+Africa and Middle East,Heat plants,2022,2.608
+Africa and Middle East,Heat plants,2023,2.703
 Africa and Middle East,"Industry, fuel use",2011,488.162
 Africa and Middle East,"Industry, fuel use",2012,494.075
 Africa and Middle East,"Industry, fuel use",2013,508.356
@@ -86,19 +99,19 @@ Africa and Middle East,"Industry, processes",2020,332.769
 Africa and Middle East,"Industry, processes",2021,351.405
 Africa and Middle East,"Industry, processes",2022,353.3
 Africa and Middle East,"Industry, processes",2023,362.693
-Africa and Middle East,Power and heat,2011,1084.067
-Africa and Middle East,Power and heat,2012,1148.965
-Africa and Middle East,Power and heat,2013,1174.336
-Africa and Middle East,Power and heat,2014,1230.015
-Africa and Middle East,Power and heat,2015,1241.827
-Africa and Middle East,Power and heat,2016,1261.708
-Africa and Middle East,Power and heat,2017,1289.536
-Africa and Middle East,Power and heat,2018,1272.053
-Africa and Middle East,Power and heat,2019,1312.4
-Africa and Middle East,Power and heat,2020,1310.35
-Africa and Middle East,Power and heat,2021,1354.568
-Africa and Middle East,Power and heat,2022,1368.904
-Africa and Middle East,Power and heat,2023,1367.643
+Africa and Middle East,Power and heat,2011,1084.003
+Africa and Middle East,Power and heat,2012,1148.879
+Africa and Middle East,Power and heat,2013,1174.24
+Africa and Middle East,Power and heat,2014,1229.909
+Africa and Middle East,Power and heat,2015,1241.72
+Africa and Middle East,Power and heat,2016,1261.58
+Africa and Middle East,Power and heat,2017,1289.424
+Africa and Middle East,Power and heat,2018,1270.185
+Africa and Middle East,Power and heat,2019,1310.167
+Africa and Middle East,Power and heat,2020,1307.822
+Africa and Middle East,Power and heat,2021,1351.711
+Africa and Middle East,Power and heat,2022,1366.296
+Africa and Middle East,Power and heat,2023,1364.94
 Africa and Middle East,Road transport,2011,627.962
 Africa and Middle East,Road transport,2012,675.461
 Africa and Middle East,Road transport,2013,706.237
@@ -203,6 +216,19 @@ Europe and Central Asia,Fuel supply,2020,404.815
 Europe and Central Asia,Fuel supply,2021,420.379
 Europe and Central Asia,Fuel supply,2022,438.305
 Europe and Central Asia,Fuel supply,2023,426.007
+Europe and Central Asia,Heat plants,2011,1721.07
+Europe and Central Asia,Heat plants,2012,1736.944
+Europe and Central Asia,Heat plants,2013,1651.47
+Europe and Central Asia,Heat plants,2014,1539.891
+Europe and Central Asia,Heat plants,2015,1494.034
+Europe and Central Asia,Heat plants,2016,1484.362
+Europe and Central Asia,Heat plants,2017,1483.708
+Europe and Central Asia,Heat plants,2018,1482.687
+Europe and Central Asia,Heat plants,2019,1440.996
+Europe and Central Asia,Heat plants,2020,1384.551
+Europe and Central Asia,Heat plants,2021,1505.276
+Europe and Central Asia,Heat plants,2022,1436.644
+Europe and Central Asia,Heat plants,2023,1391.268
 Europe and Central Asia,"Industry, fuel use",2011,816.631
 Europe and Central Asia,"Industry, fuel use",2012,850.575
 Europe and Central Asia,"Industry, fuel use",2013,831.111
@@ -229,19 +255,19 @@ Europe and Central Asia,"Industry, processes",2020,594.142
 Europe and Central Asia,"Industry, processes",2021,623.341
 Europe and Central Asia,"Industry, processes",2022,420.015
 Europe and Central Asia,"Industry, processes",2023,414.477
-Europe and Central Asia,Power and heat,2011,2852.929
-Europe and Central Asia,Power and heat,2012,2876.506
-Europe and Central Asia,Power and heat,2013,2732.091
-Europe and Central Asia,Power and heat,2014,2566.142
-Europe and Central Asia,Power and heat,2015,2492.355
-Europe and Central Asia,Power and heat,2016,2451.643
-Europe and Central Asia,Power and heat,2017,2440.695
-Europe and Central Asia,Power and heat,2018,2394.397
-Europe and Central Asia,Power and heat,2019,2226.143
-Europe and Central Asia,Power and heat,2020,2063.85
-Europe and Central Asia,Power and heat,2021,2259.116
-Europe and Central Asia,Power and heat,2022,2216.036
-Europe and Central Asia,Power and heat,2023,2067.313
+Europe and Central Asia,Power and heat,2011,1131.859
+Europe and Central Asia,Power and heat,2012,1139.562
+Europe and Central Asia,Power and heat,2013,1080.621
+Europe and Central Asia,Power and heat,2014,1026.251
+Europe and Central Asia,Power and heat,2015,998.321
+Europe and Central Asia,Power and heat,2016,967.281
+Europe and Central Asia,Power and heat,2017,956.987
+Europe and Central Asia,Power and heat,2018,911.71
+Europe and Central Asia,Power and heat,2019,785.147
+Europe and Central Asia,Power and heat,2020,679.299
+Europe and Central Asia,Power and heat,2021,753.839
+Europe and Central Asia,Power and heat,2022,779.392
+Europe and Central Asia,Power and heat,2023,676.044
 Europe and Central Asia,Road transport,2011,1167.901
 Europe and Central Asia,Road transport,2012,1147.423
 Europe and Central Asia,Road transport,2013,1155.734
@@ -346,6 +372,19 @@ Latin America and the Caribbean,Fuel supply,2020,155.136
 Latin America and the Caribbean,Fuel supply,2021,157.428
 Latin America and the Caribbean,Fuel supply,2022,159.465
 Latin America and the Caribbean,Fuel supply,2023,168.971
+Latin America and the Caribbean,Heat plants,2011,21.736
+Latin America and the Caribbean,Heat plants,2012,22.868
+Latin America and the Caribbean,Heat plants,2013,25.152
+Latin America and the Caribbean,Heat plants,2014,28.113
+Latin America and the Caribbean,Heat plants,2015,29.808
+Latin America and the Caribbean,Heat plants,2016,31.61
+Latin America and the Caribbean,Heat plants,2017,33.143
+Latin America and the Caribbean,Heat plants,2018,31.598
+Latin America and the Caribbean,Heat plants,2019,34.94
+Latin America and the Caribbean,Heat plants,2020,40.451
+Latin America and the Caribbean,Heat plants,2021,34.602
+Latin America and the Caribbean,Heat plants,2022,23.487
+Latin America and the Caribbean,Heat plants,2023,22.943
 Latin America and the Caribbean,"Industry, fuel use",2011,303.254
 Latin America and the Caribbean,"Industry, fuel use",2012,292.842
 Latin America and the Caribbean,"Industry, fuel use",2013,309.231
@@ -372,19 +411,19 @@ Latin America and the Caribbean,"Industry, processes",2020,150.219
 Latin America and the Caribbean,"Industry, processes",2021,162.711
 Latin America and the Caribbean,"Industry, processes",2022,160.241
 Latin America and the Caribbean,"Industry, processes",2023,161.7
-Latin America and the Caribbean,Power and heat,2011,388.38
-Latin America and the Caribbean,Power and heat,2012,426.318
-Latin America and the Caribbean,Power and heat,2013,444.38
-Latin America and the Caribbean,Power and heat,2014,458.567
-Latin America and the Caribbean,Power and heat,2015,474.999
-Latin America and the Caribbean,Power and heat,2016,459.733
-Latin America and the Caribbean,Power and heat,2017,440.052
-Latin America and the Caribbean,Power and heat,2018,416.379
-Latin America and the Caribbean,Power and heat,2019,419.456
-Latin America and the Caribbean,Power and heat,2020,376.431
-Latin America and the Caribbean,Power and heat,2021,429.192
-Latin America and the Caribbean,Power and heat,2022,358.415
-Latin America and the Caribbean,Power and heat,2023,367.003
+Latin America and the Caribbean,Power and heat,2011,366.643
+Latin America and the Caribbean,Power and heat,2012,403.451
+Latin America and the Caribbean,Power and heat,2013,419.228
+Latin America and the Caribbean,Power and heat,2014,430.454
+Latin America and the Caribbean,Power and heat,2015,445.191
+Latin America and the Caribbean,Power and heat,2016,428.123
+Latin America and the Caribbean,Power and heat,2017,406.909
+Latin America and the Caribbean,Power and heat,2018,384.781
+Latin America and the Caribbean,Power and heat,2019,384.516
+Latin America and the Caribbean,Power and heat,2020,335.98
+Latin America and the Caribbean,Power and heat,2021,394.59
+Latin America and the Caribbean,Power and heat,2022,334.928
+Latin America and the Caribbean,Power and heat,2023,344.06
 Latin America and the Caribbean,Road transport,2011,535.436
 Latin America and the Caribbean,Road transport,2012,558.551
 Latin America and the Caribbean,Road transport,2013,570.674
@@ -489,6 +528,19 @@ Mainland East Asia,Fuel supply,2020,993.387
 Mainland East Asia,Fuel supply,2021,1044.014
 Mainland East Asia,Fuel supply,2022,1255.186
 Mainland East Asia,Fuel supply,2023,1336.825
+Mainland East Asia,Heat plants,2011,1751.293
+Mainland East Asia,Heat plants,2012,1821.097
+Mainland East Asia,Heat plants,2013,1933.283
+Mainland East Asia,Heat plants,2014,1949.389
+Mainland East Asia,Heat plants,2015,1906.067
+Mainland East Asia,Heat plants,2016,1941.782
+Mainland East Asia,Heat plants,2017,2064.991
+Mainland East Asia,Heat plants,2018,2286.128
+Mainland East Asia,Heat plants,2019,2365.854
+Mainland East Asia,Heat plants,2020,2438.584
+Mainland East Asia,Heat plants,2021,2753.892
+Mainland East Asia,Heat plants,2022,2826.71
+Mainland East Asia,Heat plants,2023,2959.444
 Mainland East Asia,"Industry, fuel use",2011,2802.592
 Mainland East Asia,"Industry, fuel use",2012,2816.354
 Mainland East Asia,"Industry, fuel use",2013,2768.835
@@ -515,19 +567,19 @@ Mainland East Asia,"Industry, processes",2020,1649.078
 Mainland East Asia,"Industry, processes",2021,1637.679
 Mainland East Asia,"Industry, processes",2022,1548.862
 Mainland East Asia,"Industry, processes",2023,1511.897
-Mainland East Asia,Power and heat,2011,4227.484
-Mainland East Asia,Power and heat,2012,4342.377
-Mainland East Asia,Power and heat,2013,4615.558
-Mainland East Asia,Power and heat,2014,4665.238
-Mainland East Asia,Power and heat,2015,4554.21
-Mainland East Asia,Power and heat,2016,4686.493
-Mainland East Asia,Power and heat,2017,5002.718
-Mainland East Asia,Power and heat,2018,5358.055
-Mainland East Asia,Power and heat,2019,5481.085
-Mainland East Asia,Power and heat,2020,5548.338
-Mainland East Asia,Power and heat,2021,6144.635
-Mainland East Asia,Power and heat,2022,6161.965
-Mainland East Asia,Power and heat,2023,6424.302
+Mainland East Asia,Power and heat,2011,2476.192
+Mainland East Asia,Power and heat,2012,2521.28
+Mainland East Asia,Power and heat,2013,2682.275
+Mainland East Asia,Power and heat,2014,2715.849
+Mainland East Asia,Power and heat,2015,2648.144
+Mainland East Asia,Power and heat,2016,2744.71
+Mainland East Asia,Power and heat,2017,2937.727
+Mainland East Asia,Power and heat,2018,3071.927
+Mainland East Asia,Power and heat,2019,3115.23
+Mainland East Asia,Power and heat,2020,3109.754
+Mainland East Asia,Power and heat,2021,3390.743
+Mainland East Asia,Power and heat,2022,3335.255
+Mainland East Asia,Power and heat,2023,3464.858
 Mainland East Asia,Road transport,2011,662.125
 Mainland East Asia,Road transport,2012,717.923
 Mainland East Asia,Road transport,2013,765.653
@@ -632,6 +684,19 @@ South Asia,Fuel supply,2020,81.069
 South Asia,Fuel supply,2021,80.417
 South Asia,Fuel supply,2022,109.35
 South Asia,Fuel supply,2023,110.565
+South Asia,Heat plants,2011,0.0
+South Asia,Heat plants,2012,0.0
+South Asia,Heat plants,2013,0.0
+South Asia,Heat plants,2014,0.0
+South Asia,Heat plants,2015,0.0
+South Asia,Heat plants,2016,0.0
+South Asia,Heat plants,2017,0.0
+South Asia,Heat plants,2018,0.0
+South Asia,Heat plants,2019,0.0
+South Asia,Heat plants,2020,0.0
+South Asia,Heat plants,2021,0.0
+South Asia,Heat plants,2022,0.0
+South Asia,Heat plants,2023,0.0
 South Asia,"Industry, fuel use",2011,417.247
 South Asia,"Industry, fuel use",2012,439.279
 South Asia,"Industry, fuel use",2013,453.464
@@ -775,6 +840,19 @@ South East Asia and Pacific Ocean,Fuel supply,2020,208.244
 South East Asia and Pacific Ocean,Fuel supply,2021,239.81
 South East Asia and Pacific Ocean,Fuel supply,2022,221.492
 South East Asia and Pacific Ocean,Fuel supply,2023,213.092
+South East Asia and Pacific Ocean,Heat plants,2011,9.742
+South East Asia and Pacific Ocean,Heat plants,2012,10.211
+South East Asia and Pacific Ocean,Heat plants,2013,10.02
+South East Asia and Pacific Ocean,Heat plants,2014,9.891
+South East Asia and Pacific Ocean,Heat plants,2015,9.781
+South East Asia and Pacific Ocean,Heat plants,2016,9.746
+South East Asia and Pacific Ocean,Heat plants,2017,10.875
+South East Asia and Pacific Ocean,Heat plants,2018,10.939
+South East Asia and Pacific Ocean,Heat plants,2019,11.878
+South East Asia and Pacific Ocean,Heat plants,2020,12.054
+South East Asia and Pacific Ocean,Heat plants,2021,12.128
+South East Asia and Pacific Ocean,Heat plants,2022,11.926
+South East Asia and Pacific Ocean,Heat plants,2023,11.3
 South East Asia and Pacific Ocean,"Industry, fuel use",2011,471.084
 South East Asia and Pacific Ocean,"Industry, fuel use",2012,462.588
 South East Asia and Pacific Ocean,"Industry, fuel use",2013,426.315
@@ -801,19 +879,19 @@ South East Asia and Pacific Ocean,"Industry, processes",2020,265.017
 South East Asia and Pacific Ocean,"Industry, processes",2021,272.408
 South East Asia and Pacific Ocean,"Industry, processes",2022,275.13
 South East Asia and Pacific Ocean,"Industry, processes",2023,271.619
-South East Asia and Pacific Ocean,Power and heat,2011,1145.797
-South East Asia and Pacific Ocean,Power and heat,2012,1197.765
-South East Asia and Pacific Ocean,Power and heat,2013,1216.764
-South East Asia and Pacific Ocean,Power and heat,2014,1207.907
-South East Asia and Pacific Ocean,Power and heat,2015,1203.011
-South East Asia and Pacific Ocean,Power and heat,2016,1225.979
-South East Asia and Pacific Ocean,Power and heat,2017,1243.429
-South East Asia and Pacific Ocean,Power and heat,2018,1239.46
-South East Asia and Pacific Ocean,Power and heat,2019,1236.431
-South East Asia and Pacific Ocean,Power and heat,2020,1227.678
-South East Asia and Pacific Ocean,Power and heat,2021,1227.616
-South East Asia and Pacific Ocean,Power and heat,2022,1282.472
-South East Asia and Pacific Ocean,Power and heat,2023,1236.214
+South East Asia and Pacific Ocean,Power and heat,2011,1136.055
+South East Asia and Pacific Ocean,Power and heat,2012,1187.554
+South East Asia and Pacific Ocean,Power and heat,2013,1206.744
+South East Asia and Pacific Ocean,Power and heat,2014,1198.016
+South East Asia and Pacific Ocean,Power and heat,2015,1193.23
+South East Asia and Pacific Ocean,Power and heat,2016,1216.233
+South East Asia and Pacific Ocean,Power and heat,2017,1232.555
+South East Asia and Pacific Ocean,Power and heat,2018,1228.52
+South East Asia and Pacific Ocean,Power and heat,2019,1224.553
+South East Asia and Pacific Ocean,Power and heat,2020,1215.625
+South East Asia and Pacific Ocean,Power and heat,2021,1215.487
+South East Asia and Pacific Ocean,Power and heat,2022,1270.546
+South East Asia and Pacific Ocean,Power and heat,2023,1224.914
 South East Asia and Pacific Ocean,Road transport,2011,561.72
 South East Asia and Pacific Ocean,Road transport,2012,581.31
 South East Asia and Pacific Ocean,Road transport,2013,597.833
@@ -918,6 +996,19 @@ USA and Canada,Fuel supply,2020,442.05
 USA and Canada,Fuel supply,2021,446.084
 USA and Canada,Fuel supply,2022,452.159
 USA and Canada,Fuel supply,2023,455.364
+USA and Canada,Heat plants,2011,154.758
+USA and Canada,Heat plants,2012,160.017
+USA and Canada,Heat plants,2013,154.161
+USA and Canada,Heat plants,2014,153.784
+USA and Canada,Heat plants,2015,161.681
+USA and Canada,Heat plants,2016,147.626
+USA and Canada,Heat plants,2017,135.334
+USA and Canada,Heat plants,2018,143.726
+USA and Canada,Heat plants,2019,136.939
+USA and Canada,Heat plants,2020,134.072
+USA and Canada,Heat plants,2021,131.538
+USA and Canada,Heat plants,2022,130.427
+USA and Canada,Heat plants,2023,127.862
 USA and Canada,"Industry, fuel use",2011,506.6
 USA and Canada,"Industry, fuel use",2012,501.872
 USA and Canada,"Industry, fuel use",2013,499.837
@@ -944,19 +1035,19 @@ USA and Canada,"Industry, processes",2020,198.246
 USA and Canada,"Industry, processes",2021,207.436
 USA and Canada,"Industry, processes",2022,170.959
 USA and Canada,"Industry, processes",2023,169.695
-USA and Canada,Power and heat,2011,2379.38
-USA and Canada,Power and heat,2012,2260.368
-USA and Canada,Power and heat,2013,2263.455
-USA and Canada,Power and heat,2014,2255.503
-USA and Canada,Power and heat,2015,2127.977
-USA and Canada,Power and heat,2016,2021.849
-USA and Canada,Power and heat,2017,1948.587
-USA and Canada,Power and heat,2018,1985.3
-USA and Canada,Power and heat,2019,1848.991
-USA and Canada,Power and heat,2020,1666.663
-USA and Canada,Power and heat,2021,1762.345
-USA and Canada,Power and heat,2022,1754.368
-USA and Canada,Power and heat,2023,1605.083
+USA and Canada,Power and heat,2011,2224.622
+USA and Canada,Power and heat,2012,2100.351
+USA and Canada,Power and heat,2013,2109.294
+USA and Canada,Power and heat,2014,2101.719
+USA and Canada,Power and heat,2015,1966.296
+USA and Canada,Power and heat,2016,1874.223
+USA and Canada,Power and heat,2017,1813.253
+USA and Canada,Power and heat,2018,1841.574
+USA and Canada,Power and heat,2019,1712.051
+USA and Canada,Power and heat,2020,1532.591
+USA and Canada,Power and heat,2021,1630.807
+USA and Canada,Power and heat,2022,1623.941
+USA and Canada,Power and heat,2023,1477.221
 USA and Canada,Road transport,2011,1523.815
 USA and Canada,Road transport,2012,1504.66
 USA and Canada,Road transport,2013,1544.852

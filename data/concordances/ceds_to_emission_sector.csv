@@ -19,7 +19,7 @@ ceds_sector,sector_group,basis
 # Written for Red Worlds; CC BY-SA 4.0.
 1A1a_Electricity-autoproducer,Power and heat,IPCC category: power plants run by industry for their own use and to sell
 1A1a_Electricity-public,Power and heat,IPCC category
-1A1a_Heat-production,Power and heat,IPCC category
+1A1a_Heat-production,Heat plants,IPCC category; checked together with power
 1A1bc_Other-transformation,Fuel supply,"as EXIOBASE: refineries, coke ovens and other fuel making are fuel products in EXIOBASE (Coke Oven Coke, Motor Gasoline and the like); 1.75 Gt in 2011"
 1A2a_Ind-Comb-Iron-steel,"Industry, fuel use",IPCC category
 1A2b_Ind-Comb-Non-ferrous-metals,"Industry, fuel use",IPCC category

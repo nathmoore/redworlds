@@ -1,50 +1,31 @@
-"""The crude intensity step: one rate of fall in CO2 per unit of output, by sector group and region.
+"""The crude intensity step: one rate a year on what no other step of the walk sets.
 
-A placeholder (plan 03, task 5) standing in for every step of the walk not yet built:
-cleaner industry, more efficient machines, fuel switching. It does one thing:
-it scales the CO2 each sector group emits per unit of output, region by region, at an
-annual rate. It changes emission rates only (``engine/emission_rates.py``), never recipes or
-final demand, so a later step can take over part of it without anything being counted twice.
+A placeholder (plan 03, task 5) that has shrunk as steps were built. Three things are left to it, each a change in
+CO2 for the same output, region by region, in emission rates only (``engine/emission_rates.py``):
 
-**The rates.** Four periods, each with one rate a year:
+  - **Steel, and cement's fuel, per tonne.** The materials step sets the tonnes. To 2025 the rate is the
+    world's measured change in CO2 per tonne, 2011-2019. After it, the fall in industry's energy per
+    tonne or unit of value in the IEA's Current Policies Scenario: 1.2% a year (IEA WEO 2026, p. 148),
+    carried to 2050, and half of that after. Cement's chemistry is out of reach of any rate.
+  - **Fuel supply:** refineries, coke ovens, mines and gas networks. The step first cuts them to the fuel still
+    burnt (``jobs/fuel_supply.py``). The rate is what that leaves to explain, fitted for each region:
+    ``rate = ((record 2019 / record 2011) / (walk 2019 / walk 2011)) ** (1/8) - 1``, carried to 2025 and
+    tested on 2023. After 2025 it is zero: a unit of fuel takes what it takes now.
 
-  - 2011-2025, fitted. For each region and group, the rate that brings the walk's CO2 for
-    the group, with the other steps applied, from its 2011 value to the record's change
-    over 2011-2019 (``data/baseline/sector_co2.csv``, from CEDS):
-    ``rate = ((record 2019 / record 2011) / (walk 2019 / walk 2011)) ** (1/8) - 1``.
-    It is then tested on the years after, to 2023, without being re-fitted.
-  - 2025-2035 and 2035-2050, the IEA Current Policies Scenario's fall in end-use energy
-    per unit of GDP: 1.6% and 1.4% a year (IEA WEO 2025, §3.3, p. 125), for every group
-    and region alike.
-  - From 2050, half the 2035-2050 rate (0.7% a year): the plan's fallback for a lever with
-    no mechanism.
-
-Power and heat is not fitted and has no rows: it belongs to the electricity steps.
-**Steel and cement have rates of their own.** The materials step makes them by tonnes, so what
-is left to say is CO2 per tonne, and that is measured: the world's, 2011-2019, for every region.
-Industry's rate is then fitted on the rest of industry, so that the two together make the
-record's change. Cement's chemistry is out of reach of any rate: the materials step sets it
-(``jobs/materials.py``).
-
-Road fuel, aircraft, ships and the fuel burnt in buildings, households' own among it, have no rows: their
-own steps set them.
-
-**The fitted rates depend on the other steps.** They measure what the record did that the
-walk's other steps do not, so they must be re-fitted whenever a step or its inputs change.
+**The fitted rates depend on the other steps.** They must be re-fitted whenever a step or its inputs change
+before 2019.
 
 **Cells where the fit is not meaningful** — a group with almost nothing in a region, or a
 ratio implying a change beyond ``MAX_RATE`` a year — take the world rate of their group,
 fitted the same way on the regions summed, and the ledger row says so.
 
-This job fits and writes the table. The step itself, which turns the table into factors for
-a year and applies them to a walked world, is ``engine.emission_rates.apply_intensity``;
-the table is loaded by ``jobs.sector_groups.load_intensity_rates``.
+This job fits and writes the table. The step itself is ``jobs.walk_baseline.apply_crude_step``.
 
 Run with ``just fit-intensity``. It fits, writes ``data/baseline/intensity_rates.csv``, and
 prints the rates, the test on 2023, and world CO2 to 2100 with the step on.
 
 References:
-  - docs/plans/03-baseline-walk.md — task 5
+  - docs/plans/03-baseline-walk.md — tasks 5, 18 and 19
   - docs/design/how_we_predict_the_future.md — what the step reads and assumes
 """
 
@@ -53,37 +34,27 @@ from collections.abc import Mapping
 import pandas as pd
 import pymrio
 
-from redworlds.engine.emission_rates import apply_intensity
-from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.electricity_forward import forward_rule, load_forward_ledger
 from redworlds.jobs.hindcast_sectors import compare, model_co2_by_group, observed_co2_by_group
 from redworlds.jobs.prepare_electricity import write_with_header
 from redworlds.jobs.prepare_materials import CEMENT, MINERALS_FUEL_CO2, STEEL, STEEL_CO2
-from redworlds.jobs.prepare_sector_co2 import AGRICULTURE, FUEL_SUPPLY, WASTE, load_sector_co2
+from redworlds.jobs.prepare_sector_co2 import FUEL_SUPPLY, load_sector_co2
 from redworlds.jobs.sector_groups import (
     CEMENT_RATE,
     CRUDE_INTENSITY,
-    GT_PER_GG,
-    HOUSEHOLD_GROUP,
-    INDUSTRY,
     INTENSITY_RATES,
     POWER,
-    RAIL_AND_PIPELINES,
     STEEL_RATE,
-    TONNE_RATES,
     load_sector_concordance,
-    product_groups,
-    road_part,
-    without_road,
 )
 from redworlds.jobs.walk_baseline import (
     BASE_YEAR,
     STEPS,
-    WalkInputs,
+    apply_crude_step,
     load_walk_base,
     load_walk_inputs,
+    materials_inputs,
     production_co2_gt,
-    untouched_shares,
     walk_to,
     with_forward_electricity,
 )
@@ -94,16 +65,15 @@ FIT_LAST_YEAR: int = 2019
 TEST_YEAR: int = 2023
 # The fitted rate carries each cell from the base year to here; the published rates after.
 FITTED_UNTIL: int = 2025
-# IEA WEO 2025, §3.3, p. 125: Current Policies Scenario, end-use energy intensity (final
-# consumption excluding traditional biomass, per unit of GDP), average annual change.
-IEA_RATE_TO_2035: float = -0.016
-IEA_RATE_2035_TO_2050: float = -0.014
+# IEA WEO 2026, chapter 3, p. 148: in the Current Policies Scenario industry's energy per tonne of material, or per
+# unit of value added, falls 1.2% a year to 2035.
+TONNE_RATE_AHEAD: float = -0.012
 # Plan 03's fallback for a lever with no mechanism: half the rate before 2050.
-RATE_AFTER_2050: float = IEA_RATE_2035_TO_2050 / 2.0
+TONNE_RATE_AFTER_2050: float = TONNE_RATE_AHEAD / 2.0
+FUEL_SUPPLY_RATE_AHEAD: float = 0.0
 
-# The groups the step governs: every comparison group but those another step sets.
-FITTED_GROUPS: tuple[str, ...] = (INDUSTRY, FUEL_SUPPLY, RAIL_AND_PIPELINES, AGRICULTURE, WASTE)
-# Every group with rows: the fitted ones, and the two whose CO2 per tonne is measured.
+# The group fitted here, and every group with rows: it, and the two whose CO2 per tonne is measured.
+FITTED_GROUPS: tuple[str, ...] = (FUEL_SUPPLY,)
 RATE_GROUPS: tuple[str, ...] = (*FITTED_GROUPS, STEEL_RATE, CEMENT_RATE)
 # A fit is not meaningful beyond these: the plain treatment is the group's world rate.
 MAX_RATE: float = 0.10
@@ -117,9 +87,11 @@ FITTED_SOURCE: str = (
     "Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 "
     "(CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025"
 )
-IEA_SOURCE_TO_2035: str = "IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035"
-IEA_SOURCE_TO_2050: str = "IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050"
-HALF_RATE_SOURCE: str = "Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17)"
+TONNE_SOURCE_AHEAD: str = (
+    "IEA WEO 2026 ch. 3 p. 148: CPS industrial energy per tonne or value added, -1.2%/yr to 2035; carried to 2050"
+)
+HALF_RATE_SOURCE: str = "Half the rate before 2050: plan 03's fallback for a lever with no mechanism (R17)"
+UNCHANGED_SOURCE: str = "None: a unit of fuel takes what it takes in 2025. The fuel still burnt sets how much is made"
 TONNE_SOURCE: str = (
     "World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); "
     "one rate for every region; carried to 2025"
@@ -127,27 +99,22 @@ TONNE_SOURCE: str = (
 WORLD_RATE_NOTE: str = "Not fitted ({reason}): takes the world rate for the group"
 
 RATES_HEADER: str = """\
-Annual rate of change in CO2 emitted per unit of output, by game region and sector group:
-the crude intensity step of the baseline walk, a placeholder standing in for every step not
-yet built (plan 03, task 5). value is a fraction a year (-0.02: CO2 per unit of output falls
-2% a year). year is the first year of the period the rate applies to; a period runs to the
-next row's year (2011-2025, 2025-2035, 2035-2050, 2050 on). Power and heat, road
-transport, aviation, shipping and buildings have no rows: steps of their own govern them.
-2011-2025 (tier committed): fitted so that the walk's CO2 for each group, with the other
-steps applied, changes from 2011 to 2019 as the record does (data/baseline/sector_co2.csv,
+Annual rate of change in CO2 emitted per unit of output, by game region: the crude intensity step of
+the baseline walk, for what no other step sets (plan 03, tasks 5, 18 and 19). value is a fraction a year
+(-0.02: 2% less a year). year is the first year of the period the rate applies to; a period runs
+to the next row's year.
+Fuel supply, 2011-2025 (tier committed): fitted so that the walk's CO2 from making and delivering fuel, once
+cut to the fuel still burnt, changes from 2011 to 2019 as the record does (data/baseline/sector_co2.csv,
 from CEDS v_2025_03_18, Hoesly, Smith et al. 2025, CC BY 4.0). The walk itself rests on
 EXIOBASE 3.8.2, the World Bank and Ember, all open. These rates depend on the other steps of
 the walk and their inputs: re-fit them whenever either changes. A cell where the fit is not
-meaningful takes its group's world rate, and its source says so.
-Steel, and Cement, fuel (tier committed): the world's CO2 per tonne, 2011-2019, for every region
+meaningful takes its group's world rate, and its source says so. After 2025: no change.
+Steel, and Cement, fuel, 2011-2025 (tier committed): the world's CO2 per tonne, 2011-2019, for every region
 (data/baseline/material_history.csv). The materials step sets the tonnes, and cement's chemistry
-is not in its rate. Industry is the rest of industry.
-2025-2050 (tier read off): IEA (2025), World Energy Outlook 2025, §3.3, p. 125, CC BY 4.0:
-in the Current Policies Scenario end-use energy per unit of GDP falls 1.6% a year to 2035
-and 1.4% a year from 2035 to 2050. Every group and region takes it alike.
-From 2050 (tier read off): half the 2035-2050 rate, the fallback for a lever with no mechanism.
-Energy per unit of GDP is not CO2 per unit of output: these rates leave out fuel switching
-within industry and transport, so after 2025 they lean high on CO2.
+is not in its rate. 2025-2050 (tier read off): IEA (2026), World Energy Outlook 2026, chapter 3, p. 148, CC BY 4.0:
+industry's energy per tonne of material or unit of value added falls 1.2% a year to 2035 in the
+Current Policies Scenario; carried on to 2050. After 2050: half of it.
+Every other group has a step of its own.
 Written by redworlds.jobs.fit_intensity. Do not edit by hand; re-run the job."""
 
 
@@ -173,22 +140,16 @@ def fit_rates(
     start_year: int = BASE_YEAR,
     end_year: int = FIT_LAST_YEAR,
     groups: tuple[str, ...] = FITTED_GROUPS,
-    set_before: pd.Series | None = None,
-    set_after: pd.Series | None = None,
 ) -> pd.DataFrame:
     """Fit one rate per region and group; cells where a fit is not meaningful take the group's world rate.
 
     Args:
         model_start: The walk's CO2 in Gt by (region, group) in ``start_year``.
-        model_end: The same, in ``end_year``, with the other steps applied.
+        model_end: The same, in ``end_year``, with everything but these rates applied.
         observed: The record in Gt by (region, group), one column per year.
         start_year: First year of the fit.
         end_year: Last year of the fit.
         groups: The groups to fit.
-        set_before: The part of ``model_end`` whose own rate is measured elsewhere (steel and
-            cement), by (region, group), as it stands before that rate is applied.
-        set_after: The same, after it. Given both, the group's rate is fitted on the rest of the
-            group, so that the two together make the record's change.
 
     Returns:
         One row per region and group: ``region``, ``group``, ``rate`` and ``note`` (empty
@@ -204,11 +165,6 @@ def fit_rates(
         }
     ).dropna()
     figures = figures[figures.index.get_level_values(1).isin(groups)]
-    if set_before is not None and set_after is not None:
-        # The record's end figure less what the set part makes of it, at the record's own scale.
-        scale = figures["record_start"] / figures["model_start"]
-        figures["record_end"] -= set_after.reindex(figures.index).fillna(0.0) * scale
-        figures["model_end"] -= set_before.reindex(figures.index).fillna(0.0)
     world = figures.groupby(level=1).sum()
     rows = []
     for (region, group), cell in figures.iterrows():
@@ -237,15 +193,17 @@ def ledger_row(region: str, year: int, group: str, rate: float, tier: str, sourc
 
 
 def rate_rows(fitted: pd.DataFrame) -> pd.DataFrame:
-    """Shape the fitted rates and the published rates after them as ledger rows."""
+    """Shape the rates to 2025 and those after them as ledger rows."""
     rows = []
     for region, group, rate, note in zip(
         fitted["region"], fitted["group"], fitted["rate"], fitted["note"], strict=True
     ):
         rows.append(ledger_row(region, BASE_YEAR, group, float(rate), "committed", note or FITTED_SOURCE))
-        rows.append(ledger_row(region, FITTED_UNTIL, group, IEA_RATE_TO_2035, "read off", IEA_SOURCE_TO_2035))
-        rows.append(ledger_row(region, 2035, group, IEA_RATE_2035_TO_2050, "read off", IEA_SOURCE_TO_2050))
-        rows.append(ledger_row(region, 2050, group, RATE_AFTER_2050, "read off", HALF_RATE_SOURCE))
+        if group in FITTED_GROUPS:
+            rows.append(ledger_row(region, FITTED_UNTIL, group, FUEL_SUPPLY_RATE_AHEAD, "committed", UNCHANGED_SOURCE))
+        else:
+            rows.append(ledger_row(region, FITTED_UNTIL, group, TONNE_RATE_AHEAD, "read off", TONNE_SOURCE_AHEAD))
+            rows.append(ledger_row(region, 2050, group, TONNE_RATE_AFTER_2050, "read off", HALF_RATE_SOURCE))
     return pd.DataFrame(rows).sort_values(["region", "variable", "year"]).reset_index(drop=True)
 
 
@@ -265,19 +223,6 @@ def tonne_rate_rows(rates: Mapping[str, float], regions: list[str]) -> pd.DataFr
     )
 
 
-def with_rates(world: pymrio.IOSystem, rates: pd.DataFrame, year: int, inputs: WalkInputs) -> pymrio.IOSystem:
-    """Apply freshly fitted rates to a world walked without this step, as the walk itself does."""
-    return apply_intensity(
-        world,
-        rates,
-        year,
-        inputs.product_groups,
-        HOUSEHOLD_GROUP,
-        untouched_shares=untouched_shares(inputs, other_steps(), year),
-        untouched_part=road_part(world),
-    )
-
-
 def tonne_rates(history: pd.DataFrame, start_year: int = BASE_YEAR, end_year: int = FIT_LAST_YEAR) -> dict[str, float]:
     """Return the measured yearly change in CO2 per tonne of steel, and of cement's fuel, for the world.
 
@@ -291,16 +236,6 @@ def tonne_rates(history: pd.DataFrame, start_year: int = BASE_YEAR, end_year: in
     )
     change = (per_tonne.loc[end_year] / per_tonne.loc[start_year]) ** (1.0 / (end_year - start_year)) - 1.0
     return {str(group): float(rate) for group, rate in change.items()}
-
-
-def tonne_co2_gt(world: pymrio.IOSystem, groups: Mapping[str, str]) -> pd.Series:
-    """Return the CO2 in Gt of the two products made by tonnes, by region and the group they are checked in.
-
-    Without their road fuel, which is in road transport's group.
-    """
-    emitted = getattr(without_road(world), GHG_EXTENSION).F.loc[CO2_STRESSOR] * GT_PER_GG
-    made = emitted[emitted.index.get_level_values(1).isin(list(TONNE_RATES))]
-    return made.groupby([made.index.get_level_values(0), made.index.get_level_values(1).map(groups)]).sum()
 
 
 def world_gdp(economy: pd.DataFrame, year: int) -> float:
@@ -359,20 +294,18 @@ def main() -> None:
     base = load_walk_base()
     inputs = load_walk_inputs()
     product_sector = load_sector_concordance()
-    groups = product_groups(product_sector)
     record = load_sector_co2()
     pd.set_option("display.width", 220)
 
     observed = observed_co2_by_group(record, (BASE_YEAR, FIT_LAST_YEAR))
+    by_tonne = tonne_rate_rows(tonne_rates(materials_inputs(inputs).history), list(base.get_regions()))
+    # Fuel supply is fitted on what the steel and cement rates, and the fuel still burnt, leave it.
     fit_world = walk_to(base, FIT_LAST_YEAR, inputs, other_steps())
-    assert inputs.materials is not None
-    by_tonne = tonne_rate_rows(tonne_rates(inputs.materials.history), list(base.get_regions()))
+    fit_world = apply_crude_step(fit_world, base, rate_rows(by_tonne), FIT_LAST_YEAR, inputs, other_steps())
     fitted = fit_rates(
         model_co2_by_group(base, product_sector),
         model_co2_by_group(fit_world, product_sector),
         observed,
-        set_before=tonne_co2_gt(fit_world, groups),
-        set_after=tonne_co2_gt(with_rates(fit_world, rate_rows(by_tonne), FIT_LAST_YEAR, inputs), groups),
     )
     fitted = pd.concat([fitted, by_tonne], ignore_index=True)
     rates = rate_rows(fitted)
@@ -381,7 +314,8 @@ def main() -> None:
     print_rates(fitted)
 
     test_world = walk_to(base, TEST_YEAR, inputs, other_steps())
-    print_test(base, test_world, with_rates(test_world, rates, TEST_YEAR, inputs), record, product_sector)
+    test_on = apply_crude_step(test_world, base, rates, TEST_YEAR, inputs, other_steps())
+    print_test(base, test_world, test_on, record, product_sector)
 
     rule = forward_rule(load_forward_ledger())
     ahead = with_forward_electricity(inputs, rule)
@@ -390,7 +324,7 @@ def main() -> None:
     for year in (2025, 2030, 2050, 2100):
         world_off = walk_to(base, year, ahead, other_steps())
         off = sum(production_co2_gt(world_off).values())
-        world_on = with_rates(world_off, rates, year, ahead)
+        world_on = apply_crude_step(world_off, base, rates, year, ahead, other_steps())
         totals[year] = sum(production_co2_gt(world_on).values())
         power = model_co2_by_group(world_on, product_sector).xs(POWER, level="sector").sum()
         print(f"  {year}: {totals[year]:.1f}, of which power and heat {power:.1f} (step off: {off:.1f})")

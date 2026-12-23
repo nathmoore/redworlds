@@ -102,7 +102,7 @@ speed from regions that have already passed this level, re-check every five year
 | 5 | Clean electricity supply | `A`, `Y` | Generation built by source and region; coal and gas retirement by stated plant life (see Electricity) | BUILD operating phase, generalise |
 | 6 | Road transport | `S`, `F_Y`; electricity's `A` and `Y` | Driving against income; electric share of the fleet from an S-curve in sales and fleet turnover; the electricity goes to step 5 | built: `jobs/road_transport.py` |
 | 7 | Buildings | `S`, `F_Y`; electricity's `A` and `Y` | Fuel against income from each region's own level, a yearly fall, and heating that moves off fuel after 2050; the electricity goes to step 5 | built, the simple version: `jobs/buildings.py` |
-| 8 | Industry energy | `A` | Observed efficiency trend by sector; fuel switching; steel and cement by tonnes, a stock per head that saturates with income | steel and cement built; the rest new |
+| 8 | Industry energy | `S`; steel's and cement's tonnes | Steel and cement by tonnes, a stock per head that saturates with income; other industry's CO₂ against income with a yearly fall; fuel supply follows the fuel burnt | built, the simple version: `jobs/materials.py`, `jobs/other_fuel.py`, `jobs/fuel_supply.py` |
 | 9 | Aviation and shipping | `S` | CEDS to 2023, then flying against income and freight against world GDP | built |
 | 10 | Methane and nitrous oxide | `S` | Reduction ratios for agriculture, waste and energy | new, small |
 | 11 | Data centres | `A` | TWh, as electricity bought by *Computer and related services (72)* and *Post and telecommunication services (64)* | new, small |

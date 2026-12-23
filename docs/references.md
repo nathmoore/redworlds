@@ -284,14 +284,15 @@ fallback to 2050 (`data/baseline/gdp_growth_outlook.csv`) and the world GDP grow
 comparison table. Table B.1, p. 490 (Annex B): world population. Section 3.2.2, p. 133:
 energy-related CO₂ in the Current Policies Scenario, about 38 Gt to 2050. Section 3.4, pp.
 150–155: electricity demand, generation and nuclear, which sets the world's nuclear growth in the
-electricity rule (`data/baseline/electricity_forward.csv`).
+electricity rule (`data/baseline/electricity_forward.csv`). Chapter 3, p. 148: industry's energy per tonne or unit of value added,
+which sets steel and cement per tonne after 2025 (`data/baseline/intensity_rates.csv`). Annex A (CC BY-NC-SA 4.0), tables A.2a, A.4a and A.5a: CO₂,
+energy and activity by sector in the Current Policies Scenario, quoted beside the walk and not committed as data.
 
 > IEA (2025). *World Energy Outlook 2025*. IEA, Paris. CC BY 4.0 for the report body and
 > Annex B. https://www.iea.org/reports/world-energy-outlook-2025
 
-Two parts are still used: section 3.3, p. 125, the fall in end-use energy per unit of GDP (the
-crude intensity step after 2025), and section 3.2.2, p. 124, power's share of CO₂ in 2050. The
-2026 edition gives neither.
+One part is still used: section 3.2.2, p. 124, power's share of CO₂ in 2050, which the 2026 edition does not give.
+Section 3.3, p. 125, the fall in end-use energy per unit of GDP, set the crude intensity step after 2025 until 2026-12-23.
 
 > NGFS (2024). *NGFS Climate Scenarios for central banks and supervisors, Phase V*, scenario
 > data set v5.1. Network for Greening the Financial System, Paris.
