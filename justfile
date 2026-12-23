@@ -154,6 +154,10 @@ hindcast-electricity:
 export-tapes opening="2050":
     uv run --python=3.13 python -m redworlds.jobs.export_tape_table {{opening}}
 
+# The walkthrough (docs/walkthrough.md) as a web page: data/exports/walkthrough.html
+walkthrough:
+    uv run --python=3.13 python -m redworlds.jobs.walkthrough_page
+
 # What homes use energy for, by fuel: a small table from Eurostat's household survey (data/README.md says how to get it)
 prepare-home-energy:
     uv run --python=3.13 python -m redworlds.jobs.prepare_home_energy

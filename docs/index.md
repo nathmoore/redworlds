@@ -18,6 +18,7 @@ plain language. [Assumptions](design/assumptions.md) is the place to start.
 | I want to... | Go to |
 |---|---|
 | Know what this project is for, and where it stands | [The conversation we're designing for](design/the_conversation.md) |
+| See how it all fits together, and what is being worked on | [How it all fits together](walkthrough.md) |
 | Explore this project with an AI assistant | [Explore with an AI](ai-guide.md) |
 | Understand how the engine works | [Architecture](design/architecture.md) |
 | Explore the modelling assumptions and their limits | [Assumptions](design/assumptions.md) |

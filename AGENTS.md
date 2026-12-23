@@ -100,6 +100,7 @@ redworlds/
 │   ├── config.example.toml   ← COMMITTED: template
 │   └── config.toml           ← GITIGNORED: personal paths
 └── docs/
+    ├── walkthrough.md   ← how it all fits together, and progress; `just walkthrough` draws it
     ├── backlog.md       ← sequencing + open modelling decisions
     ├── references.md    ← full citations
     ├── ai-guide.md      ← working on this repo with an AI assistant
@@ -125,6 +126,8 @@ just prepare-spending      # rebuild the income-elasticity table from the Bjelle
 just hindcast-electricity  # baseline walk: electricity-only run against the cached world
 just hindcast-walk         # baseline walk: every built step, against observed CO2
 just hindcast-sectors      # baseline walk: where the remaining gap sits, by sector and region
+just power-pathways        # what generates each region's electricity in each case, from the rule alone: a second
+just walkthrough           # docs/walkthrough.md as a web page, in data/exports/
 just prepare-sector-co2    # rebuild data/baseline/sector_co2.csv from the raw CEDS download
 just prepare-materials     # rebuild the steel and cement record from the raw downloads
 just fit-materials         # baseline walk: fit the steel and cement rule (then re-run fit-intensity)
@@ -271,6 +274,11 @@ change as a refactor. Four rules:
    `docs/design/how_we_predict_the_future.md` lists every step of the baseline walk that exists,
    what it reads, what it assumes and which way each assumption leans. Change a step, an
    input table or a default, and that page changes in the same commit.
+
+7. **The whole engine is on one short page, and it is kept current too.** `docs/walkthrough.md` says how every part
+   fits together, how deep each goes and how far the work has got. A change that alters what a part does, its level, what feeds it
+   or what comes next, or that finishes a task, changes that page in the same commit. `just walkthrough` turns it into a
+   web page, so the page is also where the picture is edited. A test checks that it can be read.
 
 Stubs use `raise NotImplementedError`, and always come in threes: the stub, a
 `# TODO: implement — see GitHub issue #N` (or a pointer to `docs/backlog.md` until the

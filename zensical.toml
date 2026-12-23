@@ -6,6 +6,7 @@ repo_name = "nathmoore/redworlds"
 
 nav = [
   { "Home" = "index.md" },
+  { "How it all fits together" = "walkthrough.md" },
   { "Installation" = "installation.md" },
   { "Usage" = "usage.md" },
   { "Explore with an AI" = "ai-guide.md" },
