@@ -198,6 +198,25 @@ the 2050 electricity structure is still material to its sign and magnitude. (The
 this paragraph are for the 2011 table and predate elasticity-weighted re-spend. How they are restated for
 2050 is in [The tapes are solved on the walked world](#the-tapes-are-solved-on-the-walked-world).)
 
+### Home heating starts from the use
+
+A tape about heating needs to know what keeps homes warm, and the input-output table does not say: it has a gas
+product, and no word of what the gas was for. So there is one small table from use to fuel,
+`data/concordances/home_energy_by_use.csv`, from Eurostat's survey of household energy (37 countries, 2017 to 2019;
+`jobs/prepare_home_energy.py`). Heating rooms takes 2,334 TWh a year there: 42% gas, 22% wood, 10% heating oil, 10% district heat, 7% electricity.
+
+- **The gas ban reads it.** What households emit beyond road fuel is what they burn at home, 482 Mt CO₂ in 2011, and gas is
+  67% of it. That makes mains gas **30.4% of household direct CO₂ and 29.4% of CO₂e**. It was 27.4% of both, inferred from the tape's own per-home
+  figure. The two agree: 3.1 t a home against 2.8.
+- **The two rows differ, and it matters.** Gas gives off almost no methane when burnt; wood and coal do. One share for both had credited
+  the gas ban with some of theirs, which grows in the walk.
+- **A heat pump needs 0.30 times the energy of the gas it replaces:** a 90% boiler, over 3 units of heat for each of electricity. The walk's own heating step
+  uses the same two figures. MacKay (2008, ch. 21) has 3 to 4.
+- **Other heating tapes start from the same table.** Heat needed is temperature gap × how leaky the home is, and fuel is that over the heater's
+  efficiency. A thermostat moves the first, insulation the second, a heat pump the third.
+- **Leans.** Russia, Belarus and Central Asia are not in the survey and heat with more gas, so gas's share leans low. All of a home's gas is
+  treated as heating, though 7% of it cooks (leans high for the electricity saved).
+
 ### Capital is endogenised in the baseline
 
 *Decided 2026-09-16.* In a plain IO table, investment sits in its own final-demand column

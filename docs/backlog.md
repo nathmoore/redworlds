@@ -436,18 +436,12 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       completed the non-linear endpoint on 2026-09-21: mean lives are explicit concordance
       data and the +1-year cover is solved independently at 3.352 bricks, not obtained by
       dividing the four-year ceiling by four.
-- [ ] **Finish fuel-resolved direct-household (`F_Y`) shares — road done, gas open.** The
-      characterised impacts account is resolved by region and final-demand category, not by
-      purchased product. Road transport is now reproducible: Region 3 household `Energy
+- [ ] **Fuel-resolved direct-household (`F_Y`) shares: road and gas done, one gap left.** Road: Region 3 household `Energy
       Carrier Net TROA` sets activity, EXIOBASE petrol/diesel purchases set the interpolation
       between IPCC 2006 fuel factors, and the result is 53.65% of direct household CO₂e and
-      54.23% of direct CO₂. `jobs/derive_direct_emissions.py` reproduces the figures and the
-      actions scale only those two stressor rows. Residential gas remains at 27.4%, inferred
-      from the tape's gross heating anchor against total direct GHG. EXIOBASE's household
-      energy-purpose rows do not split non-transport energy by fuel, and the mains-gas sector's
-      own energy use is not gas throughput. Obtain a compatible Region 3 residential gas
-      balance, apply stationary-combustion factors, and reconcile road plus gas against the
-      household totals before promoting Ban Gas.
+      54.23% of direct CO₂. Gas (2026-12-23): 29.4% and 30.4%, from Eurostat's household energy by use.
+      `jobs/derive_direct_emissions.py` reproduces both. *Still open:* a residential gas balance for Russia, Belarus and Central
+      Asia, which the survey leaves out, before promoting Ban Gas from provisional.
 - [ ] **Trace geothermal's 211 g CO2e/kWh coefficient.** *(migrated from the tape-completion
       plan 2026-09-22, where it was Milestone D1 — it lived nowhere else.)* EXIOBASE reports
       roughly 211 g CO2e/kWh lifecycle for Region 3 geothermal, far above the technology

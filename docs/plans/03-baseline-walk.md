@@ -449,13 +449,15 @@ New 2026-12-23, from two decisions of the same day ([Decided](03-decisions.md#de
     both exports are written again.
   - *Done 2026-12-23.* Ten reactors replaced 33 TWh of the 95 they make; now 95. A year of them saves 59 Mt CO₂e in 2050 and not 19, so
     the brick is 1.787 Gt (2.305 from 2040) and not 0.515, and every cover grew by about 3.5 to match. Geothermal went from 0.07 of a brick to one.
-- [ ] **Task 37 · Home heating, as a concordance from use to product.** One committed table: energy for heating rooms and water,
+- [x] **Task 37 · Home heating, as a concordance from use to product.** One committed table: energy for heating rooms and water,
   by fuel, for Europe and Central Asia, from Eurostat's household energy by use (`nrg_d_hhq`, open licence, 37 countries).
   - *It serves* the gas ban now, and heat pumps and a lower thermostat when they become tapes. The gas ban moves the fuel
     that heats, and not everything booked under gas distribution.
   - *The sum is MacKay's:* heat needed = temperature gap × how leaky the home is; fuel = heat ÷ the heater's efficiency. A
     thermostat tape moves the first term, insulation the second and a heat pump the third.
   - *Done when* the gas ban reads its share of household emissions from the table, and not from the 27.4% inferred today.
+  - *Done 2026-12-23.* Gas is 30.4% of household direct CO₂ and 29.4% of CO₂e. The score per home fell 6%: the single share had credited the ban
+    with methane from wood and coal fires. A heat pump now replaces a 90% boiler (0.30, was a third). The cover is 26 million homes.
   - *Later, by the same pattern:* cooking, hot water, commuting.
   - *Read.* R39.
 

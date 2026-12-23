@@ -146,8 +146,12 @@ hindcast-electricity:
 export-tapes opening="2050":
     uv run --python=3.13 python -m redworlds.jobs.export_tape_table {{opening}}
 
-# Reproduce the Region 3 road share used to apportion household direct emissions
-derive-road-emissions:
+# What homes use energy for, by fuel: a small table from Eurostat's household survey (data/README.md says how to get it)
+prepare-home-energy:
+    uv run --python=3.13 python -m redworlds.jobs.prepare_home_energy
+
+# Reproduce the Region 3 road and home-gas shares used to apportion household direct emissions
+derive-direct-emissions:
     uv run --python=3.13 python -m redworlds.jobs.derive_direct_emissions
 
 # Serve docs locally with live reload

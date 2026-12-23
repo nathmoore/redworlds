@@ -349,7 +349,7 @@ teleworkable share and does not treat all road travel as commuting, and because 
 | `eca_geothermal` | 17 GW, 119 TWh/yr; 6-year build | **−1.81 Gt CO₂e** | **provisional:** 180 TWh/yr; 1 copy |
 | `eca_fusion` | 14-plant nuclear proxy, 2× capex and 20-year build | **−1.82 Gt CO₂e** | 650 plants; 3 copies; shared with nuclear, not additive |
 | `eca_electric_vehicle_transition` | 80% of household petrol, diesel and forecourt-margin demand | **−14.7 Gt CO₂e** | **provisional:** 320 M cars; cover 39 M; 8 copies |
-| `eca_ban_gas_supply` | 90% of household mains-gas demand, including apportioned `F_Y` | **−7.0 Gt CO₂e** | **provisional:** 95 M homes; cover 24 M; 3 copies |
+| `eca_ban_gas_supply` | 90% of household mains-gas demand, including apportioned `F_Y` | **−6.6 Gt CO₂e** | **provisional:** 95 M homes; cover 26 M; 3 copies |
 | `eca_smart_grid` | full regional grid; losses 6.2% → 4%, plus 2% demand response | **−0.38 Gt CO₂e** | **provisional:** 2% demand-response saving |
 
 **A power station's copies stop where the fossil power does.** In 2050 the region has 526 TWh a year of
@@ -367,8 +367,9 @@ its operating abatement through the real curve. Its
 ten-reactor result lands at the top of the contract's 0.5–1.8 Gt range: that range took 0.3 t of CO₂ for each MWh replaced, and the
 table's coal and gas plants, with their supply chains, give twice that.
 
-The gas result moves the gas share of `impacts.F_Y`: 27.4% in 2011, inferred from the gross 2.8 t/home physical
-anchor and the direct-household total, and 27% in the walked 2050. It remains a proxy, so the score is provisional.
+The gas result moves mains gas's share of `impacts.F_Y`: 30.4% of CO₂ and 29.4% of CO₂e in 2011, from Eurostat's survey of what homes use
+energy for ([`assumptions.md`](assumptions.md#home-heating-starts-from-the-use)). The survey leaves out Russia and Central Asia, so the score is
+still provisional.
 
 Smart Grid does not move the generation mix. Its loss-only sensitivity is −0.047 Gt CO₂e;
 the 2% central demand-response assumption raises that to −0.380 Gt (0.21 brick), and 3%
@@ -489,14 +490,14 @@ tape cuts:
 | `eca_nuclear` | −1.79 Gt | −1.66 Gt | **93%** |
 | `eca_fusion` | −1.82 Gt | −1.70 Gt | 93% |
 | `eca_geothermal` | −1.81 Gt | −1.65 Gt | 91% |
-| `eca_ban_gas_supply` | −1.78 Gt | −1.54 Gt | 87% |
+| `eca_ban_gas_supply` | −1.81 Gt | −1.82 Gt | 101% |
 | `eca_electric_vehicle_transition` | −1.79 Gt | −1.38 Gt | 77% |
 | `eca_remote_work_commuters` | −1.81 Gt | −1.31 Gt | 72% |
 | `eca_buy_less` | −1.82 Gt | −1.00 Gt | **55%** |
 | `eca_extended_product_lifetimes` | −1.77 Gt | −0.97 Gt | 55% |
 
 So **two covers worth the same brick of CO₂e can differ by nearly half in their CO₂**, and in what they do to the game's
-2100 temperature. A power-station tape is nearly pure CO₂; a manufactured-goods tape carries methane and nitrous oxide
+2100 temperature. A power-station tape is nearly pure CO₂, and so is the gas ban, whose freed money buys a little methane back; a manufactured-goods tape carries methane and nitrous oxide
 from farming, waste and industry in its supply chains.
 
 Much of the gap is an assumption. The walk cleans up CO₂ and holds the other gases at their 2011

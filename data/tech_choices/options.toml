@@ -329,7 +329,8 @@ from_technology = "gas_boiler"
 to_technology = "heat_pump"
 replacement_category = "household_electricity_generation"
 delivery_sector = "Distribution and trade services of electricity"
-service_energy_ratio = 0.3333333333333333
+# A 90% efficient gas boiler replaced by a heat pump that gives 3 units of heat for each of electricity: 0.9 / 3.
+service_energy_ratio = 0.30
 energy_extension = "satellite"
 energy_stressor = "Energy Carrier Supply: Total"
 matrix_target = ["Y", "F_Y"]
@@ -340,8 +341,9 @@ deployment_curve = "swap_default"
 direct_emissions_extension = "impacts"
 direct_emissions_driver = "Distribution services of gaseous fuels through mains"
 fuel_use = "home"
-direct_emissions_share = 0.274
-cover_magnitude = { homes = 24_000_000, tonnes_saved_per_home_year = 2.3 }
+direct_emissions_share_co2e = 0.2937990471
+direct_emissions_share_co2 = 0.3038169401
+cover_magnitude = { homes = 26_000_000, tonnes_saved_per_home_year = 2.3 }
 ceiling_cover_key = "homes"
 regional_ceiling = 95_000_000
 regional_ceiling_unit = "gas-heated homes that could be converted"
@@ -351,7 +353,7 @@ the share a heat pump can serve without a fabric upgrade that the tape does not 
 The remainder is the hard tail — solid-wall and high-rise stock where the retrofit, not the
 appliance, is the binding cost.
 """
-beta_day_assumption = "Gas spend is converted to physical energy at the EXIOBASE mains-gas price; one third as much electricity is then priced from the baseline household generation mix and its delivery margin, as a COP-3 service proxy. The remainder re-spends proportionally. The 27.4% share of direct household emissions attributed to gas is inferred from the tape's 2.8 tCO2e/home gross physical anchor divided by the baseline Region 3 F_Y total, because the characterised account does not split household combustion by fuel. The solve restates that 2011 share, and the electricity a home needs, for each walked world. The proxy makes this result provisional."
+beta_day_assumption = "Gas spend is converted to physical energy at the EXIOBASE mains-gas price; 0.30 times as much electricity (a 90% boiler, a heat pump that gives 3 to 1) is then priced from the baseline household generation mix and its delivery margin. The remainder re-spends proportionally. Mains gas is 30.4% of direct household CO2 (29.4% of CO2e) in 2011: what households emit beyond road fuel, times gas's 67% of the CO2 from fuel burnt in homes, from Eurostat's survey of household energy by use, 37 countries, 2017 to 2019. Russia and Central Asia are not in the survey, and heat with more gas, so it leans low. The solve restates that share, and the electricity a home needs, for each walked world. All of a home's gas is taken as heating, though 7% of it cooks."
 
 [[swap]]
 key = "eca_smart_grid"

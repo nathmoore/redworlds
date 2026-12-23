@@ -165,9 +165,10 @@ def test_committed_files_hold_all_nine_tapes() -> None:
 def test_consumer_swaps_name_physical_replacement_energy() -> None:
     records = load_tape_records(DEFAULT_OPTIONS_PATH)
     baskets = load_scenario_concordance(DEFAULT_SCENARIO_PATH)
-    for key in ("eca_electric_vehicle_transition", "eca_ban_gas_supply"):
+    # An electric car needs a third of a petrol car's energy; a heat pump replaces a 90% boiler at 3 to 1.
+    for key, ratio in {"eca_electric_vehicle_transition": 1 / 3, "eca_ban_gas_supply": 0.9 / 3}.items():
         record = records[key]
-        assert record["service_energy_ratio"] == pytest.approx(1 / 3)
+        assert record["service_energy_ratio"] == pytest.approx(ratio)
         assert record["replacement_category"] == "household_electricity_generation"
         assert baskets[record["replacement_category"]]
         assert record["delivery_sector"] not in baskets[record["replacement_category"]]

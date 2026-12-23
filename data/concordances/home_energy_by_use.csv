@@ -1,0 +1,40 @@
+region,use,fuel,twh
+# What homes in Europe and Central Asia use energy for, by fuel: TWh a year, the mean of 2017 to 2019.
+# Made by redworlds.jobs.prepare_home_energy from Eurostat, "Disaggregated final energy consumption in households -
+# quantities" (nrg_d_hhq), downloaded 2026-12-23. (c) European Union; reuse authorised with credit. Changed by
+# this project: summed over the countries that report, averaged, and turned from TJ to TWh. Eurostat is not
+# responsible for the result.
+# Covers 37 countries with the United Kingdom. Not in it: Russia, Belarus, Central Asia, Turkiye.
+# "heat pumps, from outside" is the heat they draw from air or ground; the electricity they draw is under electricity.
+Europe and Central Asia,heating rooms,gas,976.0
+Europe and Central Asia,heating rooms,bottled gas,27.7
+Europe and Central Asia,heating rooms,kerosene,28.8
+Europe and Central Asia,heating rooms,heating oil,224.7
+Europe and Central Asia,heating rooms,coal,98.6
+Europe and Central Asia,heating rooms,electricity,153.0
+Europe and Central Asia,heating rooms,district heat,223.1
+Europe and Central Asia,heating rooms,wood,521.0
+Europe and Central Asia,heating rooms,"heat pumps, from outside",61.8
+Europe and Central Asia,heating rooms,other,19.7
+Europe and Central Asia,hot water,gas,250.4
+Europe and Central Asia,hot water,bottled gas,14.2
+Europe and Central Asia,hot water,kerosene,6.5
+Europe and Central Asia,hot water,heating oil,32.5
+Europe and Central Asia,hot water,coal,7.7
+Europe and Central Asia,hot water,electricity,106.8
+Europe and Central Asia,hot water,district heat,64.0
+Europe and Central Asia,hot water,wood,35.3
+Europe and Central Asia,hot water,"heat pumps, from outside",5.1
+Europe and Central Asia,hot water,other,23.0
+Europe and Central Asia,cooking,gas,91.3
+Europe and Central Asia,cooking,bottled gas,26.8
+Europe and Central Asia,cooking,coal,1.1
+Europe and Central Asia,cooking,electricity,97.7
+Europe and Central Asia,cooking,wood,10.3
+Europe and Central Asia,cooking,other,2.1
+Europe and Central Asia,cooling,electricity,13.8
+Europe and Central Asia,lights and appliances,electricity,519.4
+Europe and Central Asia,other,kerosene,0.1
+Europe and Central Asia,other,electricity,24.2
+Europe and Central Asia,other,wood,2.0
+Europe and Central Asia,other,other,3.2

@@ -119,6 +119,24 @@ EXIOBASE product to one of the paper's fifteen consumption categories.
 All of these files are comma-separated with the column header on the first line and `#` comment
 lines after it; read them with `pandas.read_csv(path, comment="#")`.
 
+### How to get the household energy data
+
+What homes use energy for, by fuel: Eurostat table `nrg_d_hhq`, one file a year into `data/eurostat/` (gitignored). Then run
+`just prepare-home-energy`, which writes `concordances/home_energy_by_use.csv`.
+
+```sh
+for year in 2017 2018 2019; do
+  curl -o data/eurostat/nrg_d_hhq_$year.json \
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_d_hhq?format=JSON&lang=EN&unit=TJ&time=$year"
+done
+```
+
+Fetched 2026-12-23. Eurostat's copyright notice (read the same day) authorises reuse of its statistics for any purpose with the
+source acknowledged and changes stated, except data for countries outside the EU, EFTA and the candidates; Kosovo is left out for that reason.
+
+> Eurostat. *Disaggregated final energy consumption in households - quantities* (nrg_d_hhq). © European Union.
+> https://ec.europa.eu/eurostat/databrowser/view/nrg_d_hhq
+
 ### How to get the Ember data
 
 Download `release_generation_yearly_global.csv` (about 16 MB) from Ember's yearly

@@ -636,3 +636,15 @@ CC BY 4.0. The physical potential of every river, an upper bound and not a build
 > https://doi.org/10.1038/s41560-021-00796-8
 
 How cheap long storage has to be before it replaces firm power. Read in the abstract, at second hand.
+
+---
+
+## Home heating (plan 03, task 37)
+
+- Eurostat, *Disaggregated final energy consumption in households - quantities* (nrg_d_hhq), 2017 to 2019, downloaded 2026-12-23. © European
+  Union; reuse authorised with acknowledgement. https://ec.europa.eu/eurostat/databrowser/view/nrg_d_hhq
+- IPCC (2006), *Guidelines for National Greenhouse Gas Inventories*, volume 2, chapter 2, table 2.5: CO₂, methane and nitrous oxide per TJ of
+  fuel burnt in homes. The CO₂ figures were checked against Commission Implementing Regulation (EU) 2018/2066, annex VI, which repeats them; the
+  chapter itself would not load on 2026-12-23, so the methane and nitrous oxide figures are not checked. For gas they add 0.3%.
+- MacKay (2008), cited in full [above](#register-and-method-for-sizing-interventions): chapter 2 for comparing energy one kilowatt-hour for one, p. 27, and chapter 21 for heating:
+  what a building needs, p. 140, and heat pumps, p. 147.
