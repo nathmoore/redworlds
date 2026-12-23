@@ -7,11 +7,13 @@ import pymrio
 import pytest
 
 from redworlds.engine.emission_rates import (
+    add_part,
     apply_intensity,
     cumulative_factor,
     group_factors,
     intensity_factors,
     scale_emission_rates,
+    scale_part,
 )
 from redworlds.engine.io_tables import recalculate_from_final_demand
 
@@ -139,3 +141,59 @@ def test_a_share_another_step_sets_is_left_alone(test_mrio: pymrio.IOSystem) -> 
     )
     expected = (0.3 + 0.7 * 0.98**10) * _account(test_mrio).F.loc[STRESSOR, cell]
     assert _account(result).F.loc[STRESSOR, cell] == pytest.approx(expected)
+
+
+PART = ("vans", "part of it")
+
+
+def _with_part(mrio: pymrio.IOSystem) -> pymrio.IOSystem:
+    """A copy of the test world with an account that holds a quarter of the stressor in every cell."""
+    world = mrio.copy()
+    account = _account(world)
+    unit = pd.DataFrame({"unit": ["kg"]}, index=pd.Index([PART[1]]))
+    part = pymrio.Extension(name=PART[0], unit=unit)
+    for name in ("F", "F_Y", "S", "S_Y"):
+        table = getattr(account, name).loc[[STRESSOR]].astype(float) * 0.25
+        table.index = pd.Index([PART[1]])
+        setattr(part, name, table)
+    setattr(world, PART[0], part)
+    return world
+
+
+def test_a_part_taken_out_and_put_back_leaves_the_total_as_it_was(test_mrio: pymrio.IOSystem) -> None:
+    world = _with_part(test_mrio)
+
+    without = add_part(world, PART, -1.0, EXTENSION, STRESSOR)
+    again = add_part(without, PART, 1.0, EXTENSION, STRESSOR)
+
+    before = _account(world).F.loc[STRESSOR].astype(float)
+    assert _account(without).F.loc[STRESSOR].to_numpy() == pytest.approx(0.75 * before.to_numpy())
+    assert _account(again).F.loc[STRESSOR].to_numpy() == pytest.approx(before.to_numpy())
+
+
+def test_scaling_a_part_moves_it_and_the_total_by_the_same_amount(test_mrio: pymrio.IOSystem) -> None:
+    """Halving a quarter of a region's emissions takes an eighth off them, in industries and households alike."""
+    world = _with_part(test_mrio)
+
+    result = recalculate_from_final_demand(scale_part(world, PART, {"reg1": 0.5}, EXTENSION, STRESSOR))
+
+    for name in ("F", "F_Y"):
+        before, after = getattr(_account(world), name).loc[STRESSOR], getattr(_account(result), name).loc[STRESSOR]
+        assert after["reg1"].to_numpy() == pytest.approx(0.875 * before["reg1"].to_numpy(dtype=float))
+        assert after["reg2"].to_numpy() == pytest.approx(before["reg2"].to_numpy(dtype=float))
+        part = getattr(getattr(result, PART[0]), name).loc[PART[1]]
+        assert part["reg1"].to_numpy() == pytest.approx(0.125 * before["reg1"].to_numpy(dtype=float))
+
+
+def test_apply_intensity_leaves_an_untouched_part_alone(test_mrio: pymrio.IOSystem) -> None:
+    """The rates reach only what is left when the part is taken out."""
+    world = _with_part(test_mrio)
+
+    plain = apply_intensity(world, RATES, 2021, GROUPS, "moving", extension=EXTENSION, stressor=STRESSOR)
+    spared = apply_intensity(
+        world, RATES, 2021, GROUPS, "moving", extension=EXTENSION, stressor=STRESSOR, untouched_part=PART
+    )
+
+    before = _account(world).F.loc[STRESSOR].to_numpy(dtype=float)
+    expected = 0.25 * before + 0.75 * _account(plain).F.loc[STRESSOR].to_numpy(dtype=float)
+    assert _account(spared).F.loc[STRESSOR].to_numpy() == pytest.approx(expected)

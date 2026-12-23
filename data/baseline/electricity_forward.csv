@@ -1,6 +1,6 @@
 step,region,year,variable,value,unit,status,kind,tier,source,licence
 # The electricity steps of the baseline walk after the record (2026 on): the parameters of a
-# crude forward rule, one row each. The forward generation itself is not stored; it is made
+# forward rules, one row each. The forward generation itself is not stored; it is made
 # from these rows and the 2025 record when the walk loads (redworlds.jobs.electricity_forward,
 # arithmetic in redworlds.engine.electricity), so changing the ceiling is one edit here.
 #
@@ -26,7 +26,7 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # 2026-11-15).
 #
 # status: provisional = a published figure or a fit, used as stated; placeholder = this
-# project's own crude assumption, to be replaced in round 2 (plan 03, task 10).
+# project's own working assumption, with no published figure behind it.
 # kind: background follows a published path; named assumption is this project's own, with a range.
 # tier: committed = fitted on, or computed from, data committed here (Ember, CC BY 4.0);
 # read off = a figure restated from a published report, cited to the page.

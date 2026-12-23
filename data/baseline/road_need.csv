@@ -1,0 +1,12 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# How much road fuel a person's driving takes against income, in the baseline walk after 2023, as if
+# every vehicle burnt fuel: kg of CO2 a head = ceiling / (1 + (half_income / income) ** steepness), times
+# the region's own gap to that curve in 2023, which fades (redworlds.engine.need), times the yearly fall
+# in fuel for the same driving. Electric vehicles are taken off it afterwards (road_transport.csv).
+# Written by redworlds.jobs.fit_road_transport from CEDS v_2025_03_18 (CC BY 4.0), the Maddison Project
+# Database 2023 (CC BY 4.0) and UN population (CC BY 3.0 IGO). Do not edit by hand; re-run the job.
+road_transport,World,2024,road_need_ceiling,4000.0,"kg of CO2 a head a year, all in fuel vehicles",provisional,background,committed,"Best of a grid on countries of ten million people or more, 1980-2022 (error 16%, weighted by CO2; 11% on 2011-2019 when fitted to 2011)",CC BY 4.0
+road_transport,World,2024,road_need_half_income,40000.0,2011 international dollars a head,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1980-2022 (error 16%, weighted by CO2; 11% on 2011-2019 when fitted to 2011)",CC BY 4.0
+road_transport,World,2024,road_need_steepness,1.0,exponent,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1980-2022 (error 16%, weighted by CO2; 11% on 2011-2019 when fitted to 2011)",CC BY 4.0
+road_transport,World,2024,road_need_gap_fade,0.01,share of a region's gap to the curve closed a year,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1980-2022 (error 16%, weighted by CO2; 11% on 2011-2019 when fitted to 2011)",CC BY 4.0
+road_transport,World,2024,road_fuel_yearly_fall,0.0025,fall a year in fuel for the same driving,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1980-2022 (error 16%, weighted by CO2; 11% on 2011-2019 when fitted to 2011)",CC BY 4.0

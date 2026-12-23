@@ -1,12 +1,7 @@
 """Fit how much electricity a person uses against income, and test it on years held out.
 
 One curve for the world (``engine/need.py``): electricity per head rises with income and
-levels off. Each country sits at its own distance from the curve, and that gap fades. The
-curve and the fade are the best of a grid, scored on how well they carry each country from
-one year of its record to a later one (``WINDOWS``), larger users counting for more.
-
-It fits **changes**, not levels, because the walk uses it that way: a region leaves from its
-observed 2025 and moves as its income does.
+levels off. How it is fitted and tested is in ``jobs/country_need.py``.
 
 The job prints a test it does not fit to: the curve fitted on years to 2011, asked for 2022,
 beside three simpler rules (electricity per head stays put; it grows with income; it keeps the
@@ -23,14 +18,20 @@ References:
   - docs/plans/03-baseline-walk.md — task 10
 """
 
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
-from itertools import product
+from collections.abc import Mapping
 
-import numpy as np
 import pandas as pd
 
-from redworlds.engine.need import NeedCurve, need_per_head
+from redworlds.jobs.country_need import (
+    CountryRecord,
+    CurveGrid,
+    Errors,
+    Fitted,
+    fit_curve,
+    held_out_test,
+    print_test,
+    record_from_long,
+)
 from redworlds.jobs.electricity_demand import DEMAND_LEDGER
 from redworlds.jobs.prepare_electricity import EMBER_RAW, write_with_header
 from redworlds.jobs.prepare_materials import OWID_RAW
@@ -43,20 +44,12 @@ RECORD_YEARS: tuple[int, int] = (1990, 2022)  # Maddison's income stops in 2022
 EARLY_WINDOWS: tuple[tuple[int, int], ...] = ((1990, 2000), (1995, 2005), (2000, 2011), (1990, 2011))
 WINDOWS: tuple[tuple[int, int], ...] = ((1990, 2000), (2000, 2011), (2011, 2022), (1990, 2022), (2000, 2022))
 HELD_OUT: tuple[int, int] = (2011, 2022)
-
-CEILINGS: tuple[float, ...] = (6000.0, 8000.0, 10000.0, 12000.0, 16000.0, 20000.0)
-HALF_INCOMES: tuple[float, ...] = (8000.0, 12000.0, 16000.0, 20000.0, 30000.0, 40000.0)
-STEEPNESSES: tuple[float, ...] = (1.0, 1.25, 1.5, 1.75, 2.0, 2.5)
-FADES: tuple[float, ...] = (0.0, 0.01, 0.02, 0.03)
-
-
-@dataclass(frozen=True)
-class CountryRecord:
-    """Electricity per head (kWh), income per head and population, each year by country."""
-
-    kwh: pd.DataFrame
-    income: pd.DataFrame
-    population: pd.DataFrame
+GRID = CurveGrid(
+    ceilings=(6000.0, 8000.0, 10000.0, 12000.0, 16000.0, 20000.0),
+    half_incomes=(8000.0, 12000.0, 16000.0, 20000.0, 30000.0, 40000.0),
+    steepnesses=(1.0, 1.25, 1.5, 1.75, 2.0, 2.5),
+    fades=(0.0, 0.01, 0.02, 0.03),
+)
 
 
 def country_record(ember: pd.DataFrame, owid: pd.DataFrame) -> CountryRecord:
@@ -73,65 +66,17 @@ def country_record(ember: pd.DataFrame, owid: pd.DataFrame) -> CountryRecord:
         & (joined["Generation (TWh)"] > 0.0)
     ]
     joined = joined.assign(
-        kwh=joined["Generation (TWh)"] * 1e9 / joined["population"], income=joined["gdp"] / joined["population"]
+        need=joined["Generation (TWh)"] * 1e9 / joined["population"], income=joined["gdp"] / joined["population"]
     )
-    wide = {name: joined.pivot(index="year", columns="iso_code", values=name) for name in ("kwh", "income")}
-    population = joined.pivot(index="year", columns="iso_code", values="population")
-    return CountryRecord(wide["kwh"], wide["income"], population)
+    return record_from_long(joined)
 
 
-def carried(record: CountryRecord, curve: NeedCurve, start: int, end: int) -> pd.Series:
-    """Return each country's kWh per head in ``end`` as the curve carries it from ``start``."""
-    gap = record.kwh.loc[start] / need_per_head(curve, record.income.loc[start])
-    return need_per_head(curve, record.income.loc[end]) * gap ** ((1.0 - curve.gap_fade) ** (end - start))
-
-
-def error(record: CountryRecord, predicted: pd.Series, end: int) -> tuple[float, float]:
-    """Return (mean error over countries, mean error weighted by TWh); 0.1 is ten per cent either way."""
-    actual = record.kwh.loc[end]
-    known = predicted.notna() & actual.notna()
-    ratio = np.exp(np.abs(np.log(predicted[known] / actual[known]))) - 1.0
-    return float(ratio.mean()), float(np.average(ratio, weights=(actual * record.population.loc[end])[known]))
-
-
-def fit_curve(record: CountryRecord, windows: Sequence[tuple[int, int]]) -> list[tuple[float, NeedCurve]]:
-    """Return every curve of the grid with its mean TWh-weighted error over the windows, best first."""
-    scored = []
-    for ceiling, half_income, steepness, fade in product(CEILINGS, HALF_INCOMES, STEEPNESSES, FADES):
-        curve = NeedCurve(ceiling, half_income, steepness, fade)
-        errors = [error(record, carried(record, curve, start, end), end)[1] for start, end in windows]
-        scored.append((float(np.mean(errors)), curve))
-    return sorted(scored, key=lambda pair: pair[0])
-
-
-def simple_rules(record: CountryRecord, start: int, end: int, trend_from: int = 2000) -> dict[str, pd.Series]:
-    """Return what three simpler rules say each country uses per head in ``end``."""
-    kwh, income = record.kwh, record.income
-    growth = income.loc[end] / income.loc[start]
-    trend = (kwh.loc[start] / income.loc[start]) / (kwh.loc[trend_from] / income.loc[trend_from])
-    return {
-        "per head stays put": kwh.loc[start],
-        "grows with income": kwh.loc[start] * growth,
-        f"trend in use per unit of GDP, {trend_from}-{start}, carried on": kwh.loc[start]
-        * growth
-        * trend ** ((end - start) / (start - trend_from)),
-    }
-
-
-def held_out_test(record: CountryRecord) -> dict[str, tuple[float, float]]:
-    """Return {rule: errors} for 2022 from 2011: the curve fitted on years to 2011, and the simpler rules."""
-    start, end = HELD_OUT
-    _, early = fit_curve(record, EARLY_WINDOWS)[0]
-    results = {"the curve, fitted to 2011": error(record, carried(record, early, start, end), end)}
-    return results | {name: error(record, kwh, end) for name, kwh in simple_rules(record, start, end).items()}
-
-
-def ledger_rows(curve: NeedCurve, fit_error: float, test: Mapping[str, tuple[float, float]]) -> pd.DataFrame:
+def ledger_rows(fitted: Fitted, test: Mapping[str, Errors]) -> pd.DataFrame:
     """Shape the fitted curve as ledger rows."""
-    curve_error = next(iter(test.values()))
+    curve, curve_error = fitted.curve, next(iter(test.values()))
     source = (
-        f"Best of a grid on countries of ten million people or more, 1990-2022 (error {fit_error:.0%}, weighted by TWh;"
-        f" {curve_error[1]:.0%} on 2011-2022 when fitted to 2011)"
+        f"Best of a grid on countries of ten million people or more, 1990-2022 (error {fitted.score:.0%}, weighted"
+        f" by TWh; {curve_error.weighted:.0%} on 2011-2022 when fitted to 2011)"
     )
     values = {
         "demand_ceiling": (curve.ceiling, "kWh a head a year"),
@@ -165,17 +110,14 @@ def main() -> None:
         pd.read_csv(EMBER_RAW, low_memory=False),
         pd.read_csv(OWID_RAW, usecols=["iso_code", "year", "population", "gdp"]),
     )
-    print("Held out: 2022 from 2011. Mean error by country; weighted by TWh")
-    test = held_out_test(record)
-    for name, (mean, weighted) in test.items():
-        print(f"  {name}: {mean:.0%}; {weighted:.0%}")
-    ranked = fit_curve(record, WINDOWS)
+    test = held_out_test(record, EARLY_WINDOWS, HELD_OUT, GRID)
+    print_test(test, HELD_OUT)
+    ranked = fit_curve(record, WINDOWS, GRID)
     print("Fitted on every window, best first (error weighted by TWh):")
-    for score, curve in ranked[:6]:
-        print(f"  {score:.4f}  {curve}")
-    score, best = ranked[0]
+    for fitted in ranked[:6]:
+        print(f"  {fitted.score:.4f}  {fitted.curve}")
     write_with_header(
-        ledger_rows(best, score, test),
+        ledger_rows(ranked[0], test),
         DEMAND_LEDGER,
         "How much electricity a person uses against income, in the baseline walk after 2025:\n"
         "kWh a head = ceiling / (1 + (half_income / income) ** steepness), times the region's own gap\n"

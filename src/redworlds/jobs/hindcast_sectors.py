@@ -33,13 +33,8 @@ References:
   - docs/plans/03-baseline-walk.md — the scoreboard; earlier results in 03-history.md
 """
 
-from pathlib import Path
-
 import pandas as pd
-import pymrio
 
-from redworlds.config import load_config
-from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.prepare_sector_co2 import LAST_YEAR, load_sector_co2
 from redworlds.jobs.sector_groups import (
     END_USE,
@@ -53,7 +48,7 @@ from redworlds.jobs.sector_groups import (
     load_sector_concordance,
     model_co2_by_group,
 )
-from redworlds.jobs.walk_baseline import BASE_YEAR, load_walk_inputs, walk_to
+from redworlds.jobs.walk_baseline import BASE_YEAR, load_walk_base, load_walk_inputs, walk_to
 
 # The groups, the concordance loader and model_co2_by_group live in jobs/sector_groups.py, so the walk can read
 # them without importing this job. They stay importable from here for existing callers.
@@ -117,7 +112,7 @@ def compare(model_base: pd.Series, model_year: pd.Series, observed: pd.DataFrame
 
 def main() -> None:
     """Print the sector comparison for the cached baseline."""
-    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / WALK_BASE_NAME)
+    base = load_walk_base()
     product_sector = load_sector_concordance()
     observed = observed_co2_by_group(load_sector_co2(), (BASE_YEAR, CHECK_YEAR))
     world = walk_to(base, CHECK_YEAR, load_walk_inputs())

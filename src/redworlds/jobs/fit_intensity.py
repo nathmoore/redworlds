@@ -50,15 +50,12 @@ References:
 """
 
 from collections.abc import Mapping
-from pathlib import Path
 
 import pandas as pd
 import pymrio
 
-from redworlds.config import load_config
 from redworlds.engine.emission_rates import apply_intensity
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
-from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.electricity_forward import forward_rule, load_forward_ledger
 from redworlds.jobs.hindcast_sectors import compare, model_co2_by_group, observed_co2_by_group
 from redworlds.jobs.prepare_electricity import write_with_header
@@ -77,11 +74,14 @@ from redworlds.jobs.sector_groups import (
     TONNE_RATES,
     load_sector_concordance,
     product_groups,
+    road_part,
+    without_road,
 )
 from redworlds.jobs.walk_baseline import (
     BASE_YEAR,
     STEPS,
     WalkInputs,
+    load_walk_base,
     load_walk_inputs,
     production_co2_gt,
     untouched_shares,
@@ -102,7 +102,7 @@ IEA_RATE_2035_TO_2050: float = -0.014
 # Plan 03's fallback for a lever with no mechanism: half the rate before 2050.
 RATE_AFTER_2050: float = IEA_RATE_2035_TO_2050 / 2.0
 
-# The groups the step governs: every comparison group but power and heat.
+# The groups the step governs: every comparison group but power and heat, and road transport.
 FITTED_GROUPS: tuple[str, ...] = (INDUSTRY, FUEL_SUPPLY, END_USE, AGRICULTURE, WASTE)
 # Every group with rows: the fitted ones, and the two whose CO2 per tonne is measured.
 RATE_GROUPS: tuple[str, ...] = (*FITTED_GROUPS, STEEL_RATE, CEMENT_RATE)
@@ -132,8 +132,9 @@ Annual rate of change in CO2 emitted per unit of output, by game region and sect
 the crude intensity step of the baseline walk, a placeholder standing in for every step not
 yet built (plan 03, task 5). value is a fraction a year (-0.02: CO2 per unit of output falls
 2% a year). year is the first year of the period the rate applies to; a period runs to the
-next row's year (2011-2025, 2025-2035, 2035-2050, 2050 on). Power and heat has no rows: the
-electricity steps govern it. Households' own fuel follows "Transport, buildings and households".
+next row's year (2011-2025, 2025-2035, 2035-2050, 2050 on). Power and heat, and road
+transport, have no rows: the electricity steps and the road step govern them. Households' own fuel,
+apart from their cars', follows "Buildings and other transport".
 2011-2025 (tier committed): fitted so that the walk's CO2 for each group, with the other
 steps applied, changes from 2011 to 2019 as the record does (data/baseline/sector_co2.csv,
 from CEDS v_2025_03_18, Hoesly, Smith et al. 2025, CC BY 4.0). The walk itself rests on
@@ -275,6 +276,7 @@ def with_rates(world: pymrio.IOSystem, rates: pd.DataFrame, year: int, inputs: W
         inputs.product_groups,
         HOUSEHOLD_GROUP,
         untouched_shares=untouched_shares(inputs, other_steps(), year),
+        untouched_part=road_part(world),
     )
 
 
@@ -294,8 +296,11 @@ def tonne_rates(history: pd.DataFrame, start_year: int = BASE_YEAR, end_year: in
 
 
 def tonne_co2_gt(world: pymrio.IOSystem, groups: Mapping[str, str]) -> pd.Series:
-    """Return the CO2 in Gt of the two products made by tonnes, by region and the group they are checked in."""
-    emitted = getattr(world, GHG_EXTENSION).F.loc[CO2_STRESSOR] * GT_PER_GG
+    """Return the CO2 in Gt of the two products made by tonnes, by region and the group they are checked in.
+
+    Without their road fuel, which is in road transport's group.
+    """
+    emitted = getattr(without_road(world), GHG_EXTENSION).F.loc[CO2_STRESSOR] * GT_PER_GG
     made = emitted[emitted.index.get_level_values(1).isin(list(TONNE_RATES))]
     return made.groupby([made.index.get_level_values(0), made.index.get_level_values(1).map(groups)]).sum()
 
@@ -353,7 +358,7 @@ def print_test(
 
 def main() -> None:
     """Fit the rates, write the ledger, and print the fit, the test on 2023 and the path to 2100."""
-    base = pymrio.load_all(Path(load_config()["data"]["worlds_path"]) / WALK_BASE_NAME)
+    base = load_walk_base()
     inputs = load_walk_inputs()
     product_sector = load_sector_concordance()
     groups = product_groups(product_sector)

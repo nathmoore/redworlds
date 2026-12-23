@@ -487,6 +487,26 @@ against the record and the CEDS repository (https://github.com/JGCRI/CEDS).
   under the IEA's terms for non-CC material; the 2025 edition's data file is CC BY 4.0
   (both read 2026-11-14). https://www.iea.org/reports/global-ev-outlook-2026
 
+**Road transport** (the road step, plan 03, task 11; read 2026-12-23)
+
+- IEA (2026), *Global EV Outlook 2026*, IEA, Paris. Report text only, CC BY 4.0. "Trends in
+  electric cars" and "Trends in other EV modes" for the electric share of car and truck sales by
+  region in 2025; "Outlook for electric mobility" for the oil that electric vehicles displace
+  (1.7 million barrels a day in 2025, about 9 in 2035) and the electricity they draw (250 TWh in
+  2025, over 1,500 in 2035, Current Policies).
+- IEA (2025), *Global EV Outlook 2025*, IEA, Paris. Report text, CC BY 4.0. One car in ten on
+  China's roads electric at the end of 2024, close to one in twenty in Europe; India's sales share.
+  https://www.iea.org/reports/global-ev-outlook-2025
+- IEA (2024), *Global EV Outlook 2024*, IEA, Paris. Report text, CC BY 4.0. About 3.5 million
+  battery electric cars in the United States and over 90% of the world's electric trucks in China,
+  2023. https://www.iea.org/reports/global-ev-outlook-2024
+- Ritchie, H., "Cars, planes, trains: where do CO₂ emissions from transport come from?", Our World
+  in Data (CC BY 4.0), from IEA figures for 2018: passenger road 45.1% of transport CO₂, road
+  freight 29.4%. https://ourworldindata.org/co2-emissions-from-transport
+- CEDS v_2025_03_18, sector `1A3b_Road`: road CO₂ by country and year (cited in full above).
+- IPCC 2006, volume 2, table 3.2.1: CO₂ per TJ of petrol and diesel (cited in full above).
+- Vehicle lives: Held et al. 2021 and Greene and Leard 2024, below.
+
 **Steel and cement by tonnes** (the materials step, plan 03, task 9; data read 2026-12-23)
 
 > Andrew, R. M. (2026). *Global CO₂ emissions from cement production*, version 260526

@@ -689,7 +689,7 @@ checkpoint 1.
 
 #### Session 2C: road transport and buildings
 
-- [ ] **Task 11 · Road transport.** Step 6; deep. Fuel per unit of travel first, then the
+- [x] **Task 11 · Road transport.** Step 6; deep. *Done 2026-12-23, tenth session.* Fuel per unit of travel first, then the
   electric share of the fleet from sales and turnover.
   - *Done when* road CO₂ follows the record to 2023 and a stated path of sales shares
     gives a 2050 fleet.
@@ -792,6 +792,39 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, continued 2026-12-23: task 11, road transport
+
+**Set out to do.** Make road fuel a step of its own: the record to 2023, then driving, fuel per
+kilometre and electric vehicles, each a part that can be replaced.
+
+**Built.** Road CO₂ is split out of every industry and out of households by the table's own account of road
+fuel (`split_road_co2`). The rule is in `jobs/road_transport.py`, with fleet turnover in
+`engine/fleet.py`. The country fit written for electricity is now shared (`jobs/country_need.py`);
+electricity's table came out of it unchanged. The electricity that vehicles draw is the first part
+another step hands to the need. The crude step leaves road fuel alone and was re-fitted.
+
+**Found.**
+
+1. **2050 rises and 2100 falls:** 35.4 and 41.3 Gt, from 34.8 and 44.8 (run `walk`, stamp
+   `71a983c61310`). The crude step's −1.4% a year had been kinder to road than driving in South Asia and
+   Africa is. After 2050 electric cars overtake it.
+2. **The placeholder's share of the fall is 36% in 2050 and 35% in 2100,** from 46 and 49%.
+3. **The sector check was comparing unlike things.** With road out, *buildings and other transport* is 46%
+   over the record. The walk's air and sea transport includes international flights and ships, and the
+   record it is set against leaves them out. Counted, the group is 7% over. The old combined group hid it.
+4. **The reason for the electric-car pace has moved.** 0.06 a year was chosen on 2026-11-16 because it sat near
+   the IEA's Current Policies (35 to 40% of sales in 2035). The 2026 outlook has about 50%, and over 90%
+   in China and the European Union. The pace is left as chosen and put to the designer.
+5. **The low case is not low before about 2080:** a quick climb to 40% beats a slow one to 95% until then.
+6. **A loose connection:** refineries still make the fuel nobody burns.
+
+**Changed in the plan.** Nothing in the order. The IEA's electric-vehicle data file (Q24) is not needed: the
+report's text gave the sales shares.
+
+**Not verified.** Sales shares outside China, Europe and the United States are estimates from a few
+countries each. One split between cars and trucks, 60 to 40, stands for every region. The
+integration tests were not run.
 
 ### Tenth session, continued 2026-12-23: tasks 32 and 10, electricity
 

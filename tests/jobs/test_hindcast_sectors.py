@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from redworlds.jobs.hindcast_sectors import CHECK_YEAR, compare, observed_co2_by_group
-from redworlds.jobs.prepare_sector_co2 import load_sector_co2
+from redworlds.jobs.prepare_sector_co2 import ROAD, load_sector_co2
 from redworlds.jobs.sector_groups import (
     END_USE,
     FUEL_SUPPLY,
@@ -76,8 +76,8 @@ def test_committed_concordance_names_every_group_the_job_uses() -> None:
 
 
 def test_model_and_record_have_the_same_comparison_groups() -> None:
-    """Every group the model is sorted into has a counterpart in the record, and the reverse."""
-    assert set(MODEL_GROUPS.values()) == set(OBSERVED_GROUPS.values())
+    """Every group has a counterpart on the other side; the model's road group comes from its road account."""
+    assert set(MODEL_GROUPS.values()) | {ROAD} == set(OBSERVED_GROUPS.values())
 
 
 def test_committed_record_covers_the_check_years_for_every_region_and_group() -> None:

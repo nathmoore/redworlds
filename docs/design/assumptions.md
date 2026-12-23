@@ -559,8 +559,8 @@ record each time the walk loads, so a changed number is one edit.
   TWh, the curve and growing with income tie at 13%.
 - **Data centres are a named assumption** on top: the IEA's path to 2030, then a share of
   world electricity with a ceiling of 7%. Regions' shares of them never change.
-- **Electric cars and heating are not in it yet.** They are added as parts of their own when
-  their steps are built.
+- **Electric vehicles are a part of their own**, from the road step below. **Heating is not in it
+  yet**; it joins the same way when its step is built.
 
 *What makes it:*
 
@@ -651,6 +651,53 @@ money moves with tonnes. The money saved on steel is not re-spent.
 cement product's CO₂ in the 2011 table. It follows Andrew's record per tonne to 2023 and stays
 level after, out of reach of the crude intensity step, whose rates are about energy.
 
+### The baseline walk: road transport
+
+*Plan 03 task 11.*
+
+**What counts as road.** The table says how much road fuel each industry and each region's
+households burn ("Energy Carrier Net TROA", in TJ). At 72 tonnes of CO₂ per TJ, between petrol (69.3)
+and diesel (74.1), that is 5.07 Gt in 2011, against 5.32 in CEDS; every region is within 17%. It is
+kept in an account of its own beside the table's CO₂ (`jobs/sector_groups.py`, `split_road_co2`).
+Power plants' own vans are left out: they are 3% of road fuel and their recipes are replaced elsewhere.
+
+**To 2023** each region's road CO₂ changes as CEDS says it did. **After 2023** it follows a rule in
+four parts, each a function that can be replaced on its own (`jobs/road_transport.py`):
+
+- **How much people drive follows income,** along one curve for the world, measured as the fuel
+  they would burn if every vehicle burnt fuel: 4,000 kg of CO₂ a head at most, half of it at $40,000
+  a head. Prices, density, public transport and cars per head are left out. A ceiling that falls
+  with density (Dargay et al. 2007) is the next thing to add; it is where a compact-cities tape
+  would act. A region keeps its own distance from the curve, fading by 1% a year.
+- **The same driving takes 0.25% less fuel each year.** Fitted with the curve, on countries of ten
+  million people or more, 1980–2022. The record cannot tell the two apart well: ceilings from 3,000 to
+  8,000 kg, with yearly falls from 0 to 0.75%, fit almost equally. On years held back (2011–2019) the
+  curve missed by 11% weighted by size, against 17% for no change and 13% for growing with income.
+- **Electric shares of sales climb an S-curve** from each region's own 2025. The speed (0.06 a year)
+  and ceiling (95%) are the designer's choice of 2026-11-16 and the same everywhere, for trucks as
+  for cars. Leans high on fuel in Mainland East Asia and in Europe, where it gives 66% and 39% of car sales in 2035;
+  the IEA's 2026 outlook has over 90% in China and in the European Union. A speed for each region is the socket. Sales shares outside the three
+  big markets are our estimates from a few countries' published figures.
+- **The fleet follows as vehicles are replaced.** Cars last 13 to 20 years by region, trucks 15. A
+  car scrapped is as likely to be electric as any other on the road. The trade in used cars is left out: it would
+  slow poorer regions, which buy other regions' old petrol cars.
+
+**Cars and trucks are 60 and 40% of road CO₂ in every region**, from world figures for 2018 (Our World
+in Data). Poorer regions probably have more freight. Two- and three-wheelers count as cars.
+
+**Electric vehicles draw 1.1 kWh for each kilogram of CO₂ not burnt**, between the IEA's figures for
+2025 (1.0) and 2035 (1.2). What is drawn beyond 2025's is added to the region's need for electricity,
+and power stations meet it. What was drawn by 2025 is already in the generation record.
+
+**Left out, all leaning high or unknown:**
+
+- *Fuel is still bought.* The step changes what vehicles emit, not what people and firms buy. So
+  refineries keep making fuel nobody burns, and their CO₂ (fuel supply, 2.8 Gt in 2011) does not fall. Leans high.
+- *One factor per region* for households and every industry. A bakery's vans and a family's car
+  change together.
+- *Making electric cars* costs what making petrol cars did in 2011: no batteries. Leans low.
+- *Biofuel* is inside the 0.25% a year and has no line of its own.
+
 ### The baseline walk: crude intensity
 
 *Placeholder, plan 03 task 5.*
@@ -683,14 +730,14 @@ CC BY-NC-ND and could not be committed; with CEDS the check runs on a fresh clon
   assign (0.2 Gt, including military) is put with industry.
 - **International aviation and shipping** (1.35 Gt in 2011) are given by CEDS for the world only,
   and are left out of the comparison. The walk carries them in its air and sea transport, so
-  transport's change is compared on slightly different footing.
+  *buildings and other transport* reads 46% over the record in 2023; with them counted it is 7% over.
 - **Coal-seam fires** (0.05 Gt a year, held flat by CEDS) are not counted.
 
-**The rate, 2011–2025.** For each region and group but power and heat: the rate a year that,
+**The rate, 2011–2025.** For each region and group but power and heat, and road transport: the rate a year that,
 applied over 2011–2019, turns the walk's change in that group's CO₂ (every other step on) into
 the record's change. It is then carried to 2025, and tested on 2023 without re-fitting. A cell
 with under 5 Mt on either side, or a fit beyond ±10% a year, takes its group's world rate; four
-waste cells do. Mainland East Asia's industry needs 8.3% a year; no other cell needs more than 4%.
+waste cells do. Mainland East Asia's industry needs 9.1% a year; no other cell needs more than 4%.
 
 - **Steel, and the fuel cement burns, have rates of their own**, measured and not fitted: the
   world's CO₂ per tonne over 2011–2019, −1.5% a year for steel and −2.9% for cement's fuel, the
@@ -699,7 +746,7 @@ waste cells do. Mainland East Asia's industry needs 8.3% a year; no other cell n
   glass, brick and lime together, the finest the record gives. Carried on to 2023 it falls too
   far: 0.23 tonnes of CO₂ per tonne of cement against 0.27 on record.
 - **Setting steel and cement by tonnes made the rest of East Asian industry need a faster fall**
-  (−8.3% a year, from −5.9%). The region made 40% more steel in 2023 than in 2011, so
+  (−8.3% a year, from −5.9%; −9.1% once road fuel was taken out of industry too). The region made 40% more steel in 2023 than in 2011, so
   steel is not where its industrial CO₂ stood still: the rest of industry fell. What it was is not known: the lead for the
   general-productivity task and the industry-energy task (plan 03, tasks 19 and 18).
 
@@ -717,14 +764,14 @@ with no mechanism.
 
 - **It leans high on CO₂.** Energy per unit of GDP leaves out the fall in CO₂ per unit of
   energy as industry, buildings and transport switch fuel and electrify.
-- **The handover in 2025 is abrupt.** In 19 of the 35 fitted cells, and in industry in five regions
+- **The handover in 2025 is abrupt.** In 22 of the 35 fitted cells, and in industry in five regions
   of seven, the fitted rate is faster than the IEA's 1.6% a year, so those cells slow at once in
-  2025 (Mainland East Asia's industry from −8.3% to −1.6%); the other sixteen speed up.
+  2025 (Mainland East Asia's industry from −9.1% to −1.6%); the other thirteen speed up.
 - **One pace for every region.** Regions still building heavy industry would, on the record,
   fall faster; mature ones slower.
 - **Only the CO₂ row moves.** The extension's other rows, the GHG total among them, keep their
   2011 rates, so CO₂-equivalent read from a walked world would disagree with its CO₂.
-- **Power and heat is untouched**: the electricity steps govern it.
+- **Power and heat, and road fuel, are untouched**: the electricity steps and the road step govern them.
 
 ## IO / pymrio model
 

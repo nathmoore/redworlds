@@ -34,15 +34,11 @@ References:
   - docs/plans/03-research.md — R27, R29
 """
 
-from pathlib import Path
-
 import pandas as pd
 import pymrio
 
-from redworlds.config import load_config
 from redworlds.engine.electricity import electricity_supply_twh
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
-from redworlds.jobs.build_baseline import WALK_BASE_NAME
 from redworlds.jobs.electricity_forward import (
     CASES,
     CENTRAL,
@@ -63,6 +59,7 @@ from redworlds.jobs.walk_baseline import (
     WORLD,
     WalkInputs,
     electricity_need,
+    load_walk_base,
     load_walk_inputs,
     production_co2_gt,
     walk_to,
@@ -241,8 +238,7 @@ def print_report(results: pd.DataFrame, world_co2: dict[int, float]) -> None:
 
 def main() -> None:
     """Run the three cases and print the report."""
-    worlds_path = Path(load_config()["data"]["worlds_path"])
-    base = pymrio.load_all(worlds_path / WALK_BASE_NAME)
+    base = load_walk_base()
     inputs = load_walk_inputs()
     ledger = load_forward_ledger()
     concordance = load_sector_concordance()

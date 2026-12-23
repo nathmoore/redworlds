@@ -75,6 +75,8 @@ LEDGER_TABLES: tuple[Path, ...] = tuple(
         "fossil_capacity.csv",
         "held_steps.csv",
         "materials.csv",
+        "road_need.csv",
+        "road_transport.csv",
         "intensity_rates.csv",
         "ledger.csv",
     )

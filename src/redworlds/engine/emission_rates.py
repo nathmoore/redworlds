@@ -189,6 +189,7 @@ def apply_intensity(
     extension: str = GHG_EXTENSION,
     stressor: str | tuple[str, ...] = CO2_STRESSOR,
     untouched_shares: Mapping[tuple[str, str], float] | None = None,
+    untouched_part: tuple[str, str] | None = None,
 ) -> pymrio.IOSystem:
     """Apply the crude intensity step to a walked, calculated world, and re-solve it.
 
@@ -205,9 +206,62 @@ def apply_intensity(
         stressor: The row to scale. EXIOBASE: the CO2 row.
         untouched_shares: {(region, product): share of its CO2 the rates do not reach},
             because another step sets it (cement's chemistry). Only the rest is scaled.
+        untouched_part: (extension, row) of CO2 the rates do not reach at all, in industries or
+            households, because another step sets it (road transport).
     """
     products, households = intensity_factors(rates, year, product_groups, household_group)
     for cell, share in (untouched_shares or {}).items():
         products[cell] = share + (1.0 - share) * products.get(cell, 1.0)
+    if untouched_part is not None:
+        world = add_part(world, untouched_part, -1.0, extension, stressor)
     scaled = scale_emission_rates(world, products, households, extension, stressor)
+    if untouched_part is not None:
+        scaled = add_part(scaled, untouched_part, 1.0, extension, stressor)
     return recalculate_from_final_demand(scaled)
+
+
+def add_part(
+    mrio: pymrio.IOSystem,
+    part: tuple[str, str],
+    times: float,
+    extension: str = GHG_EXTENSION,
+    stressor: str | tuple[str, ...] = CO2_STRESSOR,
+) -> pymrio.IOSystem:
+    """Add ``times`` one account's row to a stressor row: -1 takes a part out of the total, 1 puts it back.
+
+    Args:
+        mrio: The IO system. Not mutated.
+        part: (extension, row) of an account that holds part of the stressor, in its unit.
+        times: How many times to add it.
+        extension: The account of the total. EXIOBASE: ``"impacts"``.
+        stressor: The total's row. EXIOBASE: the CO2 row.
+    """
+    result = mrio.copy()
+    total, held = getattr(result, extension), getattr(result, part[0])
+    for name in ("S", "F", "S_Y", "F_Y"):
+        table, part_table = getattr(total, name, None), getattr(held, name, None)
+        if table is not None and part_table is not None:
+            table = table.astype(float)
+            table.loc[stressor] = table.loc[stressor] + times * part_table.loc[part[1]]
+            setattr(total, name, table)
+    return result
+
+
+def scale_part(
+    mrio: pymrio.IOSystem,
+    part: tuple[str, str],
+    region_factors: Mapping[str, float],
+    extension: str = GHG_EXTENSION,
+    stressor: str | tuple[str, ...] = CO2_STRESSOR,
+) -> pymrio.IOSystem:
+    """Multiply a part of a stressor by one factor per region, in its own account and in the total.
+
+    Industries and households of a region take the same factor. Regions not named are left
+    alone. Call ``recalculate_from_final_demand`` before reading footprints from the result.
+    """
+    without = add_part(mrio, part, -1.0, extension, stressor)
+    products = {
+        (region, product): factor for region, factor in region_factors.items() for product in mrio.get_sectors()
+    }
+    scaled = scale_emission_rates(without, products, region_factors, part[0], part[1])
+    return add_part(scaled, part, 1.0, extension, stressor)

@@ -37,7 +37,7 @@ ceds_sector,sector_group,basis
 1A5_Other-unspecified,"Industry, fuel use","fuel use not assigned to a sector, including military; 0.2 Gt in 2011. Placed with industry, the largest user of fuel; small"
 1A3ai_International-aviation,International aviation,IPCC category; world only (country global)
 1A3aii_Domestic-aviation,Transport,IPCC category
-1A3b_Road,Transport,"IPCC category; includes households' own cars, which the walk holds as households' own fuel"
+1A3b_Road,Road transport,"IPCC category; the walk's road transport step sets it, wherever in the table the fuel is burnt"
 1A3c_Rail,Transport,IPCC category
 1A3di_International-shipping,International shipping,IPCC category; world only (country global)
 1A3di_Oil_Tanker_Loading,International shipping,zero

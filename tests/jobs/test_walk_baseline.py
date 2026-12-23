@@ -18,8 +18,10 @@ import pytest
 
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs import materials
-from redworlds.jobs.electricity_forward import FORWARD_LEDGER
+from redworlds.jobs.electricity_demand import total_demand
+from redworlds.jobs.electricity_forward import FORWARD_LEDGER, forward_rule, load_forward_ledger
 from redworlds.jobs.materials import MATERIALS, MaterialsInputs
+from redworlds.jobs.road_transport import ROAD_ELECTRICITY, ROAD_TRANSPORT
 from redworlds.jobs.sector_groups import CRUDE_INTENSITY, INTENSITY_RATES, SECTOR_CONCORDANCE
 from redworlds.jobs.walk_baseline import (
     ECONOMY_SIZE,
@@ -35,6 +37,7 @@ from redworlds.jobs.walk_baseline import (
     STEPS,
     WalkInputs,
     curve_rows,
+    electricity_need,
     electricity_rows,
     grid_inputs,
     held_rows,
@@ -42,6 +45,7 @@ from redworlds.jobs.walk_baseline import (
     input_files,
     input_year,
     load_held_steps,
+    load_walk_inputs,
     run_held_rows,
     run_inputs,
     save_snapshot,
@@ -310,6 +314,24 @@ def test_materials_step_sets_output_to_the_tonnes_and_cements_chemistry(
 def test_materials_step_without_its_inputs_fails_clearly(test_mrio: pymrio.IOSystem) -> None:
     with pytest.raises(ValueError, match="hold no materials"):
         walk_to(test_mrio, 2030, _inputs(), steps=(MATERIALS,))
+
+
+def test_road_step_without_its_path_fails_clearly(test_mrio: pymrio.IOSystem) -> None:
+    with pytest.raises(ValueError, match="no road path"):
+        walk_to(test_mrio, 2030, _inputs(), steps=(ROAD_TRANSPORT,))
+
+
+def test_electric_vehicles_join_the_need_for_electricity_only_in_a_run_with_the_road_step() -> None:
+    """The committed inputs: vehicles add a part in 2050 where the step is walked, and none where it is not."""
+    inputs, rule = load_walk_inputs(force_fallback_gdp=True), forward_rule(load_forward_ledger())
+
+    with_road = electricity_need(inputs, rule, STEPS)
+    without = electricity_need(inputs, rule, tuple(step for step in STEPS if step != ROAD_TRANSPORT))
+
+    assert set(with_road) - set(without) == {ROAD_ELECTRICITY}
+    assert (with_road[ROAD_ELECTRICITY].loc[2025] == 0.0).all()
+    added = total_demand(with_road).loc[2050].sum() - total_demand(without).loc[2050].sum()
+    assert added >= with_road[ROAD_ELECTRICITY].loc[2050].sum() > 0.0
 
 
 def test_the_three_runs_and_the_growth_only_runs_held_rows() -> None:

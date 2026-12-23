@@ -86,19 +86,32 @@ Africa and Middle East,Power and heat,2020,1310.35
 Africa and Middle East,Power and heat,2021,1354.568
 Africa and Middle East,Power and heat,2022,1368.904
 Africa and Middle East,Power and heat,2023,1367.643
-Africa and Middle East,Transport,2011,645.902
-Africa and Middle East,Transport,2012,694.005
-Africa and Middle East,Transport,2013,726.199
-Africa and Middle East,Transport,2014,757.4
-Africa and Middle East,Transport,2015,764.658
-Africa and Middle East,Transport,2016,776.311
-Africa and Middle East,Transport,2017,787.022
-Africa and Middle East,Transport,2018,800.145
-Africa and Middle East,Transport,2019,809.704
-Africa and Middle East,Transport,2020,729.383
-Africa and Middle East,Transport,2021,801.773
-Africa and Middle East,Transport,2022,831.88
-Africa and Middle East,Transport,2023,835.543
+Africa and Middle East,Road transport,2011,627.962
+Africa and Middle East,Road transport,2012,675.461
+Africa and Middle East,Road transport,2013,706.237
+Africa and Middle East,Road transport,2014,726.579
+Africa and Middle East,Road transport,2015,730.372
+Africa and Middle East,Road transport,2016,753.526
+Africa and Middle East,Road transport,2017,764.931
+Africa and Middle East,Road transport,2018,777.734
+Africa and Middle East,Road transport,2019,788.147
+Africa and Middle East,Road transport,2020,712.294
+Africa and Middle East,Road transport,2021,780.189
+Africa and Middle East,Road transport,2022,809.428
+Africa and Middle East,Road transport,2023,811.845
+Africa and Middle East,Transport,2011,17.94
+Africa and Middle East,Transport,2012,18.544
+Africa and Middle East,Transport,2013,19.962
+Africa and Middle East,Transport,2014,30.821
+Africa and Middle East,Transport,2015,34.287
+Africa and Middle East,Transport,2016,22.785
+Africa and Middle East,Transport,2017,22.092
+Africa and Middle East,Transport,2018,22.411
+Africa and Middle East,Transport,2019,21.557
+Africa and Middle East,Transport,2020,17.089
+Africa and Middle East,Transport,2021,21.584
+Africa and Middle East,Transport,2022,22.451
+Africa and Middle East,Transport,2023,23.699
 Africa and Middle East,Waste,2011,6.568
 Africa and Middle East,Waste,2012,6.592
 Africa and Middle East,Waste,2013,6.599
@@ -190,19 +203,32 @@ Europe and Central Asia,Power and heat,2020,2063.85
 Europe and Central Asia,Power and heat,2021,2259.116
 Europe and Central Asia,Power and heat,2022,2216.036
 Europe and Central Asia,Power and heat,2023,2067.313
-Europe and Central Asia,Transport,2011,1367.259
-Europe and Central Asia,Transport,2012,1330.406
-Europe and Central Asia,Transport,2013,1334.521
-Europe and Central Asia,Transport,2014,1345.874
-Europe and Central Asia,Transport,2015,1370.48
-Europe and Central Asia,Transport,2016,1406.698
-Europe and Central Asia,Transport,2017,1434.951
-Europe and Central Asia,Transport,2018,1457.07
-Europe and Central Asia,Transport,2019,1468.773
-Europe and Central Asia,Transport,2020,1298.038
-Europe and Central Asia,Transport,2021,1415.771
-Europe and Central Asia,Transport,2022,1432.898
-Europe and Central Asia,Transport,2023,1433.268
+Europe and Central Asia,Road transport,2011,1167.901
+Europe and Central Asia,Road transport,2012,1147.423
+Europe and Central Asia,Road transport,2013,1155.734
+Europe and Central Asia,Road transport,2014,1173.927
+Europe and Central Asia,Road transport,2015,1197.603
+Europe and Central Asia,Road transport,2016,1226.816
+Europe and Central Asia,Road transport,2017,1249.611
+Europe and Central Asia,Road transport,2018,1265.1
+Europe and Central Asia,Road transport,2019,1270.991
+Europe and Central Asia,Road transport,2020,1144.219
+Europe and Central Asia,Road transport,2021,1240.445
+Europe and Central Asia,Road transport,2022,1250.835
+Europe and Central Asia,Road transport,2023,1246.392
+Europe and Central Asia,Transport,2011,199.358
+Europe and Central Asia,Transport,2012,182.983
+Europe and Central Asia,Transport,2013,178.788
+Europe and Central Asia,Transport,2014,171.947
+Europe and Central Asia,Transport,2015,172.878
+Europe and Central Asia,Transport,2016,179.882
+Europe and Central Asia,Transport,2017,185.341
+Europe and Central Asia,Transport,2018,191.971
+Europe and Central Asia,Transport,2019,197.783
+Europe and Central Asia,Transport,2020,153.819
+Europe and Central Asia,Transport,2021,175.326
+Europe and Central Asia,Transport,2022,182.063
+Europe and Central Asia,Transport,2023,186.875
 Europe and Central Asia,Waste,2011,2.635
 Europe and Central Asia,Waste,2012,2.638
 Europe and Central Asia,Waste,2013,2.642
@@ -294,19 +320,32 @@ Latin America and the Caribbean,Power and heat,2020,376.431
 Latin America and the Caribbean,Power and heat,2021,429.192
 Latin America and the Caribbean,Power and heat,2022,358.415
 Latin America and the Caribbean,Power and heat,2023,367.003
-Latin America and the Caribbean,Transport,2011,572.553
-Latin America and the Caribbean,Transport,2012,596.956
-Latin America and the Caribbean,Transport,2013,608.754
-Latin America and the Caribbean,Transport,2014,613.645
-Latin America and the Caribbean,Transport,2015,606.179
-Latin America and the Caribbean,Transport,2016,611.975
-Latin America and the Caribbean,Transport,2017,611.224
-Latin America and the Caribbean,Transport,2018,600.015
-Latin America and the Caribbean,Transport,2019,608.463
-Latin America and the Caribbean,Transport,2020,497.915
-Latin America and the Caribbean,Transport,2021,553.078
-Latin America and the Caribbean,Transport,2022,608.956
-Latin America and the Caribbean,Transport,2023,628.12
+Latin America and the Caribbean,Road transport,2011,535.436
+Latin America and the Caribbean,Road transport,2012,558.551
+Latin America and the Caribbean,Road transport,2013,570.674
+Latin America and the Caribbean,Road transport,2014,575.116
+Latin America and the Caribbean,Road transport,2015,567.307
+Latin America and the Caribbean,Road transport,2016,574.629
+Latin America and the Caribbean,Road transport,2017,574.654
+Latin America and the Caribbean,Road transport,2018,560.743
+Latin America and the Caribbean,Road transport,2019,568.826
+Latin America and the Caribbean,Road transport,2020,469.517
+Latin America and the Caribbean,Road transport,2021,522.589
+Latin America and the Caribbean,Road transport,2022,574.117
+Latin America and the Caribbean,Road transport,2023,591.655
+Latin America and the Caribbean,Transport,2011,37.117
+Latin America and the Caribbean,Transport,2012,38.405
+Latin America and the Caribbean,Transport,2013,38.08
+Latin America and the Caribbean,Transport,2014,38.529
+Latin America and the Caribbean,Transport,2015,38.872
+Latin America and the Caribbean,Transport,2016,37.347
+Latin America and the Caribbean,Transport,2017,36.57
+Latin America and the Caribbean,Transport,2018,39.273
+Latin America and the Caribbean,Transport,2019,39.637
+Latin America and the Caribbean,Transport,2020,28.398
+Latin America and the Caribbean,Transport,2021,30.488
+Latin America and the Caribbean,Transport,2022,34.839
+Latin America and the Caribbean,Transport,2023,36.465
 Latin America and the Caribbean,Waste,2011,6.491
 Latin America and the Caribbean,Waste,2012,6.675
 Latin America and the Caribbean,Waste,2013,6.869
@@ -398,19 +437,32 @@ Mainland East Asia,Power and heat,2020,5548.338
 Mainland East Asia,Power and heat,2021,6144.635
 Mainland East Asia,Power and heat,2022,6161.965
 Mainland East Asia,Power and heat,2023,6424.302
-Mainland East Asia,Transport,2011,773.363
-Mainland East Asia,Transport,2012,840.414
-Mainland East Asia,Transport,2013,900.884
-Mainland East Asia,Transport,2014,933.737
-Mainland East Asia,Transport,2015,1002.827
-Mainland East Asia,Transport,2016,1024.978
-Mainland East Asia,Transport,2017,1064.958
-Mainland East Asia,Transport,2018,1136.611
-Mainland East Asia,Transport,2019,1137.693
-Mainland East Asia,Transport,2020,1088.009
-Mainland East Asia,Transport,2021,1158.19
-Mainland East Asia,Transport,2022,1073.581
-Mainland East Asia,Transport,2023,1228.128
+Mainland East Asia,Road transport,2011,662.125
+Mainland East Asia,Road transport,2012,717.923
+Mainland East Asia,Road transport,2013,765.653
+Mainland East Asia,Road transport,2014,791.75
+Mainland East Asia,Road transport,2015,860.592
+Mainland East Asia,Road transport,2016,872.411
+Mainland East Asia,Road transport,2017,890.981
+Mainland East Asia,Road transport,2018,958.844
+Mainland East Asia,Road transport,2019,953.782
+Mainland East Asia,Road transport,2020,908.28
+Mainland East Asia,Road transport,2021,964.814
+Mainland East Asia,Road transport,2022,924.781
+Mainland East Asia,Road transport,2023,1026.084
+Mainland East Asia,Transport,2011,111.238
+Mainland East Asia,Transport,2012,122.491
+Mainland East Asia,Transport,2013,135.231
+Mainland East Asia,Transport,2014,141.988
+Mainland East Asia,Transport,2015,142.235
+Mainland East Asia,Transport,2016,152.567
+Mainland East Asia,Transport,2017,173.977
+Mainland East Asia,Transport,2018,177.767
+Mainland East Asia,Transport,2019,183.911
+Mainland East Asia,Transport,2020,179.728
+Mainland East Asia,Transport,2021,193.375
+Mainland East Asia,Transport,2022,148.799
+Mainland East Asia,Transport,2023,202.044
 Mainland East Asia,Waste,2011,13.316
 Mainland East Asia,Waste,2012,14.59
 Mainland East Asia,Waste,2013,15.907
@@ -502,19 +554,32 @@ South Asia,Power and heat,2020,1263.628
 South Asia,Power and heat,2021,1409.667
 South Asia,Power and heat,2022,1532.339
 South Asia,Power and heat,2023,1669.09
-South Asia,Transport,2011,267.312
-South Asia,Transport,2012,280.403
-South Asia,Transport,2013,284.914
-South Asia,Transport,2014,297.821
-South Asia,Transport,2015,326.525
-South Asia,Transport,2016,346.817
-South Asia,Transport,2017,374.666
-South Asia,Transport,2018,385.44
-South Asia,Transport,2019,384.454
-South Asia,Transport,2020,350.623
-South Asia,Transport,2021,383.99
-South Asia,Transport,2022,413.271
-South Asia,Transport,2023,435.267
+South Asia,Road transport,2011,243.596
+South Asia,Road transport,2012,257.294
+South Asia,Road transport,2013,261.506
+South Asia,Road transport,2014,273.53
+South Asia,Road transport,2015,300.978
+South Asia,Road transport,2016,319.515
+South Asia,Road transport,2017,343.682
+South Asia,Road transport,2018,352.084
+South Asia,Road transport,2019,351.72
+South Asia,Road transport,2020,328.999
+South Asia,Road transport,2021,355.865
+South Asia,Road transport,2022,382.021
+South Asia,Road transport,2023,401.363
+South Asia,Transport,2011,23.716
+South Asia,Transport,2012,23.109
+South Asia,Transport,2013,23.409
+South Asia,Transport,2014,24.29
+South Asia,Transport,2015,25.547
+South Asia,Transport,2016,27.302
+South Asia,Transport,2017,30.984
+South Asia,Transport,2018,33.356
+South Asia,Transport,2019,32.734
+South Asia,Transport,2020,21.624
+South Asia,Transport,2021,28.125
+South Asia,Transport,2022,31.25
+South Asia,Transport,2023,33.904
 South Asia,Waste,2011,5.594
 South Asia,Waste,2012,5.786
 South Asia,Waste,2013,5.982
@@ -606,19 +671,32 @@ South East Asia and Pacific Ocean,Power and heat,2020,1227.678
 South East Asia and Pacific Ocean,Power and heat,2021,1227.616
 South East Asia and Pacific Ocean,Power and heat,2022,1282.472
 South East Asia and Pacific Ocean,Power and heat,2023,1236.214
-South East Asia and Pacific Ocean,Transport,2011,620.255
-South East Asia and Pacific Ocean,Transport,2012,642.571
-South East Asia and Pacific Ocean,Transport,2013,661.396
-South East Asia and Pacific Ocean,Transport,2014,664.281
-South East Asia and Pacific Ocean,Transport,2015,668.494
-South East Asia and Pacific Ocean,Transport,2016,676.983
-South East Asia and Pacific Ocean,Transport,2017,694.473
-South East Asia and Pacific Ocean,Transport,2018,711.004
-South East Asia and Pacific Ocean,Transport,2019,716.801
-South East Asia and Pacific Ocean,Transport,2020,633.69
-South East Asia and Pacific Ocean,Transport,2021,633.241
-South East Asia and Pacific Ocean,Transport,2022,690.824
-South East Asia and Pacific Ocean,Transport,2023,717.72
+South East Asia and Pacific Ocean,Road transport,2011,561.72
+South East Asia and Pacific Ocean,Road transport,2012,581.31
+South East Asia and Pacific Ocean,Road transport,2013,597.833
+South East Asia and Pacific Ocean,Road transport,2014,599.157
+South East Asia and Pacific Ocean,Road transport,2015,599.029
+South East Asia and Pacific Ocean,Road transport,2016,606.306
+South East Asia and Pacific Ocean,Road transport,2017,620.707
+South East Asia and Pacific Ocean,Road transport,2018,634.154
+South East Asia and Pacific Ocean,Road transport,2019,640.192
+South East Asia and Pacific Ocean,Road transport,2020,575.389
+South East Asia and Pacific Ocean,Road transport,2021,577.261
+South East Asia and Pacific Ocean,Road transport,2022,622.958
+South East Asia and Pacific Ocean,Road transport,2023,640.035
+South East Asia and Pacific Ocean,Transport,2011,58.535
+South East Asia and Pacific Ocean,Transport,2012,61.261
+South East Asia and Pacific Ocean,Transport,2013,63.563
+South East Asia and Pacific Ocean,Transport,2014,65.124
+South East Asia and Pacific Ocean,Transport,2015,69.465
+South East Asia and Pacific Ocean,Transport,2016,70.677
+South East Asia and Pacific Ocean,Transport,2017,73.766
+South East Asia and Pacific Ocean,Transport,2018,76.85
+South East Asia and Pacific Ocean,Transport,2019,76.609
+South East Asia and Pacific Ocean,Transport,2020,58.301
+South East Asia and Pacific Ocean,Transport,2021,55.98
+South East Asia and Pacific Ocean,Transport,2022,67.867
+South East Asia and Pacific Ocean,Transport,2023,77.685
 South East Asia and Pacific Ocean,Waste,2011,4.196
 South East Asia and Pacific Ocean,Waste,2012,4.331
 South East Asia and Pacific Ocean,Waste,2013,4.466
@@ -710,19 +788,32 @@ USA and Canada,Power and heat,2020,1666.663
 USA and Canada,Power and heat,2021,1762.345
 USA and Canada,Power and heat,2022,1754.368
 USA and Canada,Power and heat,2023,1605.083
-USA and Canada,Transport,2011,1792.381
-USA and Canada,Transport,2012,1772.73
-USA and Canada,Transport,2013,1825.145
-USA and Canada,Transport,2014,1813.726
-USA and Canada,Transport,2015,1870.726
-USA and Canada,Transport,2016,1878.858
-USA and Canada,Transport,2017,1901.727
-USA and Canada,Transport,2018,1960.839
-USA and Canada,Transport,2019,1953.468
-USA and Canada,Transport,2020,1675.035
-USA and Canada,Transport,2021,1840.143
-USA and Canada,Transport,2022,1883.685
-USA and Canada,Transport,2023,1886.43
+USA and Canada,Road transport,2011,1523.815
+USA and Canada,Road transport,2012,1504.66
+USA and Canada,Road transport,2013,1544.852
+USA and Canada,Road transport,2014,1536.368
+USA and Canada,Road transport,2015,1584.344
+USA and Canada,Road transport,2016,1585.703
+USA and Canada,Road transport,2017,1599.85
+USA and Canada,Road transport,2018,1636.308
+USA and Canada,Road transport,2019,1621.37
+USA and Canada,Road transport,2020,1427.52
+USA and Canada,Road transport,2021,1548.549
+USA and Canada,Road transport,2022,1563.965
+USA and Canada,Road transport,2023,1558.964
+USA and Canada,Transport,2011,268.566
+USA and Canada,Transport,2012,268.07
+USA and Canada,Transport,2013,280.293
+USA and Canada,Transport,2014,277.358
+USA and Canada,Transport,2015,286.382
+USA and Canada,Transport,2016,293.154
+USA and Canada,Transport,2017,301.877
+USA and Canada,Transport,2018,324.531
+USA and Canada,Transport,2019,332.098
+USA and Canada,Transport,2020,247.515
+USA and Canada,Transport,2021,291.594
+USA and Canada,Transport,2022,319.72
+USA and Canada,Transport,2023,327.466
 USA and Canada,Waste,2011,4.756
 USA and Canada,Waste,2012,4.631
 USA and Canada,Waste,2013,4.505

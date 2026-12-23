@@ -100,7 +100,7 @@ speed from regions that have already passed this level, re-check every five year
 | 3 | Food and diet | `Y`, `S` | Diet by income (meat and dairy rise, then level off; food elasticities fall as income grows, [Zhao et al. 2022](https://doi.org/10.3390/nu14224711)) from reference regions; food-waste share; farm emission rates. Comparison: [Springmann et al. 2018](https://doi.org/10.1038/s41586-018-0594-0)'s middle-of-the-road baseline, food-system pressures up 50–90% from 2010 to 2050 without mitigation | new |
 | 4 | General productivity | `A` | Observed fall in inputs needed per unit of output. The largest brake on emissions in Cap et al.'s leave-one-out test. Excludes the energy savings counted in step 8 | new |
 | 5 | Clean electricity supply | `A`, `Y` | Generation built by source and region; coal and gas retirement by stated plant life (see Electricity) | BUILD operating phase, generalise |
-| 6 | Road transport | `Y`, `F_Y`, `A` | EV share of the fleet on an S-curve fitted to sales, capped by fleet turnover; electricity at about a third of the fuel energy | `apply_swap`, road `F_Y` share |
+| 6 | Road transport | `S`, `F_Y`; electricity's `A` and `Y` | Driving against income; electric share of the fleet from an S-curve in sales and fleet turnover; the electricity goes to step 5 | built: `jobs/road_transport.py` |
 | 7 | Heating | `Y`, `F_Y`, `A` | Heat-pump share of heating, capped by boiler turnover; COP about 3 | `apply_swap` |
 | 8 | Industry energy | `A` | Observed efficiency trend by sector; fuel switching; steel and cement by tonnes, a stock per head that saturates with income | steel and cement built; the rest new |
 | 9 | Aviation and shipping | `A`, `S` | Sector trends | new, small |
@@ -139,9 +139,9 @@ walk can show whether it slows the fossil exit or is absorbed by clean build-out
 what the data-centre sensitivity needs; a fixed-share mix would serve new demand at the
 average and could not show it.
 
-**As built (plan 03, task 10).** Demand is not yet a result of steps 6 and 7. It is a sum of named
-parts for each region (`jobs/electricity_demand.py`): data centres, and a curve against income for
-everything else. Electric cars and buildings will hand in a part of their own when they are built.
+**As built (plan 03, tasks 10 and 11).** Demand is a sum of named parts for each region
+(`jobs/electricity_demand.py`): data centres, electric vehicles (handed in by step 6), and a curve
+against income for everything else. Buildings will hand in a part of their own when they are built.
 The rest is as above. Which fossil source fills the gap is read from the plants standing and from
 what each region has been adding, not stated in a ledger.
 

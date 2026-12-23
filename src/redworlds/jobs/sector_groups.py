@@ -1,15 +1,18 @@
 """The sector groups the walk's CO2 is checked and fitted by, and the crude intensity step's inputs.
 
 The walk's emissions are sorted into a few groups (power and heat, industry, fuel supply,
-transport-buildings-households, agriculture, waste) so they can be set beside the sector
+road transport, buildings with other transport, agriculture, waste) so they can be set beside the sector
 record and so the crude intensity step can give each group its own rate. This module says
 which EXIOBASE products, and which groups of the record, make each one. It reads two small
 committed tables and imports nothing from the walk, so the walk, the sector check
 (``jobs/hindcast_sectors.py``) and the fit (``jobs/fit_intensity.py``) can all use it.
 
-**Households' own fuel** is one row in the table (``F_Y``), and petrol in cars and gas in
-boilers in the record. It joins transport and buildings in one group, set against the
-record's transport plus buildings, because neither side can be split the way the other is.
+**Road transport is a group of its own**, wherever the fuel is burnt: households' cars, a
+builder's vans, a haulier's trucks. The table says how much road fuel each industry and each
+region's households use, and :func:`split_road_co2` puts the CO2 of it in an account of its own.
+
+**The rest of households' own fuel** (gas in boilers) joins buildings and other transport in one
+group, set against the record's buildings plus transport other than road.
 """
 
 from pathlib import Path
@@ -17,6 +20,7 @@ from pathlib import Path
 import pandas as pd
 import pymrio
 
+from redworlds.engine.emission_rates import add_part
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT
 from redworlds.jobs.prepare_sector_co2 import (
@@ -26,6 +30,7 @@ from redworlds.jobs.prepare_sector_co2 import (
     INDUSTRY_FUEL,
     INDUSTRY_PROCESSES,
     POWER_AND_HEAT,
+    ROAD,
     TRANSPORT,
     WASTE,
 )
@@ -39,7 +44,7 @@ CRUDE_INTENSITY: str = "crude_intensity"
 HOUSEHOLDS: str = "Households' own fuel"
 POWER: str = POWER_AND_HEAT
 INDUSTRY: str = "Industry"
-END_USE: str = "Transport, buildings and households"
+END_USE: str = "Buildings and other transport"
 
 # How the model's sectors and the record's sectors are grouped.
 MODEL_GROUPS: dict[str, str] = {
@@ -57,6 +62,7 @@ OBSERVED_GROUPS: dict[str, str] = {
     INDUSTRY_FUEL: INDUSTRY,
     INDUSTRY_PROCESSES: INDUSTRY,
     FUEL_SUPPLY: FUEL_SUPPLY,
+    ROAD: ROAD,
     TRANSPORT: END_USE,
     BUILDINGS: END_USE,
     AGRICULTURE: AGRICULTURE,
@@ -73,6 +79,13 @@ STEEL_PRODUCT: str = "Basic iron and steel and of ferro-alloys and first product
 STEEL_RATE: str = "Steel"
 CEMENT_RATE: str = "Cement, fuel"
 TONNE_RATES: dict[str, str] = {STEEL_PRODUCT: STEEL_RATE, CEMENT_PRODUCT: CEMENT_RATE}
+
+# The account that holds road transport's part of the CO2 row, in the same unit.
+ROAD_PART: tuple[str, str] = ("road_transport", "CO2 from road transport")
+# EXIOBASE-specific: the energy account's row for fuel burnt in road vehicles, in TJ.
+ROAD_ENERGY_ROW: tuple[str, str] = ("satellite", "Energy Carrier Net TROA")
+# Between petrol (69.3 t of CO2 per TJ) and diesel (74.1): IPCC 2006 Guidelines, vol. 2, table 3.2.1.
+ROAD_CO2_GG_PER_TJ: float = 72.0e-3
 
 
 def load_sector_concordance(path: Path = SECTOR_CONCORDANCE) -> dict[str, str]:
@@ -104,12 +117,67 @@ def load_intensity_rates(path: Path = INTENSITY_RATES) -> pd.DataFrame:
     return pd.read_csv(path, comment="#")
 
 
+def split_road_co2(mrio: pymrio.IOSystem, product_sector: dict[str, str] | None = None) -> pymrio.IOSystem:
+    """Return the base table with road transport's CO2 in an account of its own beside the total.
+
+    The CO2 row itself is unchanged: the new account says how much of it is road fuel, from the
+    road energy each industry and each region's households use, at one emission factor. It is
+    never more than the industry's CO2. Power plants are left out: the electricity steps give
+    them new recipes, and their vans are 3% of the road fuel.
+
+    Args:
+        mrio: The calculated base-year table. Not mutated.
+        product_sector: {EXIOBASE product: emitting sector}; the committed concordance if not given.
+    """
+    sectors = product_sector or load_sector_concordance()
+    result = mrio.copy()
+    total, energy = getattr(result, GHG_EXTENSION), getattr(result, ROAD_ENERGY_ROW[0])
+    flows = {}
+    for name in ("F", "F_Y"):
+        burnt = getattr(energy, name).loc[ROAD_ENERGY_ROW[1]] * ROAD_CO2_GG_PER_TJ
+        flows[name] = burnt.clip(lower=0.0, upper=getattr(total, name).loc[CO2_STRESSOR].clip(lower=0.0))
+    power = flows["F"].index.get_level_values(1).map(sectors) == POWER
+    flows["F"] = flows["F"].where(~power, 0.0)
+    account = pymrio.Extension(
+        name=ROAD_PART[0],
+        F=flows["F"].to_frame(ROAD_PART[1]).T,
+        F_Y=flows["F_Y"].to_frame(ROAD_PART[1]).T,
+        unit=pd.DataFrame({"unit": ["Gg"]}, index=pd.Index([ROAD_PART[1]])),
+    )
+    assert result.Y is not None
+    account.S = pymrio.calc_S(account.F, result.x)
+    account.S_Y = pymrio.calc_S_Y(account.F_Y, result.Y.sum(axis="index"))
+    setattr(result, ROAD_PART[0], account)
+    return result
+
+
+def road_part(mrio: pymrio.IOSystem) -> tuple[str, str] | None:
+    """Return the road account's (extension, row) where the table carries one (:func:`split_road_co2`)."""
+    return ROAD_PART if hasattr(mrio, ROAD_PART[0]) else None
+
+
+def road_co2_gt(mrio: pymrio.IOSystem) -> pd.Series:
+    """Return {region: CO2 in Gt from road transport}, its industries and its households together."""
+    account = getattr(mrio, ROAD_PART[0])
+    burnt = [getattr(account, name).loc[ROAD_PART[1]].groupby(level=0).sum() for name in ("F", "F_Y")]
+    return (burnt[0] + burnt[1]) * GT_PER_GG
+
+
+def without_road(mrio: pymrio.IOSystem) -> pymrio.IOSystem:
+    """Return the table with road transport's CO2 taken out of the total; unchanged where it has no road account."""
+    part = road_part(mrio)
+    return mrio if part is None else add_part(mrio, part, -1.0)
+
+
 def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) -> pd.Series:
     """Return modelled CO2 in Gt by region and comparison group.
 
     Industries are grouped by the sector of their product; households' own fuel joins the
-    end-use group.
+    end-use group. Where the table carries road transport's account (:func:`split_road_co2`),
+    road fuel is taken out of both and is a group of its own.
     """
+    road = road_co2_gt(mrio) if road_part(mrio) else None
+    mrio = without_road(mrio)
     account = getattr(mrio, GHG_EXTENSION)
     industry = account.F.loc[CO2_STRESSOR]
     regions = industry.index.get_level_values(0)
@@ -118,4 +186,7 @@ def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) ->
     households = account.F_Y.loc[CO2_STRESSOR].groupby(level=0).sum()
     households.index = pd.MultiIndex.from_product([households.index, [END_USE]])
     combined = pd.concat([by_group, households]).groupby(level=[0, 1]).sum() * GT_PER_GG
+    if road is not None:
+        road.index = pd.MultiIndex.from_product([road.index, [ROAD]])
+        combined = pd.concat([combined, road])
     return combined.rename_axis(index=["region", "sector"])
