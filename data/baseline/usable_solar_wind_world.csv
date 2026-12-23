@@ -1,0 +1,14 @@
+region,battery_hours,share
+# The most of a flat need that solar and onshore wind can meet, world average, by hours of battery (one hour is one
+# hour of average use), when they make at most 1.15 times the need over a year. A stand-in: the walk reads a table
+# by region where redworlds.jobs.prepare_usable_solar_wind has built one (data/README.md), and this one where not.
+# Hand-entered: six figures, our own averages rounded to a whole per cent, from Ember's Wind + Solar + Battery Atlas
+# (https://ember-labs.org/experiments/wind-solar-battery-atlas; its site states CC BY 4.0, its code repository no licence).
+# Ember's own report prints one of them: about 12 hours of battery for 90% in Europe, the USA and China (Walter et al.
+# 2026, Harnessing the winds, p. 6, CC BY 4.0).
+World,0,0.70
+World,2,0.75
+World,4,0.79
+World,8,0.85
+World,12,0.89
+World,24,0.93

@@ -9,7 +9,9 @@ record. Nothing it makes is stored: change a ledger row and the next walk sees i
 year. **The supply** is worked out here, per game region and year from 2026:
 
 - *Solar and wind* take a share of what the other clean sources leave, on an S-curve toward a
-  ceiling. A region rich in hydro and nuclear has less left for them, and the rest is firm power.
+  ceiling. The ceiling is what they can supply with that year's hours of battery
+  (:func:`usable_share`), so it rises as storage is built. A region rich in hydro and nuclear has less
+  left for them, and the rest is firm power.
 - *Nuclear* is a world path. What is added goes to regions by how much more electricity they need
   in the path's last year than in 2025, so a region that needs no more builds no more.
 - *Hydro* follows population; bioenergy and geothermal stay at their 2025 level.
@@ -28,6 +30,7 @@ The recipes read it for the fleet's age, and its world total drives learning in 
 
 References:
   - docs/plans/03-baseline-walk.md — tasks 6 and 10
+  - docs/plans/04-power-pathways.md — the ceiling from storage
   - docs/plans/03-research.md — R27 (the S-curve and its rates), R29 (the ceiling), R9 (plant life),
     R28 (fusion)
 """
@@ -43,6 +46,7 @@ from redworlds.engine.electricity import forward_generation_mix, logistic_share
 from redworlds.engine.plant_stock import standing_capacity
 from redworlds.jobs.electricity_demand import DataCentreRule
 from redworlds.jobs.prepare_electricity import BASELINE_DATA
+from redworlds.jobs.prepare_usable_solar_wind import UsableShares, load_usable_solar_wind
 from redworlds.jobs.technology_recipes import WORLD, with_world
 
 FORWARD_LEDGER = BASELINE_DATA / "electricity_forward.csv"
@@ -100,9 +104,12 @@ class ForwardRule:
     """The parameters of the forward rule for one case, read from the ledger.
 
     Attributes:
-        case: ``low``, ``central`` or ``high``: the ceiling on solar and wind, with its rate.
-        ceiling: Solar and wind's long-run share of what the other clean sources leave.
+        case: ``low``, ``central`` or ``high``: solar and wind's ceiling and rate, and the battery hours.
+        ceiling: The most that is built, as a share of what the other clean sources leave, however
+            much storage there is. 1 where nothing but storage holds solar and wind back.
         rate: The logistic rate per year.
+        battery_hours: {year: hours of average use the world's batteries hold}.
+        usable: {region: {battery hours: share of the need solar and wind can meet}}.
         nuclear_multipliers: {year: world nuclear generation over 2025}; 2025 is 1.
         plant_life: {fossil product: years a plant lasts}.
         new_plant_since: New fossil plant is divided as the capacity added since this year.
@@ -113,6 +120,8 @@ class ForwardRule:
     case: str
     ceiling: float
     rate: float
+    battery_hours: dict[int, float]
+    usable: UsableShares
     nuclear_multipliers: dict[int, float]
     plant_life: dict[str, int]
     new_plant_since: int
@@ -179,14 +188,23 @@ def fusion_rule(ledger: pd.DataFrame, case: str = CENTRAL) -> FusionRule:
 
 
 def forward_rule(
-    ledger: pd.DataFrame, case: str = CENTRAL, data_centres: str = CENTRAL, fusion: str = CENTRAL
+    ledger: pd.DataFrame,
+    case: str = CENTRAL,
+    data_centres: str = CENTRAL,
+    fusion: str = CENTRAL,
+    usable: UsableShares | None = None,
 ) -> ForwardRule:
-    """Return the rule's parameters: a case each for solar and wind, data centres and fusion."""
+    """Return the rule's parameters: a case each for solar and wind, data centres and fusion.
+
+    ``usable`` is what solar and wind can supply by hours of battery; the table on file if not given.
+    """
     _check_case(case)
     return ForwardRule(
         case=case,
         ceiling=_value(ledger, f"solar_wind_ceiling_{case}"),
         rate=_value(ledger, f"solar_wind_speed_{case}"),
+        battery_hours=_by_year(ledger, f"battery_hours_{case}"),
+        usable=load_usable_solar_wind() if usable is None else usable,
         nuclear_multipliers={RECORD_LAST_YEAR: 1.0} | _by_year(ledger, "nuclear_multiplier"),
         plant_life={
             COAL: int(_value(ledger, "coal_plant_life")),
@@ -197,6 +215,19 @@ def forward_rule(
         fusion=fusion_rule(ledger, fusion),
         data_centres=data_centre_rule(ledger, data_centres),
     )
+
+
+def usable_share(rule: ForwardRule, region: str, year: int) -> float:
+    """Return the share of what other clean supply leaves that solar and wind can reach in one region and year.
+
+    The year's hours of battery, on straight lines between the ledger's years, set how much of a steady need
+    they can meet there. The world's average stands in for a region the table does not name.
+    """
+    years = sorted(rule.battery_hours)
+    hours = float(np.interp(year, years, [rule.battery_hours[y] for y in years]))
+    shares = rule.usable.get(region, rule.usable[WORLD])
+    levels = sorted(shares)
+    return min(rule.ceiling, float(np.interp(hours, levels, [shares[level] for level in levels])))
 
 
 def nuclear_multiplier(rule: ForwardRule, year: int) -> float:
@@ -332,7 +363,7 @@ def forward_generation(
                 NUCLEAR: nuclear.loc[year, region] + fusion_here,
                 HYDRO: start_twh.get(HYDRO, 0.0) * people[year],
             } | {product: start_twh[product] for product in others}
-            share = logistic_share(start_share, rule.ceiling, rule.rate, year - RECORD_LAST_YEAR)
+            share = logistic_share(start_share, usable_share(rule, region, year), rule.rate, year - RECORD_LAST_YEAR)
             mix = forward_generation_mix(
                 start_twh,
                 float(demand.loc[year, region]),

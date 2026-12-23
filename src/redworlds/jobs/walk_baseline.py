@@ -142,6 +142,7 @@ from redworlds.jobs.prepare_materials import MATERIAL_HISTORY
 from redworlds.jobs.prepare_sector_co2 import LAST_YEAR as SECTOR_RECORD_LAST_YEAR
 from redworlds.jobs.prepare_sector_co2 import SECTOR_CO2
 from redworlds.jobs.prepare_spending import ELASTICITY_LEDGER, product_elasticities
+from redworlds.jobs.prepare_usable_solar_wind import usable_file, usable_source
 from redworlds.jobs.road_transport import (
     ROAD_ELECTRICITY,
     ROAD_LEDGER,
@@ -209,7 +210,7 @@ ECONOMY_LEDGER = BASELINE_DATA / "economy.csv"
 GENERATION_LEDGER = BASELINE_DATA / "electricity_generation.csv"
 HELD_STEPS = BASELINE_DATA / "held_steps.csv"
 # The committed tables a walk reads. Their contents, with the steps applied, are what the
-# version stamp is made from; the fetched OECD GDP table is added when a run uses it.
+# version stamp is made from; input_files adds the tables that have a fetched version and a stand-in.
 # STATED_LEDGER is read by no step: it is in the stamp so that a stated row, changed, marks
 # the walk as resting on different assumptions.
 INPUT_FILES: tuple[Path, ...] = (
@@ -758,10 +759,11 @@ class RunOutput:
 
 
 def input_files(force_fallback_gdp: bool = False, fetched: Path = OECD_GDP_TABLE) -> tuple[Path, ...]:
-    """The tables a run reads: the committed ones, and the fetched OECD GDP table when it is used."""
+    """The tables a run reads: the committed ones, solar and wind's reach, and the OECD's GDP when it is used."""
+    files = (*INPUT_FILES, usable_file())
     if gdp_source(force_fallback_gdp, fetched) == GDP_SOURCE_FETCHED:
-        return (*INPUT_FILES, fetched)
-    return INPUT_FILES
+        return (*files, fetched)
+    return files
 
 
 def walk_stamp(
@@ -882,12 +884,20 @@ def main() -> None:
     rows: list[dict] = []
     sectors: list[dict] = []
     electricity: list[dict] = []
-    record: dict = {"steps": list(STEPS), "forward_case": rule.case, "runs": {}}
+    record: dict = {
+        "steps": list(STEPS),
+        "forward_case": rule.case,
+        "usable_solar_wind_source": usable_source(),
+        "runs": {},
+    }
     for run in RUNS:
         source = gdp_source(run.force_fallback_gdp)
         stamp = walk_stamp(run.steps, input_files(run.force_fallback_gdp), run_held_rows(run))
         record["runs"][run.name] = {"stamp": stamp, "gdp_source": source, "steps": list(run.steps)}
-        print(f"Run {run.name}: walk {stamp}, GDP after 2025 from {source}, steps {list(run.steps)}")
+        print(
+            f"Run {run.name}: walk {stamp}, GDP after 2025 from {source}, "
+            f"solar and wind's reach from {usable_source()}, steps {list(run.steps)}"
+        )
     # The runs share nothing but their inputs, so they are built side by side.
     with ProcessPoolExecutor(max_workers=PARALLEL_RUNS) as pool:
         stamps = [record["runs"][run.name]["stamp"] for run in RUNS]

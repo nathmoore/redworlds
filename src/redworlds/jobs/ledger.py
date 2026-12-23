@@ -59,6 +59,7 @@ TIERS: tuple[str, ...] = (
 #   technology_cards.csv     read by no step
 #   gdp_growth_outlook.csv   the fallback GDP source, read by prepare_economy into economy.csv
 #   intensity_outliers.csv   a diagnostic
+#   usable_solar_wind_world.csv   six figures in one column, sourced in its header
 #   the concordances         maps, not values
 # The stated rows: steps not yet built and named assumptions no built step reads yet.
 STATED_LEDGER: Path = BASELINE_DATA / "ledger.csv"

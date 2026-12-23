@@ -6,7 +6,7 @@ moves one to its low or its high case, leaves every other at its central one, wa
 2040, 2050 and 2100, and gives the difference in CO2 from the central walk, for the world and
 for each region.
 
-**Solar and wind** are also moved one dial at a time (the ceiling alone, the speed alone), since they weigh the most.
+**Solar and wind** are also moved one dial at a time (storage and the ceiling, the speed), since they weigh the most.
 
 **More electricity can be met in two ways.** Data centres, electric cars and electric heating
 change how much electricity is needed. If nobody saw it coming, clean supply stays as it was
@@ -97,7 +97,7 @@ class Variant:
 
 
 def solar_wind_moved(inputs: WalkInputs, rule: ForwardRule, case: str, dials: tuple[str, ...]) -> Settings:
-    """Move solar and wind's named dials (``ceiling``, ``rate``) to a case and leave the other."""
+    """Move solar and wind's named dials (``ceiling``, ``battery_hours``, ``rate``) to a case and leave the others."""
     moved = forward_rule(load_forward_ledger(), case)
     return inputs, replace(rule, **{dial: getattr(moved, dial) for dial in dials})
 
@@ -152,8 +152,8 @@ NEED_MOVERS: dict[str, Callable[..., Settings]] = {
 def variants() -> tuple[Variant, ...]:
     """Return every assumption at its low and high case."""
     supply: dict[str, Callable[..., Settings]] = {
-        "Solar and wind": partial(solar_wind_moved, dials=("ceiling", "rate")),
-        "Solar and wind: the ceiling alone": partial(solar_wind_moved, dials=("ceiling",)),
+        "Solar and wind": partial(solar_wind_moved, dials=("ceiling", "battery_hours", "rate")),
+        "Solar and wind: how far storage lets them go": partial(solar_wind_moved, dials=("ceiling", "battery_hours")),
         "Solar and wind: the speed alone": partial(solar_wind_moved, dials=("rate",)),
         "Solar and wind: how fast they get cheaper": learning_moved,
         "Fusion": fusion_moved,

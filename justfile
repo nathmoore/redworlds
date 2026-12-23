@@ -118,6 +118,14 @@ fit-intensity:
 forward-electricity:
     uv run --python=3.13 python -m redworlds.jobs.forward_electricity
 
+# What generates each region's electricity in each case, from the rule alone: about a second
+power-pathways:
+    uv run --python=3.13 python -m redworlds.jobs.power_pathways
+
+# How much of the need solar and wind can meet by hours of battery, from Ember's atlas (data/README.md says how to get it)
+prepare-usable-solar-wind:
+    uv run --python=3.13 --with pyarrow python -m redworlds.jobs.prepare_usable_solar_wind
+
 # Baseline walk to 2100: write the CO2 curve of the three runs (walk, fallback GDP, growth only), cache seven snapshots
 walk-baseline:
     uv run --python=3.13 python -m redworlds.jobs.walk_baseline

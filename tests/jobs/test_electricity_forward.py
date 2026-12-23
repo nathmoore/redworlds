@@ -4,6 +4,9 @@ The arithmetic is tested on a two-region world written by hand; the committed le
 checked for its shape and for the figures it restates. No EXIOBASE download is needed.
 """
 
+from dataclasses import replace
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -30,7 +33,9 @@ from redworlds.jobs.electricity_forward import (
     nuclear_multiplier,
     nuclear_twh,
     solar_wind_share_of_room,
+    usable_share,
 )
+from redworlds.jobs.prepare_usable_solar_wind import load_usable_solar_wind
 from redworlds.jobs.technology_recipes import WORLD, with_world
 
 BIOMASS = "Electricity by biomass and waste"
@@ -38,8 +43,10 @@ CLASSES = dict.fromkeys((COAL, GAS, OIL), "fossil") | dict.fromkeys((NUCLEAR, HY
 NO_FUSION = FusionRule(first_year=2101, gw_2100=0.0, ceiling=0.025, capacity_factor=0.85)
 RULE = ForwardRule(
     case="central",
-    ceiling=0.75,
+    ceiling=1.0,
     rate=0.12,
+    battery_hours={2025: 0.0},
+    usable={WORLD: {0.0: 0.75}},
     nuclear_multipliers={2025: 1.0, 2035: 1.5, 2050: 2.0},
     plant_life={COAL: 45, GAS: 35, OIL: 35},
     new_plant_since=2015,
@@ -198,7 +205,7 @@ def test_forward_capacity_keeps_the_2025_capacity_factor() -> None:
 
 
 def test_committed_ledger_has_its_shape_and_its_cases() -> None:
-    """The committed ledger has the agreed columns, three ordered ceilings, and the stated figures."""
+    """The committed ledger has the agreed columns, three cases, and the stated figures."""
     ledger = load_forward_ledger()
 
     assert list(ledger.columns) == LEDGER_COLUMNS
@@ -207,7 +214,12 @@ def test_committed_ledger_has_its_shape_and_its_cases() -> None:
     assert set(ledger["kind"]) <= {"background", "named assumption"}
     assert ledger[["source", "licence"]].notna().all().all()
     rules = [forward_rule(ledger, case, data_centres=case, fusion=case) for case in CASES]
-    assert [rule.ceiling for rule in rules] == [0.60, 0.75, 0.90]
+    assert [rule.ceiling for rule in rules] == [0.60, 1.0, 1.0]
+    assert [rule.battery_hours[2100 if case != "low" else 2035] for case, rule in zip(CASES, rules, strict=True)] == [
+        0.9,
+        4.0,
+        12.0,
+    ]
     assert [rule.data_centres.ceiling for rule in rules] == [0.025, 0.07, 0.12]
     assert [rule.fusion.gw_2100 for rule in rules] == [0.0, 100.0, 350.0]
     central = forward_rule(ledger)
@@ -229,3 +241,37 @@ def test_forward_rule_rejects_an_unknown_case() -> None:
     """Only the three cases exist."""
     with pytest.raises(ValueError, match="unknown case"):
         forward_rule(load_forward_ledger(), "extreme")
+
+
+def test_the_ceiling_follows_the_hours_of_battery_and_the_region() -> None:
+    """Straight lines between years and between hours; the world stands in for a region not named; building caps it."""
+    usable = {WORLD: {0.0: 0.6, 4.0: 0.8}, "North": {0.0: 0.5, 4.0: 0.9}}
+    rule = replace(RULE, battery_hours={2025: 0.0, 2035: 2.0, 2100: 4.0}, usable=usable)
+
+    assert usable_share(rule, "North", 2025) == pytest.approx(0.5)
+    assert usable_share(rule, "North", 2030) == pytest.approx(0.6)  # one hour: a quarter of the way up
+    assert usable_share(rule, "South", 2035) == pytest.approx(0.7)
+    assert usable_share(rule, "South", 2100) == pytest.approx(0.8)
+    assert usable_share(replace(rule, ceiling=0.65), "South", 2100) == pytest.approx(0.65)
+
+
+def test_a_table_of_one_figure_gives_the_constant_ceiling_exactly() -> None:
+    """The socket changes nothing by itself: 0.75 in every region and year is the old rule, to the last digit."""
+    flat = {level: 0.75 for level in (0.0, 2.0, 24.0)}
+    storage = replace(
+        RULE, battery_hours={2025: 0.3, 2050: 1.8, 2100: 4.0}, usable={r: flat for r in (WORLD, "North", "South")}
+    )
+    constant = replace(RULE, ceiling=0.75, usable={WORLD: {0.0: 1.0}})
+
+    expected, found = (
+        forward_generation(GENERATION, ECONOMY, CLASSES, rule, DEMAND, CAPACITY) for rule in (constant, storage)
+    )
+
+    pd.testing.assert_frame_equal(found, expected, check_exact=True)
+
+
+def test_the_committed_storage_path_reads_as_the_plan_says() -> None:
+    """On the world's average: about 72% in 2035, 75% in 2050 and 79% in 2100."""
+    rule = forward_rule(load_forward_ledger(), usable=load_usable_solar_wind(fetched=Path("not there")))
+
+    assert [round(usable_share(rule, WORLD, year), 2) for year in (2035, 2050, 2100)] == [0.72, 0.74, 0.79]

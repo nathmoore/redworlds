@@ -1,6 +1,6 @@
 # 04 — Power pathways: what decides how far each source of electricity goes
 
-**Status: OPEN, not started** (written 2026-12-23).
+**Status: OPEN** (written and started 2026-12-23).
 
 **Designer intent (Nathan, 2026-12-23).** "We need to look at multiple pathways of how far solar and
 wind and hydro and nuclear can go." Nathan would rather the limits rested on "expected technology
@@ -164,7 +164,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 
 ### Round 1: the whole thing, crudely
 
-- [ ] **1 · The ceiling comes from storage.** Build `usable_solar_wind.csv` with a small job. Add a row of battery hours for 2025, 2035, 2050
+- [x] **1 · The ceiling comes from storage.** *Done 2026-12-23; the result is in the [log](#session-log).* Build `usable_solar_wind.csv` with a small job. Add a row of battery hours for 2025, 2035, 2050
   and 2100. Replace the constant with `usable_share`. The table is built locally and not committed; without it the walk
   uses the stand-in from Ember's report, and the stamp says which. *Done when:* a table of 0.75 gives today's numbers exactly in a test; the walk's ceiling
   reads about 72% in 2035, 75% in 2050 and 79% in 2100; and a printed table sets each region beside the IEA. *Default:* the baseline row of
@@ -212,7 +212,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 | | Question | Default | If the answer is different | To undo |
 |---|---|---|---|---|
 | 1 | **For Nathan, at checkpoint A.** Should the baseline follow frozen policy strictly (31% fossil in 2050), or keep solar and wind climbing as they have been (26%)? | Keep them climbing, as decided 2026-11-15 | 5 points of fossil power in 2050. The 60% and 75% runs, 11 points apart, differ by 3.9 Gt of world CO₂ | Easy: one row |
-| 2 | How is the atlas data used, when its code repository states no licence? | **Settled by the rule we have** (`AGENTS.md`, sources, rule 2), 2026-12-23: treat it as not open. The download and the 42-row table made from it stay out of git, as the OECD's growth file does. The repo carries a stand-in: the few figures in Ember's own report, which is CC BY 4.0 | If Ember adds a licence, the table can be committed | Easy |
+| 2 | How is the atlas data used, when its code repository states no licence? | **Settled by the rule we have** (`AGENTS.md`, sources, rule 2), 2026-12-23: treat it as not open. The download and the table made from it stay out of git, as the OECD's growth file does. The repo carries a stand-in: the world's average, six rounded figures of our own arithmetic. (Ember's own report prints only one of them, 90% at about 12 hours, so it could not serve alone, as first written here) | If Ember adds a licence, the table can be committed | Easy |
 | 3 | Does storage keep growing after 2050? No frozen-policy source says | Yes, slowly: 4 hours in 2100, our own assumption | Each doubling of hours is worth about 4 to 6 points | Easy |
 | 4 | May a region's dials differ because it has cheap gas? | Yes, through its own record, not by hand | One speed for all, as now | Easy |
 | 5 | Who fills in Global Energy Monitor's form? | Nobody yet; Ember's capacity stands in | Real ages, mostly for China, India and the USA | Easy |
@@ -239,6 +239,32 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 Citations are in [References](../references.md#power-pathways-plan-04). The fuller research note, R38, is kept locally.
 
 ## Session log
+
+*2026-12-23, first working session.*
+
+**Task 1, done.** The constant is gone. Solar and wind head for what the year's batteries let them supply, in each region
+(`jobs/prepare_usable_solar_wind.py`, `electricity_forward.usable_share`). A table of 0.75 everywhere gives the old numbers to the last digit. `just power-pathways` prints
+every region's mix in a second, so a rule can be looked at before a walk. World ceilings: 72% in 2035, 74% in 2050 (the plan said 75), 79% in 2100.
+
+| Fossil share of electricity in 2050 | Before | Task 1 | IEA, Current Policies | IEA, Stated Policies |
+|---|---|---|---|---|
+| Africa and Middle East | 44% | 44% | 59% | 48% |
+| South East Asia and Pacific Ocean | 32% | 34% | 51% | 42% |
+| South Asia | 31% | 32% | 29% | 24% |
+| Mainland East Asia | 26% | 27% | 24% | 15% |
+| USA and Canada | 23% | 22% | 35% | 26% |
+| Latin America and the Caribbean | 19% | 20% | 15% | 8% |
+| Europe and Central Asia | 20% | 20% | 21% | 16% |
+| World | 28% | 29% | 31% | 23% |
+
+**A correction to finding 2.** Its column "The walk" was read from the input-output table, which books Europe's heat-and-power plants under heat and so shows
+11% there. The rule itself, which is what the IEA's figures should be set beside, always had 20%, a point from Current Policies. So **three** regions
+are 13 to 17 points under Current Policies and not four: USA and Canada, South East Asia and Pacific, Africa and the Middle East.
+Storage does not explain them, as finding 2 said.
+
+**What it cost.** The fast case no longer reaches 90% by 2050: with 4 hours of battery it is 79%. That is the honest reading of the table.
+Way et al.'s 90% needs more storage than any case here has.
+
 
 *2026-12-23.* Plan written with one session of research. It set out to replace a guess and found that the guess has a cause (finding 1), and that the
 regional error lies somewhere else (finding 2). That is why task 3 sits in round 1. No code changed.

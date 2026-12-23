@@ -650,18 +650,17 @@ record each time the walk loads, so a changed number is one edit.
 - **Clean supply is an input and fossil plant fills the gap.** Solar and wind take a share of what
   hydro, nuclear and the other clean sources leave. The share follows an S-curve from the region's own in 2025 to a
   ceiling, as Way et al. 2022 model deployment. It does not respond to cost, to the price of fossil fuel or to the grid.
-- **One ceiling on that share: 75%, with 60% and 90% as the range.** A named assumption. So a quarter of
-  what other clean supply leaves stays fossil, standing in for the firm power that runs when sun and wind do not. A region
-  rich in hydro and nuclear has less left to fill, and needs less fossil plant. Applied to all generation, as it was at first,
-  the same 75% left Europe and Latin America with almost no fossil power by 2050 under frozen policy.
-  No published source states a maximum share. The central value was read off the IEA's net-zero mix for 2050 (solar and wind 71% of all
-  generation); the high is the literature on fully renewable systems (Tong et al. 2021; NREL 2022); the low is a slower
-  world. The record cannot choose between them. What should replace one number is firm power, storage and plant age by
-  region: `docs/plans/04-power-pathways.md`.
+- **Storage sets the ceiling on that share** (since 2026-12-23, [plan 04](../plans/04-power-pathways.md), task 1). Batteries hold 0.3 hours of average use now, 0.9 in
+  2035, 1.8 in 2050 and 4 in 2100; Ember's hourly model says how much of a steady need that lets solar and wind meet, by region. World: 72, 74 and
+  79%. The hours are the named assumption, and past 2035 they are our own. The range is storage that stops at 2035's level with
+  building that stops at 60%, to 12 hours in 2100. What is left stays fossil, standing in for the firm power that runs when sun and wind do not. A region
+  rich in hydro and nuclear has less left to fill, and needs less fossil plant. *Before*, one number did this: 75%, with 60 and 90% as the range. Applied to all generation, as it was at first,
+  it left Europe and Latin America with almost no fossil power by 2050 under frozen policy.
+  No published source states a maximum share, and the record cannot choose one. 75% had been read off the IEA's net-zero mix for 2050; it
+  turns out to be about what two hours of battery allow. Firm power and plant age by region are still to come.
 - **The rate is chosen, not fitted.** A logistic fitted to the world share 2011–2025 runs
   at 0.157 a year. The central rate, 0.12, is slower and puts 2035 near the IEA's Current
-  Policies level; it is paired with the 75% ceiling, 0.10 with 60% and the fitted 0.155
-  with 90%. One rate for every region, so a region that starts low catches up later.
+  Policies level. The low case has 0.10 and the high case the fitted 0.155. One rate for every region, so a region that starts low catches up later.
 - **Nuclear follows the IEA's Current Policies world growth** (48% above 2025 by 2035, twice
   2025 by 2050, level after; read from the 2026 outlook's text, which gives "about 4% a year" and
   "more than doubles"). The added part goes to regions in proportion to their added need for

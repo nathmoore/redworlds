@@ -82,12 +82,12 @@ def test_every_need_mover_is_run_both_ways() -> None:
 
 
 def test_each_mover_moves_its_own_dial_only() -> None:
-    """The ceiling moves without the speed; fusion and data centres leave solar and wind where they were."""
+    """Storage and the ceiling move without the speed; fusion and data centres leave solar and wind where they were."""
     inputs = load_walk_inputs()
     rule = forward_rule(load_forward_ledger())
 
-    _, ceiling = solar_wind_moved(inputs, rule, "low", ("ceiling",))
-    assert (ceiling.ceiling, ceiling.rate) == (0.60, rule.rate)
+    _, storage = solar_wind_moved(inputs, rule, "low", ("ceiling", "battery_hours"))
+    assert (storage.ceiling, storage.rate, max(storage.battery_hours.values())) == (0.60, rule.rate, 0.9)
     _, fusion = fusion_moved(inputs, rule, "high")
     assert (fusion.fusion.gw_2100, fusion.ceiling, fusion.data_centres) == (350.0, rule.ceiling, rule.data_centres)
     _, centres = data_centres_moved(inputs, rule, "high")

@@ -134,7 +134,7 @@ def test_named_assumptions_has_nine_dial_rows_per_name() -> None:
     assert (table.groupby("name").size() == 3).all()
     assert set(table["dial"]) == {"start", "speed", "ceiling"}
     solar = table[(table["name"] == "solar_wind") & (table["dial"] == "ceiling")].iloc[0]
-    assert (solar["central"], solar["low"], solar["high"]) == (0.75, 0.60, 0.90)
+    assert (solar["central"], solar["low"], solar["high"]) == (1.0, 0.60, 1.0)
     assert solar["table"] == "electricity_forward.csv"
 
 
@@ -151,7 +151,7 @@ def test_report_lists_each_step_capture_and_the_assumptions() -> None:
         assert f"{number}. {title}" in report
     assert "crude intensity, stands in for it" in report
     assert "Capture and removal: outside the table" in report
-    assert "solar_wind ceiling: 0.75 (low 0.6, high 0.9)" in report
+    assert "solar_wind ceiling: 1 (low 0.6, high 1)" in report
 
 
 def test_main_prints_the_report(capsys: pytest.CaptureFixture[str]) -> None:

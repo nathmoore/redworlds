@@ -23,6 +23,7 @@ from redworlds.jobs.buildings import BUILDINGS_STEP, HEATING_ELECTRICITY
 from redworlds.jobs.electricity_demand import total_demand
 from redworlds.jobs.electricity_forward import FORWARD_LEDGER, forward_rule, load_forward_ledger
 from redworlds.jobs.materials import MATERIALS, MaterialsInputs
+from redworlds.jobs.prepare_usable_solar_wind import usable_file
 from redworlds.jobs.road_transport import ROAD_ELECTRICITY, ROAD_TRANSPORT
 from redworlds.jobs.sector_groups import CRUDE_INTENSITY, INTENSITY_RATES, SECTOR_CONCORDANCE
 from redworlds.jobs.walk_baseline import (
@@ -446,9 +447,10 @@ def test_stamp_covers_the_held_table_and_the_gdp_source(tmp_path: Path) -> None:
     fetched = tmp_path / "economy_gdp.csv"
     fetched.write_text("country,year,variable,value\nAAA,2030,GDP,1\n")
 
-    assert input_files(force_fallback_gdp=True, fetched=fetched) == INPUT_FILES
-    assert input_files(force_fallback_gdp=False, fetched=fetched) == (*INPUT_FILES, fetched)
-    assert input_files(force_fallback_gdp=False, fetched=tmp_path / "absent.csv") == INPUT_FILES
+    always = (*INPUT_FILES, usable_file())
+    assert input_files(force_fallback_gdp=True, fetched=fetched) == always
+    assert input_files(force_fallback_gdp=False, fetched=fetched) == (*always, fetched)
+    assert input_files(force_fallback_gdp=False, fetched=tmp_path / "absent.csv") == always
     on_fetched = walk_stamp(STEPS, input_files(False, fetched))
     assert on_fetched != walk_stamp(STEPS, input_files(True, fetched))
 

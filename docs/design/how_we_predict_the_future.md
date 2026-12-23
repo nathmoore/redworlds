@@ -299,8 +299,8 @@ against Medium, each step's weight and the physical check below. Medium's figure
 
 1. **The central pace of solar and wind is a choice.** It is set so that 2035 sits near the
    IEA's Current Policies level. The 2011–2025 trend alone is faster (the 90% case's rate).
-2. **One ceiling stands in for storage, firm power and geography.** Solar and wind may reach 75% of what other clean supply leaves, the
-   same in every region, and the last quarter stays fossil. Fossil power in 2050 comes out a little under the IEA's and Medium's (26% against about 30%), so it may
+2. **Storage sets how far solar and wind go, and nothing yet sets the firm power behind them.** They may reach what the year's
+   batteries allow (72% of what other clean supply leaves in 2035, 74% in 2050, 79% in 2100), and the rest stays fossil. Fossil power in 2050 comes out a little under the IEA's and Medium's (26% against about 30%), so it may
    lean low by a gigatonne or so. What should replace it is [plan 04](../plans/04-power-pathways.md).
 3. **Four uses of fuel follow income on curves that lost to "nothing changes" on years held back:** industry, flying, buildings and, by a little,
    heat. They win over longer spans. All were fitted on the past, so a break with the past is not in them.
@@ -616,7 +616,9 @@ What it assumes, and which way each assumption leans:
   much electricity a region needs is the [electricity use](#electricity-use) step's business.
   To meet it:
   - *Solar and wind* take a share of what the other clean sources leave. It follows an S-curve from the region's 2025
-    share toward 75%, at a rate of 0.12 a year. The last quarter stays fossil: firm power for when sun and wind stop. They keep their 2025 split, although solar has
+    share, at a rate of 0.12 a year, toward what they can supply with that year's batteries: 0.9 hours of average use in 2035, 1.8 in 2050
+    and 4 in 2100, which allow about 72, 74 and 79%. Each region has its own figures, 72 to 77% in 2050. The rest stays fossil: firm power for when
+    sun and wind stop. They keep their 2025 split, although solar has
     grown about twice as fast as wind since 2015.
   - *Nuclear* follows the IEA's Current Policies for the world (48% above 2025 by 2035, twice
     2025 by 2050, level after). What is added goes to regions by how much more electricity
@@ -634,11 +636,11 @@ What it assumes, and which way each assumption leans:
   (coal) or 35 (gas and oil). If the need is lower than they can make, all run less. If it
   is higher, new plants are built, split like the region's additions since 2015. The plant lives
   are not from a source we have read. Hours, storage and fuel prices are left out.
-- **The ceiling is a judgement, and it sets 2100.** The record since 2011 is still in the
-  early, near-exponential part of the curve: a ceiling of 60, 75 or 90% fits it equally
-  well. 75% was read off the IEA's net-zero mix for 2050 (71% of all generation), and here it is a share of what
-  hydro, nuclear and other clean supply leave; 60% is a slower world; 90% is the literature on fully renewable systems. Each is
-  paired with a rate (0.10, 0.12, 0.155). The highest rate is the pace fitted on
+- **The hours of battery are a judgement after 2035, and they set 2100.** What each hour buys comes from Ember's model of ten years
+  of hourly weather at 4,465 places. Each place stands alone and its load is flat (leans low for solar and wind), and takes its best mix whatever it costs
+  (leans high). 2025 and 2035 are the IEA's counts of batteries under Current Policies; 2050 and 2100 are our own. Low: storage stops at its 2035 level and
+  building stops at 60%. High: 4 hours in 2050 and 12 in 2100. The record cannot choose: a ceiling of 60, 75 or 90% fits 2011–2025 equally well. Each case has
+  its own rate (0.10, 0.12, 0.155). The highest rate is the pace fitted on
   2011–2025; the central one is slower than that pace and was chosen to sit near the IEA's
   Current Policies level in 2035. Leans low for CO₂ against the IEA's and Medium's
   frozen-policy paths after 2035: they hold yearly additions level, and the record since
@@ -961,7 +963,7 @@ that reads them.
 
 | Named assumption | Start | Speed | Ceiling | In the walk |
 |---|---|---|---|---|
-| Solar and wind, share of generation | Each region's 2025 share | 0.12 a year (0.10 to 0.155) | 75% (60 to 90%) | Yes, step 5 |
+| Solar and wind, share of what other clean supply leaves | Each region's 2025 share | 0.12 a year (0.10 to 0.155) | What batteries allow: 74% in 2050, 79% in 2100 (60% throughout, to 89% in 2100) | Yes, step 5 |
 | Electric cars, share of sales (trucks take the same curve) | Each region's 2025 share: 53% in Mainland East Asia, 26% in Europe and Central Asia, 10% or under elsewhere | To the IEA's 2035 share where it gives one: 90% in Mainland East Asia, 80% in Europe and Central Asia, 25% in South East Asia and Pacific Ocean. Elsewhere 0.06 a year. Low: 0.25 to a 40% level; high: 0.25 | 95% (40 to 100%) | Yes, step 6 |
 | Heating off fuel | 2051 | 0.8% a year of what still burns fuel (0.3 to 1.5) | All heating (not reached by 2100) | Yes, step 7 |
 | Cooling | – | – | – | Inside the curve of electricity against income; no dials of its own ([step 7](#7-buildings)) |

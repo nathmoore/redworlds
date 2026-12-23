@@ -38,6 +38,7 @@ because the walk falls back to another GDP path when that file is missing.
 | `worldbank/` | Raw World Bank GDP and population downloads. A small derived table is committed in `baseline/`. |
 | `kc/` | KC's SSP2 population file (130 MB, CC BY 4.0). Too large for git; a small derived table is committed in `baseline/`. |
 | `oecd/` | The OECD's long-term scenarios, and `economy_gdp.csv` built from them. Not redistributed: nothing derived from the OECD file is committed. |
+| `ember_atlas/` | Ember's Wind + Solar + Battery Atlas (25 MB), and `usable_solar_wind.csv` built from it. The site states CC BY 4.0 and the code repository no licence, so neither is committed; six rounded world figures stand in. |
 | `bjelle2021/` | Two workbooks from the supplement to Bjelle et al. 2021. Small derived tables are committed in `baseline/` and `concordances/`. |
 | `owid/` | Observed CO₂ by country (Our World in Data's distribution of the Global Carbon Budget). Read as a check only; nothing derived from it is committed. |
 | `ceds/` | CEDS's CO₂ by country and sector (14.5 MB, CC BY 4.0). A small derived table is committed in `baseline/`. |
@@ -94,7 +95,8 @@ its data may be committed here.
 | `economy.csv` | Real GDP and population by country and year: yearly 2011–2025, five-yearly 2030–2100. Summed to game regions when the walk loads it | World Bank World Development Indicators to 2025; KC 2026 SSP2 population after; GDP after 2025 from `gdp_growth_outlook.csv`, then a stated rate. All CC BY 4.0 | `just prepare-economy` |
 | `comparison.csv` | Published headline figures the walk is shown beside: CMIP7 Medium (world; harmonised or native), the IEA's Current Policies Scenario (WEO 2026), the band for CO2 per unit of GDP after 2050. Hand-entered; a comparison, never an input | Van Vuuren et al. 2026 (IIASA licence: parts quoted, cited); IEA, *World Energy Outlook 2026*, CC BY 4.0; the band is this project's reading of cited pathways | by hand |
 | `gdp_growth_outlook.csv` | Real GDP growth by region, 2025–2035 and 2035–2050: the committed GDP path when the OECD file has not been fetched | IEA, *World Energy Outlook 2026*, Table 2.1, CC BY 4.0 | by hand |
-| `electricity_forward.csv` | Electricity supply after 2025, and data centres: the ceiling on solar and wind's share of generation (60, 75, 90%) and its S-curve rate, fusion and data centres in three cases, nuclear's multipliers, how long fossil plants last. Forward generation is made from these, `electricity_demand.csv`, `fossil_capacity.csv` and the 2025 record when the walk loads; it is not stored | This project's own rows, CC BY-SA 4.0, resting on Ember (CC BY 4.0), Way et al. 2022 (CC BY 4.0) and the report bodies of the IEA's *World Energy Outlook 2026* and *Energy Technology Perspectives 2026* (CC BY 4.0) | by hand |
+| `electricity_forward.csv` | Electricity supply after 2025, and data centres: solar and wind's S-curve (rate, the most that is built, and hours of battery by year), fusion and data centres in three cases, nuclear's multipliers, how long fossil plants last. Forward generation is made from these, `electricity_demand.csv`, `fossil_capacity.csv` and the 2025 record when the walk loads; it is not stored | This project's own rows, CC BY-SA 4.0, resting on Ember (CC BY 4.0), Way et al. 2022 (CC BY 4.0) and the report bodies of the IEA's *World Energy Outlook 2026* and *Energy Technology Perspectives 2026* (CC BY 4.0) | by hand |
+| `usable_solar_wind_world.csv` | How much of a steady need solar and wind can meet, by hours of battery: the world's average, six figures. The stand-in the walk reads when the table by region has not been built | Our own averages of Ember's Wind + Solar + Battery Atlas, rounded and hand-entered | by hand |
 | `electricity_demand.csv` | Electricity needed per person against income: the curve's ceiling, half way income and steepness, and how fast a region's own distance from it fades | Fitted on country histories: Ember, World Bank and Maddison Project Database 2023, all CC BY 4.0 | `just fit-electricity-demand` |
 | `road_need.csv` | Road fuel needed per person against income: the curve's ceiling, half way income and steepness, how fast a region's own distance from it fades, and the yearly fall in fuel for the same driving | Fitted on country histories: CEDS v_2025_03_18 and Maddison Project Database 2023, CC BY 4.0; UN population, CC BY 3.0 IGO | `just fit-road-transport` |
 | `road_transport.csv` | Road transport after 2023: electric shares of sales by region in 2025, the S-curve they climb in three cases, how long vehicles last, what electricity replaces a kilogram of fuel CO₂ | This project's own rows, CC BY-SA 4.0, resting on the report text of the IEA's *Global EV Outlook 2024*, *2025* and *2026* (CC BY 4.0) and Our World in Data (CC BY 4.0) | by hand |
@@ -193,6 +195,21 @@ and anything built from it stay out of the repository.
 > OECD (2025). *OECD global long-run economic scenarios: 2025 update.* OECD Economic Policy
 > Papers, No. 36. OECD Publishing, Paris. https://doi.org/10.1787/00353678-en . Data:
 > Economic Outlook 117 long-term scenarios, dataflow `OECD.ECO.MAD,DSD_EO_LTB@DF_EO_LTB`.
+
+### How to get Ember's Wind + Solar + Battery Atlas (optional)
+
+The walk runs without it: every region then uses the world's average (`baseline/usable_solar_wind_world.csv`). With it, each region
+has its own figures, a few points apart. Put these files from the atlas's `deployment/` data into `data/ember_atlas/` (gitignored) and
+run `just prepare-usable-solar-wind`, which writes `usable_solar_wind.csv` beside them:
+
+- `summary_w0.parquet` to `summary_w6.parquet`
+- `voronoi_electricity_demand.csv` and `voronoi_overlapping_countries.csv`
+
+The code and data are at https://github.com/ember-labs-org/WindSolarBatteryAtlas_Labs, fetched 2026-12-23. The atlas's
+site states that its content is CC BY 4.0; the repository states no licence (read 2026-12-23), so it is treated as not open.
+
+> Walter, D., Butler-Sloss, S., Issac, A., & Bond, K. (2026). *Harnessing the winds.* Ember. — report CC BY 4.0. Atlas:
+> https://ember-labs.org/experiments/wind-solar-battery-atlas
 
 ### How to get the income elasticities
 
