@@ -13,6 +13,7 @@ from redworlds.jobs.scoreboard import (
     PLACEHOLDER_STEPS,
     annual_rate,
     band_lines,
+    capture_removal_lines,
     changed_lines,
     crude_lines,
     cumulative_co2_gt,
@@ -306,6 +307,14 @@ def test_run_lines_and_the_other_runs_line() -> None:
     assert runs[0] == "  Run walk: stamp aaa111, GDP after 2025 from OECD EO117 BAU1 (fetched)"
     assert "bbb222" in runs[1]
     assert run_line(FALLBACK, "walk_fallback_gdp").endswith("2030 41.0, 2050 50.0, 2100 60.0")
+
+
+def test_capture_and_removal_are_shown_before_and_after() -> None:
+    """The curve ends at zero, so taking 0.87 Gt out in 2100 leaves it below zero; 2050 is untouched."""
+    text = "\n".join(capture_removal_lines(CURVE))
+
+    assert "2050 10.0 Gt before and 10.0 after; 2100 0.0 and -0.9" in text
+    assert "12 captured, 10 removed" in text
 
 
 def test_missing_curve_file_gives_a_clear_message(tmp_path) -> None:

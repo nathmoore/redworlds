@@ -55,6 +55,7 @@ import numpy as np
 import pandas as pd
 
 from redworlds.config import load_config
+from redworlds.jobs.capture_removal import after_capture_and_removal, taken_out
 from redworlds.jobs.hindcast_sectors import CHECK_YEAR, observed_co2_by_group
 from redworlds.jobs.materials import CEMENT, STEEL, load_materials_inputs
 from redworlds.jobs.prepare_economy import GDP_SOURCE_FALLBACK, load_economy
@@ -353,6 +354,19 @@ def run_lines(record: dict) -> list[str]:
     return [
         f"  Run {run}: stamp {about['stamp']}, GDP after 2025 from {about['gdp_source']}"
         for run, about in record["runs"].items()
+    ]
+
+
+def capture_removal_lines(curve: pd.DataFrame) -> list[str]:
+    """World CO2 before and after capture and removal, central case, at 2050 and 2100, and over the century."""
+    before = yearly_curve(curve).loc[FIRST_CUMULATIVE_YEAR:LAST_YEAR]
+    after = after_capture_and_removal(before)
+    out = taken_out(before.index).sum()
+    return [
+        "  Less carbon captured at plants and removed from the air (named assumptions, outside the table):",
+        f"    2050 {before[2050]:.1f} Gt before and {after[2050]:.1f} after; 2100 {before[LAST_YEAR]:.1f} and "
+        f"{after[LAST_YEAR]:.1f}; total {FIRST_CUMULATIVE_YEAR}-{LAST_YEAR} {before.sum():,.0f} and {after.sum():,.0f} "
+        f"({out['capture']:.0f} captured, {out['removal']:.0f} removed)",
     ]
 
 
@@ -675,6 +689,7 @@ def path_lines(curve: pd.DataFrame, comparison: pd.DataFrame, economy: pd.DataFr
     lines.extend(band_lines(curve, economy, comparison))
     lines.extend(growth_lines(economy, comparison))
     lines.extend(warming_lines(curve, comparison))
+    lines.extend(capture_removal_lines(curve))
     return lines
 
 

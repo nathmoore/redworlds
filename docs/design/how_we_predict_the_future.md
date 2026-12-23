@@ -293,6 +293,9 @@ against Medium, each step's weight and the physical check below. Medium's figure
 - **By region against Medium**, the richest regions are higher and South Asia is lower. In 2050 USA and Canada has 4.3 Gt against 2.6 and
   Europe and Central Asia 4.8 against 3.8; in 2100 South Asia has 7.4 against 9.6.
 
+- **Capture and removal are outside the table and not in the figures above.** Taken off, the walk is 34.4 Gt in 2050, 30.4 in 2100 and
+  2,610 Gt in total: 12 Gt captured at plants and 10 removed from the air.
+
 **Known weaknesses of this curve.** Each is stated in its step below; together:
 
 1. **The central pace of solar and wind is a choice.** It is set so that 2035 sits near the
@@ -370,6 +373,48 @@ region has bought what its people need.
 
 Poor regions electrify faster than they grow, and rich ones grow without needing much more
 electricity. Europe's fall from 2025 to 2050 is 0.3% a year, under a fifth of its pace since 2011.
+
+### What each named assumption is worth
+
+Each assumption moved to its low or its high case, one at a time, with every other left at its central one.
+World CO₂, Gt a year, against the central walk (36.3 in 2040, 34.4 in 2050, 31.2 in 2100):
+
+| Assumption | 2040, low / high | 2050, low / high | 2100, low / high |
+|---|---|---|---|
+| **Solar and wind**, ceiling and speed together | +2.3 / −3.6 | +3.9 / −4.9 | +6.4 / −6.3 |
+| the ceiling alone | +1.5 / −1.3 | +3.0 / −2.8 | +6.4 / −6.3 |
+| the speed alone | +1.1 / −1.6 | +1.3 / −1.5 | +0.1 / 0.0 |
+| **Electric cars and trucks**, extra power from fossil plants | −0.1 / −0.5 | −0.2 / −1.5 | +1.2 / −2.3 |
+| on a grid planned for them | 0.0 / −0.8 | −0.2 / −2.8 | +2.4 / −5.3 |
+| **Data centres**, extra power from fossil plants | −0.3 / +0.5 | −0.6 / +0.8 | −1.7 / +2.4 |
+| on a grid planned for them | −0.2 / +0.2 | −0.2 / +0.3 | −0.5 / +0.6 |
+| **Capture at plants** | 0 | 0 | +0.5 / −1.3 |
+| **Removal from the air** | 0 | 0 | +0.4 / −0.4 |
+| **Heating off fuel**, on a grid planned for it | 0 | 0 | +0.4 / −0.4 |
+| **Fusion** | 0 | 0 | +0.1 / −0.2 |
+| **How fast solar and wind get cheaper** | 0 | 0 | 0 |
+
+Run 2026-12-23 with `just sensitivity` (walk `6c21beca4ce1`). Regions are in the file it writes.
+
+- **One assumption outweighs the rest.** How far solar and wind go moves 2050 by 9 Gt from end to end and 2100 by 13. Early on, speed and
+  ceiling count about equally; by 2100 only the ceiling does. Most of it is in Mainland East Asia and South Asia.
+- **What a new use of electricity does depends on whether the grid saw it coming.** If nobody plans for them, high data centres add 2.4 Gt in 2100. On
+  a grid planned for them they add 0.6. Electric cars save more than twice as much on a planned grid. The truth is between the two.
+- **Fusion, capture and removal do nothing before 2050 and little by 2100.** All start in 2050 or later, by choice, and grow slowly.
+- **Low is not always more CO₂.** The low case for electric cars climbs quickly to 40% of sales and stops, so it is ahead of the central one until after 2050.
+- **Cost moves nothing, because the walk does not let it.** How fast solar and wind spread is set by hand and does not respond to their price. That is a gap in
+  the model and not a finding about cost.
+- **Cooling has no row.** It is inside the curve of electricity against income and cannot be moved alone.
+
+**The outside view: is each path faster than anything on record?** The most electricity added in one year, TWh, world:
+
+| | On record, 2011–2025 | Low, to 2050 | Central, to 2050 | High, to 2050 |
+|---|---|---|---|---|
+| Solar and wind | 837 | 652 | 932 | 1,329 |
+| Nuclear | 112 | 132 | 132 | 132 |
+
+The central path asks for a best year one tenth above the best so far for solar and wind, and the high path for 1.6 times it. Nuclear's central path is a little above its best
+year since 2011. For capture, history is a warning: 88% of the capacity once planned was never built (Kazlou et al. 2024). This check informs, and caps nothing.
 
 ### From tonnes to temperature
 
@@ -923,8 +968,8 @@ that reads them.
 | Cooling | – | – | – | Inside the curve of electricity against income; no dials of its own ([step 7](#7-buildings)) |
 | Data centres, share of world electricity | 3.1% in 2035, the IEA's base case (2.1 to 4.4%) | 0.045 a year (to 0.06) | 7% (2.5 to 12%) | Yes, electricity use |
 | Fusion | First power in 2060 (low: none this century) | 100 GW in 2100, 1% of the walk's electricity (0 to 350 GW) | 2.5% of electricity in 2100: fission's early pace | Yes, step 5 |
-| Capture at plants | 2050 (low: 2090, as in Medium) | 0.47 Gt a year in 2100 (0.014 to 1.8) | Under 600 Gt in total by 2100 (Kazlou et al. 2024) | Outside the table; not scheduled |
-| Removal from the air | 2050 | 0.40 Gt a year in 2100 (0.007 to 0.8) | Not set | Outside the table; not scheduled |
+| Capture at plants | 2050 (low: 2090, as in Medium) | 0.47 Gt a year in 2100 (0.014 to 1.8) | Under 600 Gt in total by 2100 (Kazlou et al. 2024) | Outside the table: taken off the walk's CO₂ (`jobs/capture_removal.py`) |
+| Removal from the air | 2050 | 0.40 Gt a year in 2100 (0.007 to 0.8) | Not set | Outside the table: as above |
 
 The pace and cost of solar, wind and batteries (Way et al. 2022's learning rates) are the
 eighth, in `data/baseline/technology_costs.csv`.

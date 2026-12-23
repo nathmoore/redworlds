@@ -79,7 +79,7 @@ labelled as a run, a source or arithmetic. An answer is a reply, not a repo chan
 redworlds/
 ├── src/redworlds/
 │   ├── actions/         ← one tape's shock: build.py, swap.py, reduce.py
-│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, prepare_sector_co2.py, technology_recipes.py, walk_baseline.py, electricity_use.py, electricity_demand.py, electricity_forward.py, country_need.py, fit_electricity_demand.py, fit_road_transport.py, road_transport.py, fit_buildings.py, buildings.py, fit_aviation_shipping.py, aviation_shipping.py, fit_other_fuel.py, other_fuel.py, fuel_supply.py, sector_groups.py, prepare_materials.py, fit_materials.py, materials.py, fit_intensity.py, hindcast_walk.py, hindcast_sectors.py, forward_electricity.py, scoreboard.py, …
+│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, prepare_sector_co2.py, technology_recipes.py, walk_baseline.py, electricity_use.py, electricity_demand.py, electricity_forward.py, country_need.py, fit_electricity_demand.py, fit_road_transport.py, road_transport.py, fit_buildings.py, buildings.py, fit_aviation_shipping.py, aviation_shipping.py, fit_other_fuel.py, other_fuel.py, fuel_supply.py, sector_groups.py, prepare_materials.py, fit_materials.py, materials.py, fit_intensity.py, hindcast_walk.py, hindcast_sectors.py, forward_electricity.py, capture_removal.py, scoreboard.py, sensitivity.py, …
 │   ├── engine/          ← pure functions: io_tables.py, balancing.py, capital.py, scoring.py, economy.py, spending.py, electricity.py, need.py, plant_stock.py, materials.py, emission_rates.py, fuel_chain.py, technology.py, currency.py, prices.py, regions.py
 │   ├── cli.py           ← thin typer entry point
 │   └── config.py        ← loads config/config.toml
@@ -135,8 +135,9 @@ just fit-aviation-shipping # baseline walk: fit flying against income and freigh
 just fit-other-fuel        # baseline walk: fit industry's fuel per person against income
 just fit-intensity         # baseline walk: fit the crude intensity step on 2011-2019, test on 2023
 just forward-electricity   # baseline walk: electricity forward at the three solar-and-wind ceilings
-just walk-baseline         # baseline walk to 2100: the CO2 curve of three runs, five cached snapshots
+just walk-baseline         # baseline walk to 2100: the CO2 curve of three runs, six cached snapshots
 just scoreboard            # baseline walk: the curve beside CMIP7 Medium and the IEA (after walk-baseline)
+just sensitivity           # baseline walk: what each named assumption is worth, low and high, one at a time
 just ledger                # baseline walk: check every input table's shape; print steps and named assumptions
 just technology-recipes    # print the wind and solar fleet recipes by region and year
 just diagnose-intensities  # list region-product cells whose emission intensity looks unreliable

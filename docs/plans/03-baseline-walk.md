@@ -31,7 +31,7 @@ One row is one sitting.
 | **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Done** 2026-12-23 | Nothing |
 | **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Done** 2026-12-23 | Checkpoint 2, answered 2026-12-23 |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | **Next** | Checkpoint 2's answers |
-| **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | To do | Nothing |
+| **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | **Done** 2026-12-23, ahead of S5's end | Nothing |
 | **S7** | Close | [closing steps](#s7-close) | To do | **Checkpoint 3.** Is the intent met |
 
 **The finish line** is a walk that is workable and can be defended: the four success criteria below,
@@ -432,12 +432,14 @@ Done 2026-12-23: [Scoreboard 2](#scoreboard-2-2026-12-23). The card is in [the h
 
 ### S6: the sensitivity report
 
-- [ ] **Task 31 · Connect capture and removal.** Outside the table; small. *New
+Done 2026-12-23: [what each named assumption is worth](../design/how_we_predict_the_future.md#what-each-named-assumption-is-worth).
+
+- [x] **Task 31 · Connect capture and removal.** Outside the table; small. *New
   2026-12-22.* Their rows are in the ledger and nothing reads them.
   - *Done when* the walk's report shows CO₂ before and after capture and removal, from the
     ledger's rows, zero until 2050.
   - *Read.* R25, R28, R30.
-- [ ] **Task 15 · The sensitivity report.** Each named assumption at its low, central
+- [x] **Task 15 · The sensitivity report.** Each named assumption at its low, central
   and high value: data centres, fusion, the ceiling and pace of solar and wind and their
   cost, electric vehicles, capture and removal, cooling, heating.
   - *Done when* each one's effect on world and regional CO₂ at 2050 and 2100 is in one

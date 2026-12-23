@@ -594,8 +594,9 @@ record each time the walk loads, so a changed number is one edit.
   (`electricity_forward.forward_generation`, `clean_planned_for`).
 - **Fusion is a named assumption:** nothing before 2060, growing with the cube of the years
   since to 100 GW in 2100. It is carried by the table's nuclear product.
-- **No carbon capture at any date yet** (none before 2050 was decided 2026-11-15; after it, task
-  31).
+- **Carbon capture and removal are outside the table.** Both are zero to 2050 and then grow in a straight line, to 0.47 Gt a year captured at
+  plants and 0.40 removed from the air in 2100. They are taken off the world's CO₂ after the walk (`jobs/capture_removal.py`), belong to no region, and use no
+  electricity in the model. Leans low for the power removal would need.
 
 ### The baseline walk: steel and cement by tonnes
 

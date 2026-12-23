@@ -118,13 +118,17 @@ fit-intensity:
 forward-electricity:
     uv run --python=3.13 python -m redworlds.jobs.forward_electricity
 
-# Baseline walk to 2100: write the CO2 curve of the three runs (walk, fallback GDP, growth only), cache five snapshots
+# Baseline walk to 2100: write the CO2 curve of the three runs (walk, fallback GDP, growth only), cache six snapshots
 walk-baseline:
     uv run --python=3.13 python -m redworlds.jobs.walk_baseline
 
 # Baseline walk: print the scoreboard, the walk's curve beside the published figures (run walk-baseline first)
 scoreboard:
     uv run --python=3.13 python -m redworlds.jobs.scoreboard
+
+# Baseline walk: what each named assumption is worth, low and high, one at a time (a few minutes)
+sensitivity:
+    uv run --python=3.13 python -m redworlds.jobs.sensitivity
 
 # Baseline walk: check the shape of every input table and print what each step and named assumption holds
 ledger:
