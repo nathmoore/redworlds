@@ -283,15 +283,15 @@ Read 2026-12-23. Table 2.1, "GDP average growth assumptions by region", p. 115: 
 fallback to 2050 (`data/baseline/gdp_growth_outlook.csv`) and the world GDP growth in the
 comparison table. Table B.1, p. 490 (Annex B): world population. Section 3.2.2, p. 133:
 energy-related CO₂ in the Current Policies Scenario, about 38 Gt to 2050. Section 3.4, pp.
-150–155: electricity demand, generation and nuclear.
+150–155: electricity demand, generation and nuclear, which sets the world's nuclear growth in the
+electricity rule (`data/baseline/electricity_forward.csv`).
 
 > IEA (2025). *World Energy Outlook 2025*. IEA, Paris. CC BY 4.0 for the report body and
 > Annex B. https://www.iea.org/reports/world-energy-outlook-2025
 
 Two parts are still used: section 3.3, p. 125, the fall in end-use energy per unit of GDP (the
 crude intensity step after 2025), and section 3.2.2, p. 124, power's share of CO₂ in 2050. The
-2026 edition gives neither. Section 3.4's nuclear figures stay in the electricity rule until
-task 10 replaces them.
+2026 edition gives neither.
 
 > NGFS (2024). *NGFS Climate Scenarios for central banks and supervisors, Phase V*, scenario
 > data set v5.1. Network for Greening the Financial System, Paris.

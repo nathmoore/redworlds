@@ -19,7 +19,7 @@ Reads:
   region and comparison group in 2011 and 2023) and ``data/baseline/sector_co2.csv`` (the
   record), for section 1.
 - ``<worlds_path>/walk_electricity.csv`` (``run, year, region, twh``: generation, observed to
-  2025 and the forward rule's estimate after), for section 7.
+  2025 and the need the walk works out after), for section 7.
 - ``data/research/medium_regions.csv``, optional and local only: CMIP7 Medium's CO2 by game
   region (columns ``region, year, co2_gt, line_up, r10_pieces``; ``#`` lines are comments).
   Its regional figures are not committed (plan 03, Q21); without the file section 3 says so.
@@ -61,7 +61,7 @@ from redworlds.jobs.prepare_economy import GDP_SOURCE_FALLBACK, load_economy
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT
 from redworlds.jobs.prepare_sector_co2 import load_sector_co2
 from redworlds.jobs.sector_groups import CRUDE_INTENSITY, FUEL_SUPPLY, INDUSTRY
-from redworlds.jobs.walk_baseline import ELECTRICITY_MIX, ELECTRICITY_USE, STEPS
+from redworlds.jobs.walk_baseline import ELECTRICITY_MIX, STEPS
 
 COMPARISON_CSV = BASELINE_DATA / "comparison.csv"
 CURVE_FILE = "walk_co2.csv"
@@ -107,11 +107,9 @@ LARGE_REGION_SHARE = 0.10  # a large region holds at least this share of the rec
 PASS, LOOK_AGAIN, FAIL, REPORTED = "pass", "look again", "fail", "reported"
 
 # Steps whose forward rows are all marked ``placeholder``: every row of
-# data/baseline/intensity_rates.csv, and the electricity_use rows of
-# data/baseline/electricity_forward.csv.
-PLACEHOLDER_STEPS: tuple[str, ...] = (CRUDE_INTENSITY, ELECTRICITY_USE)
-# Named assumption (the solar and wind ceiling) with placeholder rules for hydro and the fossil split.
-MIX_LABEL = "named assumption (the solar and wind ceiling) with placeholder rules for hydro and the fossil split"
+# data/baseline/intensity_rates.csv.
+PLACEHOLDER_STEPS: tuple[str, ...] = (CRUDE_INTENSITY,)
+MIX_LABEL = "named assumption (the solar and wind ceiling), with fossil plants filling what clean supply leaves"
 WEIGHT_YEARS = (2050, 2100)
 REGION_YEARS = (2025, 2050, 2100)
 PER_PERSON_YEARS = (2011, 2025, 2050, 2100)
@@ -626,7 +624,7 @@ def physical_lines(
         f"  MacKay (Sustainable Energy - Without the Hot Air): Britain's electricity {MACKAY_BRITAIN_KWH}; "
         f"his plans for an electrified Britain {MACKAY_ELECTRIFIED_KWH}."
     )
-    lines.append("  Up to 2025 generation is observed (Ember); after 2025 it is the forward rule's estimate.")
+    lines.append("  Up to 2025 generation is observed (Ember); after 2025 it is the need the walk works out.")
     return lines
 
 

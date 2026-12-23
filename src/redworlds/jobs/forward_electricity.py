@@ -17,16 +17,20 @@ prints:
   step walks: it keeps its 2011 emissions per unit and grows with the economy. Its part is
   printed beside the total (``of_which_heat_gt``).
 
-Beside them, as comparison only: the IEA's Current Policies Scenario (WEO 2025) and
-CMIP7 Medium's marker run, and R27's expectation for the rule. Nothing here is tuned to them.
+It also prints, for the central case, **what the need for electricity is made of** and **the
+factor on electricity bought** that brings the economy's purchases to that need: how much less
+(or more) electricity a unit of output takes than in 2011.
+
+Beside them, as comparison only: the IEA's Current Policies Scenario (WEO 2026) and
+CMIP7 Medium's marker run. Nothing here is tuned to them.
 Then world CO2 at 2025, 2030, 2050 and 2100 with the forward rule on, central case, and every
 other built step on (the crude intensity step among them), as in run ``walk``.
 
 Run with ``just forward-electricity``. Needs the cached baseline. Takes a few minutes: about
-a dozen solves.
+a dozen worlds.
 
 References:
-  - docs/plans/03-baseline-walk.md — task 6
+  - docs/plans/03-baseline-walk.md — tasks 6 and 10
   - docs/plans/03-research.md — R27, R29
 """
 
@@ -43,23 +47,24 @@ from redworlds.jobs.electricity_forward import (
     CASES,
     CENTRAL,
     FOSSIL_CLASS,
-    RECORD_LAST_YEAR,
     SOLAR_WIND,
     ForwardRule,
     forward_rule,
     load_forward_ledger,
 )
-from redworlds.jobs.electricity_use import region_generation_twh
+from redworlds.jobs.electricity_use import electricity_use_factors, region_generation_twh
 from redworlds.jobs.hindcast_electricity import generation_twh
 from redworlds.jobs.hindcast_sectors import POWER, load_sector_concordance, model_co2_by_group
 from redworlds.jobs.walk_baseline import (
     BASE_YEAR,
+    CRUDE_INTENSITY,
+    ELECTRICITY_USE,
+    STEPS,
     WORLD,
     WalkInputs,
-    held_use_factors,
+    electricity_need,
     load_walk_inputs,
     production_co2_gt,
-    use_factors_for,
     walk_to,
     with_forward_electricity,
 )
@@ -70,16 +75,15 @@ GT_PER_GG: float = 1e-6
 REPORT_YEARS: tuple[int, ...] = (2035, 2050, 2100)
 CO2_YEARS: tuple[int, ...] = (2025, 2030, 2050, 2100)
 
-# Comparison only, never inputs. IEA: World Energy Outlook 2025, Current Policies Scenario,
+# Comparison only, never inputs. IEA: World Energy Outlook 2026, Current Policies Scenario,
 # report body (CC BY 4.0). Medium: data/baseline/comparison.csv (Van Vuuren et al. 2026,
-# marker run). R27: plan 03's research note, sizing at a fixed 0.774 kg CO2 per kWh.
+# marker run).
 PUBLISHED: tuple[str, ...] = (
-    "IEA Current Policies (WEO 2025): world generation about 37,800 TWh in 2035; fossil share about 40% in 2035"
-    " and 30% in 2050; power-sector CO2 under 14 Gt in 2050 (under 35% of 39 Gt).",
+    "IEA Current Policies (WEO 2026): electricity demand 28,500 TWh now and 39,000 TWh in 2035 (demand, which is"
+    " less than generation by the losses and plants' own use); solar and wind 35% of generation in 2035; renewables"
+    " close to 60% in 2050 and nuclear slightly over 10%, which leaves about 30% fossil.",
     "CMIP7 Medium (marker): electricity-supply CO2 11.1 Gt in 2050; fossil share of generation 50% in 2030,"
     " 30% in 2050, 19% in 2100; electricity 25%, 37% and 50% of final energy in 2030, 2050 and 2100.",
-    "R27 expects, ceilings 60 / 75 / 90%: solar and wind 31 / 37 / 48% in 2035 and 50 / 64 / 83% in 2050;"
-    " power CO2 13.6 / 7.7 / about 0 Gt in 2050 and 23 / 11 / 0 Gt in 2100.",
 )
 
 
@@ -165,17 +169,15 @@ def run_case(
     base: pymrio.IOSystem,
     inputs: WalkInputs,
     rule: ForwardRule,
-    factors_2025: dict[str, float],
     concordance: dict[str, str],
     years: tuple[int, ...],
 ) -> tuple[list[dict], dict[int, float]]:
     """Walk one case to each year; return the report rows and {year: world CO2 in Gt}."""
-    ahead = with_forward_electricity(inputs, rule, factors_2025)
+    ahead = with_forward_electricity(inputs, rule)
     rows: list[dict] = []
     world_co2: dict[int, float] = {}
     for year in years:
-        factors = use_factors_for(year, ahead.held, rule, factors_2025)
-        world = walk_to(base, year, ahead, use_factors=factors)
+        world = walk_to(base, year, ahead)
         world_co2[year] = sum(production_co2_gt(world).values())
         if year in REPORT_YEARS:
             rows += report_rows(base, ahead, year, world, rule.case, concordance)
@@ -183,9 +185,37 @@ def run_case(
     return rows, world_co2
 
 
-def print_report(
-    results: pd.DataFrame, world_co2: dict[int, float], factors_2025: dict[str, float], rule: ForwardRule
-) -> None:
+def implied_factors(base: pymrio.IOSystem, inputs: WalkInputs, years: tuple[int, ...]) -> pd.DataFrame:
+    """Return the factor on electricity bought by region and year, against the 2011 table.
+
+    One solve a year: the world with every step but the use step (and the crude step, which
+    changes no output).
+    """
+    others = tuple(step for step in STEPS if step not in (ELECTRICITY_USE, CRUDE_INTENSITY))
+    products = list(inputs.technology_class)
+    return pd.DataFrame(
+        {
+            year: electricity_use_factors(
+                walk_to(base, year, inputs, others), base, inputs.generation, products, year, BASE_YEAR
+            )
+            for year in years
+        }
+    )
+
+
+def print_need(parts: dict[str, pd.DataFrame], factors: pd.DataFrame) -> None:
+    """Print each part of the need for electricity, and the factors it implies."""
+    print("\nThe need for electricity, central case, TWh:")
+    for name, part in parts.items():
+        print(f"\n  {name}")
+        table = part.loc[list(CO2_YEARS)].T
+        table.loc[WORLD] = table.sum()
+        print(table.round(0).to_string())
+    print("\nThe factor on electricity bought per unit of output, against 2011:")
+    print(factors.round(3).to_string())
+
+
+def print_report(results: pd.DataFrame, world_co2: dict[int, float]) -> None:
     """Print the world table, the regional tables and the comparison lines."""
     pd.set_option("display.width", 200)
     percent = ["sw_rule", "sw_walk", "fossil_rule", "fossil_walk"]
@@ -205,11 +235,6 @@ def print_report(
     for line in PUBLISHED:
         print(f"  - {line}")
 
-    measured = RECORD_LAST_YEAR - rule.use_measured_from
-    print("\nElectricity use: the factor for 2025 and the yearly rate it implies since 2011:")
-    for region, factor in factors_2025.items():
-        print(f"  {region}: {factor:.3f}, {100 * (factor ** (1 / measured) - 1):+.2f}% a year")
-
     print("\nWorld CO2 with the forward rule on and every other built step (default GDP path, central case), Gt:")
     print("  " + ", ".join(f"{year}: {value:.2f}" for year, value in sorted(world_co2.items())))
 
@@ -221,18 +246,20 @@ def main() -> None:
     inputs = load_walk_inputs()
     ledger = load_forward_ledger()
     concordance = load_sector_concordance()
-    factors_2025 = held_use_factors(base, RECORD_LAST_YEAR, inputs)
 
     rows: list[dict] = []
     central_co2: dict[int, float] = {}
     for case in CASES:
         rule = forward_rule(ledger, case)
         years = tuple(sorted({*REPORT_YEARS, *CO2_YEARS})) if case == CENTRAL else REPORT_YEARS
-        case_rows, world_co2 = run_case(base, inputs, rule, factors_2025, concordance, years)
+        case_rows, world_co2 = run_case(base, inputs, rule, concordance, years)
         rows += case_rows
         if case == CENTRAL:
             central_co2 = world_co2
-    print_report(pd.DataFrame(rows), central_co2, factors_2025, forward_rule(ledger, CENTRAL))
+    print_report(pd.DataFrame(rows), central_co2)
+    central = forward_rule(ledger, CENTRAL)
+    ahead = with_forward_electricity(inputs, central)
+    print_need(electricity_need(inputs, central), implied_factors(base, ahead, CO2_YEARS))
 
 
 if __name__ == "__main__":

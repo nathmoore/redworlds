@@ -12,7 +12,6 @@ import pytest
 
 from redworlds.engine.electricity import (
     electricity_use_factor,
-    electricity_use_path,
     forward_generation_mix,
     implied_prices,
     install_recipe,
@@ -302,12 +301,19 @@ def test_logistic_share_holds_a_start_it_cannot_move() -> None:
 
 
 START = {"solar": 30.0, "wind": 10.0, "nuclear": 20.0, "hydro": 20.0, "coal": 60.0, "gas": 20.0}
-GROUPS = {"solar_wind": ("solar", "wind"), "fossil": ("coal", "gas")}
+
+
+def _mix_ahead(
+    total: float, solar_wind: float, set_twh: dict[str, float], start: dict[str, float] | None = None
+) -> dict[str, float]:
+    """The mix for a need of ``total``: coal and gas stand at 60 and 20 TWh, and new plants burn gas."""
+    standing, new = {"coal": 60.0, "gas": 20.0}, {"coal": 0.0, "gas": 1.0}
+    return forward_generation_mix(start or START, total, solar_wind, set_twh, ("solar", "wind"), standing, new)
 
 
 def test_forward_mix_fills_fossil_with_what_remains() -> None:
     """Set sources first, solar and wind their share, fossil the rest, each group split as at the start."""
-    mix = forward_generation_mix(START, 200.0, 0.5, {"nuclear": 30.0, "hydro": 20.0}, **GROUPS)
+    mix = _mix_ahead(200.0, 100.0, {"nuclear": 30.0, "hydro": 20.0})
 
     assert sum(mix.values()) == pytest.approx(200.0)
     assert mix["solar"] == pytest.approx(75.0) and mix["wind"] == pytest.approx(25.0)
@@ -315,9 +321,21 @@ def test_forward_mix_fills_fossil_with_what_remains() -> None:
     assert min(mix.values()) >= 0.0
 
 
+def test_a_change_in_need_moves_fossil_generation_and_nothing_else() -> None:
+    """Ten more TWh needed is ten more from fossil plants; past what stands, new gas plants make it."""
+    clean = {"nuclear": 30.0, "hydro": 20.0}
+    before = _mix_ahead(200.0, 100.0, clean)
+    after = _mix_ahead(210.0, 100.0, clean)
+    beyond = _mix_ahead(240.0, 100.0, clean)
+
+    assert after["coal"] + after["gas"] == pytest.approx(before["coal"] + before["gas"] + 10.0)
+    assert all(after[source] == pytest.approx(before[source]) for source in ("solar", "wind", "nuclear", "hydro"))
+    assert beyond["coal"] == pytest.approx(60.0) and beyond["gas"] == pytest.approx(30.0)
+
+
 def test_forward_mix_solar_and_wind_give_way_when_clean_exceeds_the_total() -> None:
     """With too little room, fossil goes to zero and solar and wind take only what is left."""
-    mix = forward_generation_mix(START, 100.0, 0.8, {"nuclear": 30.0, "hydro": 20.0}, **GROUPS)
+    mix = _mix_ahead(100.0, 80.0, {"nuclear": 30.0, "hydro": 20.0})
 
     assert mix["coal"] == 0.0 and mix["gas"] == 0.0
     assert mix["solar"] + mix["wind"] == pytest.approx(50.0)
@@ -326,7 +344,7 @@ def test_forward_mix_solar_and_wind_give_way_when_clean_exceeds_the_total() -> N
 
 def test_forward_mix_scales_set_sources_down_to_the_total() -> None:
     """If the set sources alone pass the total they shrink to it; nothing is negative."""
-    mix = forward_generation_mix(START, 40.0, 0.5, {"nuclear": 30.0, "hydro": 20.0}, **GROUPS)
+    mix = _mix_ahead(40.0, 20.0, {"nuclear": 30.0, "hydro": 20.0})
 
     assert mix["nuclear"] == pytest.approx(24.0) and mix["hydro"] == pytest.approx(16.0)
     assert min(mix.values()) == 0.0
@@ -336,13 +354,4 @@ def test_forward_mix_scales_set_sources_down_to_the_total() -> None:
 def test_forward_mix_needs_a_rule_for_every_source() -> None:
     """A source in no group is an error, not silently dropped."""
     with pytest.raises(ValueError, match="no forward rule"):
-        forward_generation_mix(START | {"tidal": 1.0}, 100.0, 0.3, {"nuclear": 20.0, "hydro": 20.0}, **GROUPS)
-
-
-def test_electricity_use_path_continues_the_rate_then_halves_it() -> None:
-    """A factor of 0.81 over 2 years is -10% a year; it continues, then at half the log-rate."""
-    assert electricity_use_path(0.81, 2, 0, 0, 0.5) == pytest.approx(0.81)
-    assert electricity_use_path(0.81, 2, 1, 0, 0.5) == pytest.approx(0.729)
-    assert electricity_use_path(0.81, 2, 1, 2, 0.5) == pytest.approx(0.729 * 0.9)
-    with pytest.raises(ValueError, match="positive factor"):
-        electricity_use_path(0.0, 2, 1, 1, 0.5)
+        _mix_ahead(100.0, 30.0, {"nuclear": 20.0, "hydro": 20.0}, START | {"tidal": 1.0})

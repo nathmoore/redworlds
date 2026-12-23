@@ -19,8 +19,8 @@ step,region,year,variable,value,unit,ipcc_variable,status,kind,tier,source,licen
 #   shows (plan 03, task 15) and the room a tape has. A tape or the report moves one dial at
 #   a time. The unit says what each dial means for that technology: for one already at scale
 #   start is where its curve leaves from; for one not yet started it is its first year.
-#   Solar and wind's dials are in data/baseline/electricity_forward.csv, beside the rule that
-#   reads them; their cost rates are in data/baseline/technology_costs.csv.
+#   Solar and wind's, fusion's and data centres' dials are in data/baseline/electricity_forward.csv,
+#   beside the rule that reads them; cost rates are in data/baseline/technology_costs.csv.
 #
 # region World means one value for every game region. year is the year a value applies from.
 # Hand-entered. Read by redworlds.jobs.ledger, which checks the shape of every input table.
@@ -65,27 +65,6 @@ buildings,World,2026,floor_area_per_head_ceiling,,m2 a head,,open,background,com
 industry,World,2050,near_zero_steel_cement_share,0.02,share of output,,stated,background,read off,"Unproven, like capture: the IEA's Stated Policies amount (35 Mt of each in 2050, under 2%) to 2050, modest after (default from task 29; technology_change.md)",CC BY-SA 4.0
 aviation_shipping,World,2011,own_step,none,,Emissions|CO2|Energy|Demand|Bunkers,stated,background,committed,"No step of its own: air and sea transport take the crude intensity step's rate for the group Transport, buildings and households in their region. Medium has international bunkers at 1.3 Gt today and 3.8 Gt in 2100, its fastest-growing source. Bench task 17",CC BY-SA 4.0
 other_gases,World,2011,non_co2_rates_held_at,2011,year,,stated,background,committed,"Only the CO2 row of the emission accounts moves; methane, nitrous oxide and the rest keep their 2011 rates per unit of output, so CO2-equivalent read from a walked world is not a projection. No effect on CO2. Bench task 21",CC BY-SA 4.0
-data_centres,World,2024,data_centre_electricity,415,TWh,,stated,background,read off,"IEA, Energy and AI (2025), base case (R14)",CC BY 4.0
-data_centres,World,2030,data_centre_electricity,945,TWh,,stated,background,read off,"IEA, Energy and AI (2025), base case, about 945 (R14)",CC BY 4.0
-data_centres,World,2035,data_centre_electricity,1200,TWh,,stated,background,read off,"IEA, Energy and AI (2025), base case, about 1200 (R14)",CC BY 4.0
-data_centres,World,2026,data_centres_start_central,0.0308,share of world electricity in 2035,,stated,named assumption,read off,"The S-curve leaves the IEA's base case in 2035 (1200 TWh). Until task 11 builds it, data-centre electricity grows with the output of computer services in the table",CC BY-SA 4.0
-data_centres,World,2026,data_centres_start_low,0.0205,share of world electricity in 2035,,stated,named assumption,read off,"About 800 TWh in 2035, between the IEA's Headwinds and High Efficiency cases (R14)",CC BY-SA 4.0
-data_centres,World,2026,data_centres_start_high,0.0435,share of world electricity in 2035,,stated,named assumption,read off,"About 1700 TWh in 2035, the IEA's Lift-Off case (R14)",CC BY-SA 4.0
-data_centres,World,2026,data_centres_speed_central,0.045,logistic rate per year,,stated,named assumption,committed,"Fitted through the IEA's 2030 and 2035 base shares (R14): 2260 TWh in 2050, 6730 in 2100",CC BY-SA 4.0
-data_centres,World,2026,data_centres_speed_low,0.045,logistic rate per year,,stated,named assumption,committed,"As central; R14 gives no separate rate for the low case",CC BY-SA 4.0
-data_centres,World,2026,data_centres_speed_high,0.06,logistic rate per year,,stated,named assumption,committed,"R14's high case",CC BY-SA 4.0
-data_centres,World,2026,data_centres_ceiling_central,0.07,share of world electricity,,stated,named assumption,committed,"A big new load, and a bounded one. A research agent's proposal; no source sets it (R14). Tentatively approved 2026-11-15",CC BY-SA 4.0
-data_centres,World,2026,data_centres_ceiling_low,0.025,share of world electricity,,stated,named assumption,committed,"Efficiency wins again, as in 2010-2018 (Masanet et al. 2020; R14): 2570 TWh in 2100",CC BY-SA 4.0
-data_centres,World,2026,data_centres_ceiling_high,0.12,share of world electricity,,stated,named assumption,committed,"AI becomes a utility: 11900 TWh in 2100; BloombergNEF's about 3700 TWh in 2050 (R14, cited)",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_start_central,2060,year of first commercial power,,stated,named assumption,committed,"None by 2050 (decided 2026-11-14 and 15): the IEA's demonstration 'around 2050 at the earliest', then about ten years to a first commercial plant (R28). Not yet in the walk",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_start_low,2101,year of first commercial power,,stated,named assumption,committed,"None this century: the IEA and Medium carry none, and on the MIT study's costs it is not built without a carbon price (R15, R30)",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_start_high,2060,year of first commercial power,,stated,named assumption,committed,"As central: the high case is on speed",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_speed_central,100,GW installed in 2100,,stated,named assumption,committed,"5 GW in 2075 and 100 GW, 0.7% of world electricity, in 2100 (R28). Tentatively approved 2026-11-15",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_speed_low,0,GW installed in 2100,,stated,named assumption,committed,"None this century",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_speed_high,350,GW installed in 2100,,stated,named assumption,committed,"Fission's early pace from 2060: about 2.5% of electricity in 2100 (R28; fission's build-out not confirmed in a primary source)",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_ceiling_central,0.025,share of world electricity in 2100,,stated,named assumption,committed,"The precedent cap: no faster than fission's early build-out (R28). Not binding in the central case",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_ceiling_low,0.025,share of world electricity in 2100,,stated,named assumption,committed,"As central",CC BY-SA 4.0
-electricity_mix,World,2026,fusion_ceiling_high,0.025,share of world electricity in 2100,,stated,named assumption,committed,"As central",CC BY-SA 4.0
 capture_removal,World,2026,capture_start_central,2050,year,Carbon Sequestration|CCS,stated,named assumption,committed,"Zero until 2050, including the IEA's 0.27 Gt for 2050 (decided 2026-11-15); about 50 Mt captured today at gas processing stays inside that sector's rate. Outside the table: subtracted from the walk's CO2 when built",CC BY-SA 4.0
 capture_removal,World,2026,capture_start_low,2090,year,Carbon Sequestration|CCS,stated,named assumption,read off,"Medium's marker run: no capture until 2090 (R30)",CC BY-SA 4.0
 capture_removal,World,2026,capture_start_high,2050,year,Carbon Sequestration|CCS,stated,named assumption,committed,"As central",CC BY-SA 4.0

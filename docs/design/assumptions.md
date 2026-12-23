@@ -490,9 +490,9 @@ Running costs are held at their 2024 level.
 The economy-size step leaves every buyer using as much electricity per unit of output as
 in 2011, so modelled generation grows with GDP. This step multiplies every purchase of a
 region's electricity by one factor, so that the region's generation changes as Ember
-records it (`engine.electricity.scale_electricity_use`). In 2025 the factor is 0.78 in
-Europe and Central Asia and in USA and Canada, 0.95 to 1.02 in South Asia, South East Asia
-and Latin America, and 1.08 in Mainland East Asia and in Africa and Middle East, where
+records it (`engine.electricity.scale_electricity_use`). In 2025 the factor is 0.80 in
+Europe and Central Asia and in USA and Canada, 0.98 to 1.04 in South Asia, South East Asia
+and Latin America, 1.15 in Mainland East Asia and 1.08 in Africa and Middle East, where
 electricity use grew faster than the economy.
 
 - **One factor per region, for every buyer.** Households, steelworks and offices all move
@@ -502,8 +502,8 @@ electricity use grew faster than the economy.
 - **It is set from the record, so it explains nothing.** This is the hindcast's stand-in
   for the design's rule that electricity demand is a result of other steps (electric
   vehicles, heat pumps, industry). It measures how much those steps, once built, have to
-  add up to. After 2025 an assumption takes its place: the 2011–2025 trend, carried on (see
-  *The baseline walk past 2025: electricity*).
+  add up to. After 2025 a need for electricity, worked out from income and data centres, takes
+  the record's place (see *The baseline walk past 2025: electricity*).
 
 ### The baseline walk past 2025: held steps, snapshots and warming
 
@@ -538,15 +538,35 @@ simplifications:
 
 *Provisional, as above; marked `placeholder` where it is crude.*
 
-Both electricity steps follow a rule after 2025, with its parameters in
-`data/baseline/electricity_forward.csv` (`jobs/electricity_forward.py`,
-`engine/electricity.py`). The forward generation is made from those rows and the 2025
-record each time the walk loads, so a changed ceiling is one edit. The simplifications:
+After 2025 each region's electricity is worked out in two halves: how much is needed
+(`jobs/electricity_demand.py`, `engine/need.py`) and what makes it
+(`jobs/electricity_forward.py`, `engine/electricity.py`, `engine/plant_stock.py`). The
+numbers are rows of `data/baseline/electricity_demand.csv` and
+`data/baseline/electricity_forward.csv`. The generation is made from those rows and the 2025
+record each time the walk loads, so a changed number is one edit.
 
-- **A share path, not demand and supply.** Solar and wind's share of a region's generation
-  follows an S-curve from its 2025 share to a ceiling, as Way et al. 2022 model
-  deployment: growth by a percentage each year until a cap bends it. It does not respond
-  to cost, to the price of fossil fuel or to the grid.
+*What is needed:*
+
+- **Electricity per person depends on income alone,** along one curve for the world that
+  levels off at 8,000 kWh a year. Climate, prices, industry and the shape of cities are left
+  out. The curve is fitted on how countries moved over ten- and twenty-year windows, not on
+  where they stand, and ceilings from 8,000 to 12,000 kWh fit about equally well. 8,000 is the
+  lowest of them, so it leans low for a rich world.
+- **Each region keeps its own distance from the curve,** fading by 1% a year. The fade is also
+  weakly fixed by the record.
+- **On years held back from the fit (2011–2022)** the mean error per country was 31%, against 60%
+  for no change, 39% for growing with income and 49% for the country's own trend. Weighted by
+  TWh, the curve and growing with income tie at 13%.
+- **Data centres are a named assumption** on top: the IEA's path to 2030, then a share of
+  world electricity with a ceiling of 7%. Regions' shares of them never change.
+- **Electric cars and heating are not in it yet.** They are added as parts of their own when
+  their steps are built.
+
+*What makes it:*
+
+- **Clean supply is an input and fossil plant fills the gap.** Solar and wind's share of a
+  region's generation follows an S-curve from its 2025 share to a ceiling, as Way et al. 2022
+  model deployment. It does not respond to cost, to the price of fossil fuel or to the grid.
 - **One ceiling for all regions: 75%, with 60% and 90% as the range.** A named assumption.
   No published source states a maximum share. The central value is just above the IEA's
   net-zero mix for 2050; the low is the frozen-policy mix carried on; the high is the
@@ -557,19 +577,24 @@ record each time the walk loads, so a changed ceiling is one edit. The simplific
   at 0.157 a year. The central rate, 0.12, is slower and puts 2035 near the IEA's Current
   Policies level; it is paired with the 75% ceiling, 0.10 with 60% and the fitted 0.155
   with 90%. One rate for every region, so a region that starts low catches up later.
-- **Nuclear follows the IEA's Current Policies world growth** (35% above 2025 by 2035, 80%
-  by 2050, level after), applied to each region's 2025 nuclear. Hydro is held per head;
-  bioenergy and geothermal are held at 2025. Coal, gas and oil share what is left in
-  their 2025 proportions, so there is no switch from coal to gas.
-- **The rule needs each region's total generation, and estimates it** as the 2025 total
-  moved by GDP and by the electricity-use path. The walk's own generation then comes out
-  within 2% of it for the world, and further from it by region late in the century.
-- **Electricity bought per unit of output continues its 2011–2025 trend to 2050 and at
-  half of it after.** The fallback for a lever with no mechanism. It keeps the rich
-  regions' fall in use and has no electrification of transport or heat, which later steps
-  add.
-- **No fusion and no carbon capture before 2050** (decided 2026-11-15). Heat plants are
-  not walked and keep their 2011 emissions per unit.
+- **Nuclear follows the IEA's Current Policies world growth** (48% above 2025 by 2035, twice
+  2025 by 2050, level after; read from the 2026 outlook's text, which gives "about 4% a year" and
+  "more than doubles"). The added part goes to regions in proportion to their added need for
+  electricity. No list of plants under construction is used, so China gets less than it is
+  building, because its need stops growing.
+- **Hydro is held per head; bioenergy and geothermal are held at 2025.**
+- **Fossil plants last 45 years (coal) or 35 (gas, oil).** Provisional: the figures are
+  conventional and no primary source has been read for them. Age is read from the year
+  capacity was added since 2000 (Ember); what stood in 2000 is taken to be evenly aged.
+  Plants run at their 2025 hours, all less when less is needed. New ones are split between
+  coal, gas and oil like the region's additions since 2015.
+- **Extra need burns fossil fuel.** Clean supply is planned for the walk's own need. A need
+  handed in beside it moves fossil generation one for one
+  (`electricity_forward.forward_generation`, `clean_planned_for`).
+- **Fusion is a named assumption:** nothing before 2060, growing with the cube of the years
+  since to 100 GW in 2100. It is carried by the table's nuclear product.
+- **No carbon capture at any date yet** (none before 2050 was decided 2026-11-15; after it, task
+  31). Heat plants are not walked and keep their 2011 emissions per unit.
 
 ### The baseline walk: steel and cement by tonnes
 

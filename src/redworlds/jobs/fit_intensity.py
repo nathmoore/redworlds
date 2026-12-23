@@ -59,7 +59,7 @@ from redworlds.config import load_config
 from redworlds.engine.emission_rates import apply_intensity
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.build_baseline import WALK_BASE_NAME
-from redworlds.jobs.electricity_forward import RECORD_LAST_YEAR, forward_rule, load_forward_ledger
+from redworlds.jobs.electricity_forward import forward_rule, load_forward_ledger
 from redworlds.jobs.hindcast_sectors import compare, model_co2_by_group, observed_co2_by_group
 from redworlds.jobs.prepare_electricity import write_with_header
 from redworlds.jobs.prepare_materials import CEMENT, MINERALS_FUEL_CO2, STEEL, STEEL_CO2
@@ -82,11 +82,9 @@ from redworlds.jobs.walk_baseline import (
     BASE_YEAR,
     STEPS,
     WalkInputs,
-    held_use_factors,
     load_walk_inputs,
     production_co2_gt,
     untouched_shares,
-    use_factors_for,
     walk_to,
     with_forward_electricity,
 )
@@ -383,13 +381,11 @@ def main() -> None:
     print_test(base, test_world, with_rates(test_world, rates, TEST_YEAR, inputs), record, product_sector)
 
     rule = forward_rule(load_forward_ledger())
-    factors_2025 = held_use_factors(base, RECORD_LAST_YEAR, inputs, other_steps())
-    ahead = with_forward_electricity(inputs, rule, factors_2025)
+    ahead = with_forward_electricity(inputs, rule)
     print(f"\nWorld CO2 with the step on, default GDP path, electricity forward ({rule.case} case), Gt:")
     totals: dict[int, float] = {}
     for year in (2025, 2030, 2050, 2100):
-        factors = use_factors_for(year, ahead.held, rule, factors_2025)
-        world_off = walk_to(base, year, ahead, other_steps(), use_factors=factors)
+        world_off = walk_to(base, year, ahead, other_steps())
         off = sum(production_co2_gt(world_off).values())
         world_on = with_rates(world_off, rates, year, ahead)
         totals[year] = sum(production_co2_gt(world_on).values())

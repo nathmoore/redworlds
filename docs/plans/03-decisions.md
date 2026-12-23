@@ -17,6 +17,28 @@ open a conversation: "Plan 03 decisions, item N, and the results it names."*
 
 **Nothing is needed from you to start.** Session 1A runs on what is decided.
 
+**From session 2B (tenth session, 2026-12-23): should the game start using the 2050 world now?
+(Q10)** The default asks for two things, and one is met.
+
+- *Met:* the world in 2050 is inside the seven Medium runs (34.8 Gt; they span 29 to 38).
+- *Not met:* the pass mark in each of Europe and Central Asia's sectors. The region as a whole is
+  9% over the record in 2023, but that hides power 20% under, fuel supply 79% over, and
+  transport and buildings 15% over. Power and fuel supply were as far out in 2011, so this is
+  mostly where the 2011 table books its emissions, not the walk.
+
+The choice:
+
+- *Now:* every tape is scored against a 2050 world, not the two rough constants. Task 14 moves up,
+  and the tapes are re-based again after road transport and buildings land.
+- *Later:* one re-basing, after scoreboard 2. Those two steps change what electric cars and heat
+  pumps are measured against, so those tapes would move most.
+- *Default: later*, which is also what the unmet test says. See [Scoreboard 1b](03-baseline-walk.md#scoreboard-1b-2026-12-23).
+
+**One smaller thing to hear.** Power in the walk ends up cleaner than the IEA or Medium expect by 2050
+(16% fossil against 30%), because one 75% ceiling on solar and wind is used for every region.
+*Default: leave it, show the 60% case beside it, and take a ceiling per region (task 35) if
+scoreboard 2 says it matters.*
+
 **Tentatively approved (Nathan, 2026-11-15, evening).** He read this list and the sixth
 session's summary and is comfortable with the defaults for now, to look at again at the
 checkpoints. That covers the four central values under *Before session 1C* (items 1 to
@@ -124,8 +146,8 @@ change later):
    steps use the open fallback.*
 8. **China's investment: growing fast, or also building too much (Q23).** Matters less
    now that steel and cement follow tonnes. *Default: growth only.* For task 4.
-9. **The licence on Global Energy Monitor's download form,** for the fossil plant stock
-   in task 10. *Default: the open summary sheets.*
+9. *No longer needed (2026-12-23): Ember's capacity by year gives the age of the fossil fleet.*
+   **The licence on Global Energy Monitor's download form.**
 
 **At checkpoint 2** (after scoreboard 2):
 
@@ -167,7 +189,7 @@ login or a form. A few minutes each.
 |---|---|---|
 | The IEA's [Global EV Outlook 2025 data page](https://www.iea.org/data-and-statistics/data-product/global-ev-outlook-2025): download "EV data by country" (CC BY 4.0, free login) into `data/research/dl/R12/` | The regional starting values for electric vehicle sales (Q24) | Task 11 |
 | The EIA's [announcement of 24 March 2026](https://www.eia.gov/todayinenergy/detail.php?id=67384) and its [reuse page](https://www.eia.gov/about/copyrights_reuse.php): the sentence about shares estimated from the IEA's balances, and anything on reuse of data that came from someone else | Whether the end-use file can be more than a local check (Q26, tier 3) | Tasks 12 and 18 |
-| Global Energy Monitor's [coal plant tracker download](https://globalenergymonitor.org/projects/global-coal-plant-tracker/download-data/): the licence wording on the form | The fossil plant stock by age | Task 10 |
+| Global Energy Monitor's [coal plant tracker download](https://globalenergymonitor.org/projects/global-coal-plant-tracker/download-data/): the licence wording on the form | The fossil plant stock by age | No longer needed (task 10 used Ember) |
 | The capital matrix's licence, on its [Zenodo record](https://zenodo.org/records/7073276) | Whether a cached baseline world can be published as a lighter download | Not on the path of a round |
 | Eurostat's [copyright notice](https://ec.europa.eu/eurostat/about-us/policies/copyright): whether it names CC BY 4.0 | Before a Eurostat table is committed | Task 12 |
 | Smaller licences: the UN's [World Population Prospects](https://population.un.org/wpp/); the IPCC [emission factor database](https://www.ipcc-nggip.iges.or.jp/EFDB/main.php); the Energy Institute's [Statistical Review](https://www.energyinst.org/statistical-review) | Each is needed only before the commit that uses the source | When a task uses one |
@@ -192,7 +214,7 @@ work and reports the number to him), or *session* (settle it and note it).
 | 10 | *Read 2026-12-23 (R8): little moves except nuclear.* What WEO 2026 changes (19 November) | Every IEA figure in the plan is from the 2025 edition | Medium | Session reads it (R8); flag what moved |
 | 11 | Where "other transformation" sits in the sector check, and China's 2023 jump in it | A 1.7 to 2.3 Gt group that can make power or fuel supply look wrong | Medium, for the hindcast | Session, before fitting (task 5) |
 | 12 | The hindcast pass mark | The numbers proposed are a judgement; they gate when the game can use the 2050 world | Medium | With Nathan, when he makes the Q10 call |
-| 13 | The fossil plant stock by age | Needed for electricity built from demand and supply (task 10); the unit data is behind a form | Medium, later | Nathan reads the form's licence; else the open summary sheets |
+| 13 | *Settled 2026-12-23 from Ember's capacity by year (task 10).* The fossil plant stock by age | Needed for electricity built from demand and supply (task 10); the unit data is behind a form | Medium, later | Nathan reads the form's licence; else the open summary sheets |
 | 14 | How fast heating electrifies after 2050 (0.3 to 1.5% a year) | Buildings at 0.9 or 2.3 Gt in 2100 | Low to medium | Flag the range |
 | 15 | The engine's learning exponents against Way's | Forward costs of wind and solar; little effect on CO₂ | Low to medium | Session checks before task 6 |
 | 16 | Fusion's cost and build pace; the shape of the high paths for capture and removal | Tiny in the baseline. They set how much room a tape has | Low for the baseline, medium for the tapes | Flag when the tapes are designed |
@@ -215,9 +237,9 @@ change course later.
 | Q6 | **Decided 2026-11-14:** the test for committing stays strict; permissive data is fetched (tier 2). Sources that are free to use but not under one of the four named licences: IRENA, UNdata, FAOSTAT (CC BY 4.0 with added terms), CEPII's Etalab 2.0, the US EPA | Keep the test strict. US Government public-domain data passes; the rest are cited, a few figures by hand | Loosening would admit FAO food balances and UN energy statistics as committed tables | Loosening is easy. Tightening is not: the history is permanent |
 | Q7 | Rounded figures derived from EDGAR's CO₂ and from WEO 2025's Annex A appear in this plan | Leave those already written as cited facts; from task 5 the sector check uses CEDS, and Annex A figures are kept to a handful, rounded | Removing them means restating the sizes from the report body only, which is coarser | Easy going forward; history stays |
 | Q8 | The electricity mix moves by change ratios (built) | Keep | `base_year=None` restores the old behaviour | Easy |
-| Q9 | The temporary electricity-use step | Held at its 2025 factor in the first milestone; replaced by task 10 | — | Easy |
+| Q9 | The temporary electricity-use step | Held at its 2025 factor in the first milestone; *replaced by task 10, 2026-12-23* | — | Easy |
 | Q10 | **Nathan's call, to be made later (2026-11-15).** When the 2050 world may replace the two scalars | When the pass mark is met in Europe and Central Asia's sectors and world CO₂ in 2050 is inside the range of the seven Medium runs (29 to 38 Gt) | Earlier: tapes rest on a rough world. Later: tapes stay on two scalars for longer | Moderate: every tape is re-based |
-| Q11 | Electricity built from demand and supply, fossil filling the gap | Yes, at task 10; a share path until then | A fixed mix cannot show what data centres or electric cars do to the fossil exit | Moderate |
+| Q11 | Electricity built from demand and supply, fossil filling the gap | Yes; *built 2026-12-23* | A fixed mix cannot show what data centres or electric cars do to the fossil exit | Moderate |
 | Q12 | Data centres | The IEA's base case in the baseline; its high case and a run-on to 2050 as sensitivities | — | Easy |
 | Q13 | Urban and rural households | Not built until the game asks | — | Easy |
 | Q14 | **To be decided when that work is planned (2026-11-15).** Tapes after 2050 | Scaled along the baseline's intensity path. Medium's flat total after 2050 suggests the scaling is mild | Re-solving at each snapshot is exact and multiplies the export job | Moderate |

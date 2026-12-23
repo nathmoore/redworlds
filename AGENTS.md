@@ -79,8 +79,8 @@ labelled as a run, a source or arithmetic. An answer is a reply, not a repo chan
 redworlds/
 ├── src/redworlds/
 │   ├── actions/         ← one tape's shock: build.py, swap.py, reduce.py
-│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, prepare_sector_co2.py, technology_recipes.py, walk_baseline.py, electricity_use.py, electricity_forward.py, sector_groups.py, prepare_materials.py, fit_materials.py, materials.py, fit_intensity.py, hindcast_walk.py, hindcast_sectors.py, forward_electricity.py, scoreboard.py, …
-│   ├── engine/          ← pure functions: io_tables.py, balancing.py, capital.py, scoring.py, economy.py, spending.py, electricity.py, materials.py, emission_rates.py, technology.py, currency.py, prices.py, regions.py
+│   ├── jobs/            ← reads data, calls engine: build_baseline.py, export_tape_table.py, prepare_electricity.py, prepare_spending.py, prepare_sector_co2.py, technology_recipes.py, walk_baseline.py, electricity_use.py, electricity_demand.py, electricity_forward.py, fit_electricity_demand.py, sector_groups.py, prepare_materials.py, fit_materials.py, materials.py, fit_intensity.py, hindcast_walk.py, hindcast_sectors.py, forward_electricity.py, scoreboard.py, …
+│   ├── engine/          ← pure functions: io_tables.py, balancing.py, capital.py, scoring.py, economy.py, spending.py, electricity.py, need.py, plant_stock.py, materials.py, emission_rates.py, technology.py, currency.py, prices.py, regions.py
 │   ├── cli.py           ← thin typer entry point
 │   └── config.py        ← loads config/config.toml
 ├── tests/               ← mirrors src/redworlds/; tests/fixtures/ holds test-world concordances
@@ -128,6 +128,7 @@ just hindcast-sectors      # baseline walk: where the remaining gap sits, by sec
 just prepare-sector-co2    # rebuild data/baseline/sector_co2.csv from the raw CEDS download
 just prepare-materials     # rebuild the steel and cement record from the raw downloads
 just fit-materials         # baseline walk: fit the steel and cement rule (then re-run fit-intensity)
+just fit-electricity-demand  # baseline walk: fit electricity per person against income
 just fit-intensity         # baseline walk: fit the crude intensity step on 2011-2019, test on 2023
 just forward-electricity   # baseline walk: electricity forward at the three solar-and-wind ceilings
 just walk-baseline         # baseline walk to 2100: the CO2 curve of three runs, five cached snapshots

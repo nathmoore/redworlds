@@ -2,7 +2,7 @@
 
 The electricity steps need EXIOBASE's electricity products and energy account, so on
 pymrio's test world only the two final-demand steps are walked, the use step only with
-factors given (held, or the forward rule's), and the intensity step on a copy of the test
+factors given (held), and the intensity step on a copy of the test
 world whose emissions account is relabelled as EXIOBASE's. The rest of the file covers the
 pieces around them: step names, held rows, the runs, the CO2 curve, the version stamp and
 the snapshot on disk.
@@ -18,7 +18,7 @@ import pytest
 
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs import materials
-from redworlds.jobs.electricity_forward import FORWARD_LEDGER, ForwardRule
+from redworlds.jobs.electricity_forward import FORWARD_LEDGER
 from redworlds.jobs.materials import MATERIALS, MaterialsInputs
 from redworlds.jobs.sector_groups import CRUDE_INTENSITY, INTENSITY_RATES, SECTOR_CONCORDANCE
 from redworlds.jobs.walk_baseline import (
@@ -36,6 +36,7 @@ from redworlds.jobs.walk_baseline import (
     WalkInputs,
     curve_rows,
     electricity_rows,
+    grid_inputs,
     held_rows,
     held_year,
     input_files,
@@ -46,7 +47,6 @@ from redworlds.jobs.walk_baseline import (
     save_snapshot,
     sector_rows,
     snapshot_name,
-    use_factors_for,
     walk_stamp,
     walk_to,
 )
@@ -61,15 +61,6 @@ ECONOMY = pd.DataFrame(
 )
 
 NO_HELD = pd.DataFrame(columns=HELD_COLUMNS)
-RULE = ForwardRule(
-    case="central",
-    ceiling=0.75,
-    rate=0.12,
-    nuclear_multipliers={2025: 1.0, 2050: 1.8},
-    use_measured_from=2011,
-    use_full_until=2050,
-    use_fraction_after=0.5,
-)
 
 
 def _held_row(step: str, from_year: int, held_at: int) -> dict:
@@ -238,34 +229,17 @@ def test_held_table_with_the_wrong_columns_is_refused(tmp_path: Path) -> None:
         load_held_steps(path)
 
 
-def test_use_step_after_the_record_applies_the_forward_factors_it_is_given(test_mrio: pymrio.IOSystem) -> None:
-    """With nothing held, a forward year applies the factors handed in, not the generation table's estimate."""
-    assert test_mrio.A is not None
-    world = walk_to(
-        test_mrio, 2030, _electricity_inputs(NO_HELD), steps=(ECONOMY_SIZE, ELECTRICITY_USE), use_factors={"reg1": 0.5}
-    )
-
-    assert world.A is not None
-    row = ("reg1", "electricity")
-    assert world.A.loc[row].to_numpy() == pytest.approx(0.5 * test_mrio.A.loc[row].to_numpy())
+def test_use_step_after_the_record_needs_a_generation_row_for_the_year(test_mrio: pymrio.IOSystem) -> None:
+    """Unless the step is held, a year the generation table does not reach is an error."""
+    inputs = _electricity_inputs(NO_HELD)
+    with pytest.raises(ValueError, match="'electricity_use' has no input for 2035"):
+        walk_to(test_mrio, 2035, inputs, steps=(ELECTRICITY_USE,))
 
 
-def test_use_step_after_the_record_without_factors_or_a_held_row_is_an_error(test_mrio: pymrio.IOSystem) -> None:
-    """The trap: a forward generation row must not be read as a record of the year."""
-    with pytest.raises(ValueError, match="after the record"):
-        walk_to(test_mrio, 2030, _electricity_inputs(NO_HELD), steps=(ECONOMY_SIZE, ELECTRICITY_USE))
-
-
-def test_use_factors_for_a_year_held_forward_or_in_the_record() -> None:
-    """Held at 2025: the 2025 factors. Not held, after 2025: the forward rule's. In the record: none."""
-    factors_2025 = {"reg1": 0.8}
-    forward = use_factors_for(2050, NO_HELD, RULE, factors_2025)
-
-    assert use_factors_for(2050, HELD, RULE, factors_2025) == factors_2025
-    assert forward is not None and forward["reg1"] == pytest.approx(0.8 * (0.8 ** (1 / 14)) ** 25)
-    assert use_factors_for(2025, NO_HELD, RULE, factors_2025) is None
-    held_2020 = held_rows([ELECTRICITY_USE], held_at=2020)
-    assert use_factors_for(2050, held_2020, RULE, factors_2025) is None
+def test_electricity_after_the_record_asks_for_its_inputs() -> None:
+    """A walk loaded without the grid inputs says so."""
+    with pytest.raises(ValueError, match="hold no grid"):
+        grid_inputs(_electricity_inputs(NO_HELD))
 
 
 def test_a_held_row_wins_over_a_forward_input() -> None:

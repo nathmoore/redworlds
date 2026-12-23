@@ -40,13 +40,18 @@ FIRST_YEAR: int = 2011
 LAST_YEAR: int = 2025
 CARRY_FORWARD_YEARS: int = 2
 
-# Installed capacity is kept only for the technologies that get a recipe from outside the
-# table (engine/technology.py), and from the first year Ember reports it.
+# Installed capacity is kept, from the first year Ember reports it, for two uses: the technologies
+# that get a recipe from outside the table (engine/technology.py), and the fossil plants whose
+# age says how long they stand (engine/plant_stock.py).
 RECIPE_SOURCES: tuple[str, ...] = ("Wind", "Solar")
+FOSSIL_SOURCES: tuple[str, ...] = ("Coal", "Gas", "Other fossil")
 CAPACITY_FIRST_YEAR: int = 2000
 CAPACITY_IPCC_VARIABLE: dict[str, str] = {
     "Electricity by wind": "Capacity|Electricity|Wind",
     "Electricity by solar photovoltaic": "Capacity|Electricity|Solar",
+    "Electricity by coal": "Capacity|Electricity|Coal",
+    "Electricity by gas": "Capacity|Electricity|Gas",
+    "Electricity by petroleum and other oil derivatives": "Capacity|Electricity|Oil",
 }
 
 SOURCE_NOTE: str = "Ember yearly electricity data"
@@ -141,7 +146,7 @@ def regional_capacity(
     last_year: int = LAST_YEAR,
     carry_forward_years: int = CARRY_FORWARD_YEARS,
 ) -> pd.DataFrame:
-    """Sum Ember's installed capacity into game regions, for the technologies with a recipe.
+    """Sum Ember's installed capacity into game regions, for the sources named.
 
     The fleet standing in any year is a mix of build years, so this reaches back before the
     walk's first year: capacity added in 2005 is still generating in 2025.
@@ -169,7 +174,7 @@ def regional_capacity(
 
 
 def capacity_ledger(capacity: pd.DataFrame) -> pd.DataFrame:
-    """Shape regional capacity as driver-ledger rows for the technology recipes."""
+    """Shape regional capacity as driver-ledger rows."""
     return pd.DataFrame(
         {
             "step": "electricity",
@@ -264,8 +269,16 @@ def main() -> None:
         "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
         "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.\n" + KIND_TIER_NOTE,
     )
+    write_with_header(
+        capacity_ledger(regional_capacity(ember, load_country_regions(), sources, FOSSIL_SOURCES)),
+        BASELINE_DATA / "fossil_capacity.csv",
+        "Installed coal, gas and oil power plant by game region and year, from 2000.\n"
+        "When it was built says how long it stands (engine/plant_stock.py). Oil is Ember's 'other fossil'.\n"
+        "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
+        "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.\n" + KIND_TIER_NOTE,
+    )
     world = generation.groupby("year")["twh"].sum()
-    print(f"Wrote {BASELINE_DATA}/electricity_generation.csv, electricity_observed.csv and electricity_capacity.csv")
+    print(f"Wrote {BASELINE_DATA}/electricity_generation, _observed and _capacity.csv, and fossil_capacity.csv")
     first, last = world.loc[FIRST_YEAR], world.loc[LAST_YEAR]
     print(f"World generation: {first:,.0f} TWh in {FIRST_YEAR}, {last:,.0f} TWh in {LAST_YEAR}")
 

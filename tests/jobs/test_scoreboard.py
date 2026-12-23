@@ -483,23 +483,23 @@ def test_weights_and_crude_lines_without_the_runs_say_to_run_the_walk() -> None:
 
 
 def test_placeholder_share_is_the_placeholder_steps_weight_over_the_total_fall() -> None:
-    """Crude intensity (2) and electricity use (10) of a 30 Gt fall at 2050: 12 over 30."""
+    """Crude intensity carries 2 of a 30 Gt fall at 2050."""
     curve = pd.concat([_walk_at_2050_and_2100(), LEAVE_ONE_OUT])
 
-    assert PLACEHOLDER_STEPS == ("crude_intensity", "electricity_use")
-    assert placeholder_share(curve, 2050) == pytest.approx(12.0 / 30.0)
-    assert placeholder_share(curve, 2100) == pytest.approx(9.0 / 20.0)
+    assert PLACEHOLDER_STEPS == ("crude_intensity",)
+    assert placeholder_share(curve, 2050) == pytest.approx(2.0 / 30.0)
+    assert placeholder_share(curve, 2100) == pytest.approx(3.0 / 20.0)
 
 
 def test_crude_lines_label_the_electricity_mix_on_its_own_line() -> None:
-    """The mix is shown with its named assumption and its placeholder rules."""
+    """The mix is shown with its named assumption, on its own line."""
     curve = pd.concat([_walk_at_2050_and_2100(), LEAVE_ONE_OUT])
 
     lines = "\n".join(crude_lines(curve))
 
-    assert "2050: total fall 30.0 Gt" in lines and "40%" in lines
+    assert "2050: total fall 30.0 Gt" in lines and "7%" in lines
     assert "electricity_mix +5.0 Gt: named assumption (the solar and wind ceiling)" in lines
-    assert "placeholder rules for hydro and the fossil split" in lines
+    assert "fossil plants filling what clean supply leaves" in lines
 
 
 def test_changed_lines_point_at_the_plan() -> None:
@@ -524,7 +524,7 @@ def test_physical_lines_set_the_figures_beside_mackay_and_flag_the_forward_rule(
 
     assert "North: 2025 1.0" in lines and "World: 2025 1.0" in lines
     assert "Britain's electricity 18" in lines and "electrified Britain 48" in lines
-    assert "after 2025 it is the forward rule's estimate" in lines
+    assert "after 2025 it is the need the walk works out" in lines
     assert "just walk-baseline" in physical_lines(None, ECONOMY)[1]
 
 

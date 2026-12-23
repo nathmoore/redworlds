@@ -1,11 +1,11 @@
 """The electricity-use step of the baseline walk: how much electricity each unit of output buys.
 
-Up to 2025 the step reads the record. It finds, for each region, the factor on electricity
-bought (every row of ``A`` for that region's electricity products) that makes the region's
-generation in the walked world change since 2011 as observed generation did. After 2025 the
-walk hands it factors instead: those of a held year, or those of the forward rule
-(``jobs/electricity_forward.py``). Either way the factor is applied the same way, by
-:func:`apply_electricity_use`.
+The step reads generation by region and year: the record to 2025, and after it what each
+region needs (``jobs/electricity_demand.py``). It finds, for each region, the factor on
+electricity bought (every row of ``A`` for that region's electricity products) that makes the
+region's generation in the walked world change since 2011 as that table says. Where the walk
+holds the step at a past year it hands over that year's factors instead. Either way the factor
+is applied the same way, by :func:`apply_electricity_use`.
 
 The step's place in the walk, and which factors it is given in which year, are decided by
 ``walk_to`` in ``jobs/walk_baseline.py``. This module holds the arithmetic around it.

@@ -65,23 +65,25 @@ The convention is in [`README.md`](README.md#a-plan-is-workings).
 
 ## Resume here
 
-*Written 2026-12-23, tenth session, after task 9.*
+*Written 2026-12-23, tenth session, after task 10 and scoreboard 1b.*
 
-**Where the walk is.** Round 1 is done, the regions are split (task 27), and steel and cement
-follow tonnes (task 9): 38 Gt in 2050 and 53 Gt in 2100, against Medium's 34 and 33. About half
-of the fall from growth alone still rests on the crude step, down from two thirds. Every step and
+**Where the walk is.** 34.8 Gt in 2050 and 44.8 Gt in 2100, against Medium's 34 and 33. 2050 is
+inside the range of the seven Medium runs for the first time. Regions are split (27), steel and
+cement follow tonnes (9), and electricity is worked out from need and supply (10). A little under
+half of the fall from growth alone still rests on the crude step. Every step and
 named assumption has a row (`data/baseline/ledger.csv`, `just ledger`).
 
-**Where the plan is.** Checkpoint 1 is passed (Nathan, 2026-11-16). Session 2A is done. Round 2
-goes on with 32, 10 and a mid-round scoreboard (2B), 11 and 12 (2C), 19 and 13 (2D), then
-scoreboard 2 and checkpoint 2 (2E). Task 4 is on the bench.
+**Where the plan is.** Sessions 2A and 2B are done. Round 2 goes on with 11 and 12 (2C), 19 and
+13 (2D), then scoreboard 2 and checkpoint 2 (2E). [Scoreboard 1b](#scoreboard-1b-2026-12-23) puts
+Q10 to the designer: the 2050 world could go to the game now. The default is to carry on.
 
-**Next.** Session 2B: task 32 (the IEA's 2026 outlook is out and keeps the Current Policies
-Scenario), then task 10, electricity from demand and supply. Task 10 matters more than it did:
-with less heavy industry in the table, the old electricity-use rule takes East Asia to 100 kWh a
-head a day in 2100.
+**Next.** Session 2C: task 11, road transport. The gap to Medium in 2100 is now mostly fuel burnt
+in Europe and North America, which is what 11 and 12 replace. Each hands its electricity to
+`electricity_demand.demand_parts` as an extra part. Beside it, tidy the comments in
+`data/baseline/electricity_forward.csv` that still call its rules crude (left alone because the
+file is in the walk's stamp).
 
-**The prompt.** For 2B, "Plan 03, session 2B". The session follows
+**The prompt.** For 2C, "Plan 03, session 2C". The session follows
 [How a session runs](#how-a-session-runs).
 
 ## How a session runs
@@ -255,6 +257,60 @@ forward rule's estimate), beside MacKay's 18 for Britain and 48 for his electrif
    walk raises 2100's CO₂, because the forward rule still makes 2100's electricity, now
    for an economy of 2011's size. So the economy-size weight is not meaningful after 2025.
    The same fault means electricity is not yet a result of demand. Task 10 again.
+
+### Scoreboard 1b, 2026-12-23
+
+Half way through round 2, after tasks 27, 9, 32 and 10 (run `walk`, stamp `bf3c0268f1cb`).
+
+| World, Gt | Scoreboard 1 | After steel and cement | **Now** | Medium | Seven models |
+|---|---|---|---|---|---|
+| 2023, against the record | −0.1% | −0.5% | **−0.5%** | | |
+| 2050 | 40.0 | 38.0 | **34.8** | 33.9 | 29.3 to 38.4 |
+| 2100 | 55.7 | 53.5 | **44.8** | 32.9 | 25.7 to 43.6 |
+| Total 2024–2100 | 3,420 | 3,270 | **2,960** | 2,646 | |
+| CO₂ per unit of GDP after 2050, a year | −0.58% | −0.56% | **−0.74%** | | band −1.4 to −1.85% |
+| Warming in 2100, CO₂ only | 2.8 °C | 2.7 °C | **2.6 °C** | 2.5 °C | |
+
+2023 by group is as before: every mark passes but agriculture (+55%) and waste (+273%), 0.4 Gt
+together. Europe and Central Asia is 9% over.
+
+| Region, walk / Medium, Gt | 2025 | 2050 | 2100 |
+|---|---|---|---|
+| Mainland East Asia | 12.2 / 12.5 | 7.6 / 7.6 | 5.2 / 3.0 |
+| Europe and Central Asia | 6.7 / 6.1 | 6.5 / 3.8 | 8.6 / 2.5 |
+| USA and Canada | 5.7 / 5.3 | 4.8 / 2.6 | 5.9 / 1.8 |
+| Africa and Middle East | 3.8 / 4.5 | 5.1 / 6.4 | 10.9 / 8.4 |
+| South Asia | 3.8 / 3.7 | 6.0 / 5.4 | 8.0 / 9.6 |
+| South East Asia and Pacific Ocean | 3.5 / 3.5 | 3.3 / 3.5 | 4.0 / 3.1 |
+| Latin America and the Caribbean | 1.7 / 1.8 | 1.6 / 2.5 | 2.1 / 1.8 |
+
+| Weight of each step, Gt | 2050 | 2100 |
+|---|---|---|
+| Crude intensity (placeholder) | +22.5 | +54.0 |
+| Electricity mix | +19.9 | +31.3 |
+| Steel and cement | +3.6 | +5.0 |
+| Electricity use | −0.2 | +0.1 |
+| Spending mix | 0.0 | 0.0 |
+| Economy size (growth, so it adds) | −15.1 | −29.1 |
+| Total fall from growth alone | 49.0 | 110.4 |
+
+**What it says.**
+
+1. **2050 is inside the published range.** That is one of the two tests in Q10. The other, the
+   pass mark in Europe and Central Asia's sectors, is not met. The region is 9% over in total, but
+   its sectors in 2023 are: power and heat 1.65 Gt against 2.07 (−20%), fuel supply 0.76 against 0.43
+   (+79%), transport and buildings 2.66 against 2.31 (+15%), industry 1.34 against 1.15 (+16%). Power
+   and fuel supply were already −39% and +74% in 2011, which is the table's own booking.
+2. **Some of the agreement is luck.** Power is cleaner than Medium's (16% fossil in 2050 against
+   30%) while cars, heating and industry in rich regions burn more. The two errors offset in
+   the world total. Tasks 11 and 12 will pull the second down, and the walk may then sit below
+   Medium in 2050.
+3. **What separates 2100 from Medium is now fuel burnt in Europe and North America** (10 of the
+   12 Gt), not East Asia.
+4. **The placeholder's share fell from 64 to 46%** in 2050, partly because electricity use no
+   longer counts as one.
+5. **Electricity per head now behaves**: 15 to 42 kWh a day everywhere in 2100, against 101 for
+   East Asia before.
 
 ## One trajectory to 2100, and the assumptions we name
 
@@ -608,7 +664,8 @@ checkpoint 1.
     is confirmed or replaced, R8 is written up, and anything that moved a default is
     reported. If the edition drops the Current Policies Scenario, or is not out, the 2025
     rows stay and say so.
-- [ ] **Task 10 · Electricity from demand and supply.** Step 5; deep. Clean generation
+- [x] **Task 10 · Electricity from demand and supply.** Step 5; deep. *Done 2026-12-23, tenth
+  session.* Clean generation
   is an input, demand a result, and fossil plant fills the gap within what has not
   retired.
   - *Done when* a change in demand moves fossil generation in the result, and retirement
@@ -624,7 +681,7 @@ checkpoint 1.
     The fossil remainder is checked against the fastest declines on record (Vinichenko
     et al. 2021; numbers not yet read, proposed R35).
 
-- [ ] **Task 8 again · Scoreboard 1b.** *New 2026-12-22.* The same report, half way
+- [x] **Task 8 again · Scoreboard 1b.** *Done 2026-12-23. New 2026-12-22.* The same report, half way
   through round 2, so the region split, steel and cement, and electricity are measured
   before three more tasks are added.
   - *Done when* it is recorded beside Scoreboard 1 and Q10 is put to the designer with it.
@@ -722,6 +779,7 @@ backlog or cut when the plan closes. In the order the evidence so far suggests.
 | 23 · Demographic inputs to step 2 | 2; assumption | Age is in KC's file (R2); household size has no source |
 | 24 · Capital coefficients stored separately; the 2011 construction trough | 12; medium | |
 | 25 · The economy-size step at 7 and at 49 regions | | Closes Q1 |
+| 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. The walk's world fossil share in 2050 is 16% against the IEA's and Medium's 30%, worth 4 to 5 Gt. A ceiling on what is left after hydro and nuclear is the simplest form |
 | 33 · Central Asia's own emissions | 1; medium | *New 2026-12-22 (task 27).* The split gives each part of the rest-of-Asia block the same emissions per euro. The Caucasus and Central Asia get 0.20 Gt in 2011 against 0.52 on record. It hides about 0.4 Gt of Europe's excess in the region the tapes are set in, so take it beside task 13. Splitting the block's emissions by the CEDS record, sector by sector, would fix it |
 | 30 · Urban and rural households | 2; medium | *New 2026-11-16 (task 29, R34).* Second order for the world total; the gap is large in China (about 2.6×, mostly income) and small in India. Urban form already enters as a ceiling on cars and floor area (tasks 11, 12) |
 
@@ -734,6 +792,45 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the sixth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, continued 2026-12-23: tasks 32 and 10, electricity
+
+**Set out to do.** Read the IEA's 2026 outlook (task 32, R8), then build electricity from need and
+supply, in parts that can be replaced one at a time.
+
+**Built.** The need in `engine/need.py` and `jobs/electricity_demand.py`: a curve against income
+fitted on countries (`jobs/fit_electricity_demand.py`), plus data centres, plus a place for parts
+from later steps. The supply in `jobs/electricity_forward.py` and `engine/plant_stock.py`: solar and
+wind to a share, nuclear where the need grows, hydro by head, fusion from 2060, and fossil plants
+for the rest, by age. The use step now reads the need as it reads the record, so the trend
+rule is gone.
+
+| CO₂, Gt, before → after | 2030 | 2050 | 2100 |
+|---|---|---|---|
+| Mainland East Asia | | 10.4 → 7.6 | 11.0 → 5.2 |
+| World | 38.3 → 37.8 | 38.0 → 34.8 | 53.5 → 44.8 |
+
+**Found.**
+
+- *Each of the card's tests is met.* Ten TWh more need is ten TWh more fossil generation (a test).
+  Plants retire at a stated age. East Asia's use per head stops at 30 kWh a day, from 101. The
+  data-centre and fusion rows are read.
+- *World generation in 2035 is 39,500 TWh*, close to the IEA's demand of 39,000, and solar and wind
+  make 36% against its 35%. Neither was fitted to it, though the pace of solar and wind was
+  chosen near the IEA's 2025 edition.
+- *Fossil power falls faster than published after 2035*: 16% in 2050 against 30%. One ceiling for
+  every region does that. Task 35 on the bench.
+- *The curve beats "no change"* on years held back (31% error against 60%) and ties with "grows with
+  income" when large countries count for more (13% each).
+- *Extra need after 2050 is dirty by design.* It decides what a tape or a data-centre case is
+  charged, so it belongs in the sensitivity report.
+
+**Changed in the plan.** Task 35 on the bench. Scoreboard 1b recorded, and Q10 put to the designer.
+
+**Not verified.** Plant lives (45 and 35 years) have no source we have read. The fossil decline
+was not set against the fastest on record (Vinichenko et al. 2021, R35, unread). Global
+Energy Monitor's unit data was not needed: Ember's capacity by year gives the age. The three
+integration tests that need the 1.9 GB table were not run.
 
 ### Tenth session, continued 2026-12-23: task 9, steel and cement
 

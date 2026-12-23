@@ -4,22 +4,26 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # from these rows and the 2025 record when the walk loads (redworlds.jobs.electricity_forward,
 # arithmetic in redworlds.engine.electricity), so changing the ceiling is one edit here.
 #
-# The rule, per game region and year: solar and wind's combined share of generation follows
-# an S-curve (logistic) from its observed 2025 share toward a ceiling, at a rate; nuclear is
-# its 2025 generation times a multiplier; hydro follows population (held per head); bioenergy
-# and geothermal are held at 2025; fossil generation is what remains, split among coal, gas
-# and oil in their 2025 proportions. If clean sources would pass the total, solar and wind
-# give way. Shares need a total: the region's 2025 generation moved by its GDP growth and by
-# the electricity-use path below, an estimate of a quantity the walk itself produces.
-# Electricity use: the factor found for 2025 implies a yearly rate since 2011; that rate runs
-# to 2050 and at half of itself after.
+# Clean generation is an input, the need for electricity is worked out apart
+# (data/baseline/electricity_demand.csv and the data_centres rows here), and fossil plants fill
+# the gap. Per game region and year:
+#   solar and wind     an S-curve in their share of generation, from the observed 2025 share toward
+#                      a ceiling
+#   nuclear            the world's 2025 generation times a multiplier; what is added goes to regions
+#                      by how much more electricity each needs in 2050 than in 2025
+#   hydro              follows population (held per head)
+#   bioenergy, geothermal   held at 2025
+#   fusion             from its first year, on the way to the capacity stated for 2100; put with nuclear
+#   coal, gas, oil     what remains: from plants still standing at 2025's hours, then from new ones
+# If clean sources would pass the need, solar and wind give way.
 #
 # region World means every game region, with one value. year is the year a value applies
 # from, or the year a multiplier is reached (straight line between, level after the last).
 # Solar and wind's S-curve has three dials, each in three cases (low, central, high): start (the
 # year of the observed share each region leaves from), speed (the logistic rate per year) and
-# ceiling; each ceiling is paired with its speed as in R27; the walk uses central. No fusion and no carbon capture before 2050 (plan
-# 03, decided 2026-11-15); nothing here builds either.
+# ceiling; each ceiling is paired with its speed as in R27; the walk uses central. Fusion and data
+# centres have the same three dials. No fusion and no carbon capture before 2050 (plan 03, decided
+# 2026-11-15).
 #
 # status: provisional = a published figure or a fit, used as stated; placeholder = this
 # project's own crude assumption, to be replaced in round 2 (plan 03, task 10).
@@ -38,11 +42,36 @@ electricity_mix,World,2026,solar_wind_speed_central,0.12,logistic rate per year,
 electricity_mix,World,2026,solar_wind_speed_low,0.10,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: paired with the 60% ceiling; 50% of generation in 2050, beside the IEA Current Policies and Medium levels; chosen, not fitted",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_speed_high,0.155,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: the logistic fitted to the world solar and wind share 2011-2025 (Ember) at a 90% ceiling: the observed pace kept up",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_split_held_at,2025,year,placeholder,background,committed,"Solar and wind divide their combined share in each region's 2025 proportions (Ember); R27 proposes no split, though solar has grown about twice as fast as wind since 2015",CC BY-SA 4.0
-electricity_mix,World,2035,nuclear_multiplier,1.35,ratio to 2025 generation,provisional,background,read off,"IEA ETP 2026 p. 147 and WEO 2025 section 3.4, Current Policies: world nuclear grows about 35% by 2035 (data/baseline/technology_cards.csv); capacity growth applied to each region's 2025 generation",CC BY 4.0
-electricity_mix,World,2050,nuclear_multiplier,1.80,ratio to 2025 generation,provisional,background,read off,"IEA WEO 2025 section 3.4, Current Policies: world nuclear about 80% above 2025 by 2050, not re-read here; the ETP 2026 dashboard reads 720 GW against 415 GW (x1.73, approximate, technology_cards.csv); level after 2050",CC BY 4.0
 electricity_mix,World,2026,hydro_per_head_held_at,2025,year,placeholder,background,committed,"Hydro generation per head held at each region's 2025 level (Ember; population from data/baseline/economy.csv): generation follows population",CC BY-SA 4.0
 electricity_mix,World,2026,other_clean_held_at,2025,year,placeholder,background,committed,"Bioenergy and geothermal held at each region's 2025 generation (Ember)",CC BY-SA 4.0
-electricity_mix,World,2026,fossil_split_held_at,2025,year,placeholder,background,committed,"Coal, gas and oil share what remains in each region's 2025 proportions (Ember); no switch from coal to gas",CC BY-SA 4.0
-electricity_use,World,2026,use_rate_measured_from,2011,year,placeholder,background,committed,"The factor on electricity bought found for 2025 (walk against Ember) implies a yearly rate since this year",CC BY-SA 4.0
-electricity_use,World,2026,use_rate_full_until,2050,year,placeholder,background,committed,"The measured rate continues to this year (plan 03: the fallback for a lever with no mechanism)",CC BY-SA 4.0
-electricity_use,World,2051,use_rate_fraction_after,0.5,share of the measured rate,placeholder,background,committed,"After use_rate_full_until the rate is halved (plan 03, 'half the rate after 2050'; Medium's own pace roughly halves after 2050, R3)",CC BY-SA 4.0
+electricity_mix,World,2035,nuclear_multiplier,1.48,ratio to 2025 generation,provisional,background,read off,"IEA WEO 2026 p. 130, Current Policies: nuclear demand grows 'around 4%' a year to 2035 (1.04^10); world figure",CC BY 4.0
+electricity_mix,World,2050,nuclear_multiplier,2.0,ratio to 2025 generation,provisional,background,read off,"IEA WEO 2026 p. 152, Current Policies: nuclear 'more than doubles total output by 2050'; 2.0 is the least that says; level after 2050",CC BY 4.0
+electricity_mix,World,2026,fusion_capacity_factor,0.85,share of the year at full power,provisional,background,committed,"Plan 03 R28, for 2100",CC BY-SA 4.0
+electricity_mix,World,2026,coal_plant_life,45,years,placeholder,background,read off,"Plan 03 R9: 45 years, range 35 to 55; Tong et al. 2019 are reported to take about 40",CC BY-SA 4.0
+electricity_mix,World,2026,gas_plant_life,35,years,placeholder,background,read off,"Plan 03 R9: 35 years, range 25 to 45; no source read for gas",CC BY-SA 4.0
+electricity_mix,World,2026,oil_plant_life,35,years,placeholder,background,committed,As gas; no source read,CC BY-SA 4.0
+electricity_mix,World,2026,new_fossil_plant_like_that_built_since,2015,year,placeholder,background,committed,"New coal, gas and oil plant is divided as the capacity each region has added since this year (data/baseline/fossil_capacity.csv)",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_start_central,2060,year of first commercial power,provisional,named assumption,committed,"None by 2050 (decided 2026-11-14 and 15): the IEA's demonstration 'around 2050 at the earliest', then about ten years to a first commercial plant (R28)",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_start_low,2101,year of first commercial power,provisional,named assumption,committed,"None this century: the IEA and Medium carry none, and on the MIT study's costs it is not built without a carbon price (R15, R30)",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_start_high,2060,year of first commercial power,provisional,named assumption,committed,As central: the high case is on speed,CC BY-SA 4.0
+electricity_mix,World,2026,fusion_speed_central,100,GW installed in 2100,provisional,named assumption,committed,"5 GW in 2075 and 100 GW, 0.7% of world electricity, in 2100 (R28). Tentatively approved 2026-11-15",CC BY-SA 4.0
+electricity_mix,World,2026,fusion_speed_low,0,GW installed in 2100,provisional,named assumption,committed,None this century,CC BY-SA 4.0
+electricity_mix,World,2026,fusion_speed_high,350,GW installed in 2100,provisional,named assumption,committed,Fission's early pace from 2060: about 2.5% of electricity in 2100 (R28; fission's build-out not confirmed in a primary source),CC BY-SA 4.0
+electricity_mix,World,2026,fusion_ceiling_central,0.025,share of world electricity in 2100,provisional,named assumption,committed,The precedent cap: no faster than fission's early build-out (R28). Not binding in the central case,CC BY-SA 4.0
+electricity_mix,World,2026,fusion_ceiling_low,0.025,share of world electricity in 2100,provisional,named assumption,committed,As central,CC BY-SA 4.0
+electricity_mix,World,2026,fusion_ceiling_high,0.025,share of world electricity in 2100,provisional,named assumption,committed,As central,CC BY-SA 4.0
+data_centres,World,2025,data_centre_electricity,485,TWh,provisional,background,read off,"IEA, Key Questions on Energy and AI (April 2026; R14); the World Energy Outlook 2026, p. 151, says just under 500",CC BY 4.0
+data_centres,World,2030,data_centre_electricity,950,TWh,provisional,background,read off,"IEA, Key Questions on Energy and AI (April 2026; R14); the World Energy Outlook 2026, p. 151: on course to double by 2030",CC BY 4.0
+data_centres,World,2035,data_centre_share_from,2035,year,provisional,background,committed,From this year the share of world electricity rules; a straight line from the 2030 figure to it,CC BY-SA 4.0
+data_centres,USA and Canada,2025,data_centre_region_share,0.46,share of the world's data-centre electricity,placeholder,background,committed,Plan 03 R14's working from the IEA's regional growth to 2030; held for the century. Regions with no row divide what is left by their 2025 generation,CC BY-SA 4.0
+data_centres,Mainland East Asia,2025,data_centre_region_share,0.29,share of the world's data-centre electricity,placeholder,background,committed,Plan 03 R14's working from the IEA's regional growth to 2030; held for the century. Regions with no row divide what is left by their 2025 generation,CC BY-SA 4.0
+data_centres,Europe and Central Asia,2025,data_centre_region_share,0.12,share of the world's data-centre electricity,placeholder,background,committed,Plan 03 R14's working from the IEA's regional growth to 2030; held for the century. Regions with no row divide what is left by their 2025 generation,CC BY-SA 4.0
+data_centres,World,2026,data_centres_start_central,0.0308,share of world electricity in 2035,provisional,named assumption,read off,The S-curve leaves the IEA's base case in 2035 (1200 TWh).,CC BY-SA 4.0
+data_centres,World,2026,data_centres_start_low,0.0205,share of world electricity in 2035,provisional,named assumption,read off,"About 800 TWh in 2035, between the IEA's Headwinds and High Efficiency cases (R14)",CC BY-SA 4.0
+data_centres,World,2026,data_centres_start_high,0.0435,share of world electricity in 2035,provisional,named assumption,read off,"About 1700 TWh in 2035, the IEA's Lift-Off case (R14)",CC BY-SA 4.0
+data_centres,World,2026,data_centres_speed_central,0.045,logistic rate per year,provisional,named assumption,committed,"Fitted through the IEA's 2030 and 2035 base shares (R14): 2260 TWh in 2050, 6730 in 2100",CC BY-SA 4.0
+data_centres,World,2026,data_centres_speed_low,0.045,logistic rate per year,provisional,named assumption,committed,As central; R14 gives no separate rate for the low case,CC BY-SA 4.0
+data_centres,World,2026,data_centres_speed_high,0.06,logistic rate per year,provisional,named assumption,committed,R14's high case,CC BY-SA 4.0
+data_centres,World,2026,data_centres_ceiling_central,0.07,share of world electricity,provisional,named assumption,committed,"A big new load, and a bounded one. A research agent's proposal; no source sets it (R14). Tentatively approved 2026-11-15",CC BY-SA 4.0
+data_centres,World,2026,data_centres_ceiling_low,0.025,share of world electricity,provisional,named assumption,committed,"Efficiency wins again, as in 2010-2018 (Masanet et al. 2020; R14): 2570 TWh in 2100",CC BY-SA 4.0
+data_centres,World,2026,data_centres_ceiling_high,0.12,share of world electricity,provisional,named assumption,committed,"AI becomes a utility: 11900 TWh in 2100; BloombergNEF's about 3700 TWh in 2050 (R14, cited)",CC BY-SA 4.0

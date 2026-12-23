@@ -1,0 +1,10 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# How much electricity a person uses against income, in the baseline walk after 2025:
+# kWh a head = ceiling / (1 + (half_income / income) ** steepness), times the region's own gap
+# to that curve in 2025, which fades (redworlds.engine.need). Electricity is generation.
+# Written by redworlds.jobs.fit_electricity_demand from Ember yearly electricity data (CC BY 4.0),
+# the Maddison Project Database 2023 (CC BY 4.0) and UN population (CC BY 3.0 IGO). Do not edit by hand.
+electricity_use,World,2026,demand_ceiling,8000.0,kWh a head a year,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1990-2022 (error 17%, weighted by TWh; 13% on 2011-2022 when fitted to 2011)",CC BY 4.0
+electricity_use,World,2026,demand_half_income,20000.0,2011 international dollars a head,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1990-2022 (error 17%, weighted by TWh; 13% on 2011-2022 when fitted to 2011)",CC BY 4.0
+electricity_use,World,2026,demand_steepness,1.75,exponent,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1990-2022 (error 17%, weighted by TWh; 13% on 2011-2022 when fitted to 2011)",CC BY 4.0
+electricity_use,World,2026,demand_gap_fade,0.01,share of a region's gap to the curve closed a year,provisional,background,committed,"Best of a grid on countries of ten million people or more, 1990-2022 (error 17%, weighted by TWh; 13% on 2011-2022 when fitted to 2011)",CC BY 4.0

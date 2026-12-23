@@ -1,0 +1,553 @@
+step,region,year,variable,value,unit,ipcc_variable,status,kind,tier,source,licence
+# Installed coal, gas and oil power plant by game region and year, from 2000.
+# When it was built says how long it stands (engine/plant_stock.py). Oil is Ember's 'other fossil'.
+# Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,
+# by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.
+# kind: background follows a published path or the table as it stands. tier: committed = own row,
+# or computed from data committed here; read off = restated from a published report.
+electricity,Africa and Middle East,2000,Electricity by coal,45.57,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2000,Electricity by gas,78.67,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2000,Electricity by petroleum and other oil derivatives,28.02,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by coal,47.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by gas,86.12,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by petroleum and other oil derivatives,28.28,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by coal,47.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by gas,92.46,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by petroleum and other oil derivatives,29.17,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by coal,47.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by gas,98.56,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by petroleum and other oil derivatives,31.0,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by coal,47.23,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by gas,104.56,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by petroleum and other oil derivatives,31.58,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by coal,47.26,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by gas,114.51,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by petroleum and other oil derivatives,32.38,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by coal,47.3,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by gas,122.11,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by petroleum and other oil derivatives,32.69,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by coal,47.39,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by gas,135.67,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by petroleum and other oil derivatives,35.68,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by coal,47.39,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by gas,147.37,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by petroleum and other oil derivatives,36.71,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by coal,47.39,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by gas,161.77,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by petroleum and other oil derivatives,38.65,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by coal,47.45,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by gas,182.53,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by petroleum and other oil derivatives,41.43,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by coal,47.6,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by gas,198.68,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by petroleum and other oil derivatives,42.08,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by coal,47.71,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by gas,218.44,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by petroleum and other oil derivatives,45.52,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by coal,48.01,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by gas,245.13,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by petroleum and other oil derivatives,48.56,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by coal,49.01,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by gas,262.99,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by petroleum and other oil derivatives,52.45,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by coal,49.87,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by gas,281.45,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by petroleum and other oil derivatives,54.23,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by coal,50.31,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by gas,293.92,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by petroleum and other oil derivatives,58.88,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by coal,52.25,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by gas,309.44,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by petroleum and other oil derivatives,60.9,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by coal,54.44,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by gas,337.17,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by petroleum and other oil derivatives,61.91,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by coal,56.03,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by gas,358.5,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by petroleum and other oil derivatives,66.89,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by coal,57.43,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by gas,371.7,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by petroleum and other oil derivatives,68.32,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by coal,59.75,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by gas,379.92,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by petroleum and other oil derivatives,69.5,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by coal,57.73,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by gas,398.66,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by petroleum and other oil derivatives,69.69,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by coal,58.09,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by gas,408.0,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by petroleum and other oil derivatives,71.14,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by coal,59.1,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by gas,415.19,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by petroleum and other oil derivatives,72.08,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by coal,59.9,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by gas,415.19,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by petroleum and other oil derivatives,72.08,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by coal,296.04,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by gas,262.66,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by petroleum and other oil derivatives,34.43,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by coal,295.37,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by gas,266.68,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by petroleum and other oil derivatives,34.48,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by coal,294.93,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by gas,276.44,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by petroleum and other oil derivatives,33.87,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by coal,294.73,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by gas,284.74,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by petroleum and other oil derivatives,36.16,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by coal,294.43,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by gas,295.37,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by petroleum and other oil derivatives,36.66,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by coal,294.66,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by gas,305.91,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by petroleum and other oil derivatives,36.54,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by coal,294.66,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by gas,317.86,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by petroleum and other oil derivatives,37.28,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by coal,293.66,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by gas,326.79,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by petroleum and other oil derivatives,38.8,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by coal,293.04,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by gas,338.17,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by petroleum and other oil derivatives,39.49,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by coal,294.37,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by gas,348.93,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by petroleum and other oil derivatives,40.25,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by coal,295.67,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by gas,365.79,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by petroleum and other oil derivatives,41.47,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by coal,293.93,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by gas,382.8,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by petroleum and other oil derivatives,39.22,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by coal,288.87,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by gas,396.31,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by petroleum and other oil derivatives,39.53,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by coal,280.36,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by gas,403.19,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by petroleum and other oil derivatives,38.94,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by coal,278.39,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by gas,407.02,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by petroleum and other oil derivatives,39.63,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by coal,278.47,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by gas,404.59,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by petroleum and other oil derivatives,37.81,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by coal,272.71,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by gas,406.4,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by petroleum and other oil derivatives,37.48,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by coal,267.69,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by gas,409.31,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by petroleum and other oil derivatives,37.15,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by coal,261.33,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by gas,413.04,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by petroleum and other oil derivatives,37.67,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by coal,254.13,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by gas,418.32,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by petroleum and other oil derivatives,37.14,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by coal,241.05,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by gas,419.73,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by petroleum and other oil derivatives,38.5,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by coal,224.43,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by gas,419.56,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by petroleum and other oil derivatives,37.11,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by coal,222.59,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by gas,424.2,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by petroleum and other oil derivatives,37.22,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by coal,216.58,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by gas,428.27,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by petroleum and other oil derivatives,36.51,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by coal,202.59,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by gas,432.55,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by petroleum and other oil derivatives,37.24,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by coal,176.79,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by gas,432.85,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by petroleum and other oil derivatives,37.84,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by coal,10.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by gas,35.45,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by petroleum and other oil derivatives,40.33,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by gas,39.51,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by petroleum and other oil derivatives,39.36,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by gas,45.47,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by petroleum and other oil derivatives,40.2,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by gas,54.35,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by petroleum and other oil derivatives,41.26,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by gas,58.18,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by petroleum and other oil derivatives,42.14,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by gas,59.66,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by petroleum and other oil derivatives,42.4,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by gas,62.85,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by petroleum and other oil derivatives,44.61,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by gas,66.45,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by petroleum and other oil derivatives,48.71,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by coal,10.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by gas,68.38,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by petroleum and other oil derivatives,51.14,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by coal,10.47,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by gas,69.42,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by petroleum and other oil derivatives,53.46,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by coal,11.67,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by gas,75.32,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by petroleum and other oil derivatives,58.94,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by coal,13.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by gas,77.07,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by petroleum and other oil derivatives,60.78,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by coal,14.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by gas,80.16,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by petroleum and other oil derivatives,62.47,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by coal,15.6,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by gas,85.23,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by petroleum and other oil derivatives,63.85,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by coal,15.6,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by gas,88.84,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by petroleum and other oil derivatives,64.22,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by coal,16.15,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by gas,91.49,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by petroleum and other oil derivatives,63.86,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by coal,16.93,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by gas,96.55,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by petroleum and other oil derivatives,65.39,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by coal,16.41,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by gas,99.44,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by petroleum and other oil derivatives,66.34,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by coal,16.99,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by gas,104.17,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by petroleum and other oil derivatives,71.75,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by coal,17.77,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by gas,108.58,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by petroleum and other oil derivatives,72.14,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by coal,17.85,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by gas,115.62,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by petroleum and other oil derivatives,72.95,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by coal,17.65,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by gas,119.24,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by petroleum and other oil derivatives,73.08,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by coal,17.01,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by gas,120.34,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by petroleum and other oil derivatives,84.98,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by coal,16.79,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by gas,122.15,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by petroleum and other oil derivatives,86.12,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by coal,16.44,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by gas,124.82,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by petroleum and other oil derivatives,87.31,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by coal,15.63,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by gas,128.83,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by petroleum and other oil derivatives,88.03,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by coal,233.44,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by gas,20.2,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by petroleum and other oil derivatives,18.63,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by coal,248.69,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by gas,21.76,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by petroleum and other oil derivatives,17.64,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by coal,263.39,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by gas,24.52,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by petroleum and other oil derivatives,17.13,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by coal,286.08,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by gas,27.86,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by petroleum and other oil derivatives,18.94,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by coal,318.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by gas,31.96,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by petroleum and other oil derivatives,16.98,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by coal,366.47,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by gas,39.88,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by petroleum and other oil derivatives,17.52,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by coal,449.45,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by gas,47.7,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by petroleum and other oil derivatives,18.5,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by coal,523.68,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by gas,56.55,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by petroleum and other oil derivatives,19.83,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by coal,578.93,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by gas,60.94,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by petroleum and other oil derivatives,20.24,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by coal,632.3,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by gas,65.36,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by petroleum and other oil derivatives,21.21,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by coal,686.56,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by gas,70.51,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by petroleum and other oil derivatives,21.97,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by coal,745.1,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by gas,74.74,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by petroleum and other oil derivatives,16.35,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by coal,792.81,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by gas,76.73,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by petroleum and other oil derivatives,19.32,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by coal,839.72,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by gas,84.69,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by petroleum and other oil derivatives,18.49,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by coal,872.77,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by gas,106.41,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by petroleum and other oil derivatives,16.85,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by coal,933.61,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by gas,117.85,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by petroleum and other oil derivatives,13.67,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by coal,981.37,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by gas,121.96,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by petroleum and other oil derivatives,13.57,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by coal,1019.16,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by gas,132.44,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by petroleum and other oil derivatives,13.44,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by coal,1043.44,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by gas,143.33,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by petroleum and other oil derivatives,14.35,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by coal,1087.14,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by gas,154.89,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by petroleum and other oil derivatives,15.7,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by coal,1115.52,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by gas,164.14,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by petroleum and other oil derivatives,16.71,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by coal,1142.07,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by gas,172.51,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by petroleum and other oil derivatives,19.84,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by coal,1169.68,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by gas,180.55,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by petroleum and other oil derivatives,20.4,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by coal,1215.07,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by gas,191.86,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by petroleum and other oil derivatives,21.63,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by coal,1242.11,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by gas,214.53,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by petroleum and other oil derivatives,22.38,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by coal,1310.37,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by gas,238.32,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by petroleum and other oil derivatives,23.29,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by coal,62.3,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by gas,22.45,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by petroleum and other oil derivatives,10.26,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by coal,63.3,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by gas,23.95,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by petroleum and other oil derivatives,10.53,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by coal,64.34,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by gas,25.01,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by petroleum and other oil derivatives,11.09,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by coal,65.84,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by gas,25.36,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by petroleum and other oil derivatives,11.47,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by coal,66.37,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by gas,25.57,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by petroleum and other oil derivatives,11.85,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by coal,69.78,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by gas,26.59,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by petroleum and other oil derivatives,12.35,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by coal,72.32,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by gas,27.72,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by petroleum and other oil derivatives,12.67,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by coal,77.53,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by gas,29.88,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by petroleum and other oil derivatives,13.45,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by coal,82.73,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by gas,30.1,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by petroleum and other oil derivatives,13.76,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by coal,88.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by gas,32.86,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by petroleum and other oil derivatives,14.82,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by coal,99.43,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by gas,35.14,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by petroleum and other oil derivatives,15.57,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by coal,114.13,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by gas,37.52,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by petroleum and other oil derivatives,16.8,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by coal,132.29,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by gas,37.94,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by petroleum and other oil derivatives,18.41,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by coal,150.05,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by gas,41.13,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by petroleum and other oil derivatives,18.94,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by coal,170.79,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by gas,44.87,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by petroleum and other oil derivatives,19.68,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by coal,190.85,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by gas,48.66,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by petroleum and other oil derivatives,20.46,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by coal,208.42,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by gas,50.87,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by petroleum and other oil derivatives,21.71,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by coal,216.1,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by gas,52.88,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by petroleum and other oil derivatives,22.02,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by coal,222.55,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by gas,58.71,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by petroleum and other oil derivatives,26.03,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by coal,232.17,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by gas,59.28,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by petroleum and other oil derivatives,25.97,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by coal,233.56,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by gas,58.95,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by petroleum and other oil derivatives,29.4,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by coal,238.91,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by gas,58.61,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by petroleum and other oil derivatives,31.8,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by coal,242.08,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by gas,59.36,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by petroleum and other oil derivatives,31.66,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by coal,250.97,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by gas,61.44,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by petroleum and other oil derivatives,31.99,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by coal,256.21,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by gas,62.28,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by petroleum and other oil derivatives,32.06,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by coal,267.39,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by gas,57.58,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by petroleum and other oil derivatives,32.34,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by coal,78.55,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by gas,80.72,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by petroleum and other oil derivatives,73.09,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by coal,80.74,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by gas,85.2,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by petroleum and other oil derivatives,57.96,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by coal,85.62,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by gas,94.74,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by petroleum and other oil derivatives,57.35,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by coal,90.05,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by gas,99.53,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by petroleum and other oil derivatives,54.81,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by coal,92.81,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by gas,102.34,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by petroleum and other oil derivatives,53.71,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by coal,93.06,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by gas,105.22,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by petroleum and other oil derivatives,53.58,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by coal,96.96,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by gas,107.73,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by petroleum and other oil derivatives,52.11,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by coal,100.73,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by gas,113.76,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by petroleum and other oil derivatives,54.96,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by coal,101.53,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by gas,123.98,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by petroleum and other oil derivatives,55.04,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by coal,105.11,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by gas,132.47,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by petroleum and other oil derivatives,55.26,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by coal,106.98,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by gas,140.62,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by petroleum and other oil derivatives,57.76,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by coal,112.18,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by gas,143.39,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by petroleum and other oil derivatives,59.43,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by coal,116.55,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by gas,146.53,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by petroleum and other oil derivatives,58.82,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by coal,122.62,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by gas,154.25,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by petroleum and other oil derivatives,59.69,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by coal,125.93,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by gas,166.19,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by petroleum and other oil derivatives,58.41,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by coal,135.1,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by gas,174.17,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by petroleum and other oil derivatives,57.82,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by coal,138.93,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by gas,184.58,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by petroleum and other oil derivatives,57.6,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by coal,144.01,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by gas,189.25,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by petroleum and other oil derivatives,54.78,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by coal,147.87,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by gas,192.83,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by petroleum and other oil derivatives,52.6,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by coal,158.96,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by gas,196.42,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by petroleum and other oil derivatives,48.23,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by coal,165.49,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by gas,199.96,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by petroleum and other oil derivatives,47.8,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by coal,172.29,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by gas,199.71,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by petroleum and other oil derivatives,48.99,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by coal,185.44,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by gas,202.87,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by petroleum and other oil derivatives,46.89,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by coal,194.75,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by gas,206.26,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by petroleum and other oil derivatives,38.44,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by coal,198.2,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by gas,213.24,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by petroleum and other oil derivatives,37.67,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by coal,197.33,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by gas,216.61,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by petroleum and other oil derivatives,36.63,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by coal,352.66,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by gas,164.53,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by petroleum and other oil derivatives,64.07,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by coal,353.74,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by gas,205.54,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by petroleum and other oil derivatives,68.32,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by coal,354.23,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by gas,270.88,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by petroleum and other oil derivatives,61.88,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by coal,352.91,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by gas,327.01,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by petroleum and other oil derivatives,62.96,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by coal,352.93,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by gas,353.21,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by petroleum and other oil derivatives,61.35,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by coal,350.89,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by gas,369.18,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by petroleum and other oil derivatives,60.83,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by coal,351.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by gas,381.15,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by petroleum and other oil derivatives,60.38,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by coal,349.89,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by gas,388.9,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by petroleum and other oil derivatives,58.35,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by coal,350.82,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by gas,399.57,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by petroleum and other oil derivatives,59.72,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by coal,352.19,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by gas,412.71,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by petroleum and other oil derivatives,59.06,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by coal,353.3,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by gas,421.85,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by petroleum and other oil derivatives,57.93,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by coal,353.66,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by gas,433.13,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by petroleum and other oil derivatives,53.98,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by coal,347.02,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by gas,444.33,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by petroleum and other oil derivatives,49.17,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by coal,338.94,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by gas,452.95,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by petroleum and other oil derivatives,45.53,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by coal,334.16,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by gas,464.62,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by petroleum and other oil derivatives,43.14,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by coal,311.53,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by gas,475.86,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by petroleum and other oil derivatives,38.84,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by coal,296.53,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by gas,490.75,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by petroleum and other oil derivatives,36.66,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by coal,287.66,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by gas,503.31,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by petroleum and other oil derivatives,35.58,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by coal,271.07,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by gas,526.82,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by petroleum and other oil derivatives,38.1,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by coal,254.67,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by gas,537.44,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by petroleum and other oil derivatives,37.29,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by coal,242.63,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by gas,542.89,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by petroleum and other oil derivatives,33.45,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by coal,230.45,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by gas,552.32,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by petroleum and other oil derivatives,34.1,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by coal,214.85,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by gas,559.21,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by petroleum and other oil derivatives,36.69,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by coal,204.03,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by gas,566.93,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by petroleum and other oil derivatives,35.56,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by coal,196.12,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by gas,573.2,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by petroleum and other oil derivatives,35.35,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by coal,192.24,GW,Capacity|Electricity|Coal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by gas,576.98,GW,Capacity|Electricity|Gas,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by petroleum and other oil derivatives,34.79,GW,Capacity|Electricity|Oil,ready,background,committed,Ember yearly electricity data,CC BY 4.0

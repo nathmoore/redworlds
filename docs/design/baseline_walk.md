@@ -139,6 +139,12 @@ walk can show whether it slows the fossil exit or is absorbed by clean build-out
 what the data-centre sensitivity needs; a fixed-share mix would serve new demand at the
 average and could not show it.
 
+**As built (plan 03, task 10).** Demand is not yet a result of steps 6 and 7. It is a sum of named
+parts for each region (`jobs/electricity_demand.py`): data centres, and a curve against income for
+everything else. Electric cars and buildings will hand in a part of their own when they are built.
+The rest is as above. Which fossil source fills the gap is read from the plants standing and from
+what each region has been adding, not stated in a ledger.
+
 It is an annual energy balance. The table has no hours, dispatch or storage, the same limit
 the Smart Grid tape states.
 
