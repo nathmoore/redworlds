@@ -15,7 +15,24 @@ written.
 decisions of 14 and 15 November. Ordered by when the work reaches each one. Each can
 open a conversation: "Plan 03 decisions, item N, and the results it names."*
 
-**Nothing is needed from you to start.** Session 1A runs on what is decided.
+**Nothing is needed from you until checkpoint 2.** Sessions S1 to S3 run on the defaults
+([the sessions left](03-baseline-walk.md#the-sessions-left)).
+
+### Checkpoint 2: what you will be asked
+
+*Written 2026-12-23. After S4, with the scoreboard's numbers filled in. Each has a default, so "defaults" is a full
+answer.*
+
+1. **Is the walk close enough to the record? (Q2)** Marks: the world within 10%, sector groups 15 to 30%, large regions
+   25%. *Default: accept, with any group that misses explained.*
+2. **Does the game start using the 2050 world now? (Q10)** *Default: yes, in S5.* The longer note is just below.
+3. **How fast do electric cars spread in China and Europe?** You chose one pace, 0.06 a year, because it sat near the
+   IEA's Current Policies. That has moved: the IEA's 2026 outlook has over 90% of car sales in China and the EU by 2035, and ours
+   has 66% and 39%. Matching it takes about 0.7 Gt off road CO₂ in 2050. *Default: leave your pace, and say
+   so.*
+4. **Should solar and wind have a ceiling for each region?** One 75% ceiling leaves almost no fossil power in Europe and Latin America by 2050,
+   and 16% in the world, where the IEA and Medium have about 30%. *Default: leave it, and show the 60% case beside it.*
+5. **Is there one thing worth going deeper on** before the 2050 world is fixed? *Default: no.*
 
 **From session 2B (tenth session, 2026-12-23): should the game start using the 2050 world now?
 (Q10)** The default asks for two things, and one is met.
@@ -137,8 +154,8 @@ change later):
 
 **Before round 2:**
 
-6. **Download the IEA's electric vehicle data file** (free login), for task 11 and Q24:
-   see [To read or download in a browser](#to-read-or-download-in-a-browser).
+6. *No longer needed (2026-12-23): the text of the IEA's 2026 report gave the sales shares task 11 needed.*
+   **Download the IEA's electric vehicle data file** (free login), for task 11 and Q24.
 7. **Tier 3: is any figure we computed from data we cannot pass on ever committed?**
    Your steer of 2026-11-15: ship the converter and the citation, not the numbers. What
    is left is whether there is ever an exception. It decides how industry's and
@@ -187,7 +204,7 @@ login or a form. A few minutes each.
 
 | What | Why | Needed by |
 |---|---|---|
-| The IEA's [Global EV Outlook 2025 data page](https://www.iea.org/data-and-statistics/data-product/global-ev-outlook-2025): download "EV data by country" (CC BY 4.0, free login) into `data/research/dl/R12/` | The regional starting values for electric vehicle sales (Q24) | Task 11 |
+| The IEA's [Global EV Outlook 2025 data page](https://www.iea.org/data-and-statistics/data-product/global-ev-outlook-2025): download "EV data by country" (CC BY 4.0, free login) into `data/research/dl/R12/` | The regional starting values for electric vehicle sales (Q24) | No longer needed (task 11 used the report's text) |
 | The EIA's [announcement of 24 March 2026](https://www.eia.gov/todayinenergy/detail.php?id=67384) and its [reuse page](https://www.eia.gov/about/copyrights_reuse.php): the sentence about shares estimated from the IEA's balances, and anything on reuse of data that came from someone else | Whether the end-use file can be more than a local check (Q26, tier 3) | Tasks 12 and 18 |
 | Global Energy Monitor's [coal plant tracker download](https://globalenergymonitor.org/projects/global-coal-plant-tracker/download-data/): the licence wording on the form | The fossil plant stock by age | No longer needed (task 10 used Ember) |
 | The capital matrix's licence, on its [Zenodo record](https://zenodo.org/records/7073276) | Whether a cached baseline world can be published as a lighter download | Not on the path of a round |
@@ -262,6 +279,11 @@ change course later.
 
 ## Decided
 
+- **The rest of the plan goes level by level, to a workable and defensible walk** (Nathan, 2026-12-23).
+  Every domain that matters reaches a simple rule before any more go deeper; domains may
+  finish at different levels. Extras go to the bench. Between checkpoints the work runs without Nathan where it can: seven
+  sessions, taken in order by "continue plan 03", each question with a default. See
+  [the sessions left](03-baseline-walk.md#the-sessions-left).
 - **Steel and cement follow income, with a "how fast does it build" dial** (Nathan,
   2026-12-23, task 9). Income sets the stock a region wants; the dial sets how fast it closes
   the gap. India sits between the East Asian and Latin American patterns; fitted on its own
@@ -283,7 +305,8 @@ change course later.
   S-curve to a ceiling of 95%, at a speed of 0.06 a year: 37% in 2035, near the IEA's
   Current Policies, 58% in 2050, near its Stated Policies, 92% in 2100. Low: the IEA's
   level share, a 40% ceiling. High: every sale electric, 80% by 2035. Written in
-  `data/baseline/ledger.csv`; no step reads it until task 11.
+  `data/baseline/ledger.csv`; no step reads it until task 11. *Built 2026-12-23: the rows are in
+  `data/baseline/road_transport.csv`, and each region leaves from its own 2025 share.*
 - **How the walk models technology change** (Nathan, 2026-11-16; task 29). One maturity
   curve with three dials (start, speed, ceiling), used twice: for how much each person
   needs, against income, and for how it is supplied, against time. Where a technology sits
