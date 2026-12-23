@@ -438,6 +438,9 @@ New 2026-12-23, from two decisions of the same day ([Decided](03-decisions.md#de
   (`engine/electricity.py`), with each technology at its own price.
   - *The region's fossil TWh* come from the walk's own electricity tables. The table's energy account misses much of the
     generation in combined heat and power plants, so it cannot be the measure (backlog, "BUILD tapes in Region 3").
+  - *A starting point, with a socket.* How much fossil power a TWh replaces depends on when the plant runs and what is already on the
+    grid (Nathan, 2026-12-23). So it is a stated factor for each technology, 1.0 for now, that a fuller rule can replace
+    ([plan 04](04-power-pathways.md), task 14).
   - *Measured first,* as the backlog asks: TWh built against TWh replaced, and each build tape before and after.
   - *Done when* a built TWh replaces one TWh in every world a tape is solved in, the covers are re-sized once, and
     both exports are written again.

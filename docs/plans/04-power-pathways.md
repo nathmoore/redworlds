@@ -189,6 +189,14 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 - [ ] **9 · Plant ages from Global Energy Monitor.** *Done when:* retirements by region come from real start years. *Default:* the ages built from Ember's yearly capacity.
 - [ ] **10 · The hardest hours.** Replace the flat 2.1 with a figure per region, starting with the USA. *Default:* 2.1.
 
+- [ ] **14 · What a new plant really replaces.** Raised by Nathan, 2026-12-23. A tape that builds power replaces one TWh of fossil power with each TWh it makes
+  (plan 03, task 36). In life it depends on *when* the plant runs and on what is already there. Nuclear runs day and night, all year, so it replaces fossil
+  power at night and in winter too. Solar comes at midday and in summer: the first of it replaces fossil power, and later, on a grid already full of
+  solar, more of it is thrown away or pushes out other clean power. Hydro and batteries can choose their hours. So the answer differs by technology, season and region,
+  and changes as the mix does. *First version:* one factor for each technology and region, in a table, falling as solar and wind's share rises, read from the same hourly model as
+  task 1. *Later:* by season, and by hour (task 10). *Done when:* each factor has a source or a stated reason, and the build tapes are printed with
+  and without it. *Default:* 1.0 for every technology, which leans high for solar and wind on a grid that already has a lot of them.
+
 **Checkpoint B:** is any region still hard to defend?
 
 ### Round 3: into the walk
@@ -233,3 +241,6 @@ Citations are in [References](../references.md#power-pathways-plan-04). The full
 
 *2026-12-23.* Plan written with one session of research. It set out to replace a guess and found that the guess has a cause (finding 1), and that the
 regional error lies somewhere else (finding 2). That is why task 3 sits in round 1. No code changed.
+
+*2026-12-23, later the same day.* Task 14 added from Nathan's point that a TWh is not always worth a TWh: it matters when a plant runs. It sits in round 2
+because it needs task 1's table first, and is numbered last so that no other task's number moves.
