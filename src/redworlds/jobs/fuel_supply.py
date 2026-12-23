@@ -34,10 +34,12 @@ def follow_fuel_burnt(
     """
     fuels = [product for product, group in product_groups.items() if group == FUEL_SUPPLY]
     now, then = getattr(world, GHG_EXTENSION), getattr(base, GHG_EXTENSION)
+    final_then = then.S_Y.loc[CO2_STRESSOR]
+    final_burners = final_then[final_then > 0.0]
     needed = fuel_still_needed(
         world,
         burnt_per_unit(now.S.loc[CO2_STRESSOR], then.S.loc[CO2_STRESSOR]),
-        burnt_per_unit(now.S_Y.loc[CO2_STRESSOR], then.S_Y.loc[CO2_STRESSOR]),
+        burnt_per_unit(now.S_Y.loc[CO2_STRESSOR].reindex(final_burners.index), final_burners),
         fuels,
     )
     return recalculate_from_final_demand(scale_emission_rates(world, needed))

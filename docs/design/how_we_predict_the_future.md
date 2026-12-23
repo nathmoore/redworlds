@@ -18,7 +18,7 @@ bug in this page.
 **Status, 2026-12-23.** Seven of thirteen steps are built, each at least in a simple version: economy size, spending mix,
 electricity, road transport, buildings, industry, and aviation and shipping. Data centres are inside electricity. Every use of
 fuel follows the record to 2023 or is checked against it, and then a rule with a driver. The walk runs to
-2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)): 31.5 Gt in 2050 and 27.8 in 2100. Under a tenth of its fall from
+2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)): 31.2 Gt in 2050 and 26.8 in 2100. Under a tenth of its fall from
 growth alone rests on the placeholder, the crude intensity step. The steps not yet built, and the named
 assumptions, are each stated in a ledger row (see
 [The steps stated, not built](#the-steps-stated-not-built)). Nothing here feeds a
@@ -256,47 +256,47 @@ Gt:
 | Year | `walk` (OECD GDP, fetched) | `walk_fallback_gdp` (committed fallback GDP) | `growth_only` (OECD GDP) | Medium, marker run |
 |---|---|---|---|---|
 | 2025 | 37.0 | 37.0 | 47.4 | |
-| 2030 | 37.1 | 37.5 | 54.9 | 39.1 |
-| 2050 | 31.5 | 33.1 | 83.9 | 33.9 |
-| 2100 | 27.8 | 27.0 | 155.2 | 32.9 |
-| Total 2024–2100 | 2,420 | 2,450 | 7,680 | 2,646 |
+| 2030 | 37.0 | 37.5 | 54.9 | 39.1 |
+| 2050 | 31.2 | 32.7 | 83.9 | 33.9 |
+| 2100 | 26.8 | 25.8 | 155.2 | 32.9 |
+| Total 2024–2100 | 2,390 | 2,410 | 7,680 | 2,646 |
 
-Run 2026-12-23 with `just walk-baseline` (stamps `bd92c587825c`, `51bb2f1999ea` and
-`51863a6d8989`). Five changes that day moved the world. Road transport became a step of its own (34.8 Gt to 35.4
+Run 2026-12-23 with `just walk-baseline` (stamps `19e8413b98ab`, `9c0349850b34` and
+`d7e0e9d1c815`). Five changes that day moved the world. Road transport became a step of its own (34.8 Gt to 35.4
 in 2050, 44.8 to 41.3 in 2100), electric cars in three regions took the IEA's 2026 figures for 2035 (to 35.0 and
 41.1), buildings became a step of their own (to 34.3 and 36.7: the crude step had let their fuel grow with the
 economy, and heating does not), so did aviation and shipping (to 34.0 and 36.5), and then the rest of industry, heat plants and farms took rules of
-their own and refineries followed the fuel burnt (to 31.5 and 27.8). The same command makes ten more runs, each with
+their own and refineries followed the fuel burnt (to 31.2 and 26.8). The same command makes ten more runs, each with
 one step left out, and `just scoreboard` prints the walk against the record of 2023, by region
 against Medium, each step's weight and the physical check below. Medium's figures are harmonised to
 2023 (`data/baseline/comparison.csv`).
 
-- **The walk is level to 2030, falls to 2050 and drifts down after it.** 31.5 Gt in 2050 is 2.4 Gt under Medium's
-  marker run and inside the range of the seven models that ran Medium (29 to 38). It reaches 28 Gt in 2100, inside their range (26 to 44) and
+- **The walk is level to 2030, falls to 2050 and drifts down after it.** 31.2 Gt in 2050 is 2.7 Gt under Medium's
+  marker run and inside the range of the seven models that ran Medium (29 to 38). It reaches 27 Gt in 2100, inside their range (26 to 44) and
   near its foot, where Medium stays near 33.
 - **It sits under Medium because power does.** Fossil plants make 17% of electricity in 2050 where Medium and the IEA have about 30%. With the 60% ceiling on
-  solar and wind the walk has 36.3 Gt in 2050 and 35.0 in 2100, over Medium in both. The choice between them is
-  the largest open question in the walk.
-- **CO₂ per unit of GDP falls 1.48% a year from 2050 to 2100**, inside the 1.4 to 1.85% a
+  solar and wind the walk has 36.0 Gt in 2050 and 34.0 in 2100, over Medium in both. A ceiling on what hydro and nuclear leave gives
+  34.5 and 31.2 ([below](#electricity-forward-the-three-ceilings)). The choice between them is the largest open question in the walk.
+- **CO₂ per unit of GDP falls 1.54% a year from 2050 to 2100**, inside the 1.4 to 1.85% a
   year of published frozen-policy pathways. No rule was set to reach it.
 - **By region, on run `walk`**, in Gt for 2025, 2050 and 2100: Mainland East Asia 12.9,
-  6.5 and 2.6; Europe and Central Asia 5.9, 4.7 and 3.6; USA and Canada 5.5, 4.0 and
-  2.6; Africa and Middle East 3.7, 5.4 and 8.7; South Asia 3.8, 6.1 and 6.5; South East
-  Asia and Pacific Ocean 3.4, 3.1 and 2.4; Latin America and the Caribbean 1.7, 1.7 and 1.4.
-- **The fallback GDP path gives more CO₂ to 2050 and less by 2100,** with much the same total: 33.1 Gt in 2050 and 27.0 in 2100.
+  6.5 and 2.6; Europe and Central Asia 5.9, 4.5 and 3.3; USA and Canada 5.5, 3.9 and
+  2.4; Africa and Middle East 3.7, 5.4 and 8.6; South Asia 3.8, 6.1 and 6.4; South East
+  Asia and Pacific Ocean 3.4, 3.0 and 2.3; Latin America and the Caribbean 1.7, 1.7 and 1.3.
+- **The fallback GDP path gives more CO₂ to 2050 and less by 2100,** with much the same total: 32.7 Gt in 2050 and 25.8 in 2100.
 - **Growth alone** gives 84 Gt in 2050 and 155 in 2100, and CO₂ per unit of GDP that does
   not fall after 2050. The distance between it and run `walk` is what the steps add up to.
-- **8% of the fall from growth alone rests on the placeholder in 2050, and 7% in 2100.** Left out one at a
-  time, the electricity mix is worth 21 Gt in 2050 and 35 in 2100, other fuel 12 and 28, buildings 6 and 18, road transport 6 and 21, the crude intensity
-  step 4 and 10, steel and cement 3 and 5, and aviation and shipping 1.5 and 3.6, of a fall of 52 and 127 Gt.
+- **8% of the fall from growth alone rests on the placeholder in 2050 and in 2100.** Left out one at a
+  time, the electricity mix is worth 21 Gt in 2050 and 36 in 2100, other fuel 12 and 29, buildings 6 and 18, road transport 6 and 21, the crude intensity
+  step 4 and 11, steel and cement 3 and 5, and aviation and shipping 1.5 and 3.6, of a fall of 53 and 128 Gt.
 - **Against the record of 2023** the walk is 5% under for the world (36.9 Gt against 38.7), every large region passes its mark, and so do
   all the large sector groups. Three small ones fail: *shipping* is 27% under
   and *rail and pipelines* 16% over (0.05 Gt), both of them there in the 2011 table; *waste* is far over but tiny
   (0.1 Gt). By region, Africa and Middle East (11% under) and Europe and Central Asia (10% under)
   are the furthest out, and both were as far under in 2011, in the table itself.
 - **By region against Medium**, the walk is close in 2025 and in the poorer regions
-  throughout. The gap in 2100 is mostly in Europe and Central Asia (3.6 against
-  2.5) and USA and Canada (2.6 against 1.8), with South Asia lower (6.5 against 9.6).
+  throughout. The gap in 2100 is mostly in Europe and Central Asia (3.3 against
+  2.5) and USA and Canada (2.4 against 1.8), with South Asia lower (6.4 against 9.6).
 
 **Known weaknesses of this curve.** Each is stated in its step below; together:
 
@@ -316,7 +316,7 @@ against Medium, each step's weight and the physical check below. Medium's figure
    fit-intensity`) when another step or its inputs change before 2019.
 7. **What people need follows income, not what the walked economy buys.** Electricity, driving, heating, flying and industry's fuel
    read income directly. So a run with the economy-size step left out barely differs in CO₂, and CO₂ per unit of what is bought carries the difference.
-8. **Industry leans low beside the IEA,** by about 1.7 Gt in 2050, and flying by 0.4. Fuel supply leans low by 0.6.
+8. **Industry leans low beside the IEA,** by about 1.7 Gt in 2050, and flying by 0.4. Fuel supply leans low by 0.9.
 9. **Heating barely moves to electricity before 2051,** by choice: the IEA's Current Policies holds
    heat-pump sales flat. If they climb, the walk leans high on buildings and low on electricity.
 10. **Money is still spent on fuel that is not burnt.** The fuel steps change what is emitted and not what people buy.
@@ -351,6 +351,20 @@ leaves about 30% fossil (ours: 17%). Medium's marker run has 11.1 Gt from electr
 2050 and a fossil share of 30% in 2050 and 19% in 2100. So the walk agrees with both to 2035
 and then cleans up faster. The 60% ceiling is the case that sits beside them in 2050. The ceiling
 is still the largest single choice in the walk after 2050: 12 Gt between the cases in 2100.
+
+**A ceiling on what is left.** The 75% is a share of all generation, so where hydro and nuclear already make a third, nothing is
+left for fossil plants. It was read off the IEA's *net-zero* mix, where nothing is meant to be. Tried 2026-12-23 and not in the
+walk: let solar and wind reach 75% of what hydro, nuclear and other clean supply leave. It needs no new number. World CO₂ is then 37.1 Gt in 2035, 34.5 in 2050 and
+31.2 in 2100:
+
+| Fossil share of generation | 2025 | 2050, as it is | 2050, of what is left | 2100, as it is | 2100, of what is left |
+|---|---|---|---|---|---|
+| Europe and Central Asia | 41% | 1% | 12% | 0% | 10% |
+| Latin America and the Caribbean | 35% | 1% | 18% | 2% | 17% |
+| USA and Canada | 53% | 7% | 20% | 2% | 16% |
+| World | 58% | 17% | 26% | 11% | 20% |
+
+2025 is the record; the later years are the walk's table.
 
 By region in the central case, the fossil share of generation in 2050 and 2100: Africa and
 Middle East 36% and 19%; South Asia 24% and 16%; South East Asia and Pacific Ocean 23% and 12%;
@@ -876,7 +890,9 @@ It began as one rate a year for everything the walk had no step for. Each step s
   crude oil. In USA and Canada refining a dollar's worth of petrol emits half as much in 2050 as in 2011, and 15% as much in 2100.
 - **It explained most of what the fitted rates were for.** Fuel supply used to need −2% a year. Now six regions need between −1.5% and
   +1%. South Asia needs +3.7%, and nothing here explains it.
-- **World fuel supply stays level,** 3.5 Gt in 2025, 2050 and 2100. The IEA has it up 21% by 2050.
+- **World fuel supply falls slowly,** from 3.5 Gt in 2025 to 3.4 in 2050 and 2.5 in 2100. The IEA has it up 21% by 2050.
+- **Fuel that nobody burns moves with the fuel that is.** The table books gas wells as investment and puts some fuel into stock.
+  Until 2026-12-23 that part grew with the economy, worth 0.3 Gt in 2050 and 1.0 in 2100.
 - **All of a buyer's fuels are read as one,** so a factory that moves from coal to gas looks like one that burns less of both. Naphtha
   and bitumen, bought and not burnt, fall with the rest (leans low).
 - **Money still flows as before.** Households go on paying for the petrol they no longer burn; only the CO₂ of making it

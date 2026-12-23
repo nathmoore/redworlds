@@ -36,6 +36,18 @@ def test_less_petrol_burnt_needs_less_petrol_and_less_crude(chain: pymrio.IOSyst
     assert needed == pytest.approx({("North", "crude"): 0.3, ("North", "petrol"): 0.3})
 
 
+def test_fuel_put_into_stock_moves_with_the_fuel_that_is_burnt(chain: pymrio.IOSystem) -> None:
+    """Investment also buys 100 of petrol and burns none. Those who burn it need 30 of their 100, so 30% is made."""
+    assert chain.Y is not None and chain.x is not None
+    chain.Y.loc[("North", "petrol"), ("North", "Investment")] = 100.0
+    chain.x["indout"] = [100.0, 200.0, 200.0]
+    burnt, by_final = _burnt(0.6, 0.0)
+
+    needed = fuel_still_needed(chain, burnt, by_final.drop(("North", "Investment")), fuels=("crude", "petrol"))
+
+    assert needed == pytest.approx({("North", "crude"): 0.3, ("North", "petrol"): 0.3})
+
+
 def test_a_buyer_that_burnt_nothing_goes_on_buying_as_before() -> None:
     rates = burnt_per_unit(pd.Series([0.5, 3.0]), pd.Series([2.0, 0.0]))
 

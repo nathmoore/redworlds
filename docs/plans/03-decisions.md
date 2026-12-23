@@ -15,20 +15,36 @@ written.
 decisions of 14 and 15 November. Ordered by when the work reaches each one. Each can
 open a conversation: "Plan 03 decisions, item N, and the results it names."*
 
-**Nothing is needed from you until checkpoint 2.** Sessions S1 to S3 run on the defaults
+**Checkpoint 2 is open: the four calls below.** S5 starts when they are answered
 ([the sessions left](03-baseline-walk.md#the-sessions-left)).
 
 ### Checkpoint 2: what you will be asked
 
-*Written 2026-12-23. After S4, with the scoreboard's numbers filled in. Each has a default, so "defaults" is a full
-answer.*
+*Written 2026-12-23, numbers filled in after S4 the same day. Each has a recommendation, so "go with your recommendations" is a full
+answer. The numbers are in [Scoreboard 2](03-baseline-walk.md#scoreboard-2-2026-12-23).*
 
-1. **Is the walk close enough to the record? (Q2)** Marks: the world within 10%, sector groups 15 to 30%, large regions
-   25%. *Default: accept, with any group that misses explained.*
-2. **Does the game start using the 2050 world now? (Q10)** *Default: yes, in S5.* The longer note is just below.
-3. **Should solar and wind have a ceiling for each region?** One 75% ceiling leaves almost no fossil power in Europe and Latin America by 2050,
-   and 17% in the world, where the IEA and Medium have about 30%. *Default: leave it, and show the 60% case beside it.*
-4. **Is there one thing worth going deeper on** before the 2050 world is fixed? *Default: no.*
+1. **Is the walk close enough to the record? (Q2)** The world is 4.6% under in 2023 (mark 10%). Every region with a mark
+   passes, and seven of ten sector groups. Shipping (27% under), rail and pipelines (16% over) and waste miss; all three are
+   as far out in the 2011 table, before the walk starts. Most sectors are set to the record to 2023, so a pass proves less than it sounds.
+   *Recommended: accept.*
+2. **Does the game start using the 2050 world now? (Q10)** Both tests are met: 31.2 Gt is inside the seven models' range, and
+   Europe and Central Asia is 10% under its record against a mark of 25%. *Recommended: yes, in S5.*
+3. **Should solar and wind have a ceiling that leaves room for each region's hydro and nuclear?** Today they can reach 75% of
+   all generation everywhere. Added to hydro and nuclear that takes Europe and Central Asia, Russia included, from 41% fossil power to 1% by 2050
+   with no new policy. The other reading is 75% of what hydro and nuclear leave.
+
+   | | World fossil power in 2050 | World CO₂, 2050 | 2100 |
+   |---|---|---|---|
+   | As it is | 17% | 31.2 Gt | 26.8 Gt |
+   | 75% of what is left | 26% | 34.5 Gt | 31.2 Gt |
+   | IEA and Medium | about 30% | 33.9 Gt (Medium) | 32.9 Gt (Medium) |
+
+   *Recommended: yes* (it was "leave it" before S4). The reason is Europe, not the match with Medium: landing near
+   Medium is no argument by itself, since the walk is never tuned to it.
+4. **Is there one thing worth going deeper on** before the 2050 world is fixed, other than call 3? The weakest curves are industry, flying and buildings:
+   on years held back each did worse than assuming no change. *Recommended: no.* The sensitivity report (S6) will show what they are worth.
+
+*The two notes below were written before S4 and are answered by calls 2 and 3.*
 
 **From session 2B (tenth session, 2026-12-23): should the game start using the 2050 world now?
 (Q10)** The default asks for two things, and one is met.
@@ -45,7 +61,7 @@ The choice:
   and the tapes are re-based again after road transport and buildings land.
 - *Later:* one re-basing, after scoreboard 2. Those two steps change what electric cars and heat
   pumps are measured against, so those tapes would move most.
-- *Default: later*, which is also what the unmet test says. See [Scoreboard 1b](03-baseline-walk.md#scoreboard-1b-2026-12-23).
+- *Default: later*, which is also what the unmet test says. See [Scoreboard 1b](03-history.md#scoreboard-1b-2026-12-23).
 
 **One smaller thing to hear.** Power in the walk ends up cleaner than the IEA or Medium expect by 2050
 (16% fossil against 30%), because one 75% ceiling on solar and wind is used for every region.

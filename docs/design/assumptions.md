@@ -825,7 +825,8 @@ What is left for it: CO₂ per tonne of steel and of cement's fuel, and CO₂ pe
 
 **The fuel still burnt.** Every buyer is taken to need fuel in step with its CO₂ per unit of output against 2011, all fuels together, and the
 chain among fuels is solved, so that less petrol needs less crude oil (`engine/fuel_chain.py`). Each fuel product's emission rate is
-multiplied by the share of its output still needed.
+multiplied by the share of its output still needed. Gas wells booked as investment, and fuel put into stock, burn nothing themselves: they move
+with the fuel the burners need.
 
 - A buyer that changes fuel looks like one that burns less. Fuel bought as a raw material falls with the rest (leans low).
 - Purchases stay as they are, so the money for fuel not burnt still reaches the refinery and its other suppliers.

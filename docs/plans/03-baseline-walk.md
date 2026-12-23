@@ -19,8 +19,8 @@ One row is one sitting.
 | **S1** | Buildings, the simple version | [12](#s1-buildings) | **Done** 2026-12-23 | Nothing |
 | **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | **Done** 2026-12-23 | Nothing |
 | **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Done** 2026-12-23 | Nothing |
-| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Next** | **Checkpoint 2.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
-| **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | To do | Nothing, once checkpoint 2 is answered |
+| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Done** 2026-12-23 | **Checkpoint 2: waiting for Nathan.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
+| **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | **Next** | Checkpoint 2's answers |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | To do | Nothing |
 | **S7** | Close | [closing steps](#s7-close) | To do | **Checkpoint 3.** Is the intent met |
 
@@ -31,15 +31,16 @@ every loose connection either closed or stated with which way it leans. Anything
 
 ## Resume here
 
-*Written 2026-12-23, tenth session, after S3.*
+*Written 2026-12-23, tenth session, after S4.*
 
-**Where the walk is.** 31.5 Gt in 2050 and 27.8 Gt in 2100, against Medium's 34 and 33, and inside the
+**Where the walk is.** 31.2 Gt in 2050 and 26.8 Gt in 2100, against Medium's 34 and 33, and inside the
 range of the seven Medium runs in both years, near the foot of it in 2100. Every use of fuel has a rule with a driver. Under a tenth of
 the fall from growth alone rests on the crude step. Stamps and tables are in
 [`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md#the-walk-to-2100-three-runs).
 
-**Next.** S4, scoreboard 2 and [checkpoint 2](03-decisions.md#checkpoint-2-what-you-will-be-asked). The walk sits under Medium
-because its power is cleaner than Medium's, so call 3 (a ceiling on solar and wind for each region) now matters most.
+**Next.** [Checkpoint 2](03-decisions.md#checkpoint-2-what-you-will-be-asked) is with Nathan: four calls, of which the ceiling on solar
+and wind (call 3) matters most. Then S5. If call 3 is yes, S5 opens with it: a small change to `jobs/electricity_forward.py`, a new walk and
+its numbers in the docs, before the 2050 world goes to the tapes.
 
 ## The intent
 
@@ -171,11 +172,11 @@ level is a fine place to finish where the domain moves little; the last column s
 | 3 Food and diet | 1 | 1 | – | About 0.3 Gt either way in 2050 (R21). Fuel burnt on farms follows people |
 | 4 General productivity | 2 | 2 | done | Inside each use of fuel's yearly fall. Materials and services per unit of output stay at 2011 |
 | 5 Electricity | 3 | 3 | done | The largest step |
-| 6 Road transport | 3 | 3 | done | 5 Gt in 2050, 18 in 2100 |
-| 7 Buildings | 2 | 2 | done | 5 Gt in 2050, 15 in 2100 |
+| 6 Road transport | 3 | 3 | done | 6 Gt in 2050, 21 in 2100 |
+| 7 Buildings | 2 | 2 | done | 6 Gt in 2050, 18 in 2100 |
 | 8 Steel and cement | 3 | 3 | done | |
-| 8 Other industry, heat plants, fuel supply | 2 | 2 | done | 12 Gt in 2050, 28 in 2100, with farms and railways |
-| 9 Aviation and shipping | 2 | 2 | done | 1.4 Gt in 2050, 3.5 in 2100 |
+| 8 Other industry, heat plants, fuel supply | 2 | 2 | done | 12 Gt in 2050, 29 in 2100, with farms and railways |
+| 9 Aviation and shipping | 2 | 2 | done | 1.5 Gt in 2050, 3.6 in 2100 |
 | 10 Methane and nitrous oxide | 0 | 0 | – | No effect on CO₂ |
 | 11 Data centres | 2 | 2 | done | A named assumption |
 | 12 Capital | 0 | 0 | – | Small, except in wind and solar, which have their own recipes |
@@ -191,7 +192,7 @@ level is a fine place to finish where the domain moves little; the last column s
 | Electricity need | Power plants | What must be generated; fossil fills the gap | Connected |
 | Power plants | Coal, gas and oil supply | The fuel they buy | Connected, through the table's recipes |
 | Buildings | Electricity need | Heating moved off fuel | Connected. Cooling is in the need curve already: hot countries have not outgrown it |
-| Road, buildings, aircraft and ships | Fuel supply | Fuel no longer burnt is no longer refined | Connected, for every use of fuel. The money still flows |
+| Road, buildings, aircraft and ships | Fuel supply | Fuel no longer burnt is no longer refined | Connected, for every use of fuel, and from S4 for fuel put into stock and gas wells booked as investment. The money still flows |
 | Aviation and shipping | The record | International flights and ships counted on both sides | Connected. Each region takes a fixed share of the world's, from the 2011 table |
 | Every step | The crude rates | Rates re-fitted when a step before 2019 changes | By hand: `just fit-intensity` |
 | Power, cars, buildings | Steel and cement | The materials they are built of | Open, and staying so: tonnes follow income. Not sized |
@@ -223,59 +224,60 @@ what the round bought. Task 3 starts the job and task 8 completes it.
 are in [the history file](03-history.md#scoreboard-1-moved-2026-12-23), as written. The
 latest scoreboard is below.
 
-### Scoreboard 1b, 2026-12-23
+### Scoreboard 2, 2026-12-23
 
-Half way through round 2, after tasks 27, 9, 32 and 10 (run `walk`, stamp `bf3c0268f1cb`).
+After every step of round 2 (run `walk`, stamp `19e8413b98ab`).
 
-| World, Gt | Scoreboard 1 | After steel and cement | **Now** | Medium | Seven models |
+| World, Gt | Scoreboard 1 | 1b | **2** | Medium | Seven models |
 |---|---|---|---|---|---|
-| 2023, against the record | −0.1% | −0.5% | **−0.5%** | | |
-| 2050 | 40.0 | 38.0 | **34.8** | 33.9 | 29.3 to 38.4 |
-| 2100 | 55.7 | 53.5 | **44.8** | 32.9 | 25.7 to 43.6 |
-| Total 2024–2100 | 3,420 | 3,270 | **2,960** | 2,646 | |
-| CO₂ per unit of GDP after 2050, a year | −0.58% | −0.56% | **−0.74%** | | band −1.4 to −1.85% |
-| Warming in 2100, CO₂ only | 2.8 °C | 2.7 °C | **2.6 °C** | 2.5 °C | |
+| 2023, against the record | −0.1% | −0.5% | **−4.6%** | | |
+| 2050 | 40.0 | 34.8 | **31.2** | 33.9 | 29.3 to 38.4 |
+| 2100 | 55.7 | 44.8 | **26.8** | 32.9 | 25.7 to 43.6 |
+| Total 2024–2100 | 3,420 | 2,960 | **2,390** | 2,646 | |
+| CO₂ per unit of GDP after 2050, a year | −0.58% | −0.74% | **−1.54%** | | band −1.4 to −1.85% |
+| Warming in 2100, CO₂ only | 2.8 °C | 2.6 °C | **2.3 °C** | 2.5 °C | |
+| Share of the fall that rests on the placeholder, 2050 | 64% | 46% | **8%** | | |
 
-2023 by group is as before: every mark passes but agriculture (+55%) and waste (+273%), 0.4 Gt
-together. Europe and Central Asia is 9% over.
+**Against the record of 2023:** the world, all four regions that have a mark and seven of ten sector groups pass. Shipping
+(−27%), rail and pipelines (+16%, 0.05 Gt) and waste (0.1 Gt) fail; all three are as far out in the 2011 table.
 
 | Region, walk / Medium, Gt | 2025 | 2050 | 2100 |
 |---|---|---|---|
-| Mainland East Asia | 12.2 / 12.5 | 7.6 / 7.6 | 5.2 / 3.0 |
-| Europe and Central Asia | 6.7 / 6.1 | 6.5 / 3.8 | 8.6 / 2.5 |
-| USA and Canada | 5.7 / 5.3 | 4.8 / 2.6 | 5.9 / 1.8 |
-| Africa and Middle East | 3.8 / 4.5 | 5.1 / 6.4 | 10.9 / 8.4 |
-| South Asia | 3.8 / 3.7 | 6.0 / 5.4 | 8.0 / 9.6 |
-| South East Asia and Pacific Ocean | 3.5 / 3.5 | 3.3 / 3.5 | 4.0 / 3.1 |
-| Latin America and the Caribbean | 1.7 / 1.8 | 1.6 / 2.5 | 2.1 / 1.8 |
+| Mainland East Asia | 12.9 / 12.5 | 6.5 / 7.6 | 2.6 / 3.0 |
+| Europe and Central Asia | 5.9 / 6.1 | 4.5 / 3.8 | 3.3 / 2.5 |
+| USA and Canada | 5.5 / 5.3 | 3.9 / 2.6 | 2.4 / 1.8 |
+| Africa and Middle East | 3.7 / 4.5 | 5.4 / 6.4 | 8.6 / 8.4 |
+| South Asia | 3.8 / 3.7 | 6.1 / 5.4 | 6.4 / 9.6 |
+| South East Asia and Pacific Ocean | 3.4 / 3.5 | 3.0 / 3.5 | 2.3 / 3.1 |
+| Latin America and the Caribbean | 1.7 / 1.8 | 1.7 / 2.5 | 1.3 / 1.8 |
 
 | Weight of each step, Gt | 2050 | 2100 |
 |---|---|---|
-| Crude intensity (placeholder) | +22.5 | +54.0 |
-| Electricity mix | +19.9 | +31.3 |
-| Steel and cement | +3.6 | +5.0 |
-| Electricity use | −0.2 | +0.1 |
-| Spending mix | 0.0 | 0.0 |
-| Economy size (growth, so it adds) | −15.1 | −29.1 |
-| Total fall from growth alone | 49.0 | 110.4 |
+| Electricity mix | +20.8 | +35.5 |
+| Other fuel | +12.0 | +28.7 |
+| Buildings | +6.4 | +17.8 |
+| Road transport | +5.9 | +21.4 |
+| Crude intensity (placeholder) | +4.3 | +10.5 |
+| Steel and cement | +3.4 | +4.9 |
+| Aviation and shipping | +1.5 | +3.6 |
+| Economy size | +0.4 | +0.5 |
+| Spending mix | −0.1 | −0.1 |
+| Electricity use | −0.5 | −0.3 |
+| Total fall from growth alone | 52.7 | 128.4 |
 
 **What it says.**
 
-1. **2050 is inside the published range.** That is one of the two tests in Q10. The other, the
-   pass mark in Europe and Central Asia's sectors, is not met. The region is 9% over in total, but
-   its sectors in 2023 are: power and heat 1.65 Gt against 2.07 (−20%), fuel supply 0.76 against 0.43
-   (+79%), transport and buildings 2.66 against 2.31 (+15%), industry 1.34 against 1.15 (+16%). Power
-   and fuel supply were already −39% and +74% in 2011, which is the table's own booking.
-2. **Some of the agreement is luck.** Power is cleaner than Medium's (16% fossil in 2050 against
-   30%) while cars, heating and industry in rich regions burn more. The two errors offset in
-   the world total. Tasks 11 and 12 will pull the second down, and the walk may then sit below
-   Medium in 2050.
-3. **What separates 2100 from Medium is now fuel burnt in Europe and North America** (10 of the
-   12 Gt), not East Asia.
-4. **The placeholder's share fell from 64 to 46%** in 2050, partly because electricity use no
-   longer counts as one.
-5. **Electricity per head now behaves**: 15 to 42 kWh a day everywhere in 2100, against 101 for
-   East Asia before.
+1. **The walk hangs together.** Every use of fuel has a driver, the connections below were checked one by one, and one was
+   leaking: gas wells and fuel put into stock grew with the economy. Closing it took 0.3 Gt off 2050 and 1.0 off 2100.
+2. **It is inside the published range, near the foot of it in 2100.** It sits 2.7 Gt under Medium in 2050 and 6.1 in 2100.
+3. **The match to 2023 proves less than it did.** Most uses of fuel are set to the record. Power, steel and cement, fuel supply and the
+   2011 levels are what is still tested. The world is further under than in 1b because the walk no longer grows much faster than the
+   record (13% since 2011 against 11%), which had been covering the table's own shortfall: 6% in 2011.
+4. **One assumption explains the gap to Medium.** Power falls to 17% fossil in 2050, and in Europe and Central Asia, Russia
+   included, from 41% to 1%. With policy held at 2025 that is hard to defend. The 75% ceiling was read off a *net-zero* mix and
+   applied to all generation. Read as 75% of what hydro and nuclear leave, the world is 26% fossil and the walk gives 34.5 Gt
+   in 2050 and 31.2 in 2100 ([the test](../design/how_we_predict_the_future.md#electricity-forward-the-three-ceilings)).
+   It is call 3 at checkpoint 2.
 
 ## One trajectory to 2100, and the assumptions we name
 
@@ -386,14 +388,7 @@ built in [step 8](../design/how_we_predict_the_future.md#8-the-rest-of-industry-
 
 ### S4: scoreboard 2
 
-- [ ] **Task 8 again · Scoreboard 2.** The report, then a read of the walk as a whole.
-  - *Does.* Fills in the report. Checks every row of the two tables under
-    [Levels](#levels-one-pass-across-every-domain). Runs the integration tests, one of which has failed since before round 2
-    (`test_product_lifetime_cover_is_solved_independently_on_the_cached_world`; for S5).
-  - *Then one deepening at most,* only if a pass mark fails or a lean is large enough to change the story. The
-    likely one is a ceiling on solar and wind for each region (35).
-  - *Done when* it is recorded here and [checkpoint 2](03-decisions.md#checkpoint-2-what-you-will-be-asked)
-    is put to Nathan as one short list.
+Done 2026-12-23: [Scoreboard 2](#scoreboard-2-2026-12-23). The card is in [the history file](03-history.md#task-cards-that-are-done-moved-2026-12-23).
 
 ### S5: the 2050 world goes to the game
 
@@ -446,7 +441,7 @@ go to the backlog when the plan closes. In the order the evidence so far suggest
 | 23 · Demographic inputs to step 2 | 2; assumption | Age is in KC's file (R2); household size has no source |
 | 24 · Capital coefficients stored separately; the 2011 construction trough | 12; medium | |
 | 25 · The economy-size step at 7 and at 49 regions | | Closes Q1 |
-| 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. The walk's world fossil share in 2050 is 17% against the IEA's and Medium's 30%, worth 4 to 5 Gt. A ceiling on what is left after hydro and nuclear is the simplest form |
+| 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. *Tried in S4:* 75% of what hydro and nuclear leave gives 26% fossil in 2050, and 34.5 and 31.2 Gt. **Call 3 at checkpoint 2;** taken in S5 if yes |
 | 33 · Central Asia's own emissions | 1; medium | *New 2026-12-22 (task 27).* The split gives each part of the rest-of-Asia block the same emissions per euro. The Caucasus and Central Asia get 0.20 Gt in 2011 against 0.52 on record. It hides about 0.4 Gt of Europe's excess in the region the tapes are set in, so take it beside task 13. Splitting the block's emissions by the CEDS record, sector by sector, would fix it |
 | 13 · Europe and Central Asia's steam product | 5; medium | *Largely met 2026-12-23: S3 set heat plants to the record in every region.* *Benched 2026-12-23.* 0.4 Gt in the region the tapes are set in. The region is inside its pass mark (8% over); power in it reads 20% under the record from 2011, which is the table's own booking |
 | 26 · Tapes after 2050 re-solved at later years | | *Benched 2026-12-23.* Scaled along the baseline until then (Q14) |
@@ -462,6 +457,26 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the tenth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, S4, 2026-12-23: scoreboard 2
+
+**Set out to do.** The report, a check of every row of the two tables under [Levels](#levels-one-pass-across-every-domain), and the integration tests.
+
+**Found.**
+
+1. **A leak in S3's fuel chain.** USA and Canada's fuel supply stayed at 0.6 Gt to 2100 while the fuel burnt there halved. The table books gas
+   wells as investment and puts some fuel into stock. Neither burns anything, so both kept growing with the economy. They now move with the fuel the
+   burners need (`engine/fuel_chain.py`), and fuel supply's rates were re-fitted. The world goes from 31.5 to 31.2 Gt in 2050 and from
+   27.8 to 26.8 in 2100. S3's entry below has the numbers from before.
+2. **The ceiling on solar and wind is the one thing that would change the story.** A test, not in the walk, is in
+   [Scoreboard 2](#scoreboard-2-2026-12-23), point 4. The card allows one deepening here; it was left for Nathan because it was already on the list as a call.
+3. Every other row of the two tables stands.
+
+**Changed in the plan.** Checkpoint 2's call 3 now recommends a yes. Scoreboard 1b moved to the history file.
+
+**Checked.** All 17 integration tests were run: 16 pass. The one that fails is the one known
+(`test_product_lifetime_cover_is_solved_independently_on_the_cached_world`): the longer-lasting-products cover is worth 1.2 Gt, and the test wants over a
+quarter of its 11.1 Gt ceiling. Covers are re-sized in S5, so it waits for that.
 
 ### Tenth session, S3, 2026-12-23: tasks 18 and 19, the rest of industry
 

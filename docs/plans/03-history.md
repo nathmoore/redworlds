@@ -1011,6 +1011,64 @@ forward rule's estimate), beside MacKay's 18 for Britain and 48 for his electrif
    for an economy of 2011's size. So the economy-size weight is not meaningful after 2025.
    The same fault means electricity is not yet a result of demand. Task 10 again.
 
+## Scoreboard 1b (moved 2026-12-23)
+
+As written in the plan, half way through round 2.
+
+### Scoreboard 1b, 2026-12-23
+
+Half way through round 2, after tasks 27, 9, 32 and 10 (run `walk`, stamp `bf3c0268f1cb`).
+
+| World, Gt | Scoreboard 1 | After steel and cement | **Now** | Medium | Seven models |
+|---|---|---|---|---|---|
+| 2023, against the record | −0.1% | −0.5% | **−0.5%** | | |
+| 2050 | 40.0 | 38.0 | **34.8** | 33.9 | 29.3 to 38.4 |
+| 2100 | 55.7 | 53.5 | **44.8** | 32.9 | 25.7 to 43.6 |
+| Total 2024–2100 | 3,420 | 3,270 | **2,960** | 2,646 | |
+| CO₂ per unit of GDP after 2050, a year | −0.58% | −0.56% | **−0.74%** | | band −1.4 to −1.85% |
+| Warming in 2100, CO₂ only | 2.8 °C | 2.7 °C | **2.6 °C** | 2.5 °C | |
+
+2023 by group is as before: every mark passes but agriculture (+55%) and waste (+273%), 0.4 Gt
+together. Europe and Central Asia is 9% over.
+
+| Region, walk / Medium, Gt | 2025 | 2050 | 2100 |
+|---|---|---|---|
+| Mainland East Asia | 12.2 / 12.5 | 7.6 / 7.6 | 5.2 / 3.0 |
+| Europe and Central Asia | 6.7 / 6.1 | 6.5 / 3.8 | 8.6 / 2.5 |
+| USA and Canada | 5.7 / 5.3 | 4.8 / 2.6 | 5.9 / 1.8 |
+| Africa and Middle East | 3.8 / 4.5 | 5.1 / 6.4 | 10.9 / 8.4 |
+| South Asia | 3.8 / 3.7 | 6.0 / 5.4 | 8.0 / 9.6 |
+| South East Asia and Pacific Ocean | 3.5 / 3.5 | 3.3 / 3.5 | 4.0 / 3.1 |
+| Latin America and the Caribbean | 1.7 / 1.8 | 1.6 / 2.5 | 2.1 / 1.8 |
+
+| Weight of each step, Gt | 2050 | 2100 |
+|---|---|---|
+| Crude intensity (placeholder) | +22.5 | +54.0 |
+| Electricity mix | +19.9 | +31.3 |
+| Steel and cement | +3.6 | +5.0 |
+| Electricity use | −0.2 | +0.1 |
+| Spending mix | 0.0 | 0.0 |
+| Economy size (growth, so it adds) | −15.1 | −29.1 |
+| Total fall from growth alone | 49.0 | 110.4 |
+
+**What it says.**
+
+1. **2050 is inside the published range.** That is one of the two tests in Q10. The other, the
+   pass mark in Europe and Central Asia's sectors, is not met. The region is 9% over in total, but
+   its sectors in 2023 are: power and heat 1.65 Gt against 2.07 (−20%), fuel supply 0.76 against 0.43
+   (+79%), transport and buildings 2.66 against 2.31 (+15%), industry 1.34 against 1.15 (+16%). Power
+   and fuel supply were already −39% and +74% in 2011, which is the table's own booking.
+2. **Some of the agreement is luck.** Power is cleaner than Medium's (16% fossil in 2050 against
+   30%) while cars, heating and industry in rich regions burn more. The two errors offset in
+   the world total. Tasks 11 and 12 will pull the second down, and the walk may then sit below
+   Medium in 2050.
+3. **What separates 2100 from Medium is now fuel burnt in Europe and North America** (10 of the
+   12 Gt), not East Asia.
+4. **The placeholder's share fell from 64 to 46%** in 2050, partly because electricity use no
+   longer counts as one.
+5. **Electricity per head now behaves**: 15 to 42 kWh a day everywhere in 2100, against 101 for
+   East Asia before.
+
 ## Task cards that are done (moved 2026-12-23)
 
 Round 1, sessions 2A and 2B, and road transport, as written in the plan. Task 4 is on
@@ -1340,6 +1398,17 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
   - *Decided.* Cooling and the electrification of heating are named assumptions
     (2026-11-15; Q16, Q28).
   - *Read.* R13, R31.
+
+### S4: scoreboard 2
+
+- [x] **Task 8 again · Scoreboard 2.** *Done 2026-12-23.* The report, then a read of the walk as a whole.
+  - *Does.* Fills in the report. Checks every row of the two tables under
+    [Levels](03-baseline-walk.md#levels-one-pass-across-every-domain). Runs the integration tests, one of which has failed since before round 2
+    (`test_product_lifetime_cover_is_solved_independently_on_the_cached_world`; for S5).
+  - *Then one deepening at most,* only if a pass mark fails or a lean is large enough to change the story. The
+    likely one is a ceiling on solar and wind for each region (35).
+  - *Done when* it is recorded here and [checkpoint 2](03-decisions.md#checkpoint-2-what-you-will-be-asked)
+    is put to Nathan as one short list.
 
 ## Session entries, sixth to ninth (moved 2026-12-23)
 
