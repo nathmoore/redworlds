@@ -12,6 +12,7 @@ import pytest
 
 from redworlds.engine.electricity import (
     electricity_use_factor,
+    fading_growth,
     forward_generation_mix,
     implied_prices,
     install_recipe,
@@ -291,6 +292,17 @@ def test_logistic_share_starts_at_the_start_and_rises_toward_the_ceiling() -> No
     assert all(later > earlier for earlier, later in zip(path, path[1:], strict=False))
     assert max(path) < 0.75
     assert path[-1] == pytest.approx(0.75, abs=0.001)
+
+
+def test_fading_growth_halves_and_levels_off() -> None:
+    """At 2 a year halving every 10, the second ten years add half the first's; the total nears 2 x 10 / ln 2."""
+    first, second = fading_growth(2.0, 10.0, 10.0), fading_growth(2.0, 10.0, 20.0)
+
+    assert fading_growth(2.0, 10.0, 0.0) == 0.0
+    assert second - first == pytest.approx(first / 2.0)
+    assert fading_growth(2.0, 10.0, 1000.0) == pytest.approx(20.0 / 0.693147, rel=1e-5)
+    with pytest.raises(ValueError, match="half-life"):
+        fading_growth(2.0, 0.0, 10.0)
 
 
 def test_logistic_share_holds_a_start_it_cannot_move() -> None:

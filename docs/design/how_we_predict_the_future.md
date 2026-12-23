@@ -621,10 +621,10 @@ What it assumes, and which way each assumption leans:
     sun and wind stop. They keep their 2025 split, although solar has
     grown about twice as fast as wind since 2015.
   - *Nuclear* follows the IEA's Current Policies for the world (48% above 2025 by 2035, twice
-    2025 by 2050, level after). What is added goes to regions by how much more electricity
-    they need in 2050, so Europe and North America build a little and Africa, the Middle
-    East and South Asia a lot.
-  - *Hydro* follows population. *Bioenergy and geothermal* stay at their 2025 level.
+    2025 by 2050, level after). Half of what is added goes where nuclear plants already are, and half
+    where the need for electricity grows most by 2050.
+  - *Hydro, bioenergy and geothermal* each keep growing at their region's own pace of the last ten years, and
+    add a little less each year: the yearly addition halves every 25 years. Where one has shrunk it stays level.
   - *Fusion* starts in 2060 and reaches 100 GW in 2100 (1% of electricity). It is a
     named assumption. The table has no fusion plant, so it is booked as nuclear.
   - *Coal, gas and oil* make what is left.

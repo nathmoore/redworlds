@@ -10,9 +10,11 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 #   solar and wind     an S-curve in their share of what nuclear, hydro, bioenergy, geothermal and
 #                      fusion leave, from the observed 2025 share toward a ceiling
 #   nuclear            the world's 2025 generation times a multiplier; what is added goes to regions
-#                      by how much more electricity each needs in 2050 than in 2025
-#   hydro              follows population (held per head)
-#   bioenergy, geothermal   held at 2025
+#                      half by the nuclear each made in 2025, half by how much more electricity each
+#                      needs in 2050 than in 2025
+#   hydro, bioenergy, geothermal   from 2025's generation, each region's own pace between two five-year
+#                      averages of the record; the yearly addition halves every other_clean_pace_halves_every
+#                      years; a source that shrank stays level
 #   fusion             from its first year, on the way to the capacity stated for 2100; put with nuclear
 #   coal, gas, oil     what remains: from plants still standing at 2025's hours, then from new ones
 # If clean sources would pass the need, solar and wind give way.
@@ -55,8 +57,10 @@ electricity_mix,World,2026,solar_wind_speed_central,0.12,logistic rate per year,
 electricity_mix,World,2026,solar_wind_speed_low,0.10,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: paired with the 60% ceiling; 50% of generation in 2050, beside the IEA Current Policies and Medium levels; chosen, not fitted",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_speed_high,0.155,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: the logistic fitted to the world solar and wind share 2011-2025 (Ember) at a 90% ceiling: the observed pace kept up",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_split_held_at,2025,year,placeholder,background,committed,"Solar and wind divide their combined share in each region's 2025 proportions (Ember); R27 proposes no split, though solar has grown about twice as fast as wind since 2015",CC BY-SA 4.0
-electricity_mix,World,2026,hydro_per_head_held_at,2025,year,placeholder,background,committed,"Hydro generation per head held at each region's 2025 level (Ember; population from data/baseline/economy.csv): generation follows population",CC BY-SA 4.0
-electricity_mix,World,2026,other_clean_held_at,2025,year,placeholder,background,committed,"Bioenergy and geothermal held at each region's 2025 generation (Ember)",CC BY-SA 4.0
+electricity_mix,World,2026,other_clean_pace_from,2013,middle of a five-year average,provisional,background,committed,"Hydro, bioenergy and geothermal go on adding what each region added a year between 2011-2015 and 2021-2025 (Ember). Five-year averages, because a dry year moves hydro more than a year's building does",CC BY-SA 4.0
+electricity_mix,World,2026,other_clean_pace_to,2023,middle of a five-year average,provisional,background,committed,"As above: the average of 2021-2025",CC BY-SA 4.0
+electricity_mix,World,2026,other_clean_pace_halves_every,25,years,placeholder,named assumption,committed,"Our own assumption: the best sites and the cheapest fuel go first, so each year adds a little less. Leans low: Xu et al. 2023 (cited) find about 5,300 TWh of hydro still worth building, and this uses under half",CC BY-SA 4.0
+electricity_mix,World,2026,new_nuclear_where_plants_are,0.5,share of new nuclear,placeholder,named assumption,committed,"Our own assumption: half goes by the nuclear a region already makes (sites, trained people, rules), half by how much more electricity it will need. Between the two the regions sit nearest the IEA's Current Policies (WEO 2026, Annex A, cited; plan 04, task 2)",CC BY-SA 4.0
 electricity_mix,World,2035,nuclear_multiplier,1.48,ratio to 2025 generation,provisional,background,read off,"IEA WEO 2026 p. 130, Current Policies: nuclear demand grows 'around 4%' a year to 2035 (1.04^10); world figure",CC BY 4.0
 electricity_mix,World,2050,nuclear_multiplier,2.0,ratio to 2025 generation,provisional,background,read off,"IEA WEO 2026 p. 152, Current Policies: nuclear 'more than doubles total output by 2050'; 2.0 is the least that says; level after 2050",CC BY 4.0
 electricity_mix,World,2026,fusion_capacity_factor,0.85,share of the year at full power,provisional,background,committed,"Plan 03 R28, for 2100",CC BY-SA 4.0

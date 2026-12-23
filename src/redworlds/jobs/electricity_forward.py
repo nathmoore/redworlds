@@ -12,9 +12,10 @@ year. **The supply** is worked out here, per game region and year from 2026:
   ceiling. The ceiling is what they can supply with that year's hours of battery
   (:func:`usable_share`), so it rises as storage is built. A region rich in hydro and nuclear has less
   left for them, and the rest is firm power.
-- *Nuclear* is a world path. What is added goes to regions by how much more electricity they need
-  in the path's last year than in 2025, so a region that needs no more builds no more.
-- *Hydro* follows population; bioenergy and geothermal stay at their 2025 level.
+- *Nuclear* is a world path. Half of what is added goes where nuclear plants already are, and half where the
+  need for electricity grows by the path's last year (:func:`nuclear_twh`).
+- *Hydro, bioenergy and geothermal* each go on growing at their region's own pace of the last ten
+  years, and add a little less each year (:func:`steady_clean_twh`). Where one has shrunk it stays level.
 - *Fusion*, a named assumption, starts small in its first year. The table has no fusion plant, so
   its electricity is carried by the nuclear product.
 - *Coal, gas and oil* make what remains: first plants still standing (``engine/plant_stock.py``),
@@ -30,7 +31,7 @@ The recipes read it for the fleet's age, and its world total drives learning in 
 
 References:
   - docs/plans/03-baseline-walk.md — tasks 6 and 10
-  - docs/plans/04-power-pathways.md — the ceiling from storage
+  - docs/plans/04-power-pathways.md — the ceiling from storage, and the other clean sources
   - docs/plans/03-research.md — R27 (the S-curve and its rates), R29 (the ceiling), R9 (plant life),
     R28 (fusion)
 """
@@ -42,7 +43,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from redworlds.engine.electricity import forward_generation_mix, logistic_share
+from redworlds.engine.electricity import fading_growth, forward_generation_mix, logistic_share
 from redworlds.engine.plant_stock import standing_capacity
 from redworlds.jobs.electricity_demand import DataCentreRule
 from redworlds.jobs.prepare_electricity import BASELINE_DATA
@@ -81,6 +82,8 @@ SOLAR_WIND: tuple[str, ...] = (SOLAR, WIND)
 FOSSIL: tuple[str, ...] = (COAL, GAS, OIL)
 FOSSIL_CLASS: str = "fossil"
 
+# A dry or a wet year moves hydro by more than a year's building does, so a pace is read between two averages.
+PACE_AVERAGE_YEARS: int = 5
 HOURS_PER_YEAR_THOUSANDS: float = 8.76  # TWh per GW-year
 # Fusion's capacity grows with the cube of the years since its first plant: with 100 GW in 2100
 # from a start in 2060 that is 5 GW in 2075, the path research note R28 gives.
@@ -100,6 +103,21 @@ class FusionRule:
 
 
 @dataclass(frozen=True)
+class CleanPace:
+    """How hydro, bioenergy and geothermal grow: at the record's pace, less each year.
+
+    Attributes:
+        early: The middle year of the record's first five-year average.
+        late: The middle year of its last one.
+        halves_every: Years in which the yearly addition halves.
+    """
+
+    early: int
+    late: int
+    halves_every: float
+
+
+@dataclass(frozen=True)
 class ForwardRule:
     """The parameters of the forward rule for one case, read from the ledger.
 
@@ -111,6 +129,8 @@ class ForwardRule:
         battery_hours: {year: hours of average use the world's batteries hold}.
         usable: {region: {battery hours: share of the need solar and wind can meet}}.
         nuclear_multipliers: {year: world nuclear generation over 2025}; 2025 is 1.
+        nuclear_to_plants: Share of the added nuclear that goes where plants are; the rest follows need.
+        clean_pace: How hydro, bioenergy and geothermal grow.
         plant_life: {fossil product: years a plant lasts}.
         new_plant_since: New fossil plant is divided as the capacity added since this year.
         fusion: The fusion assumption.
@@ -123,6 +143,8 @@ class ForwardRule:
     battery_hours: dict[int, float]
     usable: UsableShares
     nuclear_multipliers: dict[int, float]
+    nuclear_to_plants: float
+    clean_pace: CleanPace
     plant_life: dict[str, int]
     new_plant_since: int
     fusion: FusionRule
@@ -206,6 +228,12 @@ def forward_rule(
         battery_hours=_by_year(ledger, f"battery_hours_{case}"),
         usable=load_usable_solar_wind() if usable is None else usable,
         nuclear_multipliers={RECORD_LAST_YEAR: 1.0} | _by_year(ledger, "nuclear_multiplier"),
+        nuclear_to_plants=_value(ledger, "new_nuclear_where_plants_are"),
+        clean_pace=CleanPace(
+            early=int(_value(ledger, "other_clean_pace_from")),
+            late=int(_value(ledger, "other_clean_pace_to")),
+            halves_every=_value(ledger, "other_clean_pace_halves_every"),
+        ),
         plant_life={
             COAL: int(_value(ledger, "coal_plant_life")),
             GAS: int(_value(ledger, "gas_plant_life")),
@@ -239,15 +267,46 @@ def nuclear_multiplier(rule: ForwardRule, year: int) -> float:
 def nuclear_twh(rule: ForwardRule, start_twh: pd.Series, demand: pd.DataFrame) -> pd.DataFrame:
     """Return nuclear TWh by year and region: today's plants kept up, and the world's new ones shared out.
 
+    A country with plants has the sites, the trained people and the rules to build more; a country that needs
+    more electricity has the reason to. ``rule.nuclear_to_plants`` is the weight on the first.
+
     Args:
         rule: The forward rule.
         start_twh: {region: nuclear TWh in 2025}.
         demand: TWh needed by year and region, from 2025.
     """
     growth = (demand.loc[max(rule.nuclear_multipliers)] - demand.loc[RECORD_LAST_YEAR]).clip(lower=0.0)
-    shares = growth / growth.sum() if growth.sum() > 0.0 else start_twh / start_twh.sum()
+    by_plants = start_twh / start_twh.sum() if start_twh.sum() > 0.0 else start_twh
+    by_need = growth / growth.sum() if growth.sum() > 0.0 else by_plants
+    shares = rule.nuclear_to_plants * by_plants + (1.0 - rule.nuclear_to_plants) * by_need
     added = {year: float(start_twh.sum()) * (nuclear_multiplier(rule, year) - 1.0) for year in demand.index}
     return pd.DataFrame({region: start_twh[region] + pd.Series(added) * shares[region] for region in demand.columns})
+
+
+def record_pace(record: pd.DataFrame, pace: CleanPace) -> pd.Series:
+    """Return TWh added a year by region, between two five-year averages of the record; zero where it fell.
+
+    Args:
+        record: One source's TWh by year and region.
+        pace: The middle years of the two averages.
+    """
+    half = PACE_AVERAGE_YEARS // 2
+    early, late = (record.reindex(range(year - half, year + half + 1)) for year in (pace.early, pace.late))
+    if early.isna().any(axis=None) or late.isna().any(axis=None):
+        raise ValueError(f"the record does not cover five years around {pace.early} and {pace.late}")
+    return ((late.mean() - early.mean()) / (pace.late - pace.early)).clip(lower=0.0)
+
+
+def steady_clean_twh(generation: pd.DataFrame, product: str, pace: CleanPace, years: list[int]) -> pd.DataFrame:
+    """Return one clean source's TWh by year and region: 2025's, and growth that fades (``fading_growth``)."""
+    rows = generation[generation["variable"] == product]
+    record = rows.pivot_table(index="year", columns="region", values="value", aggfunc="sum", fill_value=0.0)
+    yearly = record_pace(record, pace)
+    added = [fading_growth(1.0, pace.halves_every, year - RECORD_LAST_YEAR) for year in years]
+    return pd.DataFrame(
+        {region: record.loc[RECORD_LAST_YEAR, region] + yearly[region] * np.array(added) for region in record.columns},
+        index=years,
+    )
 
 
 def fusion_twh(rule: FusionRule, world_demand: pd.Series) -> pd.Series:
@@ -288,13 +347,6 @@ def fossil_fleet(
     return pd.DataFrame(standing), shares
 
 
-def annual_path(economy: pd.DataFrame, variable: str, years: range) -> pd.DataFrame:
-    """Return {region × year} of an economy variable, geometric between the ledger's years."""
-    wide = economy[economy["variable"] == variable].pivot(index="year", columns="region", values="value")
-    logs = np.log(wide.astype(float)).reindex(sorted({*wide.index, *years})).interpolate(method="index")
-    return np.exp(logs).loc[list(years)]
-
-
 def _start_mix(generation: pd.DataFrame) -> dict[str, dict[str, float]]:
     """Return {region: {product: TWh}} in the record's last year."""
     start = generation[generation["year"] == RECORD_LAST_YEAR]
@@ -318,7 +370,6 @@ def solar_wind_share_of_room(twh: Mapping[str, float]) -> float:
 
 def forward_generation(
     generation: pd.DataFrame,
-    economy: pd.DataFrame,
     technology_class: Mapping[str, str],
     rule: ForwardRule,
     demand: pd.DataFrame,
@@ -329,7 +380,6 @@ def forward_generation(
 
     Args:
         generation: Observed generation (``hindcast_electricity.load_generation_targets``).
-        economy: GDP and population by region and year (``prepare_economy.load_economy``).
         technology_class: {electricity product: "clean" or "fossil"}.
         rule: The forward rule.
         demand: TWh each region needs, by year and region, from 2025.
@@ -345,24 +395,23 @@ def forward_generation(
     _check_fossil(technology_class)
     planned = demand if clean_planned_for is None else clean_planned_for
     years = [year for year in demand.index if year > RECORD_LAST_YEAR]
-    population = annual_path(economy, "Population", range(RECORD_LAST_YEAR, max(years) + 1))
     mixes = _start_mix(generation)
     nuclear = nuclear_twh(rule, pd.Series({r: mix.get(NUCLEAR, 0.0) for r, mix in mixes.items()}), planned)
     fusion = fusion_twh(rule.fusion, planned.sum(axis="columns"))
 
+    others = sorted({p for mix in mixes.values() for p in mix} - {*SOLAR_WIND, NUCLEAR, *FOSSIL})
+    steady = {product: steady_clean_twh(generation, product, rule.clean_pace, years) for product in others}
+
     rows = []
     for region, start_twh in mixes.items():
-        others = [p for p in start_twh if p not in (*SOLAR_WIND, NUCLEAR, HYDRO, *FOSSIL)]
         start_share = solar_wind_share_of_room(start_twh)
         region_capacity = fossil_capacity[fossil_capacity["region"] == region]
         standing, new_plant = fossil_fleet(rule, region_capacity, start_twh, max(years))
-        people = population[region] / population.loc[RECORD_LAST_YEAR, region]
         for year in years:
             fusion_here = fusion[year] * planned.loc[year, region] / planned.loc[year].sum()
-            set_twh = {
-                NUCLEAR: nuclear.loc[year, region] + fusion_here,
-                HYDRO: start_twh.get(HYDRO, 0.0) * people[year],
-            } | {product: start_twh[product] for product in others}
+            set_twh = {NUCLEAR: float(nuclear.loc[year, region]) + fusion_here} | {
+                product: float(steady[product].loc[year, region]) for product in others if product in start_twh
+            }
             share = logistic_share(start_share, usable_share(rule, region, year), rule.rate, year - RECORD_LAST_YEAR)
             mix = forward_generation_mix(
                 start_twh,
@@ -426,7 +475,6 @@ def extended_generation(generation: pd.DataFrame, forward: pd.DataFrame) -> pd.D
 def forward_electricity_tables(
     generation: pd.DataFrame,
     capacity: pd.DataFrame,
-    economy: pd.DataFrame,
     technology_class: Mapping[str, str],
     rule: ForwardRule,
     demand: pd.DataFrame,
@@ -439,8 +487,6 @@ def forward_electricity_tables(
     carries world rows, as ``technology_recipes.load_capacity`` returns it. ``clean_planned_for``
     is passed to :func:`forward_generation`.
     """
-    forward = forward_generation(
-        generation, economy, technology_class, rule, demand, fossil_capacity, clean_planned_for
-    )
+    forward = forward_generation(generation, technology_class, rule, demand, fossil_capacity, clean_planned_for)
     capacity_ahead = forward_capacity(generation, forward, capacity)
     return extended_generation(generation, forward), extended_capacity(capacity, capacity_ahead)

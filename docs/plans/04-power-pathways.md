@@ -169,7 +169,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
   uses the stand-in from Ember's report, and the stamp says which. *Done when:* a table of 0.75 gives today's numbers exactly in a test; the walk's ceiling
   reads about 72% in 2035, 75% in 2050 and 79% in 2100; and a printed table sets each region beside the IEA. *Default:* the baseline row of
   the pathway table, and 1.15 times the need built. One session. The 2050 total should hardly move: the gain is that the number has a cause and can be argued with.
-- [ ] **2 · The other clean sources grow.** Hydro follows its own record and slows toward what is left to build. Bioenergy and
+- [x] **2 · The other clean sources grow.** *Done 2026-12-23; the result is in the [log](#session-log).* Hydro follows its own record and slows toward what is left to build. Bioenergy and
   geothermal follow theirs. New nuclear goes first where plants already are. *Done when:* each source has a path by region, and the 3,450 TWh gap is closed or explained.
   *Default:* fit on Ember; use the IEA and IAEA only to compare.
 - [ ] **3 · A pace for each region.** Fit solar and wind's speed on each region's 2015–2025. *Done when:* all seven speeds are printed beside the one we use, with
@@ -264,6 +264,37 @@ Storage does not explain them, as finding 2 said.
 
 **What it cost.** The fast case no longer reaches 90% by 2050: with 4 hours of battery it is 79%. That is the honest reading of the table.
 Way et al.'s 90% needs more storage than any case here has.
+
+**Task 2, done.** Hydro, bioenergy and geothermal each go on at their region's own pace of the last ten years, and add a little less each year
+(`electricity_forward.steady_clean_twh`). New nuclear is shared half by where plants are and half by where the need grows (`nuclear_twh`).
+World fossil power in 2050 goes from 29% to 28%.
+
+| World, TWh in 2050 | Before | Now | IEA, Current Policies | Why it still differs |
+|---|---|---|---|---|
+| Hydro | 4,667 | 5,616 | 6,392 | The pace halves every 25 years, our placeholder. North America and Latin America have hardly added any in ten years |
+| Nuclear | 5,504 | 5,504 | about 6,100 | "More than doubles" is read as 2.0, the least it says |
+| Bioenergy | 651 | 1,065 | 1,452 | USA and Canada's has shrunk, so it stays level |
+| Geothermal | 91 | 132 | 415 | The IEA counts on the new, deep kind. That is task 8 |
+| Together | 10,900 | 12,300 | 14,400 | The gap was about 3,450 and is about 2,050 |
+
+So 1,400 TWh of the gap is closed and the rest has a reason.
+
+| Nuclear, TWh in 2050 | By need (before) | Now | IEA, Current Policies, nearest areas |
+|---|---|---|---|
+| USA and Canada | 1,019 | 1,379 | 1,859 (North America) |
+| Europe and Central Asia | 1,203 | 1,547 | 1,399 |
+| Mainland East Asia | 1,132 | 1,239 | 1,409 (China) |
+| South Asia | 960 | 558 | 502 (India) |
+| Africa and Middle East | 590 | 350 | 209 |
+| South East Asia and Pacific Ocean | 357 | 273 | 335 |
+| Latin America and the Caribbean | 243 | 158 | 63 |
+
+*How the half was picked.* Four ways of sharing were set beside the IEA: by need, by existing plants, half and half, and the two multiplied. Half and half sat
+nearest overall and is the easiest to explain. So the comparison is not an independent check of it.
+
+*Does the pace predict?* Fitted on 2011–2020 and asked for 2021–2025, it halves the error for bioenergy (65 TWh against 120 for "no change"), ties for geothermal, and
+is a little worse for hydro (342 against 301), because those years were dry and China built less. We keep it for hydro because no change for 75 years is the stranger claim.
+Mainland East Asia's hydro reaches 2,670 TWh in 2100, nearly twice today's: the figure here most likely to be too high.
 
 
 *2026-12-23.* Plan written with one session of research. It set out to replace a guess and found that the guess has a cause (finding 1), and that the

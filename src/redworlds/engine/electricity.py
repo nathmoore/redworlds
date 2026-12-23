@@ -30,7 +30,8 @@ Nothing here re-solves the system. Apply the step to as many regions as needed, 
 ``engine.io_tables.recalculate_from_technical_coefficients`` once.
 
 **After the record** (2026 on) the step has no observed mix to walk to, so a forward one is
-made from rules: ``logistic_share`` for solar and wind's share, and
+made from rules: ``logistic_share`` for solar and wind's share, ``fading_growth`` for hydro,
+bioenergy and geothermal, and
 ``forward_generation_mix`` for the whole mix of a region in a year, with fossil generation
 as what remains of the region's need.
 The parameters are rows of ``data/baseline/electricity_forward.csv``, read by
@@ -434,6 +435,18 @@ def logistic_share(start_share: float, ceiling: float, rate: float, years: float
         return start_share
     x0 = math.log(start_share / (ceiling - start_share))
     return ceiling / (1.0 + math.exp(-(x0 + rate * years)))
+
+
+def fading_growth(yearly: float, halves_every: float, years: float) -> float:
+    """Return what has been added ``years`` after a start, when each year adds a little less than the last.
+
+    The yearly addition begins at ``yearly`` and halves every ``halves_every`` years, so the total levels
+    off at ``yearly * halves_every / ln 2``. It is for a source whose best sites are used first, such as hydro.
+    """
+    if years < 0.0 or halves_every <= 0.0:
+        raise ValueError("fading growth needs years since the start and a positive half-life")
+    fade = math.log(2.0) / halves_every
+    return yearly * -math.expm1(-fade * years) / fade
 
 
 def forward_generation_mix(

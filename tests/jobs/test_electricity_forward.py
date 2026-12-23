@@ -4,6 +4,7 @@ The arithmetic is tested on a two-region world written by hand; the committed le
 checked for its shape and for the figures it restates. No EXIOBASE download is needed.
 """
 
+import math
 from dataclasses import replace
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from redworlds.jobs.electricity_forward import (
     OIL,
     SOLAR,
     WIND,
+    CleanPace,
     ForwardRule,
     FusionRule,
     forward_capacity,
@@ -32,7 +34,9 @@ from redworlds.jobs.electricity_forward import (
     load_fossil_capacity,
     nuclear_multiplier,
     nuclear_twh,
+    record_pace,
     solar_wind_share_of_room,
+    steady_clean_twh,
     usable_share,
 )
 from redworlds.jobs.prepare_usable_solar_wind import load_usable_solar_wind
@@ -48,6 +52,8 @@ RULE = ForwardRule(
     battery_hours={2025: 0.0},
     usable={WORLD: {0.0: 0.75}},
     nuclear_multipliers={2025: 1.0, 2035: 1.5, 2050: 2.0},
+    nuclear_to_plants=0.5,
+    clean_pace=CleanPace(early=2013, late=2023, halves_every=25.0),
     plant_life={COAL: 45, GAS: 35, OIL: 35},
     new_plant_since=2015,
     fusion=NO_FUSION,
@@ -58,18 +64,19 @@ START_2025 = {
     "North": {COAL: 40.0, GAS: 20.0, OIL: 0.0, NUCLEAR: 10.0, HYDRO: 10.0, SOLAR: 10.0, WIND: 5.0, BIOMASS: 5.0},
     "South": {COAL: 60.0, GAS: 0.0, OIL: 0.0, NUCLEAR: 0.0, HYDRO: 20.0, SOLAR: 15.0, WIND: 0.0, BIOMASS: 5.0},
 }
+# The record: North's hydro has grown by 0.2 TWh a year and South's bioenergy has shrunk by 0.1. All else is level.
+YEARLY_CHANGE = {("North", HYDRO): 0.2, ("South", BIOMASS): -0.1}
 GENERATION = pd.DataFrame(
     [
-        {"region": region, "year": 2025, "variable": product, "value": twh}
+        {
+            "region": region,
+            "year": year,
+            "variable": product,
+            "value": twh + YEARLY_CHANGE.get((region, product), 0.0) * (year - 2025),
+        }
         for region, mix in START_2025.items()
         for product, twh in mix.items()
-    ]
-)
-ECONOMY = pd.DataFrame(
-    [
-        {"region": region, "year": year, "variable": "Population", "value": value}
-        for region in START_2025
-        for year, value in zip((2025, 2050, 2100), (10.0, 11.0, 12.0), strict=True)
+        for year in range(2011, 2026)
     ]
 )
 YEARS = pd.Index(range(2025, 2101))
@@ -93,7 +100,7 @@ CAPACITY = pd.DataFrame(
 
 
 def _forward(demand: pd.DataFrame = DEMAND, planned: pd.DataFrame | None = None) -> pd.DataFrame:
-    return forward_generation(GENERATION, ECONOMY, CLASSES, RULE, demand, CAPACITY, planned)
+    return forward_generation(GENERATION, CLASSES, RULE, demand, CAPACITY, planned)
 
 
 def _mix(forward: pd.DataFrame, region: str, year: int) -> pd.Series:
@@ -111,13 +118,14 @@ def test_generation_meets_the_need_in_every_year_without_negatives() -> None:
 
 
 def test_clean_supply_follows_its_rules() -> None:
-    """Solar and wind keep their split and near their ceiling; hydro follows population; bioenergy stays."""
+    """Solar and wind keep their split and near their ceiling; hydro goes on growing; bioenergy stays."""
     forward = _forward()
     north, south = _mix(forward, "North", 2050), _mix(forward, "South", 2100)
 
     assert north[SOLAR] / north[WIND] == pytest.approx(2.0)
-    assert north[HYDRO] == pytest.approx(11.0)
+    assert north[HYDRO] == pytest.approx(10.0 + 0.2 * 25.0 / math.log(2.0) * 0.5)
     assert north[BIOMASS] == pytest.approx(5.0)
+    assert south[BIOMASS] == pytest.approx(5.0)
     assert solar_wind_share_of_room(south.to_dict()) == pytest.approx(0.75, abs=0.01)
     assert south[[COAL, GAS, OIL]].sum() > 0.0
 
@@ -138,13 +146,44 @@ def test_added_need_is_met_by_fossil_plants_alone() -> None:
     assert change.drop([COAL, GAS, OIL]).abs().max() < 1e-9
 
 
-def test_new_nuclear_goes_where_the_need_grows() -> None:
-    """The world's nuclear doubles by 2050. North needs no more, so the added 10 TWh is South's."""
-    path = nuclear_twh(RULE, pd.Series({"North": 10.0, "South": 0.0}), DEMAND)
+def test_new_nuclear_goes_half_to_plants_and_half_to_need() -> None:
+    """The world's 10 TWh doubles by 2050. North has the plants and South the growth, so each gets 5 more."""
+    start = pd.Series({"North": 10.0, "South": 0.0})
+    path = nuclear_twh(RULE, start, DEMAND)
 
     assert path.loc[2025].to_dict() == {"North": 10.0, "South": 0.0}
-    assert path.loc[2050].to_dict() == pytest.approx({"North": 10.0, "South": 10.0})
+    assert path.loc[2050].to_dict() == pytest.approx({"North": 15.0, "South": 5.0})
     assert path.loc[2100].sum() == pytest.approx(20.0)
+    by_need = nuclear_twh(replace(RULE, nuclear_to_plants=0.0), start, DEMAND)
+    assert by_need.loc[2050].to_dict() == pytest.approx({"North": 10.0, "South": 10.0})
+
+
+def test_a_world_with_no_nuclear_stays_without() -> None:
+    """Twice nothing is nothing, and no share is divided by zero."""
+    path = nuclear_twh(RULE, pd.Series({"North": 0.0, "South": 0.0}), DEMAND)
+
+    assert (path == 0.0).all(axis=None)
+
+
+def test_a_pace_is_read_between_two_averages_and_never_falls() -> None:
+    """0.2 TWh a year where the source grew, none where it shrank; a record too short is refused."""
+    hydro, biomass = (
+        GENERATION[GENERATION["variable"] == product].pivot(index="year", columns="region", values="value")
+        for product in (HYDRO, BIOMASS)
+    )
+
+    assert record_pace(hydro, RULE.clean_pace).to_dict() == pytest.approx({"North": 0.2, "South": 0.0})
+    assert record_pace(biomass, RULE.clean_pace)["South"] == 0.0
+    with pytest.raises(ValueError, match="does not cover"):
+        record_pace(hydro.loc[2015:], RULE.clean_pace)
+
+
+def test_a_steady_source_leaves_2025_and_slows() -> None:
+    """The first year adds about the record's pace, and the 25 years to 2075 add half what the 25 to 2050 did."""
+    path = steady_clean_twh(GENERATION, HYDRO, RULE.clean_pace, [2026, 2050, 2075])["North"]
+
+    assert path[2026] - 10.0 == pytest.approx(0.2, rel=0.02)
+    assert path[2075] - path[2050] == pytest.approx((path[2050] - 10.0) / 2.0)
 
 
 def test_nuclear_multiplier_is_a_straight_line_then_level() -> None:
@@ -180,7 +219,7 @@ def test_fossil_fleet_keeps_young_plants_and_builds_what_was_being_built() -> No
 def test_a_fossil_product_without_a_plant_life_is_refused() -> None:
     """A new fossil product must be given a life before it is walked."""
     with pytest.raises(ValueError, match="no plant life"):
-        forward_generation(GENERATION, ECONOMY, CLASSES | {"Electricity by peat": "fossil"}, RULE, DEMAND, CAPACITY)
+        forward_generation(GENERATION, CLASSES | {"Electricity by peat": "fossil"}, RULE, DEMAND, CAPACITY)
 
 
 def test_forward_capacity_keeps_the_2025_capacity_factor() -> None:
@@ -225,6 +264,8 @@ def test_committed_ledger_has_its_shape_and_its_cases() -> None:
     central = forward_rule(ledger)
     assert central.rate == pytest.approx(0.12)
     assert central.nuclear_multipliers == {2025: 1.0, 2035: 1.48, 2050: 2.0}
+    assert central.nuclear_to_plants == 0.5
+    assert central.clean_pace == CleanPace(early=2013, late=2023, halves_every=25.0)
     assert central.plant_life == {COAL: 45, GAS: 35, OIL: 35}
 
 
@@ -263,9 +304,7 @@ def test_a_table_of_one_figure_gives_the_constant_ceiling_exactly() -> None:
     )
     constant = replace(RULE, ceiling=0.75, usable={WORLD: {0.0: 1.0}})
 
-    expected, found = (
-        forward_generation(GENERATION, ECONOMY, CLASSES, rule, DEMAND, CAPACITY) for rule in (constant, storage)
-    )
+    expected, found = (forward_generation(GENERATION, CLASSES, rule, DEMAND, CAPACITY) for rule in (constant, storage))
 
     pd.testing.assert_frame_equal(found, expected, check_exact=True)
 

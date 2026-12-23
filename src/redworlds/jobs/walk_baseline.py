@@ -706,7 +706,6 @@ def with_forward_electricity(
     generation, capacity = forward_electricity_tables(
         inputs.generation,
         inputs.capacity,
-        inputs.economy,
         inputs.technology_class,
         rule,
         total_demand(electricity_need(inputs, rule, steps)),

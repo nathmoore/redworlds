@@ -116,10 +116,10 @@ record or a result has none.
 
 - **Level:** 3
 - **Fed by:** Everyday electricity; Data centres; Cars and trucks; Heating buildings
-- **What it does:** Clean supply is set first: hydro, nuclear and the rest, then solar and wind, which climb toward what the year's batteries let them supply. Fossil plants fill the gap until they are old, then new ones are built.
+- **What it does:** Clean supply is set first. Hydro, bioenergy and geothermal keep their region's own pace and slow down. New nuclear goes half where plants already are and half where the need grows. Solar and wind then climb toward what the year's batteries let them supply. Fossil plants fill the gap until they are old, then new ones are built.
 - **Rests on:** Hours of battery (0.3 now, 1.8 in 2050, 4 in 2100) and an hourly model of what each hour allows, by region. The age of today's fossil plants, and nuclear growth from the IEA (International Energy Agency).
-- **Leans:** Fossil power is 29% in 2050, beside the IEA's 31% and Medium's 30%. Three regions with cheap gas or coal burn 13 to 17 points less than the IEA expects.
-- **Next:** The other clean sources grow too little, and every region builds at one speed. Then: how many fossil plants are kept, and how much they run (plan 04).
+- **Leans:** Fossil power is 28% in 2050, beside the IEA's 31% and Medium's 30%. Three regions with cheap gas or coal burn 13 to 17 points less than the IEA expects.
+- **Next:** Every region builds solar and wind at one speed. Then: how many fossil plants are kept, and how much they run (plan 04).
 - **Step:** `electricity_mix`
 
 #### Mines, wells and refineries
@@ -222,7 +222,8 @@ record or a result has none.
 | Done | The walk to 2100: every use of fuel has a rule with a driver, and 2023 lands 4.6% under the record | [Plan 03](plans/03-baseline-walk.md), closed 2026-12-23 |
 | Done | Nine tapes solved on the walked worlds, for a 2050 or a 2040 opening, sized to one reactor | [Tape records](design/tape_records.md) |
 | Done | Storage sets how far solar and wind can go | [Plan 04](plans/04-power-pathways.md), task 1 |
-| Now | The other clean sources grow, and each region builds at its own pace | Plan 04, tasks 2 and 3 |
+| Done | Hydro, bioenergy, geothermal and nuclear grow by region | Plan 04, task 2 |
+| Now | Each region builds solar and wind at its own pace | Plan 04, task 3 |
 | Next | Plants that are kept and plants that run; four power pathways side by side; then a new full run | Plan 04, tasks 4 and 5 |
 | Later | What a TWh from a new plant replaces, by season and hour | Plan 04, task 14 |
 | Later | Methane and nitrous oxide after 2011, which every tape's score rests on | [Backlog](backlog.md) |

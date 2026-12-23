@@ -663,10 +663,16 @@ record each time the walk loads, so a changed number is one edit.
   Policies level. The low case has 0.10 and the high case the fitted 0.155. One rate for every region, so a region that starts low catches up later.
 - **Nuclear follows the IEA's Current Policies world growth** (48% above 2025 by 2035, twice
   2025 by 2050, level after; read from the 2026 outlook's text, which gives "about 4% a year" and
-  "more than doubles"). The added part goes to regions in proportion to their added need for
-  electricity. No list of plants under construction is used, so China gets less than it is
-  building, because its need stops growing.
-- **Hydro is held per head; bioenergy and geothermal are held at 2025.**
+  "more than doubles"). Half of the added part goes to regions by the nuclear they made in 2025, and half by how
+  much more electricity they will need (since 2026-12-23, [plan 04](../plans/04-power-pathways.md), task 2; until then all of it went by need). The
+  half is our own number. The first half stands for sites, trained people and rules that exist already. No list of plants under construction is
+  used, so China still gets less than it is building.
+- **Hydro, bioenergy and geothermal go on at their own record's pace, and fade** (same date). Each region adds a year what it added between
+  the averages of 2011–2015 and 2021–2025 (Ember), and that addition halves every 25 years. The 25 is our own placeholder: the best sites go first.
+  It leans low for the world, where it uses under half of the hydro that Xu et al. 2023 find still worth building. It may lean high for Mainland East
+  Asia, which nearly doubles its hydro by 2100. *Before*, hydro was held per head and the other two at 2025.
+  Tested on 2021–2025 from the years before, the pace beats "no change" for bioenergy, ties for geothermal and is slightly worse for hydro,
+  because those were dry years and China built less.
 - **Fossil plants last 45 years (coal) or 35 (gas, oil).** Provisional: the figures are
   conventional and no primary source has been read for them. Age is read from the year
   capacity was added since 2000 (Ember); what stood in 2000 is taken to be evenly aged.
