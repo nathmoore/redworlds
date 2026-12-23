@@ -38,7 +38,7 @@ from redworlds.jobs.electricity_demand import demand_drivers
 from redworlds.jobs.electricity_forward import CENTRAL
 from redworlds.jobs.prepare_electricity import BASELINE_DATA
 from redworlds.jobs.prepare_materials import INCOME, POPULATION
-from redworlds.jobs.prepare_sector_co2 import ROAD, load_sector_co2
+from redworlds.jobs.prepare_sector_co2 import ROAD, load_sector_co2, record_by_region
 from redworlds.jobs.sector_groups import ROAD_PART, road_co2_gt
 
 ROAD_TRANSPORT: str = "road_transport"  # the step's name in the walk
@@ -204,11 +204,6 @@ def road_path(
     return RoadPath(pd.DataFrame(co2), pd.DataFrame(electricity), pd.DataFrame(cars))
 
 
-def road_record(sector_co2: pd.DataFrame) -> pd.DataFrame:
-    """Return the record of road CO2 in Mt by year (down) and region (across)."""
-    return sector_co2[sector_co2["sector_group"] == ROAD].pivot(index="year", columns="region", values="co2_mt")
-
-
 def load_road_path(history: pd.DataFrame, economy: pd.DataFrame, case: str = CENTRAL) -> RoadPath:
     """Work out the step's path from the committed tables and the walk's economy.
 
@@ -218,7 +213,7 @@ def load_road_path(history: pd.DataFrame, economy: pd.DataFrame, case: str = CEN
         case: The case of the electric share of sales.
     """
     drivers = demand_drivers(history, economy, RECORD_LAST_YEAR)
-    return road_path(load_road_ledger(), road_record(load_sector_co2()), drivers, case)
+    return road_path(load_road_ledger(), record_by_region(load_sector_co2(), ROAD), drivers, case)
 
 
 def apply_road_transport(world: pymrio.IOSystem, base: pymrio.IOSystem, path: RoadPath, year: int) -> pymrio.IOSystem:

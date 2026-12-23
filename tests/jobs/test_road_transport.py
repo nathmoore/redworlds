@@ -7,7 +7,7 @@ import pytest
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION, recalculate_from_final_demand
 from redworlds.jobs.electricity_forward import CASES
 from redworlds.jobs.prepare_materials import INCOME, POPULATION
-from redworlds.jobs.prepare_sector_co2 import ROAD, load_sector_co2
+from redworlds.jobs.prepare_sector_co2 import BUILDINGS, ROAD, load_sector_co2, record_by_region
 from redworlds.jobs.road_transport import (
     RoadPath,
     SalesCurve,
@@ -15,11 +15,9 @@ from redworlds.jobs.road_transport import (
     load_road_ledger,
     parameter,
     road_path,
-    road_record,
     sales_curve,
 )
 from redworlds.jobs.sector_groups import (
-    END_USE,
     ROAD_CO2_GG_PER_TJ,
     ROAD_ENERGY_ROW,
     ROAD_PART,
@@ -77,7 +75,7 @@ def test_road_is_a_group_of_its_own_and_the_groups_still_sum_to_the_total(world:
 
     assert ROAD not in plain.index.get_level_values("sector")
     assert split.sum() == pytest.approx(plain.sum())
-    assert split[("reg1", END_USE)] == pytest.approx(0.9 * plain[("reg1", END_USE)])
+    assert split[("reg1", BUILDINGS)] == pytest.approx(0.9 * plain[("reg1", BUILDINGS)])
 
 
 def test_the_step_sets_each_regions_road_co2_and_nothing_else(world: pymrio.IOSystem) -> None:
@@ -170,7 +168,7 @@ def test_a_region_with_a_published_share_for_2035_gets_there_and_the_others_take
 
 
 def test_the_committed_record_gives_every_region_its_road_co2() -> None:
-    record = road_record(load_sector_co2())
+    record = record_by_region(load_sector_co2(), ROAD)
 
     assert list(record.index) == list(range(2011, 2024))
     assert record.drop(columns="World", errors="ignore").shape[1] == 7

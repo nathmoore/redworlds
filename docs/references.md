@@ -590,3 +590,7 @@ otherwise, and to be confirmed at the source before a step reads the row)
 > Greene, D. L., & Leard, B. (2024). On the average lifetime of US light-duty vehicles,
 > about 17 years. Cited in R12 from a secondary source; title, venue and DOI to be taken
 > from the record.
+
+> Abergel, T., & Delmastro, C. (2020). *Is cooling the future of heating?* International Energy
+> Agency, commentary, 13 December. https://www.iea.org/commentaries/is-cooling-the-future-of-heating.
+> Heat pumps give 3 to 4 units of heat per unit of electricity over a season (read in extract).

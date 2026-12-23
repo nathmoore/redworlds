@@ -101,7 +101,7 @@ speed from regions that have already passed this level, re-check every five year
 | 4 | General productivity | `A` | Observed fall in inputs needed per unit of output. The largest brake on emissions in Cap et al.'s leave-one-out test. Excludes the energy savings counted in step 8 | new |
 | 5 | Clean electricity supply | `A`, `Y` | Generation built by source and region; coal and gas retirement by stated plant life (see Electricity) | BUILD operating phase, generalise |
 | 6 | Road transport | `S`, `F_Y`; electricity's `A` and `Y` | Driving against income; electric share of the fleet from an S-curve in sales and fleet turnover; the electricity goes to step 5 | built: `jobs/road_transport.py` |
-| 7 | Heating | `Y`, `F_Y`, `A` | Heat-pump share of heating, capped by boiler turnover; COP about 3 | `apply_swap` |
+| 7 | Buildings | `S`, `F_Y`; electricity's `A` and `Y` | Fuel against income from each region's own level, a yearly fall, and heating that moves off fuel after 2050; the electricity goes to step 5 | built, the simple version: `jobs/buildings.py` |
 | 8 | Industry energy | `A` | Observed efficiency trend by sector; fuel switching; steel and cement by tonnes, a stock per head that saturates with income | steel and cement built; the rest new |
 | 9 | Aviation and shipping | `A`, `S` | Sector trends | new, small |
 | 10 | Methane and nitrous oxide | `S` | Reduction ratios for agriculture, waste and energy | new, small |
@@ -141,7 +141,7 @@ average and could not show it.
 
 **As built (plan 03, tasks 10 and 11).** Demand is a sum of named parts for each region
 (`jobs/electricity_demand.py`): data centres, electric vehicles (handed in by step 6), and a curve
-against income for everything else. Buildings will hand in a part of their own when they are built.
+against income for everything else. Buildings hand in a part of their own, for heating that moves off fuel.
 The rest is as above. Which fossil source fills the gap is read from the plants standing and from
 what each region has been adding, not stated in a ledger.
 

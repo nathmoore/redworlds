@@ -559,8 +559,8 @@ record each time the walk loads, so a changed number is one edit.
   TWh, the curve and growing with income tie at 13%.
 - **Data centres are a named assumption** on top: the IEA's path to 2030, then a share of
   world electricity with a ceiling of 7%. Regions' shares of them never change.
-- **Electric vehicles are a part of their own**, from the road step below. **Heating is not in it
-  yet**; it joins the same way when its step is built.
+- **Electric vehicles are a part of their own**, from the road step below. **Heating that moves off
+  fuel** joins the same way from 2051, from the buildings step.
 
 *What makes it:*
 
@@ -700,12 +700,43 @@ and power stations meet it. What was drawn by 2025 is already in the generation 
 - *Making electric cars* costs what making petrol cars did in 2011: no batteries. Leans low.
 - *Biofuel* is inside the 0.25% a year and has no line of its own.
 
+### The baseline walk: buildings
+
+*Plan 03 task 12, the simple version.*
+
+**What counts as buildings.** The CO₂ of trade and services in the table, and of households' own fuel, both without
+road fuel: 3.18 Gt in 2011, against 2.80 for homes and commercial buildings in CEDS. Only the change is
+used, so the difference in level stays. Heat networks are under power and heat.
+
+**To 2023** each region changes as CEDS says it did. **After 2023** (`jobs/buildings.py`):
+
+- **Each region keeps its own level for good,** because climate sets it. The fit was a little better when countries' levels drew together
+  by 1% a year (error 29% against 30%), and that was refused: it would send India toward Russia's heating.
+- **Fuel moves with income as 1 ÷ (1 + $8,000 ÷ income), and falls 1.25% a year for the same comfort.** Fitted on
+  countries of ten million people or more that burnt at least 10 kg a head in every year, 1980–2022. Below
+  10 kg the record is close to nothing and its ratios are noise. The record cannot tell the pair apart from $5,000 with 1%, which leaves
+  about 80 Mt more in 2050. On years held back (2011–2019) it missed by 15% weighted by size, against 14% for no change.
+- **The 1.25% holds everything that cut fuel in the past:** insulation, better boilers, coal giving way to gas, and heating
+  that moved to electricity or heat networks. It carries on to 2100. Leans low if the easy part is done.
+- **From 2051, 0.8% a year of what still burns fuel moves to electric heating** (0.3 to 1.5), on top of the 1.25%. A named
+  assumption: nothing published says what frozen policy does to boilers after 2050.
+- **A kilogram of CO₂ not burnt takes 1.5 kWh:** a 90% efficient gas boiler replaced by a heat pump that gives three units
+  of heat per unit of electricity. Leans high where the boiler burnt coal or oil, and low where plain electric heaters replace it.
+
+**Cooling has no part of its own.** The curve of electricity against income was fitted on hot countries as well as cool ones.
+If cooling were missing from it, hot countries would have outgrown it. From 2011 to 2022 the middle one of 29 was
+3% above it; from 2000 to 2022 the middle one of 26 was 27% below. A separate part would count it twice. A warming climate adds to cooling and is not in the curve (leans low).
+
+**Left out:** floor area (income stands in for it), the mix of fuels, warmer winters (8 to 9% less heating by 2050
+in Europe, North America and East Asia, R13; leans high), and wood and dung, which the CO₂ record does not count. One
+factor serves every household and service in a region. Gas is still bought, so its supply does not fall (leans high).
+
 ### The baseline walk: crude intensity
 
 *Placeholder, plan 03 task 5.*
 
-Much of what lowers CO₂ per unit of output has no step yet: more efficient engines and
-boilers, industry moving from coal to gas, factories making dearer goods from the same inputs. Until each is built, one rate a year stands in for all of them, for each sector group and
+Much of what lowers CO₂ per unit of output has no step yet: more efficient ships and
+aircraft, industry moving from coal to gas, factories making dearer goods from the same inputs. Until each is built, one rate a year stands in for all of them, for each sector group and
 region. It lands in emission rates only (`S` and `S_Y`, the CO₂ row): output is untouched, so
 when a later step models part of the change in recipes or demand, the rate for that part is set
 back to zero and nothing is counted twice.
@@ -732,7 +763,7 @@ CC BY-NC-ND and could not be committed; with CEDS the check runs on a fresh clon
   assign (0.2 Gt, including military) is put with industry.
 - **International aviation and shipping** (1.35 Gt in 2011) are given by CEDS for the world only,
   and are left out of the comparison. The walk carries them in its air and sea transport, so
-  *buildings and other transport* reads 46% over the record in 2023; with them counted it is 7% over.
+  *other transport* reads 2.4 Gt against 0.9 in 2023; with them counted the record has 2.3.
 - **Coal-seam fires** (0.05 Gt a year, held flat by CEDS) are not counted.
 
 **The rate, 2011–2025.** For each region and group but power and heat, and road transport: the rate a year that,
@@ -765,7 +796,7 @@ for every group and region. The 2026 edition prints no such rate; its growth in 
 with no mechanism.
 
 - **It leans high on CO₂.** Energy per unit of GDP leaves out the fall in CO₂ per unit of
-  energy as industry, buildings and transport switch fuel and electrify.
+  energy as industry and transport switch fuel and electrify.
 - **The handover in 2025 is abrupt.** In 22 of the 35 fitted cells, and in industry in five regions
   of seven, the fitted rate is faster than the IEA's 1.6% a year, so those cells slow at once in
   2025 (Mainland East Asia's industry from −9.1% to −1.6%); the other thirteen speed up.

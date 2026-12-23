@@ -3,9 +3,8 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # the crude intensity step of the baseline walk, a placeholder standing in for every step not
 # yet built (plan 03, task 5). value is a fraction a year (-0.02: CO2 per unit of output falls
 # 2% a year). year is the first year of the period the rate applies to; a period runs to the
-# next row's year (2011-2025, 2025-2035, 2035-2050, 2050 on). Power and heat, and road
-# transport, have no rows: the electricity steps and the road step govern them. Households' own fuel,
-# apart from their cars', follows "Buildings and other transport".
+# next row's year (2011-2025, 2025-2035, 2035-2050, 2050 on). Power and heat, road
+# transport and buildings have no rows: the electricity, road and buildings steps govern them.
 # 2011-2025 (tier committed): fitted so that the walk's CO2 for each group, with the other
 # steps applied, changes from 2011 to 2019 as the record does (data/baseline/sector_co2.csv,
 # from CEDS v_2025_03_18, Hoesly, Smith et al. 2025, CC BY 4.0). The walk itself rests on
@@ -20,16 +19,12 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # and 1.4% a year from 2035 to 2050. Every group and region takes it alike.
 # From 2050 (tier read off): half the 2035-2050 rate, the fallback for a lever with no mechanism.
 # Energy per unit of GDP is not CO2 per unit of output: these rates leave out fuel switching
-# within industry, buildings and transport, so after 2025 they lean high on CO2.
+# within industry and transport, so after 2025 they lean high on CO2.
 # Written by redworlds.jobs.fit_intensity. Do not edit by hand; re-run the job.
 crude_intensity,Africa and Middle East,2011,Agriculture,-0.0355,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
 crude_intensity,Africa and Middle East,2025,Agriculture,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Africa and Middle East,2035,Agriculture,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Africa and Middle East,2050,Agriculture,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
-crude_intensity,Africa and Middle East,2011,Buildings and other transport,-0.00486,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
-crude_intensity,Africa and Middle East,2025,Buildings and other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
-crude_intensity,Africa and Middle East,2035,Buildings and other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
-crude_intensity,Africa and Middle East,2050,Buildings and other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Africa and Middle East,2011,"Cement, fuel",-0.02925,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Africa and Middle East,2025,"Cement, fuel",-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Africa and Middle East,2035,"Cement, fuel",-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -42,6 +37,10 @@ crude_intensity,Africa and Middle East,2011,Industry,-0.01264,fraction a year,pl
 crude_intensity,Africa and Middle East,2025,Industry,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Africa and Middle East,2035,Industry,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Africa and Middle East,2050,Industry,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
+crude_intensity,Africa and Middle East,2011,Other transport,-0.00532,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
+crude_intensity,Africa and Middle East,2025,Other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
+crude_intensity,Africa and Middle East,2035,Other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
+crude_intensity,Africa and Middle East,2050,Other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Africa and Middle East,2011,Steel,-0.01451,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Africa and Middle East,2025,Steel,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Africa and Middle East,2035,Steel,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -54,10 +53,6 @@ crude_intensity,Europe and Central Asia,2011,Agriculture,-0.02151,fraction a yea
 crude_intensity,Europe and Central Asia,2025,Agriculture,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Europe and Central Asia,2035,Agriculture,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Europe and Central Asia,2050,Agriculture,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
-crude_intensity,Europe and Central Asia,2011,Buildings and other transport,-0.01878,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
-crude_intensity,Europe and Central Asia,2025,Buildings and other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
-crude_intensity,Europe and Central Asia,2035,Buildings and other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
-crude_intensity,Europe and Central Asia,2050,Buildings and other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Europe and Central Asia,2011,"Cement, fuel",-0.02925,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Europe and Central Asia,2025,"Cement, fuel",-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Europe and Central Asia,2035,"Cement, fuel",-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -70,6 +65,10 @@ crude_intensity,Europe and Central Asia,2011,Industry,-0.01266,fraction a year,p
 crude_intensity,Europe and Central Asia,2025,Industry,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Europe and Central Asia,2035,Industry,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Europe and Central Asia,2050,Industry,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
+crude_intensity,Europe and Central Asia,2011,Other transport,-0.02309,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
+crude_intensity,Europe and Central Asia,2025,Other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
+crude_intensity,Europe and Central Asia,2035,Other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
+crude_intensity,Europe and Central Asia,2050,Other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Europe and Central Asia,2011,Steel,-0.01451,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Europe and Central Asia,2025,Steel,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Europe and Central Asia,2035,Steel,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -82,10 +81,6 @@ crude_intensity,Latin America and the Caribbean,2011,Agriculture,-0.01932,fracti
 crude_intensity,Latin America and the Caribbean,2025,Agriculture,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2035,Agriculture,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2050,Agriculture,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
-crude_intensity,Latin America and the Caribbean,2011,Buildings and other transport,-0.01319,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
-crude_intensity,Latin America and the Caribbean,2025,Buildings and other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
-crude_intensity,Latin America and the Caribbean,2035,Buildings and other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
-crude_intensity,Latin America and the Caribbean,2050,Buildings and other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2011,"Cement, fuel",-0.02925,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2025,"Cement, fuel",-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2035,"Cement, fuel",-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -98,6 +93,10 @@ crude_intensity,Latin America and the Caribbean,2011,Industry,-0.02356,fraction 
 crude_intensity,Latin America and the Caribbean,2025,Industry,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2035,Industry,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2050,Industry,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
+crude_intensity,Latin America and the Caribbean,2011,Other transport,-0.00645,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
+crude_intensity,Latin America and the Caribbean,2025,Other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
+crude_intensity,Latin America and the Caribbean,2035,Other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
+crude_intensity,Latin America and the Caribbean,2050,Other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2011,Steel,-0.01451,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2025,Steel,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Latin America and the Caribbean,2035,Steel,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -110,10 +109,6 @@ crude_intensity,Mainland East Asia,2011,Agriculture,-0.03868,fraction a year,pla
 crude_intensity,Mainland East Asia,2025,Agriculture,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Mainland East Asia,2035,Agriculture,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Mainland East Asia,2050,Agriculture,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
-crude_intensity,Mainland East Asia,2011,Buildings and other transport,-0.0382,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
-crude_intensity,Mainland East Asia,2025,Buildings and other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
-crude_intensity,Mainland East Asia,2035,Buildings and other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
-crude_intensity,Mainland East Asia,2050,Buildings and other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Mainland East Asia,2011,"Cement, fuel",-0.02925,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Mainland East Asia,2025,"Cement, fuel",-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Mainland East Asia,2035,"Cement, fuel",-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -126,6 +121,10 @@ crude_intensity,Mainland East Asia,2011,Industry,-0.09119,fraction a year,placeh
 crude_intensity,Mainland East Asia,2025,Industry,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Mainland East Asia,2035,Industry,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,Mainland East Asia,2050,Industry,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
+crude_intensity,Mainland East Asia,2011,Other transport,0.01149,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
+crude_intensity,Mainland East Asia,2025,Other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
+crude_intensity,Mainland East Asia,2035,Other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
+crude_intensity,Mainland East Asia,2050,Other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,Mainland East Asia,2011,Steel,-0.01451,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,Mainland East Asia,2025,Steel,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,Mainland East Asia,2035,Steel,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -138,10 +137,6 @@ crude_intensity,South Asia,2011,Agriculture,-0.02643,fraction a year,placeholder
 crude_intensity,South Asia,2025,Agriculture,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South Asia,2035,Agriculture,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,South Asia,2050,Agriculture,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
-crude_intensity,South Asia,2011,Buildings and other transport,-0.02021,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
-crude_intensity,South Asia,2025,Buildings and other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
-crude_intensity,South Asia,2035,Buildings and other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
-crude_intensity,South Asia,2050,Buildings and other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,South Asia,2011,"Cement, fuel",-0.02925,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,South Asia,2025,"Cement, fuel",-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South Asia,2035,"Cement, fuel",-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -154,6 +149,10 @@ crude_intensity,South Asia,2011,Industry,-0.01773,fraction a year,placeholder,ba
 crude_intensity,South Asia,2025,Industry,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South Asia,2035,Industry,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,South Asia,2050,Industry,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
+crude_intensity,South Asia,2011,Other transport,-0.004,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
+crude_intensity,South Asia,2025,Other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
+crude_intensity,South Asia,2035,Other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
+crude_intensity,South Asia,2050,Other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,South Asia,2011,Steel,-0.01451,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,South Asia,2025,Steel,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South Asia,2035,Steel,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -166,10 +165,6 @@ crude_intensity,South East Asia and Pacific Ocean,2011,Agriculture,-0.02083,frac
 crude_intensity,South East Asia and Pacific Ocean,2025,Agriculture,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2035,Agriculture,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2050,Agriculture,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
-crude_intensity,South East Asia and Pacific Ocean,2011,Buildings and other transport,-0.01947,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
-crude_intensity,South East Asia and Pacific Ocean,2025,Buildings and other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
-crude_intensity,South East Asia and Pacific Ocean,2035,Buildings and other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
-crude_intensity,South East Asia and Pacific Ocean,2050,Buildings and other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2011,"Cement, fuel",-0.02925,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2025,"Cement, fuel",-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2035,"Cement, fuel",-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -182,6 +177,10 @@ crude_intensity,South East Asia and Pacific Ocean,2011,Industry,-0.0187,fraction
 crude_intensity,South East Asia and Pacific Ocean,2025,Industry,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2035,Industry,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2050,Industry,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
+crude_intensity,South East Asia and Pacific Ocean,2011,Other transport,0.00517,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
+crude_intensity,South East Asia and Pacific Ocean,2025,Other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
+crude_intensity,South East Asia and Pacific Ocean,2035,Other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
+crude_intensity,South East Asia and Pacific Ocean,2050,Other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2011,Steel,-0.01451,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2025,Steel,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,South East Asia and Pacific Ocean,2035,Steel,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -194,10 +193,6 @@ crude_intensity,USA and Canada,2011,Agriculture,-0.0355,fraction a year,placehol
 crude_intensity,USA and Canada,2025,Agriculture,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,USA and Canada,2035,Agriculture,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,USA and Canada,2050,Agriculture,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
-crude_intensity,USA and Canada,2011,Buildings and other transport,-0.01091,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
-crude_intensity,USA and Canada,2025,Buildings and other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
-crude_intensity,USA and Canada,2035,Buildings and other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
-crude_intensity,USA and Canada,2050,Buildings and other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,USA and Canada,2011,"Cement, fuel",-0.02925,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,USA and Canada,2025,"Cement, fuel",-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,USA and Canada,2035,"Cement, fuel",-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
@@ -210,6 +205,10 @@ crude_intensity,USA and Canada,2011,Industry,-0.02427,fraction a year,placeholde
 crude_intensity,USA and Canada,2025,Industry,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,USA and Canada,2035,Industry,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
 crude_intensity,USA and Canada,2050,Industry,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
+crude_intensity,USA and Canada,2011,Other transport,0.0025,fraction a year,placeholder,background,committed,Fitted: walk's group CO2 (other steps on) to the record's change 2011-2019 (CEDS v_2025_03_18 via data/baseline/sector_co2.csv); carried to 2025,CC BY 4.0
+crude_intensity,USA and Canada,2025,Other transport,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
+crude_intensity,USA and Canada,2035,Other transport,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0
+crude_intensity,USA and Canada,2050,Other transport,-0.007,fraction a year,placeholder,background,read off,Half the IEA's 2035-2050 rate: plan 03's fallback for a lever with no mechanism (R17),CC BY 4.0
 crude_intensity,USA and Canada,2011,Steel,-0.01451,fraction a year,placeholder,background,committed,World CO2 per tonne 2011-2019 (data/baseline/material_history.csv: CEDS v_2025_03_18 over tonnes); one rate for every region; carried to 2025,CC BY 4.0
 crude_intensity,USA and Canada,2025,Steel,-0.016,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.6%/yr to 2035",CC BY 4.0
 crude_intensity,USA and Canada,2035,Steel,-0.014,fraction a year,placeholder,background,read off,"IEA WEO 2025 §3.3 p. 125: CPS end-use energy per unit of GDP, -1.4%/yr 2035-2050",CC BY 4.0

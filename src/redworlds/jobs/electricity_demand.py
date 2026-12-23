@@ -9,8 +9,8 @@ Each part answers for one kind of use and gives TWh by year (down) and region (a
 - **Data centres** (:func:`data_centres`): a named assumption. A published path to 2030, then a
   share of world electricity on an S-curve to a ceiling, split between regions by fixed shares.
 
-Cars and heating are not parts yet: their electricity is whatever the curve holds. A step that
-works one out hands it to :func:`demand_parts` as an extra part, and nothing else changes.
+Electric vehicles and heating that moves off fuel come from the road and buildings steps, which hand them to
+:func:`demand_parts` as extra parts. Cooling is in the curve: it was fitted on hot countries too.
 
 The walk makes each region generate the sum. How hard that is to reach (the factor on every
 buyer's electricity) is a result, printed by ``just forward-electricity``.

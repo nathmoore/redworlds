@@ -1299,6 +1299,23 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     its own curve, with a ceiling that falls with density (Dargay et al. 2007; R34): the
     dial a compact-cities tape would move.
 
+#### From session S1
+
+- [x] **Task 12 · Buildings.** Step 7; level 2. *Done 2026-12-23, tenth session.* Homes and services: the fuel burnt on site, and
+  its slow move to electricity.
+  - *Does.* Buildings' own fuel as a sector group of its own. To 2023 the record (CEDS, homes and
+    services). After it, fuel per head against income, a yearly fall in fuel for the same comfort, and from
+    2051 heating that moves off fuel at the stated rate, whose electricity joins the need.
+  - *Done when* buildings' direct CO₂ follows the record to 2023, the heating rows of
+    `data/baseline/ledger.csv` are read by the walk, and cooling is either shown to be in the electricity
+    curve already or added as a part.
+  - *Leave out at this level,* and say so: floor area, the mix of fuels, warmer winters.
+    Income may explain heating fuel poorly, since climate matters more; if the fit says so, let each region move from its
+    own level at a stated rate.
+  - *Decided.* Cooling and the electrification of heating are named assumptions
+    (2026-11-15; Q16, Q28).
+  - *Read.* R13, R31.
+
 ## Session entries, sixth to ninth (moved 2026-12-23)
 
 ### Ninth session, 2026-11-16: session 1C, the ledger and scoreboard 1

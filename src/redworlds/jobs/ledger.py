@@ -77,6 +77,8 @@ LEDGER_TABLES: tuple[Path, ...] = tuple(
         "materials.csv",
         "road_need.csv",
         "road_transport.csv",
+        "buildings_need.csv",
+        "buildings.csv",
         "intensity_rates.csv",
         "ledger.csv",
     )
@@ -120,7 +122,7 @@ STEP_IDS: dict[str, tuple[int, ...]] = {
     "capital": (12,),
     "trade": (13,),
     CAPTURE_REMOVAL: (),  # outside the table: not one of the thirteen
-    CRUDE_INTENSITY: (4, 6, 7, 8, 9),  # the placeholder that stands in for them
+    CRUDE_INTENSITY: (4, 8, 9),  # the placeholder that stands in for them
 }
 
 # technology_costs.csv has no step column: its rows are the cost of building clean electricity.

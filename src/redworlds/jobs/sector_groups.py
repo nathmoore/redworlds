@@ -1,7 +1,7 @@
 """The sector groups the walk's CO2 is checked and fitted by, and the crude intensity step's inputs.
 
 The walk's emissions are sorted into a few groups (power and heat, industry, fuel supply,
-road transport, buildings with other transport, agriculture, waste) so they can be set beside the sector
+road transport, other transport, buildings, agriculture, waste) so they can be set beside the sector
 record and so the crude intensity step can give each group its own rate. This module says
 which EXIOBASE products, and which groups of the record, make each one. It reads two small
 committed tables and imports nothing from the walk, so the walk, the sector check
@@ -11,8 +11,10 @@ committed tables and imports nothing from the walk, so the walk, the sector chec
 builder's vans, a haulier's trucks. The table says how much road fuel each industry and each
 region's households use, and :func:`split_road_co2` puts the CO2 of it in an account of its own.
 
-**The rest of households' own fuel** (gas in boilers) joins buildings and other transport in one
-group, set against the record's buildings plus transport other than road.
+**The rest of households' own fuel** (gas in boilers) joins services in the buildings group.
+
+**Other transport** is rail, ships, aircraft and pipelines. The walk's holds international flights and
+ships; the record gives those for the world only, so the two are not yet alike.
 """
 
 from pathlib import Path
@@ -44,16 +46,16 @@ CRUDE_INTENSITY: str = "crude_intensity"
 HOUSEHOLDS: str = "Households' own fuel"
 POWER: str = POWER_AND_HEAT
 INDUSTRY: str = "Industry"
-END_USE: str = "Buildings and other transport"
+OTHER_TRANSPORT: str = "Other transport"
 
 # How the model's sectors and the record's sectors are grouped.
 MODEL_GROUPS: dict[str, str] = {
     "Power and heat": POWER,
     "Industry": INDUSTRY,
     "Fuel supply": FUEL_SUPPLY,
-    "Transport": END_USE,
-    "Buildings and services": END_USE,
-    HOUSEHOLDS: END_USE,
+    "Transport": OTHER_TRANSPORT,
+    "Buildings and services": BUILDINGS,
+    HOUSEHOLDS: BUILDINGS,
     "Agriculture": AGRICULTURE,
     "Waste": WASTE,
 }
@@ -63,8 +65,8 @@ OBSERVED_GROUPS: dict[str, str] = {
     INDUSTRY_PROCESSES: INDUSTRY,
     FUEL_SUPPLY: FUEL_SUPPLY,
     ROAD: ROAD,
-    TRANSPORT: END_USE,
-    BUILDINGS: END_USE,
+    TRANSPORT: OTHER_TRANSPORT,
+    BUILDINGS: BUILDINGS,
     AGRICULTURE: AGRICULTURE,
     WASTE: WASTE,
 }
@@ -173,7 +175,7 @@ def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) ->
     """Return modelled CO2 in Gt by region and comparison group.
 
     Industries are grouped by the sector of their product; households' own fuel joins the
-    end-use group. Where the table carries road transport's account (:func:`split_road_co2`),
+    buildings group. Where the table carries road transport's account (:func:`split_road_co2`),
     road fuel is taken out of both and is a group of its own.
     """
     road = road_co2_gt(mrio) if road_part(mrio) else None
@@ -184,7 +186,7 @@ def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) ->
     groups = industry.index.get_level_values(1).map(product_sector).map(MODEL_GROUPS)
     by_group = industry.groupby([regions, groups]).sum()
     households = account.F_Y.loc[CO2_STRESSOR].groupby(level=0).sum()
-    households.index = pd.MultiIndex.from_product([households.index, [END_USE]])
+    households.index = pd.MultiIndex.from_product([households.index, [BUILDINGS]])
     combined = pd.concat([by_group, households]).groupby(level=[0, 1]).sum() * GT_PER_GG
     if road is not None:
         road.index = pd.MultiIndex.from_product([road.index, [ROAD]])

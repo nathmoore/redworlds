@@ -1,0 +1,17 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# Buildings in the baseline walk after 2023: heating that moves off fuel. Read by redworlds.jobs.buildings,
+# which says what is done with each row. How fuel moves with income is in buildings_need.csv.
+#
+# The move of heating off fuel is a named assumption with three dials, each in three cases (low, central,
+# high): start (its first year), speed (the share of what still burns fuel that moves each year) and ceiling.
+# status: provisional = used as stated; placeholder = our estimate. Hand-entered.
+buildings,World,2026,heating_off_fuel_start_central,2051,year,provisional,named assumption,committed,"Slow to 2050, as in the IEA's Current Policies, which holds heat-pump sales flat; from 2051 boilers that wear out are replaced by electric heating (decided 2026-11-15, Q28)",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_start_low,2051,year,provisional,named assumption,committed,"As central: the range is on speed",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_start_high,2051,year,provisional,named assumption,committed,"As central: the range is on speed",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_speed_central,0.008,share of heating a year,provisional,named assumption,committed,"Of what still burns fuel, 0.8% moves off it each year after 2050: a third of heating by 2100, and 1.1 Gt of buildings' CO2 left (R13, Q28)",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_speed_low,0.003,share of heating a year,provisional,named assumption,committed,"R13 and Q28: low end",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_speed_high,0.015,share of heating a year,provisional,named assumption,committed,"R13 and Q28: high end",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_ceiling_central,1.0,share of heating,provisional,named assumption,committed,"All heating can move; not reached by 2100 at any of the three speeds",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_ceiling_low,1.0,share of heating,provisional,named assumption,committed,"As central",CC BY-SA 4.0
+buildings,World,2026,heating_off_fuel_ceiling_high,1.0,share of heating,provisional,named assumption,committed,"As central",CC BY-SA 4.0
+buildings,World,2026,heating_kwh_per_kg_co2,1.5,kWh drawn per kg of heating CO2 replaced,placeholder,background,read off,"A gas boiler that is 90% efficient (0.202 kg of CO2 per kWh of gas: IPCC 2006 Guidelines, vol. 2, table 2.2) replaced by a heat pump giving 3 units of heat per unit of electricity, the low end of the 3 to 4 the IEA reports over a season (Is cooling the future of heating?, 2020). Direct electric heating would draw three times this",CC BY-SA 4.0

@@ -151,6 +151,11 @@ def load_sector_co2(path: Path = SECTOR_CO2) -> pd.DataFrame:
     return pd.read_csv(path, comment="#")
 
 
+def record_by_region(sector_co2: pd.DataFrame, group: str) -> pd.DataFrame:
+    """Return one sector group's CO2 in Mt by year (down) and region (across)."""
+    return sector_co2[sector_co2["sector_group"] == group].pivot(index="year", columns="region", values="co2_mt")
+
+
 def main() -> None:
     """Rebuild data/baseline/sector_co2.csv from the raw CEDS file."""
     if not CEDS_RAW.exists():

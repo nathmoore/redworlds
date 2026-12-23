@@ -22,8 +22,8 @@ from redworlds.jobs.fit_intensity import (
 )
 from redworlds.jobs.sector_groups import (
     CEMENT_RATE,
-    END_USE,
     INDUSTRY,
+    OTHER_TRANSPORT,
     POWER,
     STEEL_RATE,
     load_intensity_rates,
@@ -95,7 +95,7 @@ def _rates(fitted_rate_value: float = -0.02) -> pd.DataFrame:
     fitted = pd.DataFrame(
         [
             {"region": "North", "group": INDUSTRY, "rate": fitted_rate_value, "note": ""},
-            {"region": "North", "group": END_USE, "rate": 0.01, "note": ""},
+            {"region": "North", "group": OTHER_TRANSPORT, "rate": 0.01, "note": ""},
         ]
     )
     return rate_rows(fitted)

@@ -18,6 +18,7 @@ import pytest
 
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs import materials
+from redworlds.jobs.buildings import BUILDINGS_STEP, HEATING_ELECTRICITY
 from redworlds.jobs.electricity_demand import total_demand
 from redworlds.jobs.electricity_forward import FORWARD_LEDGER, forward_rule, load_forward_ledger
 from redworlds.jobs.materials import MATERIALS, MaterialsInputs
@@ -319,6 +320,22 @@ def test_materials_step_without_its_inputs_fails_clearly(test_mrio: pymrio.IOSys
 def test_road_step_without_its_path_fails_clearly(test_mrio: pymrio.IOSystem) -> None:
     with pytest.raises(ValueError, match="no road path"):
         walk_to(test_mrio, 2030, _inputs(), steps=(ROAD_TRANSPORT,))
+
+
+def test_buildings_step_without_its_path_fails_clearly(test_mrio: pymrio.IOSystem) -> None:
+    with pytest.raises(ValueError, match="no buildings path"):
+        walk_to(test_mrio, 2030, _inputs(), steps=(BUILDINGS_STEP,))
+
+
+def test_electric_heating_joins_the_need_after_2050_only_in_a_run_with_the_buildings_step() -> None:
+    inputs, rule = load_walk_inputs(force_fallback_gdp=True), forward_rule(load_forward_ledger())
+
+    with_heating = electricity_need(inputs, rule, STEPS)
+    without = electricity_need(inputs, rule, tuple(step for step in STEPS if step != BUILDINGS_STEP))
+
+    assert set(with_heating) - set(without) == {HEATING_ELECTRICITY}
+    assert (with_heating[HEATING_ELECTRICITY].loc[2050] == 0.0).all()
+    assert (with_heating[HEATING_ELECTRICITY].loc[2100] > 0.0).all()
 
 
 def test_electric_vehicles_join_the_need_for_electricity_only_in_a_run_with_the_road_step() -> None:

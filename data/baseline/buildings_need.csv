@@ -1,0 +1,10 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# How the fuel burnt in homes and services moves with income, in the baseline walk after 2023: kg of CO2 a
+# head = the region's own 2023 level, times the change since in 1 / (1 + (half_income / income) **
+# steepness), times the yearly fall in fuel for the same comfort. Heating that moves off fuel after 2050
+# is taken off it afterwards (buildings.csv).
+# Written by redworlds.jobs.fit_buildings from CEDS v_2025_03_18 (CC BY 4.0), the Maddison Project
+# Database 2023 (CC BY 4.0) and UN population (CC BY 3.0 IGO). Do not edit by hand; re-run the job.
+buildings,World,2024,buildings_need_half_income,8000.0,2011 international dollars a head,provisional,background,committed,"Best of a grid on countries of ten million people or more that burn 10 kg a head or more, 1980-2022 (error 30%, weighted by CO2; 15% on 2011-2019 when fitted to 2011, where no change per head gives 14%)",CC BY 4.0
+buildings,World,2024,buildings_need_steepness,1.0,exponent,provisional,background,committed,"Best of a grid on countries of ten million people or more that burn 10 kg a head or more, 1980-2022 (error 30%, weighted by CO2; 15% on 2011-2019 when fitted to 2011, where no change per head gives 14%)",CC BY 4.0
+buildings,World,2024,buildings_fuel_yearly_fall,0.0125,fall a year in fuel for the same comfort,provisional,background,committed,"Best of a grid on countries of ten million people or more that burn 10 kg a head or more, 1980-2022 (error 30%, weighted by CO2; 15% on 2011-2019 when fitted to 2011, where no change per head gives 14%)",CC BY 4.0

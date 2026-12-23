@@ -16,8 +16,8 @@ One row is one sitting.
 | | Session | Tasks | Status | What it needs from Nathan |
 |---|---|---|---|---|
 | | Growth, spending, electricity, steel and cement, road | [done cards](03-history.md#task-cards-that-are-done-moved-2026-12-23) | **Done** | |
-| **S1** | Buildings, the simple version | [12](#s1-buildings) | **Next** | Nothing |
-| **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | To do | Nothing |
+| **S1** | Buildings, the simple version | [12](#s1-buildings) | **Done** 2026-12-23 | Nothing |
+| **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | **Next** | Nothing |
 | **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | To do | Nothing |
 | **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | To do | **Checkpoint 2.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | To do | Nothing, once checkpoint 2 is answered |
@@ -31,15 +31,15 @@ every loose connection either closed or stated with which way it leans. Anything
 
 ## Resume here
 
-*Written 2026-12-23, tenth session, after task 11, the reorder and the regional electric-car pace.*
+*Written 2026-12-23, tenth session, after S1.*
 
-**Where the walk is.** 35.0 Gt in 2050 and 41.1 Gt in 2100, against Medium's 34 and 33, and inside the
-range of the seven Medium runs in both years. Electricity, steel and cement, and road transport have
-mechanisms of their own. About a third of the fall from growth alone still rests on the crude
+**Where the walk is.** 34.3 Gt in 2050 and 36.7 Gt in 2100, against Medium's 34 and 33, and inside the
+range of the seven Medium runs in both years. Electricity, steel and cement, road transport and buildings have
+steps of their own. About a quarter of the fall from growth alone still rests on the crude
 step. Stamps and tables are in
 [`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md#the-walk-to-2100-three-runs).
 
-**Next.** S1, buildings. [Road transport](../design/how_we_predict_the_future.md#6-road-transport)
+**Next.** S2, aviation and shipping. [Road transport](../design/how_we_predict_the_future.md#6-road-transport)
 is the pattern to copy: split the fuel out of the table into an account of its own, follow the
 record to 2023, then a rule in replaceable parts, with its electricity handed to
 `electricity_demand.demand_parts`. The country fit is ready to reuse (`jobs/country_need.py`).
@@ -175,7 +175,7 @@ level is a fine place to finish where the domain moves little; the last column s
 | 4 General productivity | 1 | 2 | S3 | Sets the pace after 2050 |
 | 5 Electricity | 3 | 3 | done | The largest step |
 | 6 Road transport | 3 | 3 | done | 5 Gt in 2050, 18 in 2100 |
-| 7 Buildings | 1 | 2 | S1 | Most of what separates Europe and North America from Medium, with industry |
+| 7 Buildings | 2 | 2 | done | 5 Gt in 2050, 15 in 2100 |
 | 8 Steel and cement | 3 | 3 | done | |
 | 8 Other industry, and fuel supply | 1 | 2 | S3 | The largest rate in the crude step |
 | 9 Aviation and shipping | 1 | 2 | S2 | Medium's fastest-growing source after 2050 |
@@ -193,9 +193,9 @@ level is a fine place to finish where the domain moves little; the last column s
 | Data centres | Electricity need | Their share of world electricity | Connected |
 | Electricity need | Power plants | What must be generated; fossil fills the gap | Connected |
 | Power plants | Coal, gas and oil supply | The fuel they buy | Connected, through the table's recipes |
-| Buildings | Electricity need | Heating moved off fuel, and cooling | **Open: S1.** Cooling is partly in the need curve already, since it was fitted on countries that have it. Check before adding a part, so none is counted twice |
+| Buildings | Electricity need | Heating moved off fuel | Connected. Cooling is in the need curve already: hot countries have not outgrown it |
 | Road and buildings | Fuel supply | Fuel no longer burnt is no longer refined | **Open: S3.** Leans high until then |
-| Aviation and shipping | The record | International flights and ships counted on both sides | **Open: S2.** Makes *buildings and other transport* read 46% over the record in 2023; about 7% once counted |
+| Aviation and shipping | The record | International flights and ships counted on both sides | **Open: S2.** Makes *other transport* read 2.4 Gt against 0.9 in 2023; the record is 2.3 once they are counted |
 | Every step | The crude rates | Rates re-fitted when a step before 2019 changes | By hand: `just fit-intensity` |
 | Power, cars, buildings | Steel and cement | The materials they are built of | Open, and staying so: tonnes follow income. Not sized |
 | The walk | The tapes | The 2050 world | **Open: S5** |
@@ -373,20 +373,8 @@ own data (28) go to the bench. The reasons are in the tenth session's last entry
 
 ### S1: buildings
 
-- [ ] **Task 12 · Buildings.** Step 7; level 2. Homes and services: the fuel burnt on site, and
-  its slow move to electricity.
-  - *Does.* Buildings' own fuel as a sector group of its own. To 2023 the record (CEDS, homes and
-    services). After it, fuel per head against income, a yearly fall in fuel for the same comfort, and from
-    2051 heating that moves off fuel at the stated rate, whose electricity joins the need.
-  - *Done when* buildings' direct CO₂ follows the record to 2023, the heating rows of
-    `data/baseline/ledger.csv` are read by the walk, and cooling is either shown to be in the electricity
-    curve already or added as a part.
-  - *Leave out at this level,* and say so: floor area, the mix of fuels, warmer winters.
-    Income may explain heating fuel poorly, since climate matters more; if the fit says so, let each region move from its
-    own level at a stated rate.
-  - *Decided.* Cooling and the electrification of heating are named assumptions
-    (2026-11-15; Q16, Q28).
-  - *Read.* R13, R31.
+Done 2026-12-23; the card is in [the history file](03-history.md#task-cards-that-are-done-moved-2026-12-23), what was
+built in [step 7](../design/how_we_predict_the_future.md#7-buildings).
 
 ### S2: aviation and shipping
 
@@ -491,6 +479,30 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the tenth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, S1, 2026-12-23: task 12, buildings
+
+**Set out to do.** The simple version: the record to 2023, fuel against income after it, and heating that moves off
+fuel from 2051.
+
+**Built.** `jobs/buildings.py` and its fit, `jobs/fit_buildings.py`. The check's combined group is now two, *buildings* and
+*other transport*, and the crude step keeps only the second. Its rates were re-fitted. The heating rows moved from the stated
+ledger to `buildings.csv`, where the walk reads them.
+
+**Found.**
+
+1. **The world is at 34.3 Gt in 2050 and 36.7 in 2100,** from 35.0 and 41.1 (run `walk`, stamp `572f38df5055`). The
+   crude step had let heating grow with the economy. The placeholder's share of the fall is a quarter, from a third.
+2. **Income explains heating poorly, as the card warned.** On years held back the rule ties with "nothing changes". Each region
+   keeps its own level; it is fitted for how income and time move it, and does better than no change over twenty years and more.
+3. **Buildings fall 10% to 2050, as the IEA's Current Policies has it,** and were not fitted to that.
+4. **Cooling is in the electricity curve already.** Hot countries have not outgrown it. No part was added, and cooling has no
+   dials of its own any more (Q16).
+
+**Changed in the plan.** Nothing in the order. *Other transport* now stands alone in the check and fails it, for the reason S2 is there to fix.
+
+**Not verified.** The 1.5 kWh a kilogram for electric heating rests on one IEA commentary, read in extract. The IEA's −10% is its
+2025 edition's. The integration tests were not run.
 
 ### Tenth session, after the reorder, 2026-12-23: electric cars follow the IEA by region
 

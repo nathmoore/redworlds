@@ -86,6 +86,15 @@ from redworlds.engine.io_tables import (
 from redworlds.engine.need import NeedCurve
 from redworlds.engine.spending import shift_spending_mix
 from redworlds.jobs.build_baseline import TABLE_FORMAT, WALK_BASE_NAME
+from redworlds.jobs.buildings import (
+    BUILDINGS_LEDGER,
+    BUILDINGS_NEED,
+    BUILDINGS_STEP,
+    HEATING_ELECTRICITY,
+    BuildingsPath,
+    apply_buildings,
+    load_buildings_path,
+)
 from redworlds.jobs.electricity_demand import DEMAND_LEDGER, demand_drivers, demand_parts, load_need_curve, total_demand
 from redworlds.jobs.electricity_forward import (
     FORWARD_LEDGER,
@@ -170,6 +179,7 @@ STEPS: tuple[str, ...] = (
     MATERIALS,
     ELECTRICITY_USE,
     ROAD_TRANSPORT,
+    BUILDINGS_STEP,
     CRUDE_INTENSITY,
 )
 
@@ -195,6 +205,8 @@ INPUT_FILES: tuple[Path, ...] = (
     SECTOR_CO2,
     ROAD_NEED,
     ROAD_LEDGER,
+    BUILDINGS_NEED,
+    BUILDINGS_LEDGER,
     INTENSITY_RATES,
     SECTOR_CONCORDANCE,
     STATED_LEDGER,
@@ -289,6 +301,7 @@ class WalkInputs:
         materials: Steel and cement by region and year, or None where the step is not walked.
         grid: What electricity after the record is worked out from, or None in a walk that stops there.
         road: Road transport's path by region and year, or None where the step is not walked.
+        buildings: The path of fuel burnt in buildings, or None where the step is not walked.
     """
 
     economy: pd.DataFrame
@@ -303,6 +316,7 @@ class WalkInputs:
     materials: MaterialsInputs | None = None
     grid: GridInputs | None = None
     road: RoadPath | None = None
+    buildings: BuildingsPath | None = None
 
 
 def load_walk_base(worlds_path: Path | None = None) -> pymrio.IOSystem:
@@ -360,6 +374,7 @@ def load_walk_inputs(force_fallback_gdp: bool = False) -> WalkInputs:
         materials=materials,
         grid=grid,
         road=load_road_path(materials.history, economy),
+        buildings=load_buildings_path(materials.history, economy),
     )
 
 
@@ -426,10 +441,11 @@ def held_use_factors(
     """Return the electricity-use factors of ``held_at``, found with the same other steps applied.
 
     Builds the world of ``held_at`` without the use step, which is a full solve: a run
-    finds this once and passes it to :func:`walk_to` for every held year. The intensity
-    and road steps are left out too: they change emission rates, not output, so the factors are the same.
+    finds this once and passes it to :func:`walk_to` for every held year. The intensity,
+    road and buildings steps are left out too: they change emission rates, not output, so the factors are the same.
     """
-    other_steps = tuple(step for step in steps if step not in (ELECTRICITY_USE, ROAD_TRANSPORT, CRUDE_INTENSITY))
+    rate_steps = (ROAD_TRANSPORT, BUILDINGS_STEP, CRUDE_INTENSITY)
+    other_steps = tuple(step for step in steps if step not in (ELECTRICITY_USE, *rate_steps))
     world = walk_to(base, held_at, inputs, other_steps, base_year)
     products = list(inputs.technology_class)
     return electricity_use_factors(world, base, inputs.generation, products, held_at, base_year)
@@ -495,6 +511,11 @@ def walk_to(
         world = apply_road_transport(
             world, base, road, input_year(ROAD_TRANSPORT, year, set(road.co2.index), inputs.held)
         )
+    if BUILDINGS_STEP in steps:
+        buildings = buildings_inputs(inputs)
+        world = apply_buildings(
+            world, base, buildings, input_year(BUILDINGS_STEP, year, set(buildings.co2.index), inputs.held)
+        )
     if CRUDE_INTENSITY in steps:
         world = apply_intensity(
             world,
@@ -525,6 +546,13 @@ def road_inputs(inputs: WalkInputs) -> RoadPath:
     if inputs.road is None:
         raise ValueError(f"step {ROAD_TRANSPORT!r} is named but the walk's inputs hold no road path")
     return inputs.road
+
+
+def buildings_inputs(inputs: WalkInputs) -> BuildingsPath:
+    """Return the buildings path, or fail clearly where a walk names the step without it."""
+    if inputs.buildings is None:
+        raise ValueError(f"step {BUILDINGS_STEP!r} is named but the walk's inputs hold no buildings path")
+    return inputs.buildings
 
 
 def untouched_shares(inputs: WalkInputs, steps: tuple[str, ...], year: int) -> dict[tuple[str, str], float]:
@@ -570,9 +598,13 @@ def electricity_need(inputs: WalkInputs, rule: ForwardRule, steps: tuple[str, ..
     """Return {part: TWh by year and region} of the electricity needed after the record.
 
     A step that moves a use of fuel to electricity adds a part, in a run that applies it: electric
-    vehicles where ``road_transport`` is in ``steps``.
+    vehicles where ``road_transport`` is in ``steps``, electric heating where ``buildings`` is.
     """
-    extra = {ROAD_ELECTRICITY: road_inputs(inputs).electricity} if ROAD_TRANSPORT in steps else {}
+    extra: dict[str, pd.DataFrame] = {}
+    if ROAD_TRANSPORT in steps:
+        extra[ROAD_ELECTRICITY] = road_inputs(inputs).electricity
+    if BUILDINGS_STEP in steps:
+        extra[HEATING_ELECTRICITY] = buildings_inputs(inputs).electricity
     grid = grid_inputs(inputs)
     return demand_parts(start_totals(inputs.generation), grid.drivers, grid.need_curve, rule.data_centres, extra)
 

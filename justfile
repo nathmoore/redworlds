@@ -98,6 +98,10 @@ fit-electricity-demand:
 fit-road-transport:
     uv run --python=3.13 python -m redworlds.jobs.fit_road_transport
 
+# Baseline walk: fit fuel burnt in buildings on country histories, print its tests, write buildings_need.csv
+fit-buildings:
+    uv run --python=3.13 python -m redworlds.jobs.fit_buildings
+
 # Baseline walk: fit the crude intensity step on 2011-2019, test on 2023, print the path to 2100
 fit-intensity:
     uv run --python=3.13 python -m redworlds.jobs.fit_intensity

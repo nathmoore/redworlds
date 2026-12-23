@@ -13,7 +13,7 @@ References:
   - docs/plans/03-baseline-walk.md — task 11
 """
 
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 
 import pandas as pd
 
@@ -57,10 +57,22 @@ GRID = CurveGrid(
 )
 
 
-def country_record(ceds: pd.DataFrame, owid: pd.DataFrame) -> CountryRecord:
-    """Return kg of road CO2 per head by country, for countries of ten million people or more."""
-    road = ceds[ceds["sector"] == CEDS_ROAD]
-    wide = road.set_index(iso3_codes(road["country"]))[year_columns(RECORD_YEARS)]
+def country_record(
+    ceds: pd.DataFrame,
+    owid: pd.DataFrame,
+    sectors: Collection[str] = (CEDS_ROAD,),
+    smallest_kg_per_head: float = 0.0,
+) -> CountryRecord:
+    """Return kg of CO2 per head by country, for countries of ten million people or more.
+
+    Args:
+        ceds: The CEDS table, with a column for each year of the record.
+        owid: Population and GDP by country and year.
+        sectors: The CEDS sectors summed; road transport if not given.
+        smallest_kg_per_head: Countries below this in any year are left out.
+    """
+    rows = ceds[ceds["sector"].isin(sectors)]
+    wide = rows.groupby(iso3_codes(rows["country"]))[year_columns(RECORD_YEARS)].sum()
     wide.columns = list(RECORD_YEARS)
     burnt = wide.stack().rename("kt").rename_axis(["iso_code", "year"]).reset_index()
     joined = burnt.merge(owid[["iso_code", "year", "population", "gdp"]].dropna(), on=["iso_code", "year"])
@@ -68,7 +80,8 @@ def country_record(ceds: pd.DataFrame, owid: pd.DataFrame) -> CountryRecord:
     joined = joined.assign(
         need=joined["kt"] * KG_PER_KT / joined["population"], income=joined["gdp"] / joined["population"]
     )
-    return record_from_long(joined)
+    smallest = joined.groupby("iso_code")["need"].transform("min")
+    return record_from_long(joined[smallest >= smallest_kg_per_head])
 
 
 def ledger_rows(fitted: Fitted, test: Mapping[str, Errors]) -> pd.DataFrame:

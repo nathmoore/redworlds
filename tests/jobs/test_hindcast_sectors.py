@@ -8,13 +8,13 @@ import pandas as pd
 import pytest
 
 from redworlds.jobs.hindcast_sectors import CHECK_YEAR, compare, observed_co2_by_group
-from redworlds.jobs.prepare_sector_co2 import ROAD, load_sector_co2
+from redworlds.jobs.prepare_sector_co2 import BUILDINGS, ROAD, load_sector_co2
 from redworlds.jobs.sector_groups import (
-    END_USE,
     FUEL_SUPPLY,
     INDUSTRY,
     MODEL_GROUPS,
     OBSERVED_GROUPS,
+    OTHER_TRANSPORT,
     POWER,
     load_sector_concordance,
     product_groups,
@@ -41,12 +41,13 @@ RECORD = pd.DataFrame(
 
 
 def test_observed_record_is_grouped_by_region_and_comparison_group_in_gigatonnes() -> None:
-    """Fuel use and processes join as industry, transport and buildings as end use; world-only rows drop out."""
+    """Fuel use and processes join as industry, transport and buildings stay apart; world-only rows drop out."""
     observed = observed_co2_by_group(RECORD, (2011, 2023))
 
     assert observed.loc[("North", POWER), 2011] == pytest.approx(1.5)
     assert observed.loc[("North", INDUSTRY), 2023] == pytest.approx(0.5)
-    assert observed.loc[("South", END_USE), 2023] == pytest.approx(0.6)
+    assert observed.loc[("South", OTHER_TRANSPORT), 2023] == pytest.approx(0.5)
+    assert observed.loc[("South", BUILDINGS), 2023] == pytest.approx(0.1)
     assert "World" not in observed.index.get_level_values("region")
     assert list(observed.columns) == [2011, 2023]
 
@@ -92,9 +93,9 @@ def test_committed_record_covers_the_check_years_for_every_region_and_group() ->
 
 
 def test_product_groups_send_each_product_to_its_comparison_group() -> None:
-    """Transport and services products join end use; cement stays in industry."""
+    """Railways are transport and hotels are buildings; cement stays in industry."""
     groups = product_groups(load_sector_concordance())
 
-    assert groups["Railway transportation services"] == END_USE
-    assert groups["Hotel and restaurant services (55)"] == END_USE
+    assert groups["Railway transportation services"] == OTHER_TRANSPORT
+    assert groups["Hotel and restaurant services (55)"] == BUILDINGS
     assert groups["Cement, lime and plaster"] == INDUSTRY

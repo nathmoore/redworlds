@@ -1,7 +1,7 @@
 """The crude intensity step: one rate of fall in CO2 per unit of output, by sector group and region.
 
 A placeholder (plan 03, task 5) standing in for every step of the walk not yet built:
-cleaner industry, more efficient vehicles and buildings, fuel switching. It does one thing:
+cleaner industry, more efficient ships and aircraft, fuel switching. It does one thing:
 it scales the CO2 each sector group emits per unit of output, region by region, at an
 annual rate. It changes emission rates only (``engine/emission_rates.py``), never recipes or
 final demand, so a later step can take over part of it without anything being counted twice.
@@ -26,9 +26,8 @@ Industry's rate is then fitted on the rest of industry, so that the two together
 record's change. Cement's chemistry is out of reach of any rate: the materials step sets it
 (``jobs/materials.py``).
 
-Households' own fuel follows *transport, buildings and households*, as in the sector check
-(``jobs/hindcast_sectors.py``), which pairs it with the record's road transport and
-buildings.
+Road fuel and the fuel burnt in buildings, households' own among it, have no rows: the road
+and buildings steps set them.
 
 **The fitted rates depend on the other steps.** They measure what the record did that the
 walk's other steps do not, so they must be re-fitted whenever a step or its inputs change.
@@ -64,11 +63,11 @@ from redworlds.jobs.prepare_sector_co2 import AGRICULTURE, FUEL_SUPPLY, WASTE, l
 from redworlds.jobs.sector_groups import (
     CEMENT_RATE,
     CRUDE_INTENSITY,
-    END_USE,
     GT_PER_GG,
     HOUSEHOLD_GROUP,
     INDUSTRY,
     INTENSITY_RATES,
+    OTHER_TRANSPORT,
     POWER,
     STEEL_RATE,
     TONNE_RATES,
@@ -102,8 +101,8 @@ IEA_RATE_2035_TO_2050: float = -0.014
 # Plan 03's fallback for a lever with no mechanism: half the rate before 2050.
 RATE_AFTER_2050: float = IEA_RATE_2035_TO_2050 / 2.0
 
-# The groups the step governs: every comparison group but power and heat, and road transport.
-FITTED_GROUPS: tuple[str, ...] = (INDUSTRY, FUEL_SUPPLY, END_USE, AGRICULTURE, WASTE)
+# The groups the step governs: every comparison group but power and heat, road transport and buildings.
+FITTED_GROUPS: tuple[str, ...] = (INDUSTRY, FUEL_SUPPLY, OTHER_TRANSPORT, AGRICULTURE, WASTE)
 # Every group with rows: the fitted ones, and the two whose CO2 per tonne is measured.
 RATE_GROUPS: tuple[str, ...] = (*FITTED_GROUPS, STEEL_RATE, CEMENT_RATE)
 # A fit is not meaningful beyond these: the plain treatment is the group's world rate.
@@ -132,9 +131,8 @@ Annual rate of change in CO2 emitted per unit of output, by game region and sect
 the crude intensity step of the baseline walk, a placeholder standing in for every step not
 yet built (plan 03, task 5). value is a fraction a year (-0.02: CO2 per unit of output falls
 2% a year). year is the first year of the period the rate applies to; a period runs to the
-next row's year (2011-2025, 2025-2035, 2035-2050, 2050 on). Power and heat, and road
-transport, have no rows: the electricity steps and the road step govern them. Households' own fuel,
-apart from their cars', follows "Buildings and other transport".
+next row's year (2011-2025, 2025-2035, 2035-2050, 2050 on). Power and heat, road
+transport and buildings have no rows: the electricity, road and buildings steps govern them.
 2011-2025 (tier committed): fitted so that the walk's CO2 for each group, with the other
 steps applied, changes from 2011 to 2019 as the record does (data/baseline/sector_co2.csv,
 from CEDS v_2025_03_18, Hoesly, Smith et al. 2025, CC BY 4.0). The walk itself rests on
@@ -149,7 +147,7 @@ in the Current Policies Scenario end-use energy per unit of GDP falls 1.6% a yea
 and 1.4% a year from 2035 to 2050. Every group and region takes it alike.
 From 2050 (tier read off): half the 2035-2050 rate, the fallback for a lever with no mechanism.
 Energy per unit of GDP is not CO2 per unit of output: these rates leave out fuel switching
-within industry, buildings and transport, so after 2025 they lean high on CO2.
+within industry and transport, so after 2025 they lean high on CO2.
 Written by redworlds.jobs.fit_intensity. Do not edit by hand; re-run the job."""
 
 

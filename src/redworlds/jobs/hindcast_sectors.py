@@ -11,10 +11,10 @@ in an inventory, and households' own fuel is one row in the table and split betw
 transport and buildings in an inventory. So a level can differ for reasons that have nothing
 to do with the walk. A change of each side against its own base year is comparable.
 
-Two groups are compared jointly for that reason: *transport, buildings and households* is
-transport services, trade and services, and households' own fuel in the model, against
-transport plus buildings in the record. Industry is compared whole: the record splits fuel
-use from process CO2 (cement and the like), the table cannot. Agriculture is the model's
+*Buildings* is trade, services and households' own fuel in the model, without their road fuel, against
+homes and commercial buildings in the record. *Other transport* is rail, ships and aircraft; the
+model's holds international flights and ships and the record's does not. Industry is compared whole:
+the record splits fuel use from process CO2 (cement and the like), the table cannot. Agriculture is the model's
 farm, forestry and fishing products against the record's fuel burnt on farms and boats;
 waste is the model's waste treatment against the record's waste incineration. Both are
 small, and the model's figure for each is the larger.
@@ -37,12 +37,12 @@ import pandas as pd
 
 from redworlds.jobs.prepare_sector_co2 import LAST_YEAR, load_sector_co2
 from redworlds.jobs.sector_groups import (
-    END_USE,
     FUEL_SUPPLY,
     HOUSEHOLDS,
     INDUSTRY,
     MODEL_GROUPS,
     OBSERVED_GROUPS,
+    OTHER_TRANSPORT,
     POWER,
     SECTOR_CONCORDANCE,
     load_sector_concordance,
@@ -54,12 +54,12 @@ from redworlds.jobs.walk_baseline import BASE_YEAR, load_walk_base, load_walk_in
 # them without importing this job. They stay importable from here for existing callers.
 __all__ = [
     "CHECK_YEAR",
-    "END_USE",
     "FUEL_SUPPLY",
     "HOUSEHOLDS",
     "INDUSTRY",
     "MODEL_GROUPS",
     "OBSERVED_GROUPS",
+    "OTHER_TRANSPORT",
     "POWER",
     "SECTOR_CONCORDANCE",
     "compare",

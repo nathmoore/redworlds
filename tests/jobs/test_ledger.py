@@ -115,7 +115,7 @@ def test_unknown_step_id_is_refused(tmp_path: Path) -> None:
 
 def test_steps_named_counts_crude_intensity_and_ignores_capture_removal() -> None:
     tables = {"a.csv": pd.DataFrame({"step": ["crude_intensity", "capture_removal"]})}
-    assert steps_named(tables) == {4, 6, 7, 8, 9}
+    assert steps_named(tables) == {4, 8, 9}
 
 
 def test_steps_named_uses_the_default_step_when_a_table_has_no_step_column() -> None:

@@ -141,7 +141,7 @@ source at abstract or summary level and are to be confirmed.
 | **Solar, wind, batteries**, cost | Step 5: recipes by build year | — | **Way et al. 2022: 20% cheaper per doubling for solar, 13% for wind, 25% for batteries** | The error band in the same paper | Batteries have no step yet: the walk has annual totals only, so the ceiling stands in for storage |
 | **Nuclear** | Step 5 | — | **IEA Current Policies (2026): 48% above 2025 by 2035, twice 2025 by 2050, level after**, added where the need for electricity grows. Small reactors inside it | IEA Net Zero: 1,090 GW in 2050 | Feasibility: fission's scale-up is the analogue for fusion, not a range on fission |
 | **Electric cars** | Step 6, road transport: `Y`, `F_Y`, `A` | The IEA's Current Policies sales share held (a 40% ceiling): 29% of the fleet in 2050 and 35% in 2100 | **Sales share from each region's 2025 on an S-curve to 95%. China, Europe and South East Asia head for the IEA's 2026 figures for 2035 (90, 80 and 25%); elsewhere the speed is 0.06** | Every sale electric: 80% by 2035. Beside IEA Stated Policies (59% of sales in 2050) and Net Zero (all sales by 2035) | Cost forecasting beyond batteries |
-| **Heating off fuel** | Step 7: `Y`, `F_Y`, `A` | 0.3% of heating a year after 2050 | **Slow to 2050, as in the IEA's Current Policies; then 0.8% a year as boilers are replaced**: about 0.9 Gt of direct CO₂ in 2100 | 1.5% a year | Heat-pump sales paths after 2050 in any source |
+| **Heating off fuel** | Step 7: `Y`, `F_Y`, `A` | 0.3% a year after 2050: 1.4 Gt of direct CO₂ in 2100 | **Slow to 2050, as in the IEA's Current Policies; then 0.8% a year of what still burns fuel, as boilers are replaced**: 1.1 Gt in 2100. Built | 1.5% a year: 0.7 Gt | Heat-pump sales paths after 2050 in any source |
 | **Fusion** | Step 5 | None this century: the IEA and *Medium* carry none, and on the MIT study's costs it is not built without a carbon price | **None by 2050; first power 2060; 100 GW, 1% of electricity, in 2100** | Fission's early pace: 2.5% in 2100. (MIT's 27% assumes a 1.5 °C policy, a different world) | Formative phase: Bento and Wilson's average of about 22 years † bounds the start |
 | **Carbon capture** at plants | Outside the table | *Medium*'s marker: 0.014 Gt a year in 2100 | **None by 2050; 0.47 Gt a year in 2100** | The seven models up to 1.8 Gt in 2100; history caps the total under 600 Gt by 2100 (Kazlou et al. 2024) | Delivery discount: 88% of past plans unbuilt; 76% adjusted to today's sectors † |
 | **Removal from the air** | Outside the table | *Medium*: about 0.007 Gt a year in 2100 | **None by 2050; 0.40 Gt a year in 2100** | The seven models up to 0.8 Gt of novel removal in 2100 | Sufficiency: Grubler et al. need none |
@@ -154,7 +154,7 @@ source at abstract or summary level and are to be confirmed.
 |---|---|---|---|---|---|
 | **Steel**, Mt a year | Step 8 (task 9): tonnes per head | Grubler et al.: total materials fall about 15% by 2050 | **1,717 in 2050 (178 kg a head); 1,938 in 2100.** Built 2026-12-23: a stock that saturates with income at 13 t a head (Pauliuk et al. 2013 †), a build speed per region | The IEA (about 2,400) and *Medium* (2,478) tie it more to GDP | Steel by where it is used, not made; how long it lasts |
 | **Cement**, Mt a year | Step 8 (task 9) | The Latin American speed everywhere | **3,973 in 2050; 4,283 in 2100.** Built: the same rule, ceiling 35 t a head fitted on 29 countries | IEA about 4,400, *Medium* 4,586 in 2050 | What sets the speed: cities, investment |
-| **Cooling** | Step 7 | Andrijevic et al. 2021 under SSP2: about 60% of South Asia and 40% of Sub-Saharan Africa with air conditioning in 2100 † | **Ownership rises with income to a ceiling set by climate**: nearly every household where it is hot. Pace to set in task 12 | Every household in hot regions within a few decades (Davis and Gertler 2015, Mexico) | Sufficiency: fans, building design, shade |
+| **Cooling** | Step 7 | Andrijevic et al. 2021 under SSP2: about 60% of South Asia and 40% of Sub-Saharan Africa with air conditioning in 2100 † | **Inside the curve of electricity against income**, which was fitted on hot countries too; no part of its own. The ceiling set by climate is there for a tape to use | Every household in hot regions within a few decades (Davis and Gertler 2015, Mexico) | Sufficiency: fans, building design, shade |
 | **Data centres**, share of world electricity | Step 11 | Ceiling 2.5%. Efficiency wins again, as in 2010–2018 | **Ceiling 7%: 2,090 TWh in 2050, 4,620 in 2100.** The IEA's path to 2030 (950 TWh) and its base case in 2035 (1,200) | Ceiling 12%. BloombergNEF's 3,700 TWh in 2050 † | Sufficiency and integrated models |
 | **Floor area** | Step 7 | Grubler et al.: homes converge on 30 m² a head by 2050 | Not set (R13 partial) | US homes: 69 m² a head | Levels homes settle at by region |
 | **Cars per head** | Step 6 | Dargay et al. 2007: the ceiling is lower where density and urbanisation are higher | Not set | Dargay's ceiling of about 850 per 1,000 people † | Everything: no row yet |
@@ -237,9 +237,8 @@ Each family has its check:
 
 - **Electricity per person.** Britain used 18 kWh per person per day in MacKay's book; his
   plans for a Britain with electric transport and heat need 48. In 2025 the walk has 16
-  for Europe and Central Asia and 37 for USA and Canada, and in 2050 21 and 41, with electric cars in. When heat pumps arrive (step 7), electricity per person
-  in rich regions should rise toward MacKay's figure. If it does not, energy has gone
-  missing.
+  for Europe and Central Asia and 37 for USA and Canada, and in 2050 21 and 41, with electric cars in. Heat pumps (step 7) take over a third of heating by 2100 and add 780 TWh in the
+  world, so rich regions rise only part of the way to MacKay's figure: two thirds of heating still burns fuel.
 - **Materials per person.** Steel and cement in kg a head, against the plateau of built
   countries (110 to 400 kg of cement) and the stock ceiling.
 - **Need per person.** Cars per 1,000 people, m² of home a head and kcal a day, against the
@@ -254,10 +253,10 @@ runs. 2050 unless stated.
 
 | Choice | Size |
 |---|---|
-| Solar and wind ceiling, 60% against 90% | Power and heat's CO₂ 14.4 against 4.5 in 2050; 18.2 against 6.3 in 2100 |
+| Solar and wind ceiling, 60% against 90% | Power and heat's CO₂ 14.4 against 4.5 in 2050; 18.3 against 6.3 in 2100 |
 | Steel and cement saturating, against growing with GDP | About 4.8 in 2050 (R10's estimate; the scoreboard has the built step's weight) |
 | How fast CO₂ per unit of GDP falls after 2050 | About 3.5 in 2100 for each 0.2 points of the yearly rate |
-| Heating after 2050: boilers replaced, against the halving fallback | About 1.4 in 2100 |
+| Heating off fuel after 2050: low, central and high case | Buildings' CO₂ 1.4, 1.1 and 0.7 in 2100 |
 | India building the East Asian way, against the Latin American way (cement only) | About 0.8 |
 | Electric cars: low, central and high case | Road CO₂ 6.9, 7.2 and 3.9 in 2050; 8.7, 6.1 and 0.2 in 2100 |
 | Data centres, low against high ceiling | Up to about 1 |
