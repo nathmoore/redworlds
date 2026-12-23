@@ -12,7 +12,12 @@ research and the record of earlier sessions are in three companion files, listed
 
 *What needs a call from you, newest first. Work carries on with the default, so nothing here blocks.*
 
-Nothing is waiting. [Checkpoint 3](#s7-close), whether the intent is met, comes to you when S5b is done.
+| | Question | Default we are using |
+|---|---|---|
+| 1 | **Checkpoint 3: is the intent met?** All four success criteria are, on our reading: [the case for it](#checkpoint-3-is-the-intent-met). If yes, the plan closes and deeper work on power carries on in [plan 04](04-power-pathways.md) | The plan stays open until you say |
+| 2 | **Is ten reactors still the right brick?** It is now worth 1.79 Gt and was 0.555, because a reactor now replaces the energy it makes. So one tape is bigger (26 million homes, 39 million cars), and fewer fit in the region: 5 of nuclear, 1 of remote work. Three reactors would bring back about the old size, with covers and copies as before | Ten, as the contract says. One number and a re-sizing either way |
+| 3 | **Does a brick count CO₂, or all greenhouse gases?** Nuclear is 93% CO₂, Buy Less 55%. The game's temperature reads CO₂ alone | All of them (CO₂e) |
+| 4 | **Does Smart Grid take five years to build?** Its record says so; the engine has always scored it as ramping up from the first year | No build years |
 
 Your answers of 2026-12-23 are in [Decided](03-decisions.md#decided).
 
@@ -29,9 +34,9 @@ One row is one sitting.
 | **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Done** 2026-12-23 | Nothing |
 | **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Done** 2026-12-23 | Checkpoint 2, answered 2026-12-23 |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | **Done** 2026-12-23 | Nothing |
-| **S5b** | Tapes swap energy, not money | [36, 37](#s5b-tapes-swap-energy-not-money) | **Next** | Nothing |
+| **S5b** | Tapes swap energy, not money | [36, 37](#s5b-tapes-swap-energy-not-money) | **Done** 2026-12-23 | Nothing |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | **Done** 2026-12-23, ahead of S5's end | Nothing |
-| **S7** | Close | [closing steps](#s7-close) | To do | **Checkpoint 3.** Is the intent met |
+| **S7** | Close | [closing steps](#s7-close) | **Next**, when Checkpoint 3 is answered | **Checkpoint 3.** Is the intent met |
 
 **The finish line** is a walk that is workable and can be defended: the four success criteria below,
 with every domain at its level in [the table of levels](#levels-one-pass-across-every-domain) and
@@ -40,16 +45,17 @@ every loose connection either closed or stated with which way it leans. Anything
 
 ## Resume here
 
-*Written 2026-12-23, tenth session, after S4.*
+*Written 2026-12-23, eleventh session, after S5, S5b and S6.*
 
-**Where the walk is.** 31.2 Gt in 2050 and 26.8 Gt in 2100, against Medium's 34 and 33, and inside the
-range of the seven Medium runs in both years, near the foot of it in 2100. Every use of fuel has a rule with a driver. Under a tenth of
-the fall from growth alone rests on the crude step. Stamps and tables are in
+**Where the walk is.** 34.4 Gt in 2050 and 31.2 Gt in 2100, against Medium's 34 and 33, and 2,627 Gt in all from 2024 to 2100 against its 2,646.
+Every use of fuel has a rule with a driver. Under a tenth of the fall from growth alone rests on the crude step. Walk `6c21beca4ce1`. Tables are in
 [`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md#the-walk-to-2100-three-runs).
 
-**Next.** [Checkpoint 2](03-decisions.md#checkpoint-2-what-you-will-be-asked) is with Nathan: four calls, of which the ceiling on solar
-and wind (call 3) matters most. Then S5. If call 3 is yes, S5 opens with it: a small change to `jobs/electricity_forward.py`, a new walk and
-its numbers in the docs, before the 2050 world goes to the tapes.
+**Where the tapes are.** All nine are solved on the walked worlds, for a game that opens in 2050 or 2040 (`just export-tapes 2040`). A TWh built
+replaces a TWh. The game's own code was run on both tables and its totals agree on every tape; it would need to read the opening year from the
+table for 2040, and `effect_profile` to draw the yearly line.
+
+**Next.** Checkpoint 3 is with Nathan. If the intent is met, S7 closes the plan. Deeper work on electricity is [plan 04](04-power-pathways.md), task 1.
 
 ## The intent
 
@@ -205,7 +211,7 @@ level is a fine place to finish where the domain moves little; the last column s
 | Aviation and shipping | The record | International flights and ships counted on both sides | Connected. Each region takes a fixed share of the world's, from the 2011 table |
 | Every step | The crude rates | Rates re-fitted when a step before 2019 changes | By hand: `just fit-intensity` |
 | Power, cars, buildings | Steel and cement | The materials they are built of | Open, and staying so: tonnes follow income. Not sized |
-| The walk | The tapes | The 2050 world | **Open: S5** |
+| The walk | The tapes | The world of the opening year, 2060 and 2100 | Connected. CO₂-equivalent is rebuilt on the way, and a fuel tape acts on the fuel still burnt |
 
 ## The scoreboard
 
@@ -487,6 +493,17 @@ Done 2026-12-23: [what each named assumption is worth](../design/how_we_predict_
   backlog, write the deferred topics, stamp the header (`AGENTS.md`, modelling
   discipline 5). The designer says whether the intent is met.
 
+#### Checkpoint 3: is the intent met
+
+| Criterion | Reading | Where |
+|---|---|---|
+| 1. The past, by sector and in total | Met. 4.6% under the record in 2023; seven of ten sector groups inside their marks, and the three that miss (shipping, rail and pipelines, waste) are as far out in the 2011 table | [Scoreboard 2b](#scoreboard-2b-2026-12-23-solar-and-wind-share-what-is-left) |
+| 2. Every assumption a row with a source | Met | `data/baseline/`, `data/README.md` |
+| 3. A 2050 world in place of the two constants, beside Medium | Met. `engine/intensity.py` is gone; 34.4 Gt against 34 | [S5](#s5-the-2050-world-goes-to-the-game) |
+| 4. A sensitivity report | Met. How far solar and wind go matters most, about 4 to 5 Gt either way in 2050. How fast they get cheaper does nothing yet, because the mix does not follow cost | [The report](../design/how_we_predict_the_future.md#what-each-named-assumption-is-worth) |
+
+What it does not do, and what each gap is worth, is in [the table of levels](#levels-one-pass-across-every-domain) and [the bench](#the-bench).
+
 ### The bench
 
 Good to have, and not needed for [the finish line](#the-sessions-left). S4 may promote one; the rest
@@ -503,15 +520,14 @@ go to the backlog when the plan closes. In the order the evidence so far suggest
 | 23 · Demographic inputs to step 2 | 2; assumption | Age is in KC's file (R2); household size has no source |
 | 24 · Capital coefficients stored separately; the 2011 construction trough | 12; medium | |
 | 25 · The economy-size step at 7 and at 49 regions | | Closes Q1 |
-| 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. *Tried in S4:* 75% of what hydro and nuclear leave gives 26% fossil in 2050, and 34.5 and 31.2 Gt. **Call 3 at checkpoint 2;** taken in S5 if yes |
+| 35 · A ceiling on solar and wind for each region | 5; medium | *New 2026-12-23 (task 10).* One ceiling for all leaves no fossil power in Europe and Latin America by 2050, where hydro and nuclear already fill much of the grid. *Tried in S4:* 75% of what hydro and nuclear leave gives 26% fossil in 2050, and 34.5 and 31.2 Gt. **Taken 2026-12-23,** and carried on in [plan 04](04-power-pathways.md) |
 | 33 · Central Asia's own emissions | 1; medium | *New 2026-12-22 (task 27).* The split gives each part of the rest-of-Asia block the same emissions per euro. The Caucasus and Central Asia get 0.20 Gt in 2011 against 0.52 on record. It hides about 0.4 Gt of Europe's excess in the region the tapes are set in, so take it beside task 13. Splitting the block's emissions by the CEDS record, sector by sector, would fix it |
 | 13 · Europe and Central Asia's steam product | 5; medium | *Largely met 2026-12-23: S3 set heat plants to the record in every region.* *Benched 2026-12-23.* 0.4 Gt in the region the tapes are set in. The region is inside its pass mark (8% over); power in it reads 20% under the record from 2011, which is the table's own booking |
-| 26 · Tapes after 2050 re-solved at later years | | *Benched 2026-12-23.* Scaled along the baseline until then (Q14) |
+| 26 · Tapes after 2050 re-solved at later years | | *Done 2026-12-23 in S5:* solved in the opening year, 2060 and 2100 |
 | 28 · The page "Using your own data for a step" | | *Benched 2026-12-23.* Wanted, and easier to write once the steps have settled |
 | 30 · Urban and rural households | 2; medium | *New 2026-11-16 (task 29, R34).* Second order for the world total; the gap is large in China (about 2.6×, mostly income) and small in India. Urban form already enters as a ceiling on cars and floor area (tasks 11, 12) |
 
-Carried over, small: re-export the tape table with S5 (not done since the re-spend rule changed);
-at S7 bring the source register in the design
+Carried over, small: at S7 bring the source register in the design
 doc up to date with the licences read on 14 and 15 November.
 
 ## Session log
@@ -519,6 +535,30 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the tenth are in
 [`03-history.md`](03-history.md), as written.
+
+### Eleventh session, 2026-12-23: the tapes move to the walked world
+
+**Set out to do.** Nathan's answers at Checkpoint 2; then S5, S6 and, from two more decisions on the way, S5b.
+
+**Found.**
+
+1. **Solar and wind share what other clean supply leaves** (call 3). Fossil power is 26% in 2050, and the world 34.4 Gt and not 31.2
+   ([Scoreboard 2b](#scoreboard-2b-2026-12-23-solar-and-wind-share-what-is-left)).
+2. **The CO₂-equivalent row was stale in every walked world,** at 92 Gt in 2050. Rebuilt, it is 62.
+3. **One curve does not fit every tape after 2050.** The gas ban loses over half its yearly effect by 2100 and Buy Less 2%. Each is solved in three worlds or four.
+4. **A reactor replaced a third of what it made.** The build step moved money, and Europe's fossil power costs three times nuclear's per TWh in the table. Swapping energy
+   triples it, takes geothermal from 0.07 of a brick to one, and makes the brick 1.787 Gt.
+5. **The gas ban's old share was nearly right for the wrong reason.** 27.4% against 30.4% from Eurostat's survey, but it had carried other fires' methane with it.
+6. **75% is about what two hours of batteries allow** ([plan 04](04-power-pathways.md)). It was a judgement and now has a cause.
+7. **The two sides disagreed on Smart Grid's curve.** Its record said five build years and the engine scored none. The export now states what was scored.
+
+**Changed in the plan.** Tasks 36 and 37 are new and done. Plan 04 is written. Bench rows 26 and 35 are done.
+
+**Checked.** 598 unit tests and all integration tests pass, the one that had been failing among them. The game's PHP and JavaScript were run on both tables: totals agree on
+all nine tapes. Eurostat's licence and the CO₂ factors of five fuels were read at a source.
+
+**Not verified.** The notebooks in `examples/`. A complete `just walk-baseline` with 2060 in its list (2060 was built with the same code and matched the walk's curve). The
+methane and nitrous oxide factors of home fuels. Whether 129 g a kWh is right for geothermal plants.
 
 ### Tenth session, S4, 2026-12-23: scoreboard 2
 
