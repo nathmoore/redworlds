@@ -18,12 +18,13 @@ import pymrio
 import pytest
 
 from redworlds.config import load_config
-from redworlds.engine.intensity import intensity_scalar
 from redworlds.engine.regions import load_region_concordance
 from redworlds.engine.scoring import WINDOW_END, WINDOW_START
-from redworlds.jobs.build_baseline import BASELINE_NAME, build_baseline
+from redworlds.jobs.build_baseline import build_baseline
+from redworlds.jobs.opening_world import load_walked_world, record_in_world
 from redworlds.jobs.run_tapes import (
-    FLAT_CURVE,
+    TapeResult,
+    across_window,
     run_build_tape,
     run_grid_tape,
     run_lifetime_tape,
@@ -32,6 +33,7 @@ from redworlds.jobs.run_tapes import (
     run_swap_tape,
 )
 from redworlds.jobs.tape_records import load_scenario_lifetimes, load_scenario_weights, load_tape_records
+from redworlds.jobs.walk_baseline import load_walk_base
 
 BETA_DAY_REDUCE_TAPES = ("eca_buy_less", "eca_extended_product_lifetimes", "eca_remote_work_commuters")
 
@@ -82,8 +84,15 @@ def test_solves_a_reduce_tape_at_its_ceiling(game_world, test_baskets) -> None:
 
     assert result.key == "test_tape"
     assert result.region == "USA and Canada"
-    assert result.pct_reduction == 0.2
     assert result.products == 2
+    full = run_reduce_tape(
+        game_world,
+        _record(max_reducible_fraction=1.0),
+        test_baskets,
+        extension=TEST_EXTENSION,
+        stressor=TEST_STRESSOR,
+    )
+    assert result.annual_delta == pytest.approx(0.2 * full.annual_delta), "solved at the record's own fraction"
     assert result.annual_delta < 0, "cutting demand must not raise emissions"
     assert result.gdp_impact < 0, "REDUCE books a contraction under rule RE2"
 
@@ -171,10 +180,45 @@ def test_pending_tapes_are_skipped(game_world, test_baskets) -> None:
     assert set(results) == {"ready_one"}
 
 
-def test_flat_curve_covers_the_whole_window() -> None:
-    """One multiplier per year, or cumulative_delta refuses it."""
-    assert len(FLAT_CURVE) == WINDOW_END - WINDOW_START + 1
-    assert set(FLAT_CURVE) == {1.0}
+def _solved(annual_delta: float, **more: Any) -> TapeResult:
+    return TapeResult("tape", "reg", annual_delta, annual_delta / 2.0, gdp_impact=0.0, **more)
+
+
+def test_one_solve_is_scored_as_if_its_world_lasted_the_window() -> None:
+    result = across_window({2050: _solved(-2.0)})
+
+    assert set(result.change) == {1.0}
+    assert result.cumulative_full_flat == pytest.approx(-2.0 * 51)
+    assert result.cumulative_curve == pytest.approx(-2.0 * 46.5)
+    assert result.cumulative_curve_co2_t == pytest.approx(-1.0 * 46.5)
+
+
+def test_an_effect_that_shrinks_after_the_opening_scores_less() -> None:
+    """Half the effect by 2100, on a straight line: the last year counts half and the flat sum three quarters."""
+    result = across_window({2050: _solved(-2.0), 2100: _solved(-1.0)})
+
+    assert result.annual_delta == -2.0, "the annual figure stays the opening year's"
+    assert result.change[-1] == pytest.approx(0.5)
+    assert result.cumulative_full_flat == pytest.approx(-2.0 * 51 * 0.75)
+    assert result.jcurve[-1] == {"year": 2100, "value": pytest.approx(-1.0)}
+
+
+def test_construction_keeps_its_opening_figure_while_operation_changes() -> None:
+    built = {"build_years": 10, "annual_delta_construction": 0.5, "annual_delta_construction_co2_t": 0.25}
+    result = across_window({2050: _solved(-2.0, **built), 2100: _solved(0.0, **built)})
+
+    assert [point["value"] for point in result.jcurve[:2]] == pytest.approx([0.5, 0.5])
+    assert result.jcurve[-1]["value"] == pytest.approx(0.0)
+    held = across_window({2050: _solved(-2.0, **built)})
+    assert held.cumulative_curve == pytest.approx(0.5 * 10 - 2.0 * 39)
+
+
+def test_the_window_opens_in_the_earliest_solved_year() -> None:
+    result = across_window({2050: _solved(-1.0), 2040: _solved(-2.0)})
+
+    assert (result.jcurve[0]["year"], result.jcurve[-1]["year"], len(result.jcurve)) == (2040, 2100, 13)
+    assert len(result.change) == 61
+    assert result.annual_delta == -2.0
 
 
 def test_jcurve_runs_the_window_in_five_year_blocks(game_world, test_baskets) -> None:
@@ -258,7 +302,9 @@ def test_build_samples_the_non_linear_operating_solve(game_world) -> None:
         extension=TEST_EXTENSION,
         stressor=TEST_STRESSOR,
     )
+    assert result.deltas_by_deployment is not None and result.fossil_share_displaced is not None
     assert set(result.deltas_by_deployment) == {"0.25", "0.5", "0.75", "1.0"}
+    assert 0.0 < result.fossil_share_displaced < 1.0
     assert result.annual_delta_construction > 0.0
     assert result.jcurve[0]["value"] == pytest.approx(result.annual_delta_construction)
 
@@ -274,9 +320,10 @@ def test_grid_samples_the_coefficient_solve(game_world) -> None:
         "delivery_sectors": [sectors[1]],
     }
     result = run_grid_tape(game_world, record, extension=TEST_EXTENSION, stressor=TEST_STRESSOR)
+    assert result.deltas_by_deployment is not None
     assert set(result.deltas_by_deployment) == {"0.25", "0.5", "0.75", "1.0"}
     assert result.gdp_impact == pytest.approx(0.0)
-    assert result.annual_delta_operating < 0.0
+    assert result.annual_delta < 0.0
 
 
 def test_lifetime_cover_is_solved_from_years_not_scaled_from_ceiling(game_world, test_baskets) -> None:
@@ -301,58 +348,63 @@ def test_lifetime_cover_is_solved_from_years_not_scaled_from_ceiling(game_world,
     assert abs(cover.annual_delta) > abs(ceiling.annual_delta) / 4
 
 
+def _walked(*tapes: str) -> tuple[pymrio.IOSystem, dict[str, dict[str, Any]]]:
+    """The walked 2050 world and the named records restated for it; skips if the walk has not been run."""
+    worlds_path = Path(load_config()["data"]["worlds_path"])
+    try:
+        base = load_walk_base(worlds_path)
+        world = load_walked_world(WINDOW_START, worlds_path, base).world
+    except FileNotFoundError as missing:
+        pytest.skip(str(missing))
+    baskets, records = load_scenario_weights(), load_tape_records()
+    restated = {}
+    for key in tapes:
+        fuels = records[key].get("energy_source_products") or list(baskets[records[key]["scenario_category"]])
+        restated[key] = record_in_world(records[key], world, base, "Europe and Central Asia", fuels)
+    return world, restated
+
+
 @pytest.mark.integration
 def test_smart_grid_abates_without_changing_final_demand() -> None:
     """The committed coefficient shock produces a finite, beneficial real-world result."""
-    world = _cached_baseline()
-    record = load_tape_records()["eca_smart_grid"]
+    world, records = _walked("eca_smart_grid")
 
-    result = run_grid_tape(world, record)
+    result = run_grid_tape(world, records["eca_smart_grid"])
 
     assert result.region == "Europe and Central Asia"
-    assert result.annual_delta_operating < 0.0
+    assert result.annual_delta < 0.0
     assert result.gdp_impact == pytest.approx(0.0, abs=1e-6)
+    assert result.deltas_by_deployment is not None
     assert all(math.isfinite(delta) for delta in result.deltas_by_deployment.values())
 
 
 @pytest.mark.integration
 def test_product_lifetime_cover_is_solved_independently_on_the_cached_world() -> None:
-    world = _cached_baseline()
-    records = load_tape_records()
+    """N / (life + N) bends, so a cover delivers more than its plain share of the four-year ceiling."""
+    world, records = _walked("eca_extended_product_lifetimes")
+    record = records["eca_extended_product_lifetimes"]
 
-    ceiling, cover = run_lifetime_tape(
-        world,
-        records["eca_extended_product_lifetimes"],
-        load_scenario_weights(),
-        load_scenario_lifetimes(),
-    )
+    ceiling, cover = run_lifetime_tape(world, record, load_scenario_weights(), load_scenario_lifetimes())
 
-    assert cover.cumulative_curve != pytest.approx(ceiling.cumulative_curve / 4)
-    assert abs(cover.cumulative_curve) > abs(ceiling.cumulative_curve) / 4
-
-
-def _cached_baseline() -> pymrio.IOSystem:
-    """Load the cached baseline, skipping the test if `just baseline` has not been run."""
-    path = Path(load_config()["data"]["worlds_path"]) / BASELINE_NAME
-    if not path.exists():
-        pytest.skip(f"no cached baseline at {path} — run `just baseline`")
-    return pymrio.load_all(path)
+    plain_share = record["cover_magnitude"]["extra_years_of_life"] / record["regional_ceiling"]
+    assert abs(cover.cumulative_curve) > 1.2 * plain_share * abs(ceiling.cumulative_curve)
 
 
 @pytest.mark.integration
 def test_the_three_beta_day_tapes_all_solve() -> None:
     """T3's done condition: three real tapes, three plausible numbers."""
-    results = run_ready_reduce_tapes(_cached_baseline(), load_tape_records(), load_scenario_weights())
+    world, records = _walked(*BETA_DAY_REDUCE_TAPES)
+    results = run_ready_reduce_tapes(world, records, load_scenario_weights())
 
     assert set(results) == set(BETA_DAY_REDUCE_TAPES)
     for key, result in results.items():
         assert result.region == "Europe and Central Asia", key
         assert result.annual_delta < 0, f"{key} must abate"
         assert result.gdp_impact < 0, f"{key} must book a contraction"
-        # A brick is 1 Gt. A tape worth less than a tenth of one, or more than the region's
+        # A tape worth less than a tenth of a gigatonne at its ceiling, or more than the region's
         # entire footprint over the window, would mean the basket or the ceiling is wrong.
-        bricks = -result.cumulative_full_flat / 1e12
-        assert 0.1 < bricks < 500, f"{key} is {bricks:.2f} bricks, which is not a game tape"
+        gigatonnes = -result.cumulative_full_flat / 1e12
+        assert 0.1 < gigatonnes < 500, f"{key} is {gigatonnes:.2f} Gt, which is not a game tape"
 
 
 @pytest.mark.integration
@@ -363,7 +415,8 @@ def test_remote_work_is_far_more_carbon_intense_than_buying_less() -> None:
     per euro removed, commuting fuel should be several times basket A, which is mostly
     manufactured goods whose emissions sit in supply chains abroad.
     """
-    results = run_ready_reduce_tapes(_cached_baseline(), load_tape_records(), load_scenario_weights())
+    world, records = _walked(*BETA_DAY_REDUCE_TAPES)
+    results = run_ready_reduce_tapes(world, records, load_scenario_weights())
 
     def intensity(key: str) -> float:
         result = results[key]
@@ -374,24 +427,23 @@ def test_remote_work_is_far_more_carbon_intense_than_buying_less() -> None:
 
 @pytest.mark.integration
 def test_the_two_consumer_swaps_solve_with_closed_budgets() -> None:
-    world = _cached_baseline()
-    records = load_tape_records()
-    baskets = load_scenario_weights()
-    for key in ("eca_electric_vehicle_transition", "eca_ban_gas_supply"):
-        result = run_swap_tape(world, records[key], baskets)
+    keys = ("eca_electric_vehicle_transition", "eca_ban_gas_supply")
+    world, records = _walked(*keys)
+    for key in keys:
+        result = run_swap_tape(world, records[key], load_scenario_weights())
         assert math.isfinite(result.annual_delta), key
         assert result.gdp_impact == pytest.approx(0.0, abs=1e-6), key
 
 
 @pytest.mark.integration
 def test_nuclear_cover_meets_the_build_done_conditions() -> None:
-    """Ten reactors land in the contract range and construction is a few percent."""
-    world = _cached_baseline()
-    result = run_build_tape(world, load_tape_records()["eca_nuclear"])
-    target_curve_gt = -result.cumulative_curve * intensity_scalar() / 1e12
+    """Ten reactors land in the contract range on the 2050 grid, and construction is a few percent."""
+    world, records = _walked("eca_nuclear")
+    result = run_build_tape(world, records["eca_nuclear"])
     construction_total = result.annual_delta_construction * result.build_years
     operating_abatement = -result.cumulative_curve + construction_total
 
-    assert 0.5 <= target_curve_gt <= 1.8
-    assert 0.01 <= construction_total / operating_abatement <= 0.05
+    assert 0.5 <= -result.cumulative_curve / 1e12 <= 1.8
+    assert 0.005 <= construction_total / operating_abatement <= 0.05
+    assert result.deltas_by_deployment is not None
     assert set(result.deltas_by_deployment) == {"0.25", "0.5", "0.75", "1.0"}

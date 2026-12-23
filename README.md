@@ -184,7 +184,7 @@ baseline build, the integration tests and the notebooks need the real EXIOBASE d
 `config/config.example.toml`:
 
 ```bash
-just baseline              # build and cache the 2050 baseline world — minutes, not seconds
+just baseline              # build and cache the 2011 baseline world — minutes, not seconds
 just test -m integration   # the tests that use real data
 ```
 

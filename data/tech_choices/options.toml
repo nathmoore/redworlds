@@ -38,7 +38,9 @@ final_demand_categories = ["Final consumption expenditure by households"]
 max_reducible_fraction = 0.25
 deployment_curve = "reduce_default"
 build_years_reference = 0
-cover_magnitude = { basket_fraction = 0.02 }
+# Covers are sized once, for a game that opens in 2050, to deliver about one brick (0.515 Gt CO2e) on the
+# baseline walk's world. The export says what magnitude would be exactly one brick for either opening.
+cover_magnitude = { basket_fraction = 0.0085 }
 ceiling_cover_key = "basket_fraction"
 regional_ceiling = 0.25
 regional_ceiling_unit = "fraction of basket A final demand"
@@ -71,13 +73,9 @@ matrix_target = ["Y"]
 max_reducible_fraction = 1.0
 deployment_curve = "reduce_default"
 build_years_reference = 0
-# Sized to the peg 2026-09-22. The +1-year cover this record used to state measured 3.352
-# bricks, which is not a cover against a peg every other tape matches. Because demand removed
-# is N / (life + N) the fix is a *years* magnitude and not a division: a quarter of a year
-# reads 0.971 bricks. 0.258 yr would read exactly 1.000, and 0.25 is taken instead so the
-# engine's magnitude and the player-facing "three months" are the same number rather than a
-# rounded pair. The basket does not change with N -- the same eight rows, cut less deeply.
-cover_magnitude = { extra_years_of_life = 0.25 }
+# An eighth of a year, "a month and a half" to a player. Demand removed is N / (life + N), so sizing it is a
+# solve and not a division. The basket does not change with N: the same eight rows, cut less deeply.
+cover_magnitude = { extra_years_of_life = 0.125 }
 cover_calibration = "brick"
 # No ceiling_cover_key: demand removed is N / (life + N), so the cover is NOT the ceiling
 # (+4 yr) scaled down. Going from one to the other needs a second solve with weights
@@ -125,10 +123,11 @@ deployment_curve = "reduce_default"
 build_years_reference = 0
 direct_emissions_extension = "impacts"
 direct_emissions_driver = "Motor Gasoline"
+fuel_use = "road"
 direct_emissions_share_co2e = 0.5365000495
 direct_emissions_share_co2 = 0.5422926887
 final_demand_categories = ["Final consumption expenditure by households"]
-cover_magnitude = { people = 180_000_000, commute_days_avoided_per_week = 1, worker_days_per_week = 180_000_000 }
+cover_magnitude = { people = 110_000_000, commute_days_avoided_per_week = 1, worker_days_per_week = 110_000_000 }
 ceiling_cover_key = "worker_days_per_week"
 regional_ceiling = 700_000_000
 regional_ceiling_unit = "commuter-days per week avoided (140 M teleworkable workers x 5 days)"
@@ -226,8 +225,12 @@ matrix_target = ["GFCF_construction_phase", "A_post_build_energy_mix"]
 budget_musd_2026_purchaser = 100_000
 build_years_reference = 6
 deployment_curve = "build_default"
-cover_magnitude = { gw = 23, capacity_factor = 0.8, twh_per_year = 160 }
+# The whole regional ceiling, because no part of it reaches a brick. On the 2050 grid it delivers under a tenth
+# of one, for two reasons that are both the table's: the plant itself emits 129 g CO2/kWh, and a
+# build replaces fossil power worth the same money, which is about a third as many TWh.
+cover_magnitude = { gw = 26, capacity_factor = 0.8, twh_per_year = 180 }
 ceiling_cover_key = "twh_per_year"
+cover_calibration = "physical_ceiling"
 regional_ceiling = 180
 regional_ceiling_unit = "TWh/yr of new geothermal generation"
 regional_ceiling_basis = """
@@ -237,7 +240,7 @@ hotspot floor of roughly twice the cover with enhanced geothermal systems left o
 is later admitted the ceiling rises by an order of magnitude and stops being the binding
 constraint, which is why the basis matters more than the number.
 """
-beta_day_assumption = "Construction uses the nuclear SI1 capex split as a proxy. Operation moves Region 3 fossil-electricity A and Y coefficients to geothermal. EXIOBASE's geothermal coefficient is reported with the export diagnostic because pymrio issue #72 flags surprising values for this sector and solar PV."
+beta_day_assumption = "Construction uses the nuclear SI1 capex split as a proxy. Operation moves Region 3 fossil-electricity A and Y coefficients to geothermal. EXIOBASE's geothermal coefficient is reported with the export diagnostic because pymrio issue #72 flags surprising values for this sector and solar PV. The full ceiling delivers under a tenth of a brick on the walked grid."
 
 [[build]]
 key = "eca_fusion"
@@ -299,20 +302,13 @@ build_years_reference = 0
 max_replaceable_fraction = 0.8
 direct_emissions_extension = "impacts"
 direct_emissions_driver = "Motor Gasoline"
+fuel_use = "road"
 direct_emissions_share_co2e = 0.5365000495
 direct_emissions_share_co2 = 0.5422926887
 deployment_curve = "swap_default"
-# Sized to the peg 2026-09-22, not to the old physical anchor. The solve is linear in the
-# fleet fraction, so one brick is 80.8 M of the 320 M-car ceiling: a quarter of the fleet, and
-# a much larger ask than the 11 M this record used to state. The 11 M came from a
-# ~2 t/car/year anchor that this model does not reproduce, so keeping it stated a cover worth
-# 0.136 brick against a peg every other tape matches.
-#
-# This magnitude WILL move. EV is the tape most exposed to the 2050 grid, which is still a
-# uniform intensity scalar on a 2011 generation mix, and its sign has already flipped once on
-# an input change. Re-derive it when issue #17 lands and when rebound is reported as a
-# sensitivity; the record stays provisional until both do.
-cover_magnitude = { cars = 80_000_000, tonnes_saved_per_car_year = 2 }
+# The solve is linear in the fleet, so a brick is a plain share of the ceiling. The ceiling counts today's cars;
+# in the walked 2050 many of them are electric already, and the tape converts only the fuel still burnt.
+cover_magnitude = { cars = 11_000_000, tonnes_saved_per_car_year = 1.2 }
 ceiling_cover_key = "cars"
 cover_calibration = "brick"
 regional_ceiling = 320_000_000
@@ -324,7 +320,7 @@ Region 3's fleet is roughly 400 M vehicles; 80% is the same figure as
 max_replaceable_fraction because in this tape the ceiling and the per-play maximum are the
 same constraint seen from two distances.
 """
-beta_day_assumption = "Consumer-side only: petrol and diesel spend is converted to physical energy at each product's EXIOBASE price; their forecourt retail margin falls with them but is excluded from the TJ calculation. One third as much electricity is then priced from the baseline household generation mix and its delivery margin. The remaining money re-spends proportionally across the household basket. Direct road emissions use stressor-specific shares derived from Region 3 road energy and IPCC 2006 factors: 53.65% of household direct CO2e and 54.23% of direct CO2. The 2050 grid and rebound weighting remain material sensitivities."
+beta_day_assumption = "Consumer-side only: petrol and diesel spend is converted to physical energy at each product's EXIOBASE price; their forecourt retail margin falls with them but is excluded from the TJ calculation. One third as much electricity is then priced from the baseline household generation mix and its delivery margin. The remaining money re-spends proportionally across the household basket. Direct road emissions use stressor-specific shares derived from Region 3 road energy and IPCC 2006 factors: 53.65% of household direct CO2e and 54.23% of direct CO2. Those are the 2011 shares; the solve restates them, and the electricity a car needs, for each walked world. Cars and trucks share one road factor in the walk, which leaves household petrol high, so this tape leans large."
 
 [[swap]]
 key = "eca_ban_gas_supply"
@@ -346,8 +342,9 @@ max_replaceable_fraction = 0.9
 deployment_curve = "swap_default"
 direct_emissions_extension = "impacts"
 direct_emissions_driver = "Distribution services of gaseous fuels through mains"
+fuel_use = "home"
 direct_emissions_share = 0.274
-cover_magnitude = { homes = 9_000_000, tonnes_saved_per_home_year = 1.9 }
+cover_magnitude = { homes = 7_000_000, tonnes_saved_per_home_year = 2.3 }
 ceiling_cover_key = "homes"
 regional_ceiling = 95_000_000
 regional_ceiling_unit = "gas-heated homes that could be converted"
@@ -357,7 +354,7 @@ the share a heat pump can serve without a fabric upgrade that the tape does not 
 The remainder is the hard tail — solid-wall and high-rise stock where the retrofit, not the
 appliance, is the binding cost.
 """
-beta_day_assumption = "Gas spend is converted to physical energy at the EXIOBASE mains-gas price; one third as much electricity is then priced from the baseline household generation mix and its delivery margin, as a COP-3 service proxy. The remainder re-spends proportionally. The 27.4% share of direct household emissions attributed to gas is inferred from the tape's 2.8 tCO2e/home gross physical anchor divided by the baseline Region 3 F_Y total, because the characterised account does not split household combustion by fuel. That proxy makes this result provisional."
+beta_day_assumption = "Gas spend is converted to physical energy at the EXIOBASE mains-gas price; one third as much electricity is then priced from the baseline household generation mix and its delivery margin, as a COP-3 service proxy. The remainder re-spends proportionally. The 27.4% share of direct household emissions attributed to gas is inferred from the tape's 2.8 tCO2e/home gross physical anchor divided by the baseline Region 3 F_Y total, because the characterised account does not split household combustion by fuel. The solve restates that 2011 share, and the electricity a home needs, for each walked world. The proxy makes this result provisional."
 
 [[swap]]
 key = "eca_smart_grid"

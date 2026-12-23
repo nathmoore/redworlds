@@ -18,7 +18,7 @@ copied here.
 
 ## 1. The time window and the score
 
-- **In-game "now" is 2050.** The 1.5°C and 2°C budgets have expired; the game opens at a
+- **In-game "now" is 2050** (it may move to 2040, and tapes would then count from 2040 to 2100; the tape table can be made for either, §4.4). The 1.5°C and 2°C budgets have expired; the game opens at a
   3.2°C-in-2100 reading. (Game repo: `DECISIONS.md` 2026-04-30; `TECHNICAL_IMPLEMENTATION.md`.)
 - **The score is cumulative CO₂ abated 2050–2100**, one point per tonne, for a single
   intervention ("tape") scored against a do-nothing baseline. Civic effects reach the score
@@ -65,7 +65,8 @@ Consequences for the engine:
   scores one tape at a time and does not need to solve this.
 
 Working brick-equivalents from the game's 2026-08-06 sizing pass (authoring anchors only,
-Region 3):
+Region 3). The engine's own answers have superseded them: `one_brick` in the tape table (§4.4) and the
+covers in `data/tech_choices/options.toml`:
 
 | Tape id | Wing | Cover magnitude sized to ~1 brick |
 |---|---|---|
@@ -183,28 +184,55 @@ falling to ~16 Gt/yr in 2100). It wants the real one back from here.
 
 For the game's first scored playtest the queue in §4.1 is **not built**. Because the
 payload varies only in `outcome_fraction` and `push_level`, and Y-side shocks are linear in
-the fraction, each tape is solved **once, offline**, and the results ship to the game as a
+the fraction, each tape is solved **offline**, and the results ship to the game as a
 JSON table. The game multiplies the tape's full-deployment annual deltas by the realised
 fraction, runs the deployment curve (its own port of `engine/scoring.cumulative_delta`), and
-computes the score server-side. Per-tape record:
+computes the score server-side.
+
+**One table for each opening year** (schema version 2, 2026-12-23): `just export-tapes` writes the table for a
+2050 opening, `just export-tapes 2040` for a 2040 one. The year is in the file's name and in the
+file. The window ends in 2100 either way. Each tape is solved on the baseline walk's worlds: the opening
+year's, then 2050's (from a 2040 opening), 2060's and 2100's. All tonnes are the walked worlds' own, so tonne fields and
+bricks are on one basis. Per-tape record, in tonnes:
 
 ```jsonc
 { "eca_nuclear": {
     "region_id": 3, "wing": "build",
-    "annual_delta_construction": 1.2e10,   // kg CO2-eq per build year, full deployment
-    "annual_delta_operating": -3.1e10,     // kg CO2-eq per operating year, full deployment
-    "deltas_by_deployment": { "0.25": ..., "0.5": ..., "0.75": ... },  // BUILD only (A-matrix, non-linear)
-    "gdp_impact_full": 0,
-    "build_years_reference": 10,
+    "annual_delta_construction_co2e_t": 9.4e5,    // per build year, in the opening year's world
+    "annual_delta_operating_co2e_t": -1.93e7,     // per operating year at full deployment, opening year's world
+    "effect_profile": [                           // the operating effect against the opening year's,
+      { "year": 2050, "co2e": 1.0, "co2": 1.0 },  //   every five years; straight lines between
+      ... { "year": 2100, "co2e": 0.68, "co2": 0.69 } ],
+    "deltas_by_deployment_co2e_t": { "0.25": ..., "0.5": ..., "0.75": ..., "1.0": ... },  // A-matrix tapes only
+    "fossil_power_share_displaced": { "2050": 0.063, ... },  // power stations only: per cover
+    "gdp_impact_full": ...,
+    "build_years_reference": 10,                  // the years it was scored with; 0 = ramps from the first year
     "deployment_curve": "build_default",
     "cover_magnitude": { "reactors": 10, "twh_per_year": 95 },
-    "cumulative_full_flat": -1.02e12,
+    "cumulative_curve_co2e_t": -5.15e8,           // at the solved deployment, on the real curve
+    "cumulative_at_cover_co2e_t": -5.15e8, "bricks_at_cover": 1.0,
+    "one_brick": { "magnitude": 10.0, "unit": "reactors", "within_regional_ceiling": true },
+    "copies": 15,
     "provenance": "jobs/export_tape_table.py @ <commit>" } }
 ```
 
-File-level fields: `baseline` (which cached world), `intensity_scalar_2050` (one factor
-applied by the game to every delta, standing in for the 2011 → 2050 intensity decline until
-the walked baseline exists), `units`. The queue/worker path stays the design for tapes that
+Every CO₂e field that is scored has a CO₂ one beside it (`_co2_t`).
+
+File-level fields:
+
+| Field | What it is |
+|---|---|
+| `opening_year`, `window_end_year` | The window |
+| `baseline` | The stamp of the walk and the years solved. Two tables with one stamp are comparable |
+| `brick_co2e_t` | What ten reactors deliver in this window: 0.515 Gt from 2050, 0.672 from 2040 |
+| `deployment_curves`, `scoring_rule` | What each curve name means, and how to rebuild any J-curve from the table alone |
+| `real_world_factor` | Recorded CO₂ over walked CO₂ in 2023, for the world and each region. **Applied to nothing in the table** |
+| `intensity_scalar_2050` | Retired. Always 1.0, kept so that a reader which multiplies by it stays right |
+
+A reader that ignores `effect_profile` holds the opening year's effect to 2100, and overstates every
+tape whose effect shrinks. It is the one new field a reader has to act on.
+
+The queue/worker path stays the design for tapes that
 must interact; the `result_json` it returns is the same shape the table carries per tape,
 so the game's table code becomes the fallback rather than a rewrite.
 

@@ -21,9 +21,8 @@ fuel follows the record to 2023 or is checked against it, and then a rule with a
 2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)): 34.4 Gt in 2050 and 31.2 in 2100. Under a tenth of its fall from
 growth alone rests on the placeholder, the crude intensity step. The steps not yet built, and the named
 assumptions, are each stated in a ledger row (see
-[The steps stated, not built](#the-steps-stated-not-built)). Nothing here feeds a
-tape number yet, with one exception: the income elasticities also weight the re-spend in
-SWAP tapes (see [Rebound](#rebound-where-re-spent-money-goes)).
+[The steps stated, not built](#the-steps-stated-not-built)). The game's tapes
+are solved on the walked worlds of the year it opens in and of later years (see [assumptions](assumptions.md)).
 
 ## How we predict the future
 
@@ -171,7 +170,7 @@ emissions up, and cleaner, leaner production pulls them down. General productivi
 
 The model reports fossil and industrial CO₂ here, which is what the observed record
 measures best. Other gases (CO₂e) are carried in the table and join the comparison when
-step 10 is built.
+step 10 is built; until then the tapes hold them at their 2011 rate per unit of output.
 
 | Year | Growth only | With electricity | Every step | Observed |
 |---|---|---|---|---|
@@ -307,8 +306,8 @@ against Medium, each step's weight and the physical check below. Medium's figure
    heat. They win over longer spans. All were fitted on the past, so a break with the past is not in them.
 4. **Most sectors are set to the record to 2023, so matching it there proves little.** What is still tested is power, steel and cement, fuel supply,
    and the size of each group in the 2011 table.
-5. **Only the CO₂ row's emission rates move.** CO₂-equivalent read from a walked world
-   would disagree with its CO₂.
+5. **Only the CO₂ row's emission rates move in the walk.** Loading a world for a tape rebuilds CO₂-equivalent as the
+   walked CO₂ plus the other gases at their 2011 rates. Those grow with the economy: 12 Gt in 2011, 28 in 2050, 54 in 2100 (leans high).
 6. **The fitted rates depend on the other steps,** and must be re-fitted (`just
    fit-intensity`) when another step or its inputs change before 2019.
 7. **What people need follows income, not what the walked economy buys.** Electricity, driving, heating, flying and industry's fuel
@@ -929,8 +928,8 @@ It began as one rate a year for everything the walk had no step for. Each step s
 - **Steel and cement per tonne** fall 1.2% a year: the IEA's figure for industry's energy per tonne or unit of value to 2035, carried
   to 2050 and halved after. The CO₂ from cement's chemistry is left alone.
 - **The fitted rates depend on the other steps,** and are re-fitted when one of them, or an input before 2019, changes.
-- **Only the CO₂ row moves.** The GHG total and other rows keep their 2011 rates, so
-  CO₂-equivalent read from a walked world disagrees with its CO₂.
+- **Only the CO₂ row moves.** The GHG total and other rows keep their 2011 rates. A saved world's
+  CO₂-equivalent therefore disagrees with its CO₂ until a tape loads it (`engine/emission_rates.py`, `rebuild_co2_equivalent`).
 
 ## The steps stated, not built
 

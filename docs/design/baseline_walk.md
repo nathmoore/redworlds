@@ -11,8 +11,8 @@ files also holds the results so far and the decisions still open; each simplific
 size, spending mix and electricity, the last with recipes for wind and solar. A temporary
 fourth sets electricity use from the record. `jobs/walk_baseline.py` applies them in order
 and caches each snapshot. Every other step is designed here and not yet built.
-Nothing in this document feeds a tape number yet: the tapes still use the two scalars in
-`engine/intensity.py`. What the built steps read and assume is kept on one page,
+Every tape is solved on the walked worlds (since 2026-12-23;
+[`assumptions.md`](assumptions.md#the-tapes-are-solved-on-the-walked-world)). What the built steps read and assume is kept on one page,
 [`how_we_predict_the_future.md`](how_we_predict_the_future.md).
 
 **The idea in one paragraph.** Each real-world trend that changes emissions — more people,
@@ -410,11 +410,11 @@ replaced between game campaigns.
   snapshot. Each snapshot is built from the 2011 table, since every step built so far
   reads a level for its year; chaining snapshots starts when a step needs the one before.
 - **A version stamp**: a fingerprint of the steps applied and the contents of every input
-  table, written beside each snapshot. Not yet carried in the tape export.
+  table, written beside each snapshot and carried in the tape export.
 
 Changing an assumption is: edit a ledger row, rebuild the baseline, re-export the tapes. A
 placeholder is acceptable where a wrong value costs accuracy but cannot tilt one wing or tape
-against another, the test `engine/intensity.py` states.
+against another.
 
 ### Start simple, leave a socket
 

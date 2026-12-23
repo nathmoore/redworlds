@@ -53,7 +53,7 @@ Leontief solve, a deployment curve, a 50-year cumulative delta. See
        which Dependabot took): their TODOs point here.
 10. [x] ~~Create GitHub issues for the stubs without one.~~ Done 2026-09-21. Every
        `TODO: implement` in `src/` now names a real issue: #15 `rebalance_economy`,
-       #16 `shift_sector_share`, #17 the baseline walk (replacing `intensity.py`'s two
+       #16 `shift_sector_share`, #17 the baseline walk (*done 2026-12-23;* it replaced `intensity.py`'s two
        stand-in scalars and finishing `build_baseline`), #18 `update_scenarios`.
        #5 `load_config` and #8 `apply_reduce` closed as shipped.
 
@@ -413,30 +413,24 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       Only `eca_remote_work_commuters` depends on these today. `eca_buy_less` and
       `eca_extended_product_lifetimes` derive their fractions from their own stated
       ceilings and need no external figure. Full citations in `docs/references.md`.
-- [ ] **The 2011 → 2026 → 2050 walk, replacing the intensity scalars.** *Draft plan
-      2026-11-11: [`plans/03-baseline-walk.md`](plans/03-baseline-walk.md) — steps, source
-      register, and the decisions it needs.* Split into its two
-      stages 2026-09-21; `engine/intensity.py` now holds one factor for each, composing by
-      multiplication. Both are stand-ins for walking the table forward, but they are at very
-      different stages of being defensible and should be retired separately:
-      - **2011 → 2026, currently 0.73. OBSERVED, and sourced** to the ~2.1%/yr fall in the
-        carbon intensity of world output (Enerdata; 27% below 2010 by 2025, the same fifteen
-        year span, so the published figure carries over directly). Good enough to
-        ship. The improvement available is to stop using one economy-wide factor and correct
-        the actual rows — the 2011 table predates the collapse in solar and wind cost and most
-        of European coal retirement, so its *electricity* rows are much further out than its
-        average. Per-sector correction against IEA *Electricity* / EEA series would be a
-        genuine gain and needs no scenario agreement.
-      - **2026 → 2050, currently 0.60. SCENARIO**, and simply the observed rate run on.
-        Replace with the baseline walk — `jobs/apply_growth.py`, sequencing item 5b. This is the
-        half nobody can check and the one to do properly first.
-      *Worth recording, because the split surfaced it:* the single 0.6 these replaced implied
-      the observed 0.73 followed by 0.82 — decarbonisation slowing to ~0.8%/yr after 2026,
-      about a third of the rate actually being managed before it. Nobody had argued for that;
-      it was an artefact of picking one round number. Composed honestly the correction is
-      ~0.44, so **every headline figure is ~27% smaller than under 0.6.**
-      *Done when:* `intensity_scalar` reads from a walked baseline rather than constants, and
-      the constants are deleted rather than left beside it.
+- [x] ~~**The 2011 → 2026 → 2050 walk, replacing the intensity scalars.**~~ Done 2026-12-23 (issue #17;
+      [`plans/03-baseline-walk.md`](plans/03-baseline-walk.md), task 14). Every tape is solved on the
+      walked worlds of the opening year, 2060 and 2100. `engine/intensity.py` and its two factors (0.73 to
+      2026, 0.60 to 2050) are deleted. What changed and which way each choice leans is in
+      [`assumptions.md`](design/assumptions.md#the-tapes-are-solved-on-the-walked-world).
+- [ ] **A build must replace power kilowatt-hour for kilowatt-hour.** Decided 2026-12-23. `apply_build_operation` moves equal
+      *money* from fossil power to the new plant, and in the table gas power costs three times what nuclear does per
+      MWh, so ten reactors (95 TWh) replace 33 TWh in 2050. It sets the size of the brick, so covers are re-sized with
+      it. Part of the gap is gas-fired power booked under heat supply (*Region 3's power sector is split between two
+      products*, below).
+- [ ] **Methane and nitrous oxide grow with the economy.** Their rates per unit of output are held at 2011, so the
+      world's other gases reach 54 Gt CO₂e in 2100, more than its CO₂. They are 45% of what Buy Less and Extended
+      Lifetimes abate and 4% of what nuclear does. On CO₂ alone, those two covers would be worth 0.6 of the nuclear
+      cover. Step 10 of the walk (plan 03, task 21), and it bears on whether the brick is CO₂ or CO₂e.
+- [ ] **Cars and trucks share one road factor.** The walk moves a region's road CO₂ as a whole, so households keep more petrol
+      than their cars would burn (70% of Region 3's are electric by 2050). The electric-vehicle and remote-work tapes lean
+      high. *Done when:* households' road fuel follows cars and industry's follows trucks. The same change would let the 320 M-car
+      ceiling count the cars still on fuel.
 - [x] ~~**Weighted baskets.**~~ Done 2026-09-21. `scale_final_demand_per_product` is the
       general form and the flat one delegates to it; `apply_reduce` gained `weights` and
       `direct_emissions_driver`. The lifetimes tape runs on eight products at `N/(life+N)`
@@ -481,7 +475,7 @@ check those two sectors' coefficients explicitly at T5/T6 before trusting a BUIL
       weighting, as a named sensitivity pair. **Do not silently select the one that makes EV
       beneficial** — its sign has already moved once on an input change, and a tape whose sign
       depends on the rebound assumption should say so in the export rather than pick. Pairs
-      with the baseline walk (issue #17): both must land before EV can leave `provisional`.
+      with the baseline walk (issue #17, done 2026-12-23): this is what is left before EV can leave `provisional`.
 
 - [ ] **Mean product lifetimes, against Vita et al. 2019.** The weights in
       `appliances_and_devices` are `N / (mean life + N)`, and the mean lives behind them

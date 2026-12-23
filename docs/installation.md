@@ -69,7 +69,8 @@ the downloads and at a folder for cached worlds. Then:
 
 ```sh
 just baseline               # parse, aggregate and cache the 2011 baseline: minutes
-just export-tapes           # solve the tapes against it
+just walk-baseline          # walk it to 2100: about a quarter of an hour
+just export-tapes           # solve the tapes on the walked 2050 world
 just prepare-electricity    # rebuild the walk's electricity tables from the Ember download
 just hindcast-electricity   # run the electricity-only walk
 ```

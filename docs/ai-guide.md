@@ -116,7 +116,7 @@ which has the two Zenodo downloads and the reasons for them, then to set up
 `config/config.toml` from the example. Then:
 
 ```bash
-just baseline                # build and cache the 2050 baseline world — minutes, not seconds
+just baseline                # build and cache the 2011 baseline world — minutes, not seconds
 just test -m integration     # the tests that use real EXIOBASE
 uv run jupyter lab           # the notebooks in examples/
 ```

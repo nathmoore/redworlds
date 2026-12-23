@@ -162,6 +162,35 @@ def generation_twh_to_basic_output(
     return generation_twh * TJ_PER_TWH * output / supplied_tj
 
 
+def _fossil_purchases(mrio: pymrio.IOSystem, region: str, fossil_sectors: Sequence[str]) -> float:
+    """Return what a region's industries and final consumers spend on fossil electricity."""
+    assert mrio.A is not None and mrio.Y is not None and mrio.x is not None
+    columns, rows = (region, slice(None)), (slice(None), list(fossil_sectors))
+    industry = mrio.A.loc[rows, columns].mul(mrio.x.loc[columns, "indout"], axis="columns")
+    return float(industry.to_numpy().sum() + mrio.Y.loc[rows, columns].to_numpy().sum())
+
+
+def fossil_share_displaced(
+    mrio: pymrio.IOSystem,
+    region: str,
+    technology_sector: str,
+    generation_twh: float,
+    fossil_sectors: Sequence[str] = FOSSIL_ELECTRICITY,
+    energy_extension: str = ENERGY_EXTENSION,
+    energy_stressor: str | tuple[str, ...] = ENERGY_SUPPLY_STRESSOR,
+) -> float:
+    """Return the share of a region's fossil-electricity purchases that a build replaces.
+
+    Above 1.0 the region has too little fossil power left for the build to replace, and
+    :func:`apply_build_operation` refuses it.
+    """
+    built = generation_twh_to_basic_output(
+        mrio, region, technology_sector, generation_twh, energy_extension, energy_stressor
+    )
+    purchases = _fossil_purchases(mrio, region, fossil_sectors)
+    return built / purchases if purchases > 0.0 else float("inf")
+
+
 def apply_build_operation(
     mrio: pymrio.IOSystem,
     region: str,
@@ -188,34 +217,18 @@ def apply_build_operation(
     if mrio.A is None or mrio.Y is None or mrio.x is None:
         raise ValueError("apply_build_operation needs a calculated system")
 
-    replacement_output = (
-        generation_twh_to_basic_output(
-            mrio,
-            region,
-            technology_sector,
-            generation_twh,
-            energy_extension,
-            energy_stressor,
-        )
-        * deployment_fraction
+    share = fossil_share_displaced(
+        mrio, region, technology_sector, generation_twh, fossil_sectors, energy_extension, energy_stressor
     )
-    if replacement_output == 0.0:
+    if share == 0.0 or deployment_fraction == 0.0:
         return recalculate_from_technical_coefficients(mrio)
+    fraction = share * deployment_fraction
+    if fraction > 1.0:
+        raise ValueError(f"the build exceeds {region}'s fossil-electricity purchases, {fraction:.2f} times over")
 
     industry_columns = (region, slice(None))
     final_columns = (region, slice(None))
     fossil_rows = (slice(None), list(fossil_sectors))
-
-    fossil_coefficients = mrio.A.loc[fossil_rows, industry_columns]
-    using_output = mrio.x.loc[industry_columns, "indout"]
-    intermediate_fossil = fossil_coefficients.mul(using_output, axis="columns")
-    final_fossil = mrio.Y.loc[fossil_rows, final_columns]
-    fossil_total = float(intermediate_fossil.to_numpy().sum() + final_fossil.to_numpy().sum())
-    if replacement_output > fossil_total:
-        raise ValueError(
-            f"built output {replacement_output:g} exceeds the region's fossil-electricity purchases {fossil_total:g}"
-        )
-    fraction = replacement_output / fossil_total
 
     result = mrio.copy()
     assert result.A is not None and result.Y is not None

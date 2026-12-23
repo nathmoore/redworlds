@@ -16,7 +16,12 @@ import numpy as np
 import pymrio
 import pytest
 
-from redworlds.actions.build import apply_build, apply_build_construction, apply_build_operation
+from redworlds.actions.build import (
+    apply_build,
+    apply_build_construction,
+    apply_build_operation,
+    fossil_share_displaced,
+)
 from redworlds.engine.currency import CONVERSION_FACTOR
 from redworlds.engine.io_tables import GFCF, HOUSEHOLDS
 from redworlds.engine.prices import purchaser_to_basic
@@ -113,3 +118,16 @@ def test_build_operation_rejects_more_than_the_fossil_pool(test_mrio: pymrio.IOS
             energy_extension="emissions",
             energy_stressor=("emission_type1", "air"),
         )
+
+
+def test_fossil_share_displaced_grows_with_the_build_and_is_unbounded_where_nothing_is_left(
+    test_mrio: pymrio.IOSystem,
+) -> None:
+    """The share says how much of the region's fossil purchases one build replaces; above 1 it does not fit."""
+
+    def share(twh: float, fossil: tuple[str, ...]) -> float:
+        return fossil_share_displaced(test_mrio, "reg1", "mining", twh, fossil, "emissions", ("emission_type1", "air"))
+
+    assert 0.0 < share(0.001, ("food",)) < 1.0
+    assert share(0.002, ("food",)) == pytest.approx(2.0 * share(0.001, ("food",)))
+    assert share(0.001, ()) == float("inf")

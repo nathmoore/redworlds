@@ -22,10 +22,13 @@ from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION, recalculate_
 from redworlds.jobs.prepare_sector_co2 import FUEL_SUPPLY
 
 
-def follow_fuel_burnt(
+def fuel_needed_shares(
     world: pymrio.IOSystem, base: pymrio.IOSystem, product_groups: Mapping[str, str]
-) -> pymrio.IOSystem:
-    """Return the world with every fuel product's CO2 scaled by the share of its output still needed; re-solved.
+) -> dict[tuple[str, str], float]:
+    """Return {(region, fuel product): share of its output that its burners still need}.
+
+    The answer is the same before and after :func:`follow_fuel_burnt`, which moves only the fuel products'
+    own rates, so it can be read from a finished walk.
 
     Args:
         world: A calculated world with every other emission rate set. Not mutated.
@@ -36,10 +39,19 @@ def follow_fuel_burnt(
     now, then = getattr(world, GHG_EXTENSION), getattr(base, GHG_EXTENSION)
     final_then = then.S_Y.loc[CO2_STRESSOR]
     final_burners = final_then[final_then > 0.0]
-    needed = fuel_still_needed(
+    return fuel_still_needed(
         world,
         burnt_per_unit(now.S.loc[CO2_STRESSOR], then.S.loc[CO2_STRESSOR]),
         burnt_per_unit(now.S_Y.loc[CO2_STRESSOR].reindex(final_burners.index), final_burners),
         fuels,
     )
-    return recalculate_from_final_demand(scale_emission_rates(world, needed))
+
+
+def follow_fuel_burnt(
+    world: pymrio.IOSystem, base: pymrio.IOSystem, product_groups: Mapping[str, str]
+) -> pymrio.IOSystem:
+    """Return the world with every fuel product's CO2 scaled by the share of its output still needed; re-solved.
+
+    The arguments are those of :func:`fuel_needed_shares`.
+    """
+    return recalculate_from_final_demand(scale_emission_rates(world, fuel_needed_shares(world, base, product_groups)))

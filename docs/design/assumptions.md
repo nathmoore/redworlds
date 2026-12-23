@@ -32,10 +32,13 @@ budgets have expired. Each intervention (a "tape") is scored as **cumulative CO�
 over 2050–2100** against a do-nothing baseline. There is no narrowing window and no
 per-day time block: every tape gets the full fifty years.
 
-*Effect in the model:* the engine needs one baseline world for 2050, a baseline emissions
-trajectory 2050–2100, and for each tape the annual difference that a shock makes,
-accumulated over the window through a deployment curve. Temperature is not modelled;
-the game derives it from cumulative CO₂ (about 0.45 °C per 1000 Gt, Allen et al. 2022).
+*Effect in the model:* the engine needs a baseline world for 2050, the baseline's emissions to 2100,
+and for each tape the annual difference that a shock makes, accumulated over the window
+through a deployment curve. Temperature is not modelled; the game derives it from cumulative
+CO₂ (about 0.45 °C per 1000 Gt, Allen et al. 2022).
+
+**The opening year is one argument.** The game opens in 2050. It may move to 2040, and then a tape counts
+from 2040 to 2100 (decided 2026-12-23): 61 years in place of 51. `just export-tapes 2040` gives that table.
 
 ### The baseline is CMIP7 Medium, built once from 2011 EXIOBASE data
 
@@ -67,11 +70,62 @@ extrapolation recipe is an open backlog item.
 ### MVP scoring is a static comparative, one tape at a time
 
 The first working engine is a stateless function: baseline world in, one shock applied,
-one Leontief solve, annual delta multiplied through a deployment curve, fifty-year
-cumulative out. This is exactly the "what if" method of Wiebe et al. (2018), and it means
+one Leontief solve, annual delta multiplied through a deployment curve, a cumulative
+to 2100 out. This is exactly the "what if" method of Wiebe et al. (2018), and it means
 a notebook can call the engine without a server, a queue or a per-player world. Results
 are meaningful *relative to the baseline*, never as absolute levels; that is a property of
 the method, not a bug.
+
+### The tapes are solved on the walked world
+
+A tape played in 2050 meets the 2050 economy: the [baseline walk](baseline_walk.md)'s world of that year,
+with its grid, its cars and its larger baskets. `jobs/opening_world.py` loads the worlds and
+`jobs/export_tape_table.py` solves the tapes on them. Every table carries the stamp of the walk it was
+solved on, and worlds from two walks are refused.
+
+**Three worlds, with straight lines between.** What a tape does changes after it opens. A power
+station replaces less carbon as the grid gets cleaner. A share of a shopping basket grows with the
+basket. So each tape is solved in 2050, 2060 and 2100, and its effect in the years between is read off a
+straight line. (From 2040: in 2040 as well.) One curve for all tapes, the baseline's own, would not serve: the walk's world
+CO₂ falls 9% from 2050 to 2100, while the effect of a nuclear plant falls 32%, of the gas ban 52% and of buying
+less 2%.
+
+2060 is needed because the last coal power leaves Europe and Central Asia by then, and the grid changes slowly after.
+With 2050 and 2100 alone, ten reactors come out at 0.60 Gt. With 2060 and 2075 solved as well they come out at 0.52,
+and with 2060 alone at 0.52.
+
+**CO₂-equivalent is rebuilt on loading.** The walk moves the CO₂ emitted per unit of output and leaves the
+CO₂-equivalent row at its 2011 rates. The rebuilt row is the walked CO₂ plus the other gases
+(methane, nitrous oxide, F-gases) at their 2011 rate per unit of output. Fuel supply is the exception:
+its other gases fall with the share of its output still needed, as its CO₂ does, because a well that is
+not pumped does not leak. *This leans high, and more each decade.* Farming and waste grow with the economy
+and nothing makes them cleaner, so the world's other gases go from 12 Gt CO₂e in 2011 to 28 in 2050 and 54 in 2100.
+It favours the tapes that cut goods: CO₂ is 55% of what Buy Less abates, and 96% of what
+nuclear does. A rule for methane and nitrous oxide (step 10 of the walk) is what would settle it.
+
+**A fuel tape acts on the fuel still burnt.** In the walked world the money spent on petrol and gas grows with incomes, and
+the fuel burnt falls as cars and homes go electric. A record's fuel figures were measured in 2011, so they are restated
+for each world:
+
+- *The share of households' own emissions* that comes from petrol, or from gas, follows what the walk did to vehicles, or to
+  homes.
+- *The electricity that replaces the fuel* is bought for the fuel still burnt alone. In 2050 that is 37% of the petrol
+  and diesel the table has Europe and Central Asia's households buying, and 39% of the gas.
+- *The money for fuel nobody burns is still handed back and re-spent.* This leans low: at the full ceiling
+  it adds about 70 Mt CO₂e a year, against the 396 the electric-vehicle tape abates in 2050.
+
+**Electric cars and remote work lean high.** The walk moves all road fuel in a region by one factor, cars and
+trucks together. Cars go electric sooner: 70% of them in Europe and Central Asia by 2050, while road CO₂ is still
+about three-quarters of 2011's. So households burn more petrol in the walked world than their cars would.
+The ceiling of 320 million cars also counts today's fleet, electric or not.
+
+**The real-world factor is carried and not applied.** In 2023 the walk's CO₂ is 4.6% below the record. The table
+gives the record over the walk, 1.048 for the world and 1.11 for Europe and Central Asia, for a reader who wants to
+state a figure at the real world's level. It multiplies nothing in the table, and a tape is compared with another tape
+without it. It is a CO₂ factor for total emissions; that a tape's effect is out by the same share is an
+assumption.
+
+### What comes later
 
 Per-player persistent worlds, simultaneous tapes (whose Leontief interactions the game
 treats as a feature) and the job queue are phase 2. The architecture for them is
@@ -141,8 +195,8 @@ energy, its petrol/diesel purchases interpolate the fuel mix, and IPCC 2006 fact
 that activity to CO₂ and CO₂e. The resulting shares are 54.23% of household direct CO₂ and
 53.65% of household direct CO₂e. With those shares EV abates, but it remains provisional:
 the 2050 electricity structure is still material to its sign and magnitude. (The figures in
-this paragraph predate elasticity-weighted re-spend, which lowers the EV tape's abatement by
-a further 2.2%.)
+this paragraph are for the 2011 table and predate elasticity-weighted re-spend. How they are restated for
+2050 is in [The tapes are solved on the walked world](#the-tapes-are-solved-on-the-walked-world).)
 
 ### Capital is endogenised in the baseline
 
@@ -198,8 +252,12 @@ final-demand column and into the built product. Every affected A or Y column kee
 total. The technology's existing stressor intensity is left alone, then the Leontief inverse
 is rebuilt (Wiebe et al. 2018 §3.3).
 
+**The swap is euro for euro, and that is about to change:** a build will replace fossil power kilowatt-hour for kilowatt-hour,
+which will raise all three power stations, and the brick and every cover sized to it.
+
 Changing A is non-linear after inversion. BUILD is therefore solved at 0.25, 0.5, 0.75 and
-1.0 deployment and the export carries all four values. The construction phase remains
+1.0 deployment and the export carries all four values. (On the walked world the bend is
+slight: half the plant does half the work to four figures.) The construction phase remains
 linear because it changes Y only.
 
 The EXIOBASE 2011 coefficient diagnostic requested before trusting the BUILD result gives
@@ -220,10 +278,9 @@ demand-response assumption lowers generation and delivery inputs to other indust
 
 The action does not add solar, change technology shares, or credit avoided curtailment.
 EXIOBASE has neither dispatch nor hourly capacity constraints, so curtailment cannot be
-derived from this model. On the cached baseline, the loss-only case is −0.074 Gt CO₂e over
-2050–2100 after the intensity scalar and deployment curve; 2% demand response makes the
-result −0.476 Gt, and 3% makes it −0.677 Gt. The full grid programme is therefore usable as
-a provisional 0.86-brick result, with the demand-response saving as its material limitation.
+derived from this model. On the walked world, the loss-only case is −0.047 Gt CO₂e over
+2050–2100; 2% demand response makes the result −0.380 Gt, and 3% makes it −0.547 Gt. The
+full grid programme is therefore usable as a provisional 0.74-brick result, with the demand-response saving as its material limitation.
 
 ### Regions are amalgamated into 7 game regions
 
@@ -291,8 +348,7 @@ and the observed series (electricity, CO₂, GDP, population) follow the same co
 
 ### The baseline walk: economy size
 
-*Provisional — part of the baseline walk, [`baseline_walk.md`](baseline_walk.md). It does not yet feed any
-tape number.*
+*Provisional — part of the baseline walk, [`baseline_walk.md`](baseline_walk.md). The tapes are solved on its worlds.*
 
 Each region's final demand is scaled by the ratio of its real GDP in the target year to its
 GDP in 2011 (`engine/economy.py`). In an input-output table GDP equals final demand, so this
@@ -353,8 +409,7 @@ overshoot is what the remaining steps have to explain.
 
 ### The baseline walk: spending mix
 
-*Provisional — part of the baseline walk, [`baseline_walk.md`](baseline_walk.md). It does not yet feed any
-tape number.*
+*Provisional — part of the baseline walk, [`baseline_walk.md`](baseline_walk.md). The tapes are solved on its worlds.*
 
 Each region's household basket is moved by the growth in its income per head
 (`engine/spending.py`): spending on a product is multiplied by one plus its income
@@ -382,7 +437,7 @@ al.'s finding that the effect on the total is small.
 ### The baseline walk: electricity
 
 *Provisional — part of the draft baseline walk, [`../plans/03-baseline-walk.md`](../plans/03-baseline-walk.md).
-It does not yet feed any tape number.*
+The tapes are solved on its worlds.*
 
 The walk changes a region's generation mix by changing which of EXIOBASE's electricity
 products everybody buys from it (`engine/electricity.py`). The simplifications:
@@ -850,7 +905,8 @@ from the jump in China's record described above.
 - **It depends on the other steps,** and is re-fitted when they change (`just fit-intensity`).
   The fit reads only 2011–2019, so a change to a step's rule after 2025 leaves it as it is.
 - **Only the CO₂ row moves.** The extension's other rows, the GHG total among them, keep their
-  2011 rates, so CO₂-equivalent read from a walked world would disagree with its CO₂.
+  2011 rates in the saved worlds. The row is rebuilt when a tape is solved
+  ([The tapes are solved on the walked world](#the-tapes-are-solved-on-the-walked-world)).
 
 ## IO / pymrio model
 
@@ -928,9 +984,9 @@ those and returns the cumulative delta, the annual curve and the GDP impact. Ful
 [`red_carbon_contract.md`](red_carbon_contract.md) §4; data shapes:
 [`game_mechanics.md`](game_mechanics.md).
 
-The shared abatement unit is a ten-reactor nuclear block. The current solve measures that
-peg at **0.555 Gt CO₂e** after the 2050 intensity correction; “about 1 Gt” remains the
-contract's order-of-magnitude description, not the arithmetic divisor. **How much of each
+The shared abatement unit is a ten-reactor nuclear block. On the walked world that is
+**0.515 Gt CO₂e** for a game that opens in 2050 and 0.672 for one that opens in 2040; “about 1 Gt”
+remains the contract's order-of-magnitude description, not the arithmetic divisor. **How much of each
 intervention equals a brick is a question this engine answers**, per region.
 
 ---
@@ -948,12 +1004,17 @@ one is a question about *how you want to act* rather than arithmetic.
 Balance here is not a per-tape dial. It is one shared anchor plus a deliberate spread.
 
 **The anchor is the golden tape.** Brick-calibrated tapes use the same reference value — one
-ten-reactor block, currently 0.555 Gt CO₂e over 2050–2100. A tape's cover magnitude is then
+ten-reactor block, currently 0.515 Gt CO₂e over 2050–2100. A tape's cover magnitude is then
 *derived* from that: ten reactors, millions of homes, a percentage of a basket are
 answers to "what equals a brick?", not numbers anyone picked. They land on unrelated-looking
 figures precisely because that is what equal climate effect across unlike interventions looks
-like. A stated physical cover may honestly differ: Product Lifetimes retains its meaningful
-+1-year cover, and Smart Grid cannot exceed one complete regional grid programme.
+like. A tape may honestly fall short: Smart Grid cannot exceed one complete regional grid
+programme, and all the geothermal power the region could add is worth under a tenth of a brick. Their
+covers are the whole of what is possible, and the table marks them so.
+
+Covers are sized once, for a 2050 opening. The table also says what magnitude would be exactly one brick, for
+each tape and either opening, so a 2040 opening needs no re-sizing by hand. Sized for 2050,
+every cover that aims at a brick is within 7% of one in 2040.
 
 **The spread is what distinguishes tapes.** With expected value held equal, what makes one
 tape different from another is the *distribution* around it — how wide the outcome band is,

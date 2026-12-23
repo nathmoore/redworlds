@@ -161,22 +161,20 @@ long-distance leisure travel than daily distance does.
 
 ## Emissions intensity over time
 
-Behind the two-stage correction in `src/redworlds/engine/intensity.py`. The observed stage is
-citable; the scenario stage is a trend continuation and has no source by construction.
+Context for the baseline walk's own fall in CO₂ per unit of GDP. No number here is read by the engine. The first was the
+2011 → 2026 factor used until the tapes were solved on the walked world.
 
 > Enerdata. *World CO₂ intensity of GDP.* Global Energy & CO₂ Data yearbook.
 > https://yearbook.enerdata.net/co2/world-CO2-intensity.html
 
 Global CO₂ intensity of GDP fell an average of 2.2% a year over 2010–2019 and stood 27% below
-its 2010 level by 2025 — about −2.1%/yr compounded. Red Worlds uses the 0.73 directly for its
-2011 → 2026 stage, which spans the same fifteen years.
+its 2010 level by 2025 — about −2.1%/yr compounded.
 
 > European Environment Agency. *Greenhouse gas emission intensity of electricity generation.*
 > https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1/greenhouse-gas-emission-intensity
 
 EU electricity emission intensity fell 26% in the decade to 2024, reaching 213 g CO₂/kWh.
-Recorded as context rather than used directly: consumption-based accounting makes the world
-rate the relevant one, because most of a European footprint is imported.
+Recorded as context rather than used directly.
 
 > World Bank. *Carbon intensity of GDP.* Indicator EN.GHG.CO2.RT.GDP.KD.
 > https://data.worldbank.org/indicator/EN.GHG.CO2.RT.GDP.KD

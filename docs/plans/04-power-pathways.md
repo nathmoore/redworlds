@@ -105,7 +105,7 @@ Five questions, each a part that can start crude and be swapped later
 constant `rule.ceiling` becomes a value for each region and year. Everything downstream still receives one share, and a table filled with 0.75 must give today's answer exactly.
 
 **The data.** Dials stay as rows in `data/baseline/electricity_forward.csv`, in its present columns, with real region names and a pathway in the variable's
-name where a case is today. One new file, `data/baseline/usable_solar_wind.csv`, holds hours of batteries against share met: seven regions by six
+name where a case is today. One new file, `usable_solar_wind.csv`, kept out of git (question 2), holds hours of batteries against share met: seven regions by six
 levels, 42 rows. Rows are by year, so a game that opens in 2040 needs nothing extra.
 
 ### The dials for each technology
@@ -143,7 +143,7 @@ No battery at all still allows about 70%, so the old low case of 60% was never a
 | Source | Gives us | Licence, as its page states it | Use |
 |---|---|---|---|
 | Ember yearly data | Generation and capacity by country | CC BY 4.0 | Committed already |
-| Ember, *Harnessing the winds* (Nov 2026) and its atlas | Share met by hours of battery, 4,465 places | CC BY 4.0 on the report and the atlas site. The code repository states none | Commit the 42-row table (question 2) |
+| Ember, *Harnessing the winds* (Nov 2026) and its atlas | Share met by hours of battery, 4,465 places | CC BY 4.0 on the report and the atlas site. The code repository states none | Fetched and kept out of git, with a stand-in from the report (below) |
 | IEA *World Energy Outlook 2026*, body and Annex B | Storage to 2035; costs of plants and batteries to 2050 | CC BY 4.0 | Commit figures |
 | The same, Annex A, and the free dataset | Mix by region to 2050 | CC BY-NC-SA 4.0 | Cite and compare only |
 | IEA *Energy Technology Perspectives 2026* | Battery energy in 2035, three scenarios | CC BY 4.0 | Committed: `technology_cards.csv` |
@@ -165,7 +165,8 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 ### Round 1: the whole thing, crudely
 
 - [ ] **1 · The ceiling comes from storage.** Build `usable_solar_wind.csv` with a small job. Add a row of battery hours for 2025, 2035, 2050
-  and 2100. Replace the constant with `usable_share`. *Done when:* a table of 0.75 gives today's numbers exactly in a test; the walk's ceiling
+  and 2100. Replace the constant with `usable_share`. The table is built locally and not committed; without it the walk
+  uses the stand-in from Ember's report, and the stamp says which. *Done when:* a table of 0.75 gives today's numbers exactly in a test; the walk's ceiling
   reads about 72% in 2035, 75% in 2050 and 79% in 2100; and a printed table sets each region beside the IEA. *Default:* the baseline row of
   the pathway table, and 1.15 times the need built. One session. The 2050 total should hardly move: the gain is that the number has a cause and can be argued with.
 - [ ] **2 · The other clean sources grow.** Hydro follows its own record and slows toward what is left to build. Bioenergy and
@@ -211,7 +212,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 | | Question | Default | If the answer is different | To undo |
 |---|---|---|---|---|
 | 1 | **For Nathan, at checkpoint A.** Should the baseline follow frozen policy strictly (31% fossil in 2050), or keep solar and wind climbing as they have been (26%)? | Keep them climbing, as decided 2026-11-15 | 5 points of fossil power in 2050. The 60% and 75% runs, 11 points apart, differ by 3.9 Gt of world CO₂ | Easy: one row |
-| 2 | Is the atlas site's CC BY statement enough to commit our table from it? | Yes, credited, as averages only. Better: ask Ember to add a licence to the code | We would keep only the report's own figures | Hard: git history is public, so settle it before task 1 commits |
+| 2 | How is the atlas data used, when its code repository states no licence? | **Settled by the rule we have** (`AGENTS.md`, sources, rule 2), 2026-12-23: treat it as not open. The download and the 42-row table made from it stay out of git, as the OECD's growth file does. The repo carries a stand-in: the few figures in Ember's own report, which is CC BY 4.0 | If Ember adds a licence, the table can be committed | Easy |
 | 3 | Does storage keep growing after 2050? No frozen-policy source says | Yes, slowly: 4 hours in 2100, our own assumption | Each doubling of hours is worth about 4 to 6 points | Easy |
 | 4 | May a region's dials differ because it has cheap gas? | Yes, through its own record, not by hand | One speed for all, as now | Easy |
 | 5 | Who fills in Global Energy Monitor's form? | Nobody yet; Ember's capacity stands in | Real ages, mostly for China, India and the USA | Easy |

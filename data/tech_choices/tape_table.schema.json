@@ -5,45 +5,149 @@
   "type": "object",
   "required": [
     "schema_version",
+    "opening_year",
+    "window_end_year",
     "baseline",
-    "basis_year",
-    "target_year",
     "intensity_scalar_2050",
     "brick_co2e_t",
     "units",
-    "basis",
+    "deployment_curves",
+    "scoring_rule",
+    "real_world_factor",
     "tapes"
   ],
   "properties": {
-    "schema_version": { "const": 1 },
-    "baseline": { "type": "string" },
-    "basis_year": { "type": "integer" },
-    "target_year": { "type": "integer" },
-    "intensity_scalar_2050": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-    "brick_co2e_t": { "type": "number", "exclusiveMinimum": 0 },
-    "units": {
+    "schema_version": {
+      "const": 2
+    },
+    "opening_year": {
+      "type": "integer",
+      "description": "The year the game opens in: the first year of the window, and the world annual figures belong to."
+    },
+    "window_end_year": {
+      "type": "integer"
+    },
+    "baseline": {
       "type": "object",
-      "required": ["co2e", "co2", "money"],
+      "required": [
+        "stamp",
+        "solved_years",
+        "note"
+      ],
       "additionalProperties": false,
       "properties": {
-        "co2e": { "const": "tonnes CO2-eq" },
-        "co2": { "const": "tonnes CO2" },
-        "money": { "type": "string" }
+        "stamp": {
+          "type": "string",
+          "description": "Fingerprint of the walk that built the worlds."
+        },
+        "solved_years": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
-    "basis": {
+    "intensity_scalar_2050": {
+      "const": 1.0,
+      "description": "Retired. Every figure is already in the walked worlds' tonnes. Kept at 1.0 so that a reader which multiplies by it stays right."
+    },
+    "brick_co2e_t": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "units": {
       "type": "object",
-      "required": ["tonne_fields_year", "prescaled_fields", "note"],
+      "required": [
+        "co2e",
+        "co2",
+        "money"
+      ],
       "additionalProperties": false,
       "properties": {
-        "tonne_fields_year": { "type": "integer" },
-        "prescaled_fields": { "type": "array", "items": { "type": "string" } },
-        "note": { "type": "string" }
+        "co2e": {
+          "const": "tonnes CO2-eq"
+        },
+        "co2": {
+          "const": "tonnes CO2"
+        },
+        "money": {
+          "type": "string"
+        }
+      }
+    },
+    "deployment_curves": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "starts",
+          "ramp_years"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "starts": {
+            "type": "string"
+          },
+          "ramp_years": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "scoring_rule": {
+      "type": "string",
+      "description": "How a J-curve and a cumulative are rebuilt from this table alone."
+    },
+    "real_world_factor": {
+      "type": "object",
+      "description": "Recorded CO2 over walked CO2 in one year. Applied to no figure in the table.",
+      "required": [
+        "year",
+        "gas",
+        "applied",
+        "world",
+        "regions",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "type": "integer"
+        },
+        "gas": {
+          "const": "co2"
+        },
+        "applied": {
+          "const": false
+        },
+        "world": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "regions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
     "tapes": {
       "type": "object",
-      "additionalProperties": { "$ref": "#/$defs/tape" }
+      "additionalProperties": {
+        "$ref": "#/$defs/tape"
+      }
     }
   },
   "$defs": {
@@ -61,21 +165,57 @@
         "provenance"
       ],
       "properties": {
-        "status": { "enum": ["ready", "provisional", "held"] },
-        "region_id": { "type": "integer", "minimum": 1, "maximum": 7 },
-        "wing": { "enum": ["build", "swap", "reduce"] },
-        "build_years_reference": { "type": "integer", "minimum": 0 },
-        "deployment_curve": { "type": "string" },
-        "cover_magnitude": { "type": "object" },
-        "regional_ceiling": { "type": "number", "minimum": 0 },
-        "regional_ceiling_unit": { "type": "string" },
-        "provenance": { "type": "string" },
-        "limitation": { "type": "string", "minLength": 1 }
+        "status": {
+          "enum": [
+            "ready",
+            "provisional",
+            "held"
+          ]
+        },
+        "region_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "wing": {
+          "enum": [
+            "build",
+            "swap",
+            "reduce"
+          ]
+        },
+        "build_years_reference": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The years of construction the tape was scored with. 0 for a tape on a ramp from the first year."
+        },
+        "deployment_curve": {
+          "type": "string"
+        },
+        "cover_magnitude": {
+          "type": "object"
+        },
+        "regional_ceiling": {
+          "type": "number",
+          "minimum": 0
+        },
+        "regional_ceiling_unit": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "limitation": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "solved": {
       "allOf": [
-        { "$ref": "#/$defs/common" },
+        {
+          "$ref": "#/$defs/common"
+        },
         {
           "type": "object",
           "required": [
@@ -83,25 +223,181 @@
             "annual_delta_operating_co2e_t",
             "annual_delta_construction_co2_t",
             "annual_delta_operating_co2_t",
+            "effect_profile",
             "gdp_impact_full",
             "cumulative_full_flat_co2e_t",
             "cumulative_full_flat_co2_t",
             "cumulative_curve_co2e_t",
             "cumulative_curve_co2_t",
+            "cumulative_at_cover_co2e_t",
+            "bricks_at_cover",
+            "one_brick",
             "copies",
             "copies_basis",
             "cover_calibration",
             "jcurve_co2e_t"
           ],
           "properties": {
-            "copies": { "type": ["integer", "null"], "minimum": 0 },
-            "regional_ceiling_scale": { "type": ["number", "null"], "minimum": 0 },
-            "cover_calibration": { "enum": ["brick", "physical_ceiling", "stated_physical"] }
+            "annual_delta_construction_co2e_t": {
+              "type": "number",
+              "description": "A year, while it is being built, in the opening year's world."
+            },
+            "annual_delta_operating_co2e_t": {
+              "type": "number",
+              "description": "A year, fully deployed, in the opening year's world. Negative abates."
+            },
+            "annual_delta_construction_co2_t": {
+              "type": "number"
+            },
+            "annual_delta_operating_co2_t": {
+              "type": "number"
+            },
+            "effect_profile": {
+              "type": "array",
+              "minItems": 2,
+              "description": "The operating effect against the opening year's, every five years.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "year",
+                  "co2e",
+                  "co2"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "year": {
+                    "type": "integer"
+                  },
+                  "co2e": {
+                    "type": "number"
+                  },
+                  "co2": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "deltas_by_deployment_co2e_t": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "deltas_by_deployment_co2_t": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "gdp_impact_full": {
+              "type": "number"
+            },
+            "cumulative_full_flat_co2e_t": {
+              "type": "number"
+            },
+            "cumulative_full_flat_co2_t": {
+              "type": "number"
+            },
+            "cumulative_curve_co2e_t": {
+              "type": "number"
+            },
+            "cumulative_curve_co2_t": {
+              "type": "number"
+            },
+            "cumulative_at_cover_co2e_t": {
+              "type": "number"
+            },
+            "bricks_at_cover": {
+              "type": "number"
+            },
+            "regional_ceiling_scale": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "cover_calibration": {
+              "enum": [
+                "brick",
+                "physical_ceiling",
+                "stated_physical"
+              ]
+            },
+            "cover_basis": {
+              "type": "string"
+            },
+            "one_brick": {
+              "type": "object",
+              "description": "The magnitude that delivers exactly one brick, in the units of cover_magnitude's own key.",
+              "required": [
+                "magnitude",
+                "unit",
+                "within_regional_ceiling"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "magnitude": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "within_regional_ceiling": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "copies": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "copies_basis": {
+              "type": "string"
+            },
+            "fossil_power_share_displaced": {
+              "type": "object",
+              "description": "For a power station: the share of the region's fossil-power purchases one cover replaces, by year.",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "jcurve_co2e_t": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "year",
+                  "value"
+                ],
+                "properties": {
+                  "year": {
+                    "type": "integer"
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
           }
         },
         {
-          "if": { "properties": { "status": { "const": "provisional" } } },
-          "then": { "required": ["limitation"] }
+          "if": {
+            "properties": {
+              "status": {
+                "const": "provisional"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "limitation"
+            ]
+          }
         }
       ]
     },
@@ -109,20 +405,37 @@
       "oneOf": [
         {
           "allOf": [
-            { "$ref": "#/$defs/common" },
+            {
+              "$ref": "#/$defs/common"
+            },
             {
               "type": "object",
-              "required": ["held_reason"],
-              "properties": { "status": { "const": "held" } }
+              "required": [
+                "held_reason"
+              ],
+              "properties": {
+                "status": {
+                  "const": "held"
+                }
+              }
             }
           ]
         },
         {
           "allOf": [
-            { "$ref": "#/$defs/solved" },
+            {
+              "$ref": "#/$defs/solved"
+            },
             {
               "type": "object",
-              "properties": { "status": { "enum": ["ready", "provisional"] } }
+              "properties": {
+                "status": {
+                  "enum": [
+                    "ready",
+                    "provisional"
+                  ]
+                }
+              }
             }
           ]
         }

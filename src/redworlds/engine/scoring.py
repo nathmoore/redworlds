@@ -1,9 +1,13 @@
 """Scoring: turn a shocked world into the numbers the game shows.
 
-The game scores one tape as cumulative CO2 abated over 2050–2100 against a do-nothing
-baseline. For the MVP this is a static comparative in the sense of Wiebe et al. (2018):
-one Leontief solve for the shocked world, the annual emissions difference against the
-baseline, and that difference spread across the window through a deployment curve.
+The game scores one tape as cumulative CO2 abated, from the year it opens in to 2100,
+against a do-nothing baseline. This is a static comparative in the sense of Wiebe et al.
+(2018): one Leontief solve for the shocked world, the annual emissions difference against
+the baseline, and that difference spread across the window through a deployment curve.
+
+The window opens in 2050 and ends in 2100 unless a caller says otherwise. The same tape does not
+move the same carbon in every year, so it is solved in the worlds of a few years and
+:func:`change_over_window` draws straight lines between them.
 
 For BUILD tapes the curve has two parts: construction years, where the injected capex
 emits (positive delta, the rising side of the J-curve), and operating years, where the
@@ -18,12 +22,14 @@ References:
   - docs/design/assumptions.md — "MVP scoring is a static comparative"
 """
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
+import numpy as np
 import pymrio
 
 from redworlds.engine.io_tables import GHG_EXTENSION, GHG_STRESSOR
 
+# The default window. The opening year is the game's choice, so every function here takes it.
 WINDOW_START: int = 2050
 WINDOW_END: int = 2100
 
@@ -34,34 +40,37 @@ DEFAULT_RAMP_YEARS: int = 10
 BUILD_OPERATION_RAMP_YEARS: int = 5
 
 
-def deployment_curve(ramp_years: int = DEFAULT_RAMP_YEARS) -> tuple[float, ...]:
+def deployment_curve(
+    ramp_years: int = DEFAULT_RAMP_YEARS, start_year: int = WINDOW_START, end_year: int = WINDOW_END
+) -> tuple[float, ...]:
     """Return the default SWAP/REDUCE ramp across the scoring window.
 
     Deployment reaches 10%, 20%, ... 100% in the first ten years and stays there. Its
-    multipliers sum to 46.5 over the 51-year inclusive window, or 0.912 of a flat curve.
+    multipliers sum to 46.5 over the 51 years 2050–2100, or 0.912 of a flat curve.
     """
     if ramp_years <= 0:
         raise ValueError(f"ramp_years must be positive; got {ramp_years}")
-    years = range(WINDOW_START, WINDOW_END + 1)
-    return tuple(min((year - WINDOW_START + 1) / ramp_years, 1.0) for year in years)
+    return tuple(min((offset + 1) / ramp_years, 1.0) for offset in range(end_year - start_year + 1))
 
 
 def build_deployment_curves(
     build_years: int,
     operating_ramp_years: int = BUILD_OPERATION_RAMP_YEARS,
+    start_year: int = WINDOW_START,
+    end_year: int = WINDOW_END,
 ) -> tuple[tuple[float, ...], tuple[float, ...]]:
     """Return separate construction and operating curves for a BUILD tape.
 
     Construction is flat for ``build_years``. Operation is zero until completion, then
-    reaches 20%, 40%, ... 100% over five years. For a ten-year build the operating curve
-    sums to 39, or 0.765 of a 51-year flat solve; for fusion's twenty years it sums to 29,
+    reaches 20%, 40%, ... 100% over five years. Over 2050–2100, a ten-year build's operating
+    curve sums to 39, or 0.765 of a 51-year flat solve; for fusion's twenty years it sums to 29,
     or 0.569. These are the sizing corrections documented in tape_records.md §9.2.
     """
     if build_years <= 0:
         raise ValueError(f"build_years must be positive; got {build_years}")
     if operating_ramp_years <= 0:
         raise ValueError(f"operating_ramp_years must be positive; got {operating_ramp_years}")
-    window_length = WINDOW_END - WINDOW_START + 1
+    window_length = end_year - start_year + 1
     if build_years >= window_length:
         raise ValueError(f"build_years must be shorter than the {window_length}-year scoring window")
 
@@ -71,6 +80,29 @@ def build_deployment_curves(
         for offset in range(window_length)
     )
     return construction, operating
+
+
+def change_over_window(solved: Mapping[int, float], end_year: int = WINDOW_END) -> tuple[float, ...]:
+    """Return one multiplier per year on a tape's opening-year effect, from 1.0 in the first year.
+
+    A tape is solved in the worlds of a few years. The effect in the years between is read off a
+    straight line, and after the last solved year it holds. A plant's effect shrinks as the grid it joins
+    gets cleaner; a share of a shopping basket can grow with the basket.
+
+    Args:
+        solved: {year: annual emissions difference at full deployment in that year's world}. The
+            earliest is the window's first year.
+        end_year: Last year of the window.
+
+    Raises:
+        ValueError: If the opening effect is zero, against which nothing can be stated.
+    """
+    years = sorted(solved)
+    opening = solved[years[0]]
+    if opening == 0.0:
+        raise ValueError("a tape with no effect in the opening year has no change to state against it")
+    window = np.arange(years[0], end_year + 1)
+    return tuple((np.interp(window, years, [solved[year] for year in years]) / opening).tolist())
 
 
 def combine_jcurves(*curves: Sequence[dict[str, float]]) -> list[dict[str, float]]:

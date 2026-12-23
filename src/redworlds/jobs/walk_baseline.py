@@ -53,7 +53,7 @@ that one step left out, at 2025, 2050 and 2100 only: the scoreboard's weight of 
 World and regional CO2 for every
 year of every run go to ``<worlds_path>/walk_co2.csv``, with ``walk_co2.json`` beside it
 naming each run's stamp, steps and GDP source. Full snapshots are saved only for 2015,
-2019, 2025, 2040, 2050 and 2100 of run ``walk``: each is about 117 MB, and nothing yet reads the
+2019, 2025, 2040, 2050, 2060 and 2100 of run ``walk``: each is about 117 MB, and nothing yet reads the
 years between.
 
 Run ``walk`` also writes two small files beside the curve for the scoreboard:
@@ -176,8 +176,9 @@ BASE_YEAR: int = 2011
 CHECKPOINT_YEARS: tuple[int, ...] = (2015, 2019, 2025)
 SNAPSHOT_YEARS: tuple[int, ...] = (*CHECKPOINT_YEARS, *range(2030, 2101, 5))
 # Each full snapshot is about 117 MB; only these are written to disk.
-# 2040 and 2050 are the two years the game may open in (jobs/export_tape_table.py).
-SAVED_YEARS: tuple[int, ...] = (2015, 2019, 2025, 2040, 2050, 2100)
+# 2040 and 2050 are the two years the game may open in, and the tapes are solved in 2060 and 2100
+# as well (jobs/opening_world.py).
+SAVED_YEARS: tuple[int, ...] = (2015, 2019, 2025, 2040, 2050, 2060, 2100)
 # Each run holds a few worlds of about 120 MB; three at a time is comfortable in 16 GB.
 PARALLEL_RUNS: int = 3
 # The leave-one-out runs build only these years: each is a full solve on the 7-region table.

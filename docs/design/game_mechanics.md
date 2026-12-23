@@ -114,7 +114,7 @@ Function signatures are in `src/redworlds/actions/`.
    cached inverse; coefficient changes trigger a full recalculation.
 4. Takes the annual emissions difference against the baseline and runs it through the
    tape's deployment curve (and, for BUILD, the construction-then-operation timing) to
-   produce the annual curve and the fifty-year cumulative.
+   produce the annual curve and the cumulative to 2100.
 5. Writes `progress_json` after each step so the game can animate, then `result_json`.
 
 For the MVP this is a static comparative. Most Y-side SWAP and REDUCE tapes need one solve;
@@ -126,8 +126,9 @@ See [`assumptions.md`](assumptions.md) for why.
 For the first scored playtest these results are generated offline by
 `just export-tapes`. The JSON schema is
 [`data/tech_choices/tape_table.schema.json`](../../data/tech_choices/tape_table.schema.json).
-The file carries both CO₂e and CO₂ in tonnes, the 2011 basis and 2050 intensity scalar, the
-0.555 Gt `brick_co2e_t` peg, flat and real-curve cumulatives, and all nine tape records.
+The file carries both CO₂e and CO₂ in the walked worlds' tonnes, the opening year, its
+`brick_co2e_t` peg (0.515 Gt from 2050), flat and real-curve cumulatives, how each tape's effect changes to 2100, and
+all nine tape records.
 Status has three meanings:
 
 - `ready`: usable without a known material qualification beyond the documented model assumptions;

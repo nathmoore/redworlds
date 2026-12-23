@@ -12,10 +12,11 @@ from redworlds.engine.emission_rates import (
     cumulative_factor,
     group_factors,
     intensity_factors,
+    rebuild_co2_equivalent,
     scale_emission_rates,
     scale_part,
 )
-from redworlds.engine.io_tables import recalculate_from_final_demand
+from redworlds.engine.io_tables import GHG_EXTENSION, recalculate_from_final_demand
 
 EXTENSION = "emissions"
 STRESSOR = ("emission_type1", "air")
@@ -197,3 +198,68 @@ def test_apply_intensity_leaves_an_untouched_part_alone(test_mrio: pymrio.IOSyst
     before = _account(world).F.loc[STRESSOR].to_numpy(dtype=float)
     expected = 0.25 * before + 0.75 * _account(plain).F.loc[STRESSOR].to_numpy(dtype=float)
     assert _account(spared).F.loc[STRESSOR].to_numpy() == pytest.approx(expected)
+
+
+def _impacts(mrio: pymrio.IOSystem) -> Any:
+    """The two-gas account of :func:`_two_gas_world`."""
+    return getattr(mrio, GHG_EXTENSION)
+
+
+def _two_gas_world(mrio: pymrio.IOSystem) -> pymrio.IOSystem:
+    """The test world with a CO2 row in Gg and a CO2-equivalent row in kg: the CO2 plus 30% of other gases."""
+    result = mrio.copy()
+    account = pymrio.Extension(
+        name="impacts", unit=pd.DataFrame({"unit": ["Gg", "kg CO2 eq."]}, index=pd.Index(["co2", "co2e"]))
+    )
+    for name in ("F", "F_Y", "S", "S_Y"):
+        co2 = getattr(_account(mrio), name).loc[STRESSOR].astype(float)
+        setattr(account, name, pd.DataFrame({"co2": co2, "co2e": co2 * 1e6 * 1.3}).T)
+    setattr(result, GHG_EXTENSION, account)
+    return recalculate_from_final_demand(result)
+
+
+def test_co2_equivalent_is_the_walked_co2_plus_the_other_gases_at_their_old_rate(test_mrio: pymrio.IOSystem) -> None:
+    """Halve every CO2 rate: CO2-equivalent becomes half the CO2 plus all of the other gases, in kg."""
+    base = _two_gas_world(test_mrio)
+    cells = {(region, product): 0.5 for region in base.get_regions() for product in base.get_sectors()}
+    homes = dict.fromkeys(base.get_regions(), 0.5)
+    walked = recalculate_from_final_demand(scale_emission_rates(base, cells, homes, "impacts", "co2"))
+
+    result = rebuild_co2_equivalent(walked, base, co2e_stressor="co2e", co2_stressor="co2")
+
+    then, now = _impacts(base), _impacts(result)
+    for name in ("F", "F_Y", "D_cba_reg"):
+        expected = getattr(then, name).loc["co2"] * 1e6 * (0.5 + 0.3)
+        assert getattr(now, name).loc["co2e"].to_numpy(dtype=float) == pytest.approx(expected.to_numpy(dtype=float))
+        walked_co2 = getattr(_impacts(walked), name).loc["co2"].to_numpy(dtype=float)
+        assert getattr(now, name).loc["co2"].to_numpy(dtype=float) == pytest.approx(walked_co2)
+
+
+def test_an_unwalked_world_keeps_its_co2_equivalent(test_mrio: pymrio.IOSystem) -> None:
+    base = _two_gas_world(test_mrio)
+    result = rebuild_co2_equivalent(base, base, co2e_stressor="co2e", co2_stressor="co2")
+
+    before, after = _impacts(base).F.loc["co2e"], _impacts(result).F.loc["co2e"]
+    assert after.to_numpy() == pytest.approx(before.to_numpy())
+
+
+def test_fuel_nobody_burns_leaks_nothing(test_mrio: pymrio.IOSystem) -> None:
+    """A fuel product half of whose output is needed gives off half its other gases; its CO2 is left to the walk."""
+    base = _two_gas_world(test_mrio)
+    cell = ("reg1", "mining")
+    result = rebuild_co2_equivalent(base, base, {cell: 0.5}, co2e_stressor="co2e", co2_stressor="co2")
+
+    co2 = _impacts(base).F.loc["co2", cell] * 1e6
+    assert _impacts(result).F.loc["co2e", cell] == pytest.approx(co2 * (1.0 + 0.15))
+
+
+def test_a_product_with_no_co2_equivalent_left_is_not_given_a_negative_one(test_mrio: pymrio.IOSystem) -> None:
+    """The walk sets a wind farm's rates to zero, both rows; taking the old CO2 off zero must not go below it."""
+    base = _two_gas_world(test_mrio)
+    cell = {("reg1", "mining"): 0.0}
+    walked = scale_emission_rates(scale_emission_rates(base, cell, {}, "impacts", "co2"), cell, {}, "impacts", "co2e")
+    walked = recalculate_from_final_demand(walked)
+
+    result = rebuild_co2_equivalent(walked, base, co2e_stressor="co2e", co2_stressor="co2")
+
+    assert _impacts(result).S.loc["co2e", ("reg1", "mining")] == 0.0

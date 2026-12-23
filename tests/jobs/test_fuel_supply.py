@@ -6,7 +6,7 @@ import pytest
 
 from redworlds.engine.emission_rates import scale_emission_rates
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
-from redworlds.jobs.fuel_supply import follow_fuel_burnt
+from redworlds.jobs.fuel_supply import follow_fuel_burnt, fuel_needed_shares
 from redworlds.jobs.prepare_sector_co2 import FUEL_SUPPLY
 from redworlds.jobs.sector_groups import products_co2_gt
 
@@ -37,3 +37,15 @@ def test_fuel_supply_emits_less_when_factories_burn_less(world: pymrio.IOSystem)
 
     assert (products_co2_gt(result, ["mining"]) < products_co2_gt(world, ["mining"])).all()
     assert products_co2_gt(result, ["food"]).to_numpy() == pytest.approx(products_co2_gt(world, ["food"]).to_numpy())
+
+
+def test_the_share_of_fuel_needed_reads_the_same_from_a_finished_walk(world: pymrio.IOSystem) -> None:
+    """The step moves only the fuel products' own rates, so its shares can be read back from its result."""
+    groups = {"mining": FUEL_SUPPLY}
+    cleaner = scale_emission_rates(world, {(region, "manufactoring"): 0.5 for region in world.get_regions()})
+
+    before = fuel_needed_shares(cleaner, world, groups)
+    after = fuel_needed_shares(follow_fuel_burnt(cleaner, world, groups), world, groups)
+
+    assert after == pytest.approx(before)
+    assert all(0.0 < share < 1.0 for share in before.values())

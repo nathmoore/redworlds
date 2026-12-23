@@ -1,4 +1,4 @@
-"""Run a tape record against the cached baseline and return its numbers.
+"""Run a tape record against a world and return its numbers.
 
 This is the layer between a tape record and the engine. `apply_reduce` takes a region
 label, a list of product labels and a fraction; a record carries a region *id*, a scenario
@@ -9,18 +9,28 @@ Y-side REDUCE and SWAP shocks are solved once at full deployment. BUILD operatio
 ``A`` and is not linear after the Leontief inverse is rebuilt, so it is solved at 0.25,
 0.5, 0.75 and 1.0. The export gives the game those four points for interpolation.
 
+Each runner solves a tape in one world and scores it as if that world lasted the whole window.
+:func:`across_window` takes the same tape solved in the worlds of several years and scores it with
+its effect moving in straight lines from one to the next.
+
 References:
   - docs/design/red_carbon_contract.md §4.4 — the precomputed table and why one solve is enough
-  - docs/backlog.md — T3
+  - docs/design/assumptions.md — "The tapes are solved on the walked world"
 """
 
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 import pymrio
 
-from redworlds.actions.build import apply_build_construction, apply_build_operation
+from redworlds.actions.build import (
+    DEFAULT_CAPEX_SPLIT,
+    FOSSIL_ELECTRICITY,
+    apply_build_construction,
+    apply_build_operation,
+    fossil_share_displaced,
+)
 from redworlds.actions.grid import ELECTRICITY_DELIVERY, ELECTRICITY_GENERATION, apply_grid_efficiency
 from redworlds.actions.reduce import apply_reduce
 from redworlds.actions.swap import apply_swap
@@ -39,6 +49,7 @@ from redworlds.engine.scoring import (
     WINDOW_START,
     annual_delta,
     build_deployment_curves,
+    change_over_window,
     combine_jcurves,
     cumulative_delta,
     deployment_curve,
@@ -46,9 +57,6 @@ from redworlds.engine.scoring import (
 )
 from redworlds.jobs.tape_records import lifetime_weights, weights_for
 
-# Fully deployed from the first year of the window. The game applies a tape's real ramp
-# itself, so what the table ships is the flat figure and the shape is the game's business.
-FLAT_CURVE: tuple[float, ...] = tuple(1.0 for _ in range(WINDOW_START, WINDOW_END + 1))
 BUILD_DEPLOYMENT_SAMPLES: tuple[float, ...] = (0.25, 0.5, 0.75, 1.0)
 
 
@@ -64,73 +72,130 @@ def _direct_emissions_shares(record: dict[str, Any]) -> dict[str | tuple[str, ..
 
 
 @dataclass(frozen=True)
-class ReduceTapeResult:
-    """One REDUCE tape solved at full deployment, in the table's own units.
+class TapeResult:
+    """One tape solved at full deployment and scored over the window.
+
+    CO2-equivalent figures are in the table's own unit (kg for EXIOBASE); fields ending
+    ``_co2_t`` are tonnes of CO2 alone, and None where the CO2 row was not asked for. Every
+    delta is signed: negative means the tape abates.
 
     Attributes:
         key: The tape id the game sends.
         region: The region label the shock was applied to.
-        pct_reduction: The record's headline fraction. A product's realised cut is this
-            times its weight, so for a weighted basket it is not the cut of anything.
-        products: How many products the basket held, for a sanity check at export.
-        annual_delta: kg CO2-eq per year, signed. Negative means the tape abates.
+        annual_delta: The change per year, fully deployed, in the opening year's world.
+        annual_delta_co2_t: The same for CO2 alone.
         gdp_impact: Change in world final demand, in the table's monetary unit. Negative
             means the economy contracted, which under rule RE2 is what REDUCE does.
-        cumulative_full_flat: kg CO2-eq over 2050–2100 at flat deployment.
+        products: How many products the basket held, for a sanity check at export.
+        build_years: Years of construction; 0 for a tape that is not built.
+        annual_delta_construction: The change per year while it is being built.
+        annual_delta_construction_co2_t: The same for CO2 alone.
+        deltas_by_deployment: For a tape that changes ``A``, the operating change at each
+            deployment sampled.
+        deltas_by_deployment_co2_t: The same for CO2 alone.
+        fossil_share_displaced: For a power station, the share of the region's fossil-power
+            purchases that one cover replaces.
+        change: One multiplier per year on ``annual_delta``, 1.0 in the opening year.
+        change_co2: The same for CO2 alone.
+        cumulative_full_flat: The sum over the window if fully deployed from the first year.
+        cumulative_curve: The sum over the window on the tape's real deployment curve.
         jcurve: Five-yearly points across the window, as the game charts them.
     """
 
     key: str
     region: str
-    pct_reduction: float
-    products: int
     annual_delta: float
+    annual_delta_co2_t: float | None
     gdp_impact: float
-    cumulative_full_flat: float
-    jcurve: list[dict[str, float]]
-    cumulative_curve: float
-    annual_delta_co2_t: float | None = None
-    cumulative_full_flat_co2_t: float | None = None
-    cumulative_curve_co2_t: float | None = None
-
-
-@dataclass(frozen=True)
-class SwapTapeResult:
-    """One closed-budget SWAP tape solved at full deployment."""
-
-    key: str
-    region: str
-    pct_rollout: float
-    products: int
-    annual_delta: float
-    gdp_impact: float
-    cumulative_full_flat: float
-    cumulative_curve: float
-    jcurve: list[dict[str, float]]
-    annual_delta_co2_t: float | None = None
-    cumulative_full_flat_co2_t: float | None = None
-    cumulative_curve_co2_t: float | None = None
-
-
-@dataclass(frozen=True)
-class BuildTapeResult:
-    """Construction and sampled operation results for one BUILD tape."""
-
-    key: str
-    region: str
-    build_years: int
-    annual_delta_construction: float
-    annual_delta_operating: float
-    deltas_by_deployment: dict[str, float]
-    gdp_impact: float
-    cumulative_full_flat: float
-    cumulative_curve: float
-    jcurve: list[dict[str, float]]
-    annual_delta_construction_co2_t: float | None = None
-    annual_delta_operating_co2_t: float | None = None
+    products: int = 0
+    build_years: int = 0
+    annual_delta_construction: float = 0.0
+    annual_delta_construction_co2_t: float | None = 0.0
+    deltas_by_deployment: dict[str, float] | None = None
     deltas_by_deployment_co2_t: dict[str, float] | None = None
+    fossil_share_displaced: float | None = None
+    change: tuple[float, ...] = ()
+    change_co2: tuple[float, ...] = ()
+    cumulative_full_flat: float = 0.0
     cumulative_full_flat_co2_t: float | None = None
+    cumulative_curve: float = 0.0
     cumulative_curve_co2_t: float | None = None
+    jcurve: list[dict[str, float]] = field(default_factory=list)
+
+
+def across_window(solved: Mapping[int, TapeResult], end_year: int = WINDOW_END) -> TapeResult:
+    """Score a tape over the window from its solves in the worlds of one or more years.
+
+    Its effect at full deployment moves in straight lines between those years and holds after the
+    last, and the tape's deployment curve is laid over that. Construction keeps its
+    opening-year figure: it is over within twenty years and is a few per cent of the total.
+
+    Args:
+        solved: {year: the tape solved in that year's world}. The earliest is the window's
+            first year, and the result carries its annual figures.
+        end_year: Last year of the window.
+    """
+    start_year = min(solved)
+    opening = solved[start_year]
+    length = end_year - start_year + 1
+    if opening.build_years:
+        building, operating = build_deployment_curves(opening.build_years, start_year=start_year, end_year=end_year)
+    else:
+        building, operating = (0.0,) * length, deployment_curve(start_year=start_year, end_year=end_year)
+
+    def spread(delta: float, curve: Sequence[float]) -> dict:
+        return cumulative_delta(delta, curve, start_year, end_year)
+
+    def score(
+        deltas: dict[int, float], construction: float
+    ) -> tuple[tuple[float, ...], float, float, list[dict[str, float]]]:
+        """Return the yearly change, the flat sum, the real-curve sum and the J-curve."""
+        delta = deltas[start_year]
+        change = change_over_window(deltas, end_year)
+        running = spread(delta, [deployed * factor for deployed, factor in zip(operating, change, strict=True)])
+        being_built = spread(construction, building)
+        curve = running["co2_delta_cumulative"] + being_built["co2_delta_cumulative"]
+        jcurve = combine_jcurves(being_built["jcurve"], running["jcurve"])
+        return change, spread(delta, change)["co2_delta_cumulative"], curve, jcurve
+
+    change, flat, curve, jcurve = score(
+        {year: result.annual_delta for year, result in solved.items()}, opening.annual_delta_construction
+    )
+    scored = replace(opening, change=change, cumulative_full_flat=flat, cumulative_curve=curve, jcurve=jcurve)
+    co2 = {year: result.annual_delta_co2_t for year, result in solved.items() if result.annual_delta_co2_t is not None}
+    if len(co2) < len(solved) or opening.annual_delta_construction_co2_t is None:
+        return scored
+    change, flat, curve, _ = score(co2, opening.annual_delta_construction_co2_t)
+    return replace(scored, change_co2=change, cumulative_full_flat_co2_t=flat, cumulative_curve_co2_t=curve)
+
+
+def _scored_alone(result: TapeResult) -> TapeResult:
+    """Score a tape on one world, as if that world lasted the default window."""
+    return across_window({WINDOW_START: result})
+
+
+def _deltas(
+    world: pymrio.IOSystem,
+    shocked: pymrio.IOSystem,
+    extension: str,
+    stressor: str | tuple[str, ...],
+    co2_stressor: str | tuple[str, ...] | None,
+) -> tuple[float, float | None]:
+    """Return the annual change in CO2-equivalent (the table's unit) and in CO2 (tonnes, if asked for)."""
+    delta = annual_delta(world, shocked, extension, stressor)
+    if co2_stressor is None:
+        return delta, None
+    co2 = annual_delta(world, shocked, extension, co2_stressor)
+    return delta, emissions_to_tonnes(world, co2, extension, co2_stressor)
+
+
+def _by_deployment(
+    deltas: Mapping[float, tuple[float, float | None]],
+) -> tuple[dict[str, float], dict[str, float] | None]:
+    """Split {deployment: (CO2e, CO2)} into the two tables the export carries."""
+    co2e = {str(fraction): delta for fraction, (delta, _) in deltas.items()}
+    co2 = {str(fraction): delta for fraction, (_, delta) in deltas.items() if delta is not None}
+    return co2e, co2 or None
 
 
 def run_grid_tape(
@@ -140,14 +205,17 @@ def run_grid_tape(
     extension: str = GHG_EXTENSION,
     stressor: str | tuple[str, ...] = GHG_STRESSOR,
     co2_stressor: str | tuple[str, ...] | None = None,
-) -> BuildTapeResult:
-    """Solve the Smart Grid coefficient shock at four deployment points."""
+    samples: Sequence[float] = BUILD_DEPLOYMENT_SAMPLES,
+) -> TapeResult:
+    """Solve the Smart Grid coefficient shock at each deployment in ``samples``; the last must be 1.0."""
     if record.get("mechanism") != "grid_efficiency":
         raise ValueError(f"{record['key']!r} is not a grid-efficiency tape")
     region_names = load_region_names() if region_names is None else region_names
     region = region_names[record["region_id"]]
-    worlds = {
-        fraction: apply_grid_efficiency(
+    deltas = {}
+    contraction = 0.0
+    for fraction in samples:
+        shocked = apply_grid_efficiency(
             world,
             region,
             fraction,
@@ -157,44 +225,20 @@ def run_grid_tape(
             generation_sectors=record.get("generation_sectors", None) or ELECTRICITY_GENERATION,
             delivery_sectors=record.get("delivery_sectors", None) or ELECTRICITY_DELIVERY,
         )
-        for fraction in BUILD_DEPLOYMENT_SAMPLES
-    }
-    samples = {str(fraction): annual_delta(world, shocked, extension, stressor) for fraction, shocked in worlds.items()}
-    full = worlds[1.0]
-    delta = samples["1.0"]
-    curved = cumulative_delta(delta, deployment_curve())
-
-    delta_co2_t = None
-    sample_co2_t = None
-    flat_co2_t = None
-    curve_co2_t = None
-    if co2_stressor is not None:
-        sample_co2_t = {
-            str(fraction): emissions_to_tonnes(
-                world, annual_delta(world, shocked, extension, co2_stressor), extension, co2_stressor
-            )
-            for fraction, shocked in worlds.items()
-        }
-        delta_co2_t = sample_co2_t["1.0"]
-        flat_co2_t = cumulative_delta(delta_co2_t, FLAT_CURVE)["co2_delta_cumulative"]
-        curve_co2_t = cumulative_delta(delta_co2_t, deployment_curve())["co2_delta_cumulative"]
-
-    return BuildTapeResult(
-        key=record["key"],
-        region=region,
-        build_years=0,
-        annual_delta_construction=0.0,
-        annual_delta_operating=delta,
-        deltas_by_deployment=samples,
-        gdp_impact=gdp_impact(world, full),
-        cumulative_full_flat=cumulative_delta(delta, FLAT_CURVE)["co2_delta_cumulative"],
-        cumulative_curve=curved["co2_delta_cumulative"],
-        jcurve=curved["jcurve"],
-        annual_delta_construction_co2_t=0.0,
-        annual_delta_operating_co2_t=delta_co2_t,
-        deltas_by_deployment_co2_t=sample_co2_t,
-        cumulative_full_flat_co2_t=flat_co2_t,
-        cumulative_curve_co2_t=curve_co2_t,
+        deltas[fraction] = _deltas(world, shocked, extension, stressor, co2_stressor)
+        contraction = gdp_impact(world, shocked)
+    by_deployment, by_deployment_co2_t = _by_deployment(deltas)
+    delta, delta_co2_t = deltas[1.0]
+    return _scored_alone(
+        TapeResult(
+            key=record["key"],
+            region=region,
+            annual_delta=delta,
+            annual_delta_co2_t=delta_co2_t,
+            gdp_impact=contraction,
+            deltas_by_deployment=by_deployment,
+            deltas_by_deployment_co2_t=by_deployment_co2_t,
+        )
     )
 
 
@@ -207,7 +251,7 @@ def run_lifetime_tape(
     extension: str = GHG_EXTENSION,
     stressor: str | tuple[str, ...] = GHG_STRESSOR,
     co2_stressor: str | tuple[str, ...] | None = None,
-) -> tuple[ReduceTapeResult, ReduceTapeResult]:
+) -> tuple[TapeResult, TapeResult]:
     """Solve a product-lifetime tape independently at its ceiling and stated cover."""
     if record.get("mechanism") != "product_lifetime_extension":
         raise ValueError(f"{record['key']!r} is not a product-lifetime tape")
@@ -218,7 +262,7 @@ def run_lifetime_tape(
     if set(category_lives) != set(baskets[category]):
         raise ValueError(f"{record['key']!r} mean product lives do not cover its basket exactly")
 
-    def solve(extra_years: float) -> ReduceTapeResult:
+    def solve(extra_years: float) -> TapeResult:
         weighted_baskets = {**baskets, category: lifetime_weights(category_lives, extra_years)}
         return run_reduce_tape(
             world,
@@ -243,17 +287,18 @@ def run_reduce_tape(
     extension: str = GHG_EXTENSION,
     stressor: str | tuple[str, ...] = GHG_STRESSOR,
     co2_stressor: str | tuple[str, ...] | None = None,
-) -> ReduceTapeResult:
+) -> TapeResult:
     """Solve one REDUCE tape against the baseline at its full ceiling.
 
     Args:
-        world: The calculated baseline — the cached aggregated world in practice.
+        world: The calculated baseline — a cached aggregated world in practice.
         record: One record from ``tape_records.load_tape_records``, wing ``reduce``.
         baskets: As ``tape_records.load_scenario_weights`` returns.
         region_names: {game_region_id: label}. Loaded from the concordance if omitted.
         extension: Name of the satellite account to score on. EXIOBASE: ``"impacts"``.
         stressor: Row label within the account. A tuple for multi-level indices, as in
             pymrio's test world.
+        co2_stressor: The row holding CO2 alone, to score that beside it.
 
     Returns:
         The tape's numbers at full deployment.
@@ -267,13 +312,11 @@ def run_reduce_tape(
     region_names = load_region_names() if region_names is None else region_names
     region = region_names[record["region_id"]]
     weights = weights_for(record, baskets)
-    pct_reduction = record["max_reducible_fraction"]
-
     shocked = apply_reduce(
         world,
         region,
         list(weights),
-        pct_reduction,
+        record["max_reducible_fraction"],
         categories=record.get("final_demand_categories", CONSUMPTION_CATEGORIES),
         direct_emissions_extension=record.get("direct_emissions_extension"),
         weights=weights,
@@ -281,32 +324,16 @@ def run_reduce_tape(
         direct_emissions_share=record.get("direct_emissions_share", 1.0),
         direct_emissions_shares=_direct_emissions_shares(record),
     )
-
-    delta = annual_delta(world, shocked, extension, stressor)
-    spread = cumulative_delta(delta, FLAT_CURVE)
-    curved = cumulative_delta(delta, deployment_curve())
-    co2_delta_t = None
-    co2_flat_t = None
-    co2_curve_t = None
-    if co2_stressor is not None:
-        co2_delta_t = emissions_to_tonnes(
-            world, annual_delta(world, shocked, extension, co2_stressor), extension, co2_stressor
+    delta, delta_co2_t = _deltas(world, shocked, extension, stressor, co2_stressor)
+    return _scored_alone(
+        TapeResult(
+            key=record["key"],
+            region=region,
+            products=len(weights),
+            annual_delta=delta,
+            annual_delta_co2_t=delta_co2_t,
+            gdp_impact=gdp_impact(world, shocked),
         )
-        co2_flat_t = cumulative_delta(co2_delta_t, FLAT_CURVE)["co2_delta_cumulative"]
-        co2_curve_t = cumulative_delta(co2_delta_t, deployment_curve())["co2_delta_cumulative"]
-    return ReduceTapeResult(
-        key=record["key"],
-        region=region,
-        pct_reduction=pct_reduction,
-        products=len(weights),
-        annual_delta=delta,
-        gdp_impact=gdp_impact(world, shocked),
-        cumulative_full_flat=spread["co2_delta_cumulative"],
-        jcurve=curved["jcurve"],
-        cumulative_curve=curved["co2_delta_cumulative"],
-        annual_delta_co2_t=co2_delta_t,
-        cumulative_full_flat_co2_t=co2_flat_t,
-        cumulative_curve_co2_t=co2_curve_t,
     )
 
 
@@ -336,7 +363,7 @@ def run_swap_tape(
     stressor: str | tuple[str, ...] = GHG_STRESSOR,
     co2_stressor: str | tuple[str, ...] | None = None,
     respend_weights: Mapping[str, Mapping[str, float]] | None = None,
-) -> SwapTapeResult:
+) -> TapeResult:
     """Solve one consumer-side SWAP tape at its full ceiling.
 
     ``respend_weights`` is {region: {product: income elasticity}}. When given, the money
@@ -350,13 +377,12 @@ def run_swap_tape(
     region = region_names[record["region_id"]]
     weights = weights_for(record, baskets)
     replacement_weights = baskets[record["replacement_category"]]
-    rollout = record["max_replaceable_fraction"]
     shocked = apply_swap(
         world,
         region,
         list(weights),
         list(replacement_weights),
-        rollout,
+        record["max_replaceable_fraction"],
         service_energy_ratio=record["service_energy_ratio"],
         categories=record.get("final_demand_categories", (HOUSEHOLDS,)),
         delivery_sector=record.get("delivery_sector"),
@@ -370,31 +396,16 @@ def run_swap_tape(
         energy_stressor=record.get("energy_stressor", "Energy Carrier Supply: Total"),
         respend_weights=_respend_weights(record, region, respend_weights),
     )
-    delta = annual_delta(world, shocked, extension, stressor)
-    flat = cumulative_delta(delta, FLAT_CURVE)
-    curved = cumulative_delta(delta, deployment_curve())
-    co2_delta_t = None
-    co2_flat_t = None
-    co2_curve_t = None
-    if co2_stressor is not None:
-        co2_delta_t = emissions_to_tonnes(
-            world, annual_delta(world, shocked, extension, co2_stressor), extension, co2_stressor
+    delta, delta_co2_t = _deltas(world, shocked, extension, stressor, co2_stressor)
+    return _scored_alone(
+        TapeResult(
+            key=record["key"],
+            region=region,
+            products=len(weights),
+            annual_delta=delta,
+            annual_delta_co2_t=delta_co2_t,
+            gdp_impact=gdp_impact(world, shocked),
         )
-        co2_flat_t = cumulative_delta(co2_delta_t, FLAT_CURVE)["co2_delta_cumulative"]
-        co2_curve_t = cumulative_delta(co2_delta_t, deployment_curve())["co2_delta_cumulative"]
-    return SwapTapeResult(
-        key=record["key"],
-        region=region,
-        pct_rollout=rollout,
-        products=len(weights),
-        annual_delta=delta,
-        gdp_impact=gdp_impact(world, shocked),
-        cumulative_full_flat=flat["co2_delta_cumulative"],
-        cumulative_curve=curved["co2_delta_cumulative"],
-        jcurve=curved["jcurve"],
-        annual_delta_co2_t=co2_delta_t,
-        cumulative_full_flat_co2_t=co2_flat_t,
-        cumulative_curve_co2_t=co2_curve_t,
     )
 
 
@@ -406,13 +417,14 @@ def run_build_tape(
     stressor: str | tuple[str, ...] = GHG_STRESSOR,
     co2_stressor: str | tuple[str, ...] | None = None,
     respend_weights: Mapping[str, Mapping[str, float]] | None = None,
-) -> BuildTapeResult:
-    """Solve one BUILD tape's construction phase and four operating deployment points.
+    samples: Sequence[float] = BUILD_DEPLOYMENT_SAMPLES,
+) -> TapeResult:
+    """Solve one BUILD tape's construction phase, and its operation at each deployment in ``samples``.
 
-    A record with ``reallocate = true`` pays for the build by withdrawing the same amount
-    elsewhere: from other investment by default, or from households with
-    ``reallocate_from = "households"``, in which case ``respend_weights`` (see
-    :func:`run_swap_tape`) decide which household spending gives way.
+    ``samples`` must hold 1.0. A record with ``reallocate = true`` pays for the build by
+    withdrawing the same amount elsewhere: from other investment by default, or from
+    households with ``reallocate_from = "households"``, in which case ``respend_weights``
+    (see :func:`run_swap_tape`) decide which household spending gives way.
     """
     if record["wing"] != "build":
         raise ValueError(f"{record['key']!r} is a {record['wing']} tape; run_build_tape takes build tapes")
@@ -424,85 +436,49 @@ def run_build_tape(
         world,
         region,
         record["budget_musd_2026_purchaser"] / build_years,
-        capex_split=record.get("capex_split", None)
-        or {
-            "Construction work (45)": 0.40,
-            "Machinery and equipment n.e.c. (29)": 0.42,
-            "Electrical machinery and apparatus n.e.c. (31)": 0.09,
-            "Other business services (74)": 0.09,
-        },
+        capex_split=record.get("capex_split") or DEFAULT_CAPEX_SPLIT,
         reallocate=record.get("reallocate", False),
         reallocate_from=(HOUSEHOLDS,) if from_households else (GFCF,),
         reallocation_weights=_respend_weights(record, region, respend_weights) if from_households else None,
     )
-    construction_delta = annual_delta(world, construction, extension, stressor)
+    construction_delta, construction_co2_t = _deltas(world, construction, extension, stressor, co2_stressor)
 
-    operating_worlds = {
-        fraction: apply_build_operation(
+    technology = record["technology_sector"]
+    generation_twh = record["cover_magnitude"]["twh_per_year"]
+    fossil_sectors = record.get("fossil_sectors") or FOSSIL_ELECTRICITY
+    energy_extension = record.get("energy_extension", "satellite")
+    energy_stressor = record.get("energy_stressor", "Energy Carrier Supply: Total")
+    deltas = {}
+    for fraction in samples:
+        operating = apply_build_operation(
             world,
             region,
-            record["technology_sector"],
-            record["cover_magnitude"]["twh_per_year"],
+            technology,
+            generation_twh,
             fraction,
-            fossil_sectors=record.get("fossil_sectors", None)
-            or (
-                "Electricity by coal",
-                "Electricity by gas",
-                "Electricity by petroleum and other oil derivatives",
+            fossil_sectors=fossil_sectors,
+            energy_extension=energy_extension,
+            energy_stressor=energy_stressor,
+        )
+        deltas[fraction] = _deltas(world, operating, extension, stressor, co2_stressor)
+    by_deployment, by_deployment_co2_t = _by_deployment(deltas)
+    delta, delta_co2_t = deltas[1.0]
+    return _scored_alone(
+        TapeResult(
+            key=record["key"],
+            region=region,
+            build_years=build_years,
+            annual_delta=delta,
+            annual_delta_co2_t=delta_co2_t,
+            annual_delta_construction=construction_delta,
+            annual_delta_construction_co2_t=construction_co2_t,
+            deltas_by_deployment=by_deployment,
+            deltas_by_deployment_co2_t=by_deployment_co2_t,
+            gdp_impact=gdp_impact(world, construction),
+            fossil_share_displaced=fossil_share_displaced(
+                world, region, technology, generation_twh, fossil_sectors, energy_extension, energy_stressor
             ),
-            energy_extension=record.get("energy_extension", "satellite"),
-            energy_stressor=record.get("energy_stressor", "Energy Carrier Supply: Total"),
         )
-        for fraction in BUILD_DEPLOYMENT_SAMPLES
-    }
-    samples = {
-        str(fraction): annual_delta(world, shocked, extension, stressor)
-        for fraction, shocked in operating_worlds.items()
-    }
-    operating_delta = samples["1.0"]
-    construction_curve, operating_curve = build_deployment_curves(build_years)
-    construction_spread = cumulative_delta(construction_delta, construction_curve)
-    operating_spread = cumulative_delta(operating_delta, operating_curve)
-    jcurve = combine_jcurves(construction_spread["jcurve"], operating_spread["jcurve"])
-
-    construction_co2_t = None
-    operating_co2_t = None
-    sample_co2_t = None
-    flat_co2_t = None
-    curve_co2_t = None
-    if co2_stressor is not None:
-        construction_co2_t = emissions_to_tonnes(
-            world, annual_delta(world, construction, extension, co2_stressor), extension, co2_stressor
-        )
-        sample_co2_t = {
-            str(fraction): emissions_to_tonnes(
-                world, annual_delta(world, shocked, extension, co2_stressor), extension, co2_stressor
-            )
-            for fraction, shocked in operating_worlds.items()
-        }
-        operating_co2_t = sample_co2_t["1.0"]
-        flat_co2_t = cumulative_delta(operating_co2_t, FLAT_CURVE)["co2_delta_cumulative"]
-        curve_co2_t = (
-            cumulative_delta(construction_co2_t, construction_curve)["co2_delta_cumulative"]
-            + cumulative_delta(operating_co2_t, operating_curve)["co2_delta_cumulative"]
-        )
-
-    return BuildTapeResult(
-        key=record["key"],
-        region=region,
-        build_years=build_years,
-        annual_delta_construction=construction_delta,
-        annual_delta_operating=operating_delta,
-        deltas_by_deployment=samples,
-        gdp_impact=gdp_impact(world, construction),
-        cumulative_full_flat=cumulative_delta(operating_delta, FLAT_CURVE)["co2_delta_cumulative"],
-        cumulative_curve=(construction_spread["co2_delta_cumulative"] + operating_spread["co2_delta_cumulative"]),
-        jcurve=jcurve,
-        annual_delta_construction_co2_t=construction_co2_t,
-        annual_delta_operating_co2_t=operating_co2_t,
-        deltas_by_deployment_co2_t=sample_co2_t,
-        cumulative_full_flat_co2_t=flat_co2_t,
-        cumulative_curve_co2_t=curve_co2_t,
     )
 
 
@@ -512,7 +488,7 @@ def run_ready_reduce_tapes(
     baskets: dict[str, dict[str, float]],
     extension: str = GHG_EXTENSION,
     stressor: str | tuple[str, ...] = GHG_STRESSOR,
-) -> dict[str, ReduceTapeResult]:
+) -> dict[str, TapeResult]:
     """Solve every usable REDUCE tape, keyed by tape id.
 
     This compatibility helper remains REDUCE-only. The full export dispatches ready and

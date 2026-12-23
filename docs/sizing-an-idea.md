@@ -75,7 +75,7 @@ Each figure in an answer carries where it came from:
 
 | Label | Means | Example |
 |---|---|---|
-| **run** | Engine output, with the command or script that produced it and the cached world it ran on | "−8.85 Gt CO₂e a year, `apply_reduce` on `baseline_2011_agg7`" |
+| **run** | Engine output, with the command or script that produced it and the cached world it ran on | "−8.85 Gt CO₂e a year, `apply_reduce` on the walked `baseline_2050_agg7`" |
 | **source** | A published figure, cited in short form | "IEA Energy and AI 2025, Base Case" |
 | **arithmetic** | Back-of-envelope from stated inputs, with the inputs shown | "900 t/day × 365 × 51 yr × GWP100 27" |
 | **assumption** | A value chosen for the answer, with the reason | "300 g/kWh, the contract's 2050 grid anchor" |

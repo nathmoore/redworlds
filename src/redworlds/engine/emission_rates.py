@@ -14,9 +14,10 @@ step's change lands in recipes or demand, this step's in rates, and the factor f
 share is set back to one.
 
 Only the named stressor rows move; the extension's other rows (the GHG total among them)
-keep their old rates. ``scale_emission_rates`` does not re-solve the system;
-``apply_intensity`` does, with ``engine.io_tables.recalculate_from_final_demand``, which
-rebuilds ``F`` and ``F_Y`` from the scaled rates.
+keep their old rates until :func:`rebuild_co2_equivalent` puts the GHG row back in step.
+``scale_emission_rates`` does not re-solve the system; ``apply_intensity`` does, with
+``engine.io_tables.recalculate_from_final_demand``, which rebuilds ``F`` and ``F_Y`` from the
+scaled rates.
 
 **The crude intensity step** feeds this from a table of annual rates by region and sector
 group (``data/baseline/intensity_rates.csv``, written by ``jobs/fit_intensity.py``): each
@@ -34,7 +35,13 @@ from collections.abc import Mapping
 import pandas as pd
 import pymrio
 
-from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION, recalculate_from_final_demand
+from redworlds.engine.io_tables import (
+    CO2_STRESSOR,
+    GHG_EXTENSION,
+    GHG_STRESSOR,
+    emissions_to_tonnes,
+    recalculate_from_final_demand,
+)
 
 
 def column_factors(columns: pd.Index, factors: Mapping[tuple[str, str], float]) -> pd.Series:
@@ -265,3 +272,46 @@ def scale_part(
     }
     scaled = scale_emission_rates(without, products, region_factors, part[0], part[1])
     return add_part(scaled, part, 1.0, extension, stressor)
+
+
+def rebuild_co2_equivalent(
+    world: pymrio.IOSystem,
+    base: pymrio.IOSystem,
+    still_needed: Mapping[tuple[str, str], float] | None = None,
+    extension: str = GHG_EXTENSION,
+    co2e_stressor: str | tuple[str, ...] = GHG_STRESSOR,
+    co2_stressor: str | tuple[str, ...] = CO2_STRESSOR,
+) -> pymrio.IOSystem:
+    """Return a walked world whose CO2-equivalent row agrees with its CO2 row, re-solved.
+
+    The walk moves CO2 rates and leaves the CO2-equivalent row at its base-year rates. Here that row
+    becomes the walked CO2 plus everything in it that is not CO2 (methane, nitrous oxide and
+    the F-gases), which stays at its base-year rate per unit of output. The two rows may be
+    in different units: EXIOBASE's CO2-equivalent is in kg and its CO2 in Gg.
+
+    A product whose recipe the walk replaced (wind and solar) has a CO2-equivalent rate of zero
+    already, and its other gases stay at zero.
+
+    Args:
+        world: A calculated, walked world. Not mutated.
+        base: The calculated base-year table the walk started from, with the same labels.
+        still_needed: {(region, fuel product): share of its output still needed}, for fuel that
+            is bought in the table and burnt by nobody (``jobs/fuel_supply.py``). A well that
+            is not pumped leaks no methane.
+        extension: The satellite account. EXIOBASE: ``"impacts"``.
+        co2e_stressor: The row to rebuild.
+        co2_stressor: The row the walk moved.
+    """
+    result = world.copy()
+    now, then = getattr(result, extension), getattr(base, extension)
+    per_co2_unit = emissions_to_tonnes(world, 1.0, extension, co2_stressor) / emissions_to_tonnes(
+        world, 1.0, extension, co2e_stressor
+    )
+    for name in ("S", "S_Y"):
+        rates = getattr(now, name).astype(float)
+        other_gases = (rates.loc[co2e_stressor] - getattr(then, name).loc[co2_stressor] * per_co2_unit).clip(lower=0.0)
+        if name == "S":
+            other_gases = other_gases * column_factors(other_gases.index, still_needed or {})
+        rates.loc[co2e_stressor] = rates.loc[co2_stressor] * per_co2_unit + other_gases
+        setattr(now, name, rates)
+    return recalculate_from_final_demand(result)

@@ -36,7 +36,7 @@ References:
   - docs/design/architecture.md — data retained
   - docs/backlog.md — T1, and the negative net-investment decision of 2026-09-18
 
-TODO: the 2011 → 2050 baseline walk — see GitHub issue #17
+The walk from here to 2050 and 2100 is ``jobs/walk_baseline.py``.
 """
 
 from pathlib import Path

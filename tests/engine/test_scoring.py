@@ -14,6 +14,7 @@ from redworlds.engine.scoring import (
     WINDOW_START,
     annual_delta,
     build_deployment_curves,
+    change_over_window,
     combine_jcurves,
     cumulative_delta,
     deployment_curve,
@@ -117,6 +118,40 @@ def test_build_operating_curve_matches_documented_fraction(build_years: int, exp
     assert operating[:build_years] == (0.0,) * build_years
     assert operating[build_years : build_years + 5] == pytest.approx((0.2, 0.4, 0.6, 0.8, 1.0))
     assert sum(operating) / WINDOW_LENGTH == pytest.approx(expected, abs=0.0005)
+
+
+def test_curves_cover_a_window_that_opens_in_2040() -> None:
+    """The opening year is a parameter: 2040 to 2100 is 61 years, with the same ramps at its start."""
+    curve = deployment_curve(start_year=2040)
+    construction, operating = build_deployment_curves(10, start_year=2040)
+
+    assert len(curve) == len(construction) == len(operating) == 61
+    assert curve[:3] == pytest.approx((0.1, 0.2, 0.3))
+    assert sum(construction) == 10
+    assert operating[9:12] == pytest.approx((0.0, 0.2, 0.4))
+    assert [point["year"] for point in cumulative_delta(-1.0, curve, 2040)["jcurve"]] == list(range(2040, 2101, 5))
+
+
+def test_change_over_window_is_straight_between_solved_years() -> None:
+    """The multiplier is 1 at the opening, right at each solved year, and on a line between them."""
+    change = change_over_window({2050: -20.0, 2060: -10.0, 2100: -5.0})
+
+    assert len(change) == WINDOW_LENGTH
+    assert change[0] == 1.0
+    assert change[5] == pytest.approx(0.75)
+    assert change[10] == pytest.approx(0.5)
+    assert change[30] == pytest.approx(0.375)
+    assert change[-1] == pytest.approx(0.25)
+
+
+def test_change_over_window_holds_one_solve_and_follows_a_changed_sign() -> None:
+    assert set(change_over_window({2050: -20.0})) == {1.0}
+    assert change_over_window({2050: -20.0, 2100: 10.0})[-1] == pytest.approx(-0.5)
+
+
+def test_change_over_window_needs_an_opening_effect() -> None:
+    with pytest.raises(ValueError, match="no effect in the opening year"):
+        change_over_window({2050: 0.0, 2100: -1.0})
 
 
 def test_combine_jcurves_adds_aligned_values() -> None:

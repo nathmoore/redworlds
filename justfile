@@ -118,7 +118,7 @@ fit-intensity:
 forward-electricity:
     uv run --python=3.13 python -m redworlds.jobs.forward_electricity
 
-# Baseline walk to 2100: write the CO2 curve of the three runs (walk, fallback GDP, growth only), cache six snapshots
+# Baseline walk to 2100: write the CO2 curve of the three runs (walk, fallback GDP, growth only), cache seven snapshots
 walk-baseline:
     uv run --python=3.13 python -m redworlds.jobs.walk_baseline
 
@@ -142,9 +142,9 @@ technology-recipes:
 hindcast-electricity:
     uv run --python=3.13 python -m redworlds.jobs.hindcast_electricity
 
-# Solve all ready tapes against the cached baseline and write the deterministic game table
-export-tapes:
-    uv run --python=3.13 python -m redworlds.jobs.export_tape_table
+# Solve every tape on the walked world of the year the game opens in, 2050 or 2040, and write the game's table
+export-tapes opening="2050":
+    uv run --python=3.13 python -m redworlds.jobs.export_tape_table {{opening}}
 
 # Reproduce the Region 3 road share used to apportion household direct emissions
 derive-road-emissions:
