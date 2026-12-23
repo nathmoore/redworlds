@@ -503,6 +503,8 @@ against the record and the CEDS repository (https://github.com/JGCRI/CEDS).
 - Ritchie, H., "Cars, planes, trains: where do CO₂ emissions from transport come from?", Our World
   in Data (CC BY 4.0), from IEA figures for 2018: passenger road 45.1% of transport CO₂, road
   freight 29.4%. https://ourworldindata.org/co2-emissions-from-transport
+- CEDS v_2025_03_18, sectors `1A3ai_International-aviation`, `1A3aii_Domestic-aviation`,
+  `1A3di_International-shipping` and `1A3dii_Domestic-navigation`: aircraft and ships, the world and by country, 1980–2023.
 - CEDS v_2025_03_18, sector `1A3b_Road`: road CO₂ by country and year (cited in full above).
 - IPCC 2006, volume 2, table 3.2.1: CO₂ per TJ of petrol and diesel (cited in full above).
 - Vehicle lives: Held et al. 2021 and Greene and Leard 2024, below.

@@ -146,7 +146,7 @@ source at abstract or summary level and are to be confirmed.
 | **Carbon capture** at plants | Outside the table | *Medium*'s marker: 0.014 Gt a year in 2100 | **None by 2050; 0.47 Gt a year in 2100** | The seven models up to 1.8 Gt in 2100; history caps the total under 600 Gt by 2100 (Kazlou et al. 2024) | Delivery discount: 88% of past plans unbuilt; 76% adjusted to today's sectors † |
 | **Removal from the air** | Outside the table | *Medium*: about 0.007 Gt a year in 2100 | **None by 2050; 0.40 Gt a year in 2100** | The seven models up to 0.8 Gt of novel removal in 2100 | Sufficiency: Grubler et al. need none |
 | **Near-zero steel and cement** | Step 8, industry: `A`, `S` | — | **To choose** (see below) | IEA Net Zero: 1,900 Mt of steel and 3,000 Mt of cement in 2050 | Everything but the IEA: the IEA's Stated Policies has 35 Mt of each in 2050, under 2% |
-| **Hydrogen, aviation fuel, clean ships** | Steps 8 and 9 (on the bench) | — | Not set: no step yet | — | All schools |
+| **Hydrogen, aviation fuel, clean ships** | Step 9 (built without them); step 8 | — | **None:** aircraft and ships burn what they burn now, with a little less each year. Hydrogen in industry not set | — | All schools |
 
 ### Need: how much each person uses
 

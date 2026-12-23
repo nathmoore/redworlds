@@ -85,6 +85,14 @@ from redworlds.engine.io_tables import (
 )
 from redworlds.engine.need import NeedCurve
 from redworlds.engine.spending import shift_spending_mix
+from redworlds.jobs.aviation_shipping import (
+    AVIATION_SHIPPING,
+    AVIATION_SHIPPING_LEDGER,
+    AVIATION_SHIPPING_NEED,
+    AviationShippingPath,
+    apply_aviation_shipping,
+    load_aviation_shipping_path,
+)
 from redworlds.jobs.build_baseline import TABLE_FORMAT, WALK_BASE_NAME
 from redworlds.jobs.buildings import (
     BUILDINGS_LEDGER,
@@ -180,6 +188,7 @@ STEPS: tuple[str, ...] = (
     ELECTRICITY_USE,
     ROAD_TRANSPORT,
     BUILDINGS_STEP,
+    AVIATION_SHIPPING,
     CRUDE_INTENSITY,
 )
 
@@ -207,6 +216,8 @@ INPUT_FILES: tuple[Path, ...] = (
     ROAD_LEDGER,
     BUILDINGS_NEED,
     BUILDINGS_LEDGER,
+    AVIATION_SHIPPING_NEED,
+    AVIATION_SHIPPING_LEDGER,
     INTENSITY_RATES,
     SECTOR_CONCORDANCE,
     STATED_LEDGER,
@@ -302,6 +313,7 @@ class WalkInputs:
         grid: What electricity after the record is worked out from, or None in a walk that stops there.
         road: Road transport's path by region and year, or None where the step is not walked.
         buildings: The path of fuel burnt in buildings, or None where the step is not walked.
+        aviation_shipping: The path of aircraft and ships, or None where the step is not walked.
     """
 
     economy: pd.DataFrame
@@ -317,6 +329,7 @@ class WalkInputs:
     grid: GridInputs | None = None
     road: RoadPath | None = None
     buildings: BuildingsPath | None = None
+    aviation_shipping: AviationShippingPath | None = None
 
 
 def load_walk_base(worlds_path: Path | None = None) -> pymrio.IOSystem:
@@ -375,6 +388,7 @@ def load_walk_inputs(force_fallback_gdp: bool = False) -> WalkInputs:
         grid=grid,
         road=load_road_path(materials.history, economy),
         buildings=load_buildings_path(materials.history, economy),
+        aviation_shipping=load_aviation_shipping_path(materials.history, economy),
     )
 
 
@@ -441,10 +455,10 @@ def held_use_factors(
     """Return the electricity-use factors of ``held_at``, found with the same other steps applied.
 
     Builds the world of ``held_at`` without the use step, which is a full solve: a run
-    finds this once and passes it to :func:`walk_to` for every held year. The intensity,
-    road and buildings steps are left out too: they change emission rates, not output, so the factors are the same.
+    finds this once and passes it to :func:`walk_to` for every held year. The steps
+    that change emission rates and not output are left out too, since the factors are the same without them.
     """
-    rate_steps = (ROAD_TRANSPORT, BUILDINGS_STEP, CRUDE_INTENSITY)
+    rate_steps = (ROAD_TRANSPORT, BUILDINGS_STEP, AVIATION_SHIPPING, CRUDE_INTENSITY)
     other_steps = tuple(step for step in steps if step not in (ELECTRICITY_USE, *rate_steps))
     world = walk_to(base, held_at, inputs, other_steps, base_year)
     products = list(inputs.technology_class)
@@ -516,6 +530,11 @@ def walk_to(
         world = apply_buildings(
             world, base, buildings, input_year(BUILDINGS_STEP, year, set(buildings.co2.index), inputs.held)
         )
+    if AVIATION_SHIPPING in steps:
+        trips = aviation_shipping_inputs(inputs)
+        world = apply_aviation_shipping(
+            world, base, trips, input_year(AVIATION_SHIPPING, year, set(trips.aviation.index), inputs.held)
+        )
     if CRUDE_INTENSITY in steps:
         world = apply_intensity(
             world,
@@ -553,6 +572,15 @@ def buildings_inputs(inputs: WalkInputs) -> BuildingsPath:
     if inputs.buildings is None:
         raise ValueError(f"step {BUILDINGS_STEP!r} is named but the walk's inputs hold no buildings path")
     return inputs.buildings
+
+
+def aviation_shipping_inputs(inputs: WalkInputs) -> AviationShippingPath:
+    """Return the path of aircraft and ships, or fail clearly where a walk names the step without it."""
+    if inputs.aviation_shipping is None:
+        raise ValueError(
+            f"step {AVIATION_SHIPPING!r} is named but the walk's inputs hold no aviation and shipping path"
+        )
+    return inputs.aviation_shipping
 
 
 def untouched_shares(inputs: WalkInputs, steps: tuple[str, ...], year: int) -> dict[tuple[str, str], float]:

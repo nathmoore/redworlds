@@ -1,8 +1,8 @@
 """The sector groups the walk's CO2 is checked and fitted by, and the crude intensity step's inputs.
 
 The walk's emissions are sorted into a few groups (power and heat, industry, fuel supply,
-road transport, other transport, buildings, agriculture, waste) so they can be set beside the sector
-record and so the crude intensity step can give each group its own rate. This module says
+road transport, aviation, shipping, rail and pipelines, buildings, agriculture, waste) so they can be set
+beside the sector record and so the crude intensity step can give each group its own rate. This module says
 which EXIOBASE products, and which groups of the record, make each one. It reads two small
 committed tables and imports nothing from the walk, so the walk, the sector check
 (``jobs/hindcast_sectors.py``) and the fit (``jobs/fit_intensity.py``) can all use it.
@@ -13,8 +13,8 @@ region's households use, and :func:`split_road_co2` puts the CO2 of it in an acc
 
 **The rest of households' own fuel** (gas in boilers) joins services in the buildings group.
 
-**Other transport** is rail, ships, aircraft and pipelines. The walk's holds international flights and
-ships; the record gives those for the world only, so the two are not yet alike.
+**Aviation and shipping** hold domestic and international trips together. The record gives the
+international ones for the world only; ``jobs/aviation_shipping.py`` shares them out between regions.
 """
 
 from pathlib import Path
@@ -22,17 +22,19 @@ from pathlib import Path
 import pandas as pd
 import pymrio
 
-from redworlds.engine.emission_rates import add_part
+from redworlds.engine.emission_rates import add_part, scale_emission_rates
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs.prepare_electricity import BASELINE_DATA, REPO_ROOT
 from redworlds.jobs.prepare_sector_co2 import (
     AGRICULTURE,
+    AVIATION,
     BUILDINGS,
     FUEL_SUPPLY,
     INDUSTRY_FUEL,
     INDUSTRY_PROCESSES,
     POWER_AND_HEAT,
     ROAD,
+    SHIPPING,
     TRANSPORT,
     WASTE,
 )
@@ -46,14 +48,16 @@ CRUDE_INTENSITY: str = "crude_intensity"
 HOUSEHOLDS: str = "Households' own fuel"
 POWER: str = POWER_AND_HEAT
 INDUSTRY: str = "Industry"
-OTHER_TRANSPORT: str = "Other transport"
+RAIL_AND_PIPELINES: str = "Rail and pipelines"
 
 # How the model's sectors and the record's sectors are grouped.
 MODEL_GROUPS: dict[str, str] = {
     "Power and heat": POWER,
     "Industry": INDUSTRY,
     "Fuel supply": FUEL_SUPPLY,
-    "Transport": OTHER_TRANSPORT,
+    "Transport": RAIL_AND_PIPELINES,
+    "Aviation": AVIATION,
+    "Shipping": SHIPPING,
     "Buildings and services": BUILDINGS,
     HOUSEHOLDS: BUILDINGS,
     "Agriculture": AGRICULTURE,
@@ -65,7 +69,9 @@ OBSERVED_GROUPS: dict[str, str] = {
     INDUSTRY_PROCESSES: INDUSTRY,
     FUEL_SUPPLY: FUEL_SUPPLY,
     ROAD: ROAD,
-    TRANSPORT: OTHER_TRANSPORT,
+    TRANSPORT: RAIL_AND_PIPELINES,
+    AVIATION: AVIATION,
+    SHIPPING: SHIPPING,
     BUILDINGS: BUILDINGS,
     AGRICULTURE: AGRICULTURE,
     WASTE: WASTE,
@@ -192,3 +198,37 @@ def model_co2_by_group(mrio: pymrio.IOSystem, product_sector: dict[str, str]) ->
         road.index = pd.MultiIndex.from_product([road.index, [ROAD]])
         combined = pd.concat([combined, road])
     return combined.rename_axis(index=["region", "sector"])
+
+
+def group_co2_gt(mrio: pymrio.IOSystem, group: str, product_sector: dict[str, str]) -> pd.Series:
+    """Return {region: CO2 in Gt} of one comparison group, without its road fuel."""
+    return model_co2_by_group(mrio, product_sector).xs(group, level="sector")
+
+
+def set_group_co2(
+    world: pymrio.IOSystem,
+    base: pymrio.IOSystem,
+    group: str,
+    change: pd.Series,
+    product_sector: dict[str, str],
+) -> pymrio.IOSystem:
+    """Set each region's CO2 of one group to its base-year figure in the table times a change.
+
+    Emission rates move, by one factor per region, and output does not. Road fuel burnt in the group is
+    left as it is. Call ``recalculate_from_final_demand`` before reading footprints from the result.
+
+    Args:
+        world: A calculated world with the earlier steps applied. Not mutated.
+        base: The calculated base-year table, with the same road account.
+        group: The comparison group. Households' own fuel moves with the group it belongs to.
+        change: {region: wanted CO2 over the base year's}.
+        product_sector: {EXIOBASE product: emitting sector}.
+    """
+    wanted = group_co2_gt(base, group, product_sector) * change
+    factors = (wanted / group_co2_gt(world, group, product_sector)).to_dict()
+    in_group = [product for product, its_group in product_groups(product_sector).items() if its_group == group]
+    products = {(region, product): factor for region, factor in factors.items() for product in in_group}
+    households = factors if group == HOUSEHOLD_GROUP else None
+    scaled = scale_emission_rates(without_road(world), products, households)
+    road = road_part(world)
+    return scaled if road is None else add_part(scaled, road, 1.0)

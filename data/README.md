@@ -95,6 +95,8 @@ its data may be committed here.
 | `road_transport.csv` | Road transport after 2023: electric shares of sales by region in 2025, the S-curve they climb in three cases, how long vehicles last, what electricity replaces a kilogram of fuel CO₂ | This project's own rows, CC BY-SA 4.0, resting on the report text of the IEA's *Global EV Outlook 2024*, *2025* and *2026* (CC BY 4.0) and Our World in Data (CC BY 4.0) | by hand |
 | `buildings_need.csv` | How fuel burnt in homes and services moves with income: the half way income and steepness, and the yearly fall in fuel for the same comfort | Fitted on country histories: CEDS v_2025_03_18 and Maddison Project Database 2023, CC BY 4.0; UN population, CC BY 3.0 IGO | `just fit-buildings` |
 | `buildings.csv` | Buildings after 2050: heating that moves off fuel in three cases, and the electricity it draws in place of a kilogram of fuel CO₂ | This project's own rows, CC BY-SA 4.0 | by hand |
+| `aviation_shipping_need.csv` | How flying moves with income and freight with world GDP, and each region's share of the world's international flights and shipping | Fitted on CEDS v_2025_03_18 and Maddison Project Database 2023, CC BY 4.0; UN population, CC BY 3.0 IGO; shares derived from EXIOBASE 3.8.2, CC BY-SA 4.0 | `just fit-aviation-shipping` |
+| `aviation_shipping.csv` | The yearly fall in fuel for the same flying and freight, to 2050 and after | This project's own rows, CC BY-SA 4.0; one from the IEA, CC BY 4.0 | by hand |
 | `fossil_capacity.csv` | Installed coal, gas and oil power plant by game region, 2000–2025, GW: how old the fleet is | Ember yearly electricity data, CC BY 4.0 | `just prepare-electricity` |
 | `held_steps.csv` | Steps of the walk held at a past year's value; a held row wins over a step's forward rule. No step is held at present: the file keeps its header and comments for the mechanism | This project's own rows, CC BY-SA 4.0 | by hand |
 | `income_elasticities.csv` | Income elasticity of household spending, and 2011 budget share, by game region and consumption category | Bjelle et al. 2021 supplement, CC BY 4.0; budget shares from EXIOBASE 3.8.2, CC BY-SA 4.0 | `just prepare-spending` |
@@ -322,7 +324,7 @@ here, CC BY-SA 4.0; the file's header gives the rules.
 | Column | Description |
 |--------|-------------|
 | `ceds_sector` | CEDS sector code and name, as in the CEDS file |
-| `sector_group` | The group: power and heat, industry (fuel use or processes), fuel supply, transport, buildings, agriculture, waste, or international aviation or shipping |
+| `sector_group` | The group: power and heat, industry (fuel use or processes), fuel supply, road, aviation, shipping, transport (rail, pipelines and off-road), buildings, agriculture, waste, or international aviation or shipping |
 | `basis` | Why it sits there: its IPCC category, placed where EXIOBASE puts the matching product, zero in this release, or not counted (with the reason) |
 
 ### `concordances/country_to_outlook_region.csv`

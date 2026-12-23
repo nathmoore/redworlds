@@ -103,7 +103,7 @@ speed from regions that have already passed this level, re-check every five year
 | 6 | Road transport | `S`, `F_Y`; electricity's `A` and `Y` | Driving against income; electric share of the fleet from an S-curve in sales and fleet turnover; the electricity goes to step 5 | built: `jobs/road_transport.py` |
 | 7 | Buildings | `S`, `F_Y`; electricity's `A` and `Y` | Fuel against income from each region's own level, a yearly fall, and heating that moves off fuel after 2050; the electricity goes to step 5 | built, the simple version: `jobs/buildings.py` |
 | 8 | Industry energy | `A` | Observed efficiency trend by sector; fuel switching; steel and cement by tonnes, a stock per head that saturates with income | steel and cement built; the rest new |
-| 9 | Aviation and shipping | `A`, `S` | Sector trends | new, small |
+| 9 | Aviation and shipping | `S` | CEDS to 2023, then flying against income and freight against world GDP | built |
 | 10 | Methane and nitrous oxide | `S` | Reduction ratios for agriculture, waste and energy | new, small |
 | 11 | Data centres | `A` | TWh, as electricity bought by *Computer and related services (72)* and *Post and telecommunication services (64)* | new, small |
 | 12 | Capital | `A` | Capital needed per unit of output, by technology (see Capital) | extend `engine/capital.py` |
@@ -484,7 +484,7 @@ Three things to settle before the comparison can be drawn:
 1. **Regions.** The release reports the world, standard aggregates of five, nine and ten
    regions, and each model's own regions. None is the game's seven. Compare at world level
    first; a mapping from the ten-region set to the seven is a concordance to write.
-   International aviation and shipping are in the world total only.
+   International aviation and shipping are in the release's world total only.
 2. **Which variables the release carries.** The scenario database holds electricity by
    source, final energy by sector, CO₂ by sector, steel and cement output and vehicle
    stocks, five-yearly to 2050 and ten-yearly after. The open workbook for the marker runs

@@ -385,12 +385,11 @@ def past_table(walk_sectors: pd.DataFrame, record: pd.DataFrame, year: int = CHE
         One row per line of section 1: ``level`` (world, group or region), ``name``,
         ``walk_gt``, ``record_gt``, ``difference_pct``, ``mark_pct`` and ``verdict``. A region
         holding under ``LARGE_REGION_SHARE`` of the record's world total is ``reported``, with
-        no mark. The record's world leaves out international aviation and shipping.
+        no mark. International aviation and shipping count, shared out between regions.
     """
     rows = walk_sectors[(walk_sectors["run"] == WALK_RUN) & (walk_sectors["year"] == year)]
     walk = rows.set_index(["region", "sector"])["co2_gt"]
     observed = observed_co2_by_group(record, (year,))[year].dropna()
-    observed = observed[observed.index.get_level_values("region") != WORLD]
     record_world = float(observed.sum())
 
     def line(level: str, name: str, walk_gt: float, record_gt: float) -> dict:
@@ -439,7 +438,7 @@ def past_lines(walk_sectors: pd.DataFrame | None, record: pd.DataFrame, year: in
         "world 10% (10 to 15% look again, over 15% fail); "
         "sector groups 15% (industry 20%, fuel supply 30%); large regions 25% (those with at least 10% of the "
         "record's world total; smaller ones are reported, not gated).",
-        "  The record's world excludes international aviation and shipping, which the record gives for the world only.",
+        "  The record gives international flights and ships for the world only; the regions' shares are worked out.",
     ]
     if walk_sectors is None:
         return [*lines[:1], f"  {SECTORS_FILE} is not in the worlds folder. {RUN_HINT}"]

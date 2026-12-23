@@ -1,0 +1,9 @@
+step,region,year,variable,value,unit,status,kind,tier,source,licence
+# Aircraft and ships in the baseline walk after 2023: the change each year in fuel for the same travel or
+# freight (-0.009 is a fall of 0.9% a year), from the row's year to the next row's. Read by
+# redworlds.jobs.aviation_shipping. How travel and freight move with income, and how international trips are
+# shared between regions, is in aviation_shipping_need.csv. Hand-entered.
+aviation_shipping,World,2023,aviation_fuel_rate,-0.009,change a year,provisional,background,read off,"Current Policies Scenario to 2050: IEA, World Energy Outlook 2025 (CC BY 4.0), as read in plan 03's variable inventory. Slower than the 1.5% a year fitted on 1980-2019: aircraft fly nearly full now, which can be done once",CC BY-SA 4.0
+aviation_shipping,World,2050,aviation_fuel_rate,-0.0045,change a year,placeholder,background,committed,"Half the rate before 2050: plan 03's fallback for a lever with no mechanism (R17)",CC BY-SA 4.0
+aviation_shipping,World,2023,shipping_fuel_rate,-0.015,change a year,provisional,background,committed,"The rate fitted with freight on 1980-2019 (aviation_shipping_need.csv), carried on: the record cannot tell freight's growth from the fall in fuel, so the pair is kept together",CC BY 4.0
+aviation_shipping,World,2050,shipping_fuel_rate,-0.0075,change a year,placeholder,background,committed,"Half the rate before 2050: plan 03's fallback for a lever with no mechanism (R17)",CC BY-SA 4.0

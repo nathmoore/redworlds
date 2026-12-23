@@ -17,8 +17,8 @@ One row is one sitting.
 |---|---|---|---|---|
 | | Growth, spending, electricity, steel and cement, road | [done cards](03-history.md#task-cards-that-are-done-moved-2026-12-23) | **Done** | |
 | **S1** | Buildings, the simple version | [12](#s1-buildings) | **Done** 2026-12-23 | Nothing |
-| **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | **Next** | Nothing |
-| **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | To do | Nothing |
+| **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | **Done** 2026-12-23 | Nothing |
+| **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Next** | Nothing |
 | **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | To do | **Checkpoint 2.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | To do | Nothing, once checkpoint 2 is answered |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | To do | Nothing |
@@ -31,11 +31,11 @@ every loose connection either closed or stated with which way it leans. Anything
 
 ## Resume here
 
-*Written 2026-12-23, tenth session, after S1.*
+*Written 2026-12-23, tenth session, after S2.*
 
-**Where the walk is.** 34.3 Gt in 2050 and 36.7 Gt in 2100, against Medium's 34 and 33, and inside the
-range of the seven Medium runs in both years. Electricity, steel and cement, road transport and buildings have
-steps of their own. About a quarter of the fall from growth alone still rests on the crude
+**Where the walk is.** 34.0 Gt in 2050 and 36.5 Gt in 2100, against Medium's 34 and 33, and inside the
+range of the seven Medium runs in both years. Electricity, steel and cement, road transport, buildings,
+aviation and shipping have steps of their own. About a quarter of the fall from growth alone still rests on the crude
 step. Stamps and tables are in
 [`how_we_predict_the_future.md`](../design/how_we_predict_the_future.md#the-walk-to-2100-three-runs).
 
@@ -178,7 +178,7 @@ level is a fine place to finish where the domain moves little; the last column s
 | 7 Buildings | 2 | 2 | done | 5 Gt in 2050, 15 in 2100 |
 | 8 Steel and cement | 3 | 3 | done | |
 | 8 Other industry, and fuel supply | 1 | 2 | S3 | The largest rate in the crude step |
-| 9 Aviation and shipping | 1 | 2 | S2 | Medium's fastest-growing source after 2050 |
+| 9 Aviation and shipping | 2 | 2 | done | 1.4 Gt in 2050, 3.5 in 2100 |
 | 10 Methane and nitrous oxide | 0 | 0 | – | No effect on CO₂ |
 | 11 Data centres | 2 | 2 | done | A named assumption |
 | 12 Capital | 0 | 0 | – | Small, except in wind and solar, which have their own recipes |
@@ -194,8 +194,8 @@ level is a fine place to finish where the domain moves little; the last column s
 | Electricity need | Power plants | What must be generated; fossil fills the gap | Connected |
 | Power plants | Coal, gas and oil supply | The fuel they buy | Connected, through the table's recipes |
 | Buildings | Electricity need | Heating moved off fuel | Connected. Cooling is in the need curve already: hot countries have not outgrown it |
-| Road and buildings | Fuel supply | Fuel no longer burnt is no longer refined | **Open: S3.** Leans high until then |
-| Aviation and shipping | The record | International flights and ships counted on both sides | **Open: S2.** Makes *other transport* read 2.4 Gt against 0.9 in 2023; the record is 2.3 once they are counted |
+| Road, buildings, aircraft and ships | Fuel supply | Fuel no longer burnt is no longer refined | **Open: S3.** Leans high until then |
+| Aviation and shipping | The record | International flights and ships counted on both sides | Connected. Each region takes a fixed share of the world's, from the 2011 table |
 | Every step | The crude rates | Rates re-fitted when a step before 2019 changes | By hand: `just fit-intensity` |
 | Power, cars, buildings | Steel and cement | The materials they are built of | Open, and staying so: tonnes follow income. Not sized |
 | The walk | The tapes | The 2050 world | **Open: S5** |
@@ -378,14 +378,8 @@ built in [step 7](../design/how_we_predict_the_future.md#7-buildings).
 
 ### S2: aviation and shipping
 
-- [ ] **Task 17 · Aviation and shipping as their own step.** Step 9; level 2. *From the bench, 2026-12-23.*
-  - *Does.* Air and sea transport as a sector group, domestic and international together. To 2023 the
-    record, whose international part is one figure for the world. After it, travel and freight against income
-    with a yearly fall in fuel. No new fuels unless a published frozen-policy path has them.
-  - *Done when* the sector check compares the same flights and ships on both sides, and the step has
-    a weight on the scoreboard.
-  - *Known.* The fastest-growing source in Medium after 2050: 1.3 Gt today, 3.8 Gt in 2100.
-  - *Read.* No research chunk has looked at it. One short question for a source on the forward rule, no more.
+Done 2026-12-23; the card is in [the history file](03-history.md#task-cards-that-are-done-moved-2026-12-23), what was
+built in [step 9](../design/how_we_predict_the_future.md#9-aviation-and-shipping).
 
 ### S3: the rest of industry
 
@@ -479,6 +473,33 @@ doc up to date with the licences read on 14 and 15 November.
 Newest first. One entry per session: what it set out to do, how it went, what it found,
 what changed in the plan, and what it did not verify. Entries before the tenth are in
 [`03-history.md`](03-history.md), as written.
+
+### Tenth session, S2, 2026-12-23: task 17, aviation and shipping
+
+**Set out to do.** The simple version: international trips counted on both sides, the record to 2023, then flying against
+income and freight against world GDP.
+
+**Built.** `jobs/aviation_shipping.py` and its fit, `jobs/fit_aviation_shipping.py`. Aviation and shipping are two groups of the check,
+and *rail and pipelines* is what is left of transport for the crude step, re-fitted. The rows of the walk that set a group's
+CO₂ now share one function, `sector_groups.set_group_co2`.
+
+**Found.**
+
+1. **The world is at 34.0 Gt in 2050 and 36.5 in 2100,** from 34.3 and 36.7 (run `walk`, stamp `bd1c9f18eecd`).
+2. **The check now compares like with like, and the world is 5% under the record,** not 0%. The earlier match left 1.4 Gt of
+   international trips out of the record and kept them in the walk.
+3. **Shipping fails its mark (27% under).** The 2011 table holds 0.75 Gt where CEDS has 1.02; the step carries that gap forward. Rail
+   and pipelines fail too (0.06 Gt over).
+4. **The curve for flying lost to simpler rules on held-back years** (32% against 10% for growth in step with income). Kept because it has a ceiling.
+   Aircraft rise 26% to 2050, where the IEA's Current Policies has 53% (2026 edition). Leans low.
+5. **The IEA's 2026 tables were read for this step,** and correct S1: its buildings fall 5% to 2050, not the 10% of the 2025 edition. Ours fall 10%.
+6. **Aircraft use the IEA's 0.9% a year and not the fitted 1.5%,** since fuller aircraft were part of the past saving. For Nathan to hear, not
+   a question.
+
+**Changed in the plan.** Nothing in the order.
+
+**Not verified.** The 0.9% a year is the 2025 edition's, as read in the variable inventory; the 2026 tables give 1.0% when worked out from
+CO₂ and passenger-kilometres. The integration tests were not run.
 
 ### Tenth session, S1, 2026-12-23: task 12, buildings
 

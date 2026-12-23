@@ -118,7 +118,6 @@ SECTOR_RECORD = pd.DataFrame(
         ("South", "Power and heat", 2023, 3000.0),
         ("South", "Industry, fuel use", 2023, 1000.0),
         ("Tiny", "Power and heat", 2023, 100.0),
-        ("World", "International shipping", 2023, 800.0),
         ("North", "Power and heat", 2011, 1.0),
     ],
     columns=["region", "sector_group", "year", "co2_mt"],
@@ -370,13 +369,6 @@ def test_past_table_gates_the_world_the_groups_and_the_large_regions() -> None:
     assert pd.isna(table.loc[("region", "Tiny"), "mark_pct"])
 
 
-def test_past_table_leaves_the_international_rows_out_of_the_record_world() -> None:
-    """Shipping is in the record only for the world and is not part of its total."""
-    table = past_table(WALK_SECTORS, SECTOR_RECORD).set_index(["level", "name"])
-
-    assert table.loc[("world", "World"), "record_gt"] == pytest.approx(10.1)
-
-
 def test_past_lines_say_where_the_files_are_missing_and_name_the_marks() -> None:
     """No sector file: one plain line. With it: the world, the groups and the regions."""
     missing = past_lines(None, SECTOR_RECORD)
@@ -384,7 +376,7 @@ def test_past_lines_say_where_the_files_are_missing_and_name_the_marks() -> None
 
     assert len(missing) == 2 and "just walk-baseline" in missing[1]
     assert "proposal (plan 03, R18), not decided (Q2)" in lines
-    assert "excludes international aviation and shipping" in lines
+    assert "the regions' shares are worked out" in lines
     assert "Tiny: walk 0.20, record 0.10" in lines and "reported" in lines
 
 

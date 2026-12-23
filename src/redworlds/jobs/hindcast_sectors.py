@@ -12,8 +12,8 @@ transport and buildings in an inventory. So a level can differ for reasons that 
 to do with the walk. A change of each side against its own base year is comparable.
 
 *Buildings* is trade, services and households' own fuel in the model, without their road fuel, against
-homes and commercial buildings in the record. *Other transport* is rail, ships and aircraft; the
-model's holds international flights and ships and the record's does not. Industry is compared whole:
+homes and commercial buildings in the record. *Aviation* and *shipping* hold domestic and
+international trips on both sides. Industry is compared whole:
 the record splits fuel use from process CO2 (cement and the like), the table cannot. Agriculture is the model's
 farm, forestry and fishing products against the record's fuel burnt on farms and boats;
 waste is the model's waste treatment against the record's waste incineration. Both are
@@ -23,8 +23,7 @@ small, and the model's figure for each is the larger.
 CO2 by country and sector (release v_2025_03_18, CC BY 4.0), summed into game regions and
 sector groups by ``jobs/prepare_sector_co2.py``. It is committed, so the check runs on a
 fresh clone. It ends in 2023. International aviation and shipping are given for the world
-only and are left out of the comparison, though the model's air and sea transport carry
-them; coal-seam fires are not counted.
+only, and are shared out between regions by ``jobs/aviation_shipping.py``. Coal-seam fires are not counted.
 
 Run with ``just hindcast-sectors``.
 
@@ -35,6 +34,7 @@ References:
 
 import pandas as pd
 
+from redworlds.jobs.aviation_shipping import load_aviation_shipping_ledger, with_international
 from redworlds.jobs.prepare_sector_co2 import LAST_YEAR, load_sector_co2
 from redworlds.jobs.sector_groups import (
     FUEL_SUPPLY,
@@ -42,8 +42,8 @@ from redworlds.jobs.sector_groups import (
     INDUSTRY,
     MODEL_GROUPS,
     OBSERVED_GROUPS,
-    OTHER_TRANSPORT,
     POWER,
+    RAIL_AND_PIPELINES,
     SECTOR_CONCORDANCE,
     load_sector_concordance,
     model_co2_by_group,
@@ -59,7 +59,7 @@ __all__ = [
     "INDUSTRY",
     "MODEL_GROUPS",
     "OBSERVED_GROUPS",
-    "OTHER_TRANSPORT",
+    "RAIL_AND_PIPELINES",
     "POWER",
     "SECTOR_CONCORDANCE",
     "compare",
@@ -73,15 +73,19 @@ CHECK_YEAR: int = LAST_YEAR
 GT_PER_MT: float = 1e-3
 
 
-def observed_co2_by_group(record: pd.DataFrame, years: tuple[int, ...]) -> pd.DataFrame:
+def observed_co2_by_group(
+    record: pd.DataFrame, years: tuple[int, ...], ledger: pd.DataFrame | None = None
+) -> pd.DataFrame:
     """Return observed CO2 in Gt by region and comparison group, one column per year.
 
     Args:
         record: The committed sector record (``data/baseline/sector_co2.csv``): ``region``,
-            ``sector_group``, ``year`` and ``co2_mt``. Groups outside ``OBSERVED_GROUPS``
-            (the world-only international rows) are dropped.
+            ``sector_group``, ``year`` and ``co2_mt``. The world-only international rows are
+            shared out between regions.
         years: Years to return.
+        ledger: Rows holding each region's share of them; the committed ones if not given.
     """
+    record = with_international(record, load_aviation_shipping_ledger() if ledger is None else ledger)
     rows = record[record["sector_group"].isin(OBSERVED_GROUPS) & record["year"].isin(years)]
     groups = rows["sector_group"].map(OBSERVED_GROUPS).rename("sector")
     wide = rows.groupby([rows["region"], groups, rows["year"]])["co2_mt"].sum().unstack("year")

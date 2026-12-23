@@ -731,12 +731,42 @@ If cooling were missing from it, hot countries would have outgrown it. From 2011
 in Europe, North America and East Asia, R13; leans high), and wood and dung, which the CO₂ record does not count. One
 factor serves every household and service in a region. Gas is still bought, so its supply does not fall (leans high).
 
+### The baseline walk: aviation and shipping
+
+*Plan 03 task 17, the simple version.*
+
+**What counts.** The CO₂ of air transport, and of sea and inland water transport, in the table: 0.75 Gt each in 2011, against
+0.77 and 1.02 in CEDS with international trips in. Only the change is used, so the differences in level stay, and the walk's
+ships lean low by a quarter.
+
+**International trips** are one figure for the world in CEDS. A region's share is its own airlines' and ships' CO₂ in
+the 2011 table, scaled so that the world meets the record, less its domestic trips; it is then held for every
+year. This follows who flies the aircraft and runs the ship, as the table does, and not who travels or
+whose goods they are. China's airlines have grown faster than the world's since 2011, so its share leans low and Europe's high.
+
+**To 2023** each region changes as the record says it did. **After 2023** (`jobs/aviation_shipping.py`):
+
+- **Flying moves with income as 1 ÷ (1 + ($20,000 ÷ income)²),** each region keeping its own level. Fitted on the domestic flights
+  of the 45 countries that had at least 1 kg of CO₂ a head in every year, 1980–2019 (error 26%, weighted by CO₂). International flights are assumed to follow
+  the same curve, since no open record gives them by country. The fit stops at 2019 to leave the pandemic out.
+- **It lost on held-back years.** Fitted to 2011 and tested on 2011–2019 it missed by 32%, against 23% for no change and 10% for
+  growth in step with income. Kept because a rule without a ceiling would run to 2100 unchecked. Leans low.
+- **Aircraft use 0.9% less fuel a year for the same travel to 2050** (IEA, Current Policies), 0.45% after. The fit gives 1.5% for 1980–2019;
+  part of that was fuller aircraft, which cannot go on.
+- **Freight grows as fast as world GDP, and ships use 1.5% less fuel a year** to 2050, 0.75% after. The pair is fitted together on the world's
+  ships, 1980–2019 (error 6%, against 34% for no change). All regions' ships share one path.
+- **The halving after 2050** is plan 03's fallback for a rate with no mechanism (R17).
+
+**The pandemic.** The walk starts from 2023, when aircraft burnt 8% less than in 2019. No catch-up is added (leans low by about 0.1 Gt: the IEA has 1.06 Gt in 2025, this rule 0.97).
+
+**Left out:** new fuels, contrails, the coal and oil that ships will no longer carry (leans high), and trains in place of flights. Refineries still make
+the fuel at the rate of what is bought, not of what is burnt.
+
 ### The baseline walk: crude intensity
 
 *Placeholder, plan 03 task 5.*
 
-Much of what lowers CO₂ per unit of output has no step yet: more efficient ships and
-aircraft, industry moving from coal to gas, factories making dearer goods from the same inputs. Until each is built, one rate a year stands in for all of them, for each sector group and
+Much of what lowers CO₂ per unit of output has no step yet: industry moving from coal to gas, factories making dearer goods from the same inputs. Until each is built, one rate a year stands in for all of them, for each sector group and
 region. It lands in emission rates only (`S` and `S_Y`, the CO₂ row): output is untouched, so
 when a later step models part of the change in recipes or demand, the rate for that part is set
 back to zero and nothing is counted twice.
@@ -761,12 +791,12 @@ CC BY-NC-ND and could not be committed; with CEDS the check runs on a fresh clon
 - **Farm, forestry and fishing fuel** (0.43 Gt) is paired with the walk's agricultural
   products, and **waste incineration** (0.04 Gt) with waste treatment. The fuel use CEDS cannot
   assign (0.2 Gt, including military) is put with industry.
-- **International aviation and shipping** (1.35 Gt in 2011) are given by CEDS for the world only,
-  and are left out of the comparison. The walk carries them in its air and sea transport, so
-  *other transport* reads 2.4 Gt against 0.9 in 2023; with them counted the record has 2.3.
+- **International aviation and shipping** (1.35 Gt in 2011) are given by CEDS for the world only.
+  They are shared out between regions (see *aviation and shipping* above), so the walk's air and sea transport
+  meets the same trips in the record.
 - **Coal-seam fires** (0.05 Gt a year, held flat by CEDS) are not counted.
 
-**The rate, 2011–2025.** For each region and group but power and heat, and road transport: the rate a year that,
+**The rate, 2011–2025.** For each region and group without a step of its own (industry, fuel supply, rail and pipelines, agriculture and waste): the rate a year that,
 applied over 2011–2019, turns the walk's change in that group's CO₂ (every other step on) into
 the record's change. It is then carried to 2025, and tested on 2023 without re-fitting. A cell
 with under 5 Mt on either side, or a fit beyond ±10% a year, takes its group's world rate; four

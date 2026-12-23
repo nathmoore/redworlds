@@ -18,6 +18,7 @@ import pytest
 
 from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION
 from redworlds.jobs import materials
+from redworlds.jobs.aviation_shipping import AVIATION_SHIPPING
 from redworlds.jobs.buildings import BUILDINGS_STEP, HEATING_ELECTRICITY
 from redworlds.jobs.electricity_demand import total_demand
 from redworlds.jobs.electricity_forward import FORWARD_LEDGER, forward_rule, load_forward_ledger
@@ -325,6 +326,11 @@ def test_road_step_without_its_path_fails_clearly(test_mrio: pymrio.IOSystem) ->
 def test_buildings_step_without_its_path_fails_clearly(test_mrio: pymrio.IOSystem) -> None:
     with pytest.raises(ValueError, match="no buildings path"):
         walk_to(test_mrio, 2030, _inputs(), steps=(BUILDINGS_STEP,))
+
+
+def test_aviation_and_shipping_step_without_its_path_fails_clearly(test_mrio: pymrio.IOSystem) -> None:
+    with pytest.raises(ValueError, match="no aviation and shipping path"):
+        walk_to(test_mrio, 2030, _inputs(), steps=(AVIATION_SHIPPING,))
 
 
 def test_electric_heating_joins_the_need_after_2050_only_in_a_run_with_the_buildings_step() -> None:

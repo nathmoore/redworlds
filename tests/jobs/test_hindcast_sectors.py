@@ -8,14 +8,14 @@ import pandas as pd
 import pytest
 
 from redworlds.jobs.hindcast_sectors import CHECK_YEAR, compare, observed_co2_by_group
-from redworlds.jobs.prepare_sector_co2 import BUILDINGS, ROAD, load_sector_co2
+from redworlds.jobs.prepare_sector_co2 import BUILDINGS, ROAD, SHIPPING, load_sector_co2
 from redworlds.jobs.sector_groups import (
     FUEL_SUPPLY,
     INDUSTRY,
     MODEL_GROUPS,
     OBSERVED_GROUPS,
-    OTHER_TRANSPORT,
     POWER,
+    RAIL_AND_PIPELINES,
     load_sector_concordance,
     product_groups,
 )
@@ -39,15 +39,24 @@ RECORD = pd.DataFrame(
     columns=["region", "sector_group", "year", "co2_mt"],
 )
 
+SHARES = pd.DataFrame(
+    [
+        ("North", "international_shipping_share", 0.25),
+        ("South", "international_shipping_share", 0.75),
+    ],
+    columns=["region", "variable", "value"],
+)
+
 
 def test_observed_record_is_grouped_by_region_and_comparison_group_in_gigatonnes() -> None:
-    """Fuel use and processes join as industry, transport and buildings stay apart; world-only rows drop out."""
-    observed = observed_co2_by_group(RECORD, (2011, 2023))
+    """Fuel use and processes join as industry, transport and buildings stay apart; world-only rows are shared out."""
+    observed = observed_co2_by_group(RECORD, (2011, 2023), SHARES)
 
     assert observed.loc[("North", POWER), 2011] == pytest.approx(1.5)
     assert observed.loc[("North", INDUSTRY), 2023] == pytest.approx(0.5)
-    assert observed.loc[("South", OTHER_TRANSPORT), 2023] == pytest.approx(0.5)
+    assert observed.loc[("South", RAIL_AND_PIPELINES), 2023] == pytest.approx(0.5)
     assert observed.loc[("South", BUILDINGS), 2023] == pytest.approx(0.1)
+    assert observed.loc[("South", SHIPPING), 2023] == pytest.approx(0.6)
     assert "World" not in observed.index.get_level_values("region")
     assert list(observed.columns) == [2011, 2023]
 
@@ -96,6 +105,6 @@ def test_product_groups_send_each_product_to_its_comparison_group() -> None:
     """Railways are transport and hotels are buildings; cement stays in industry."""
     groups = product_groups(load_sector_concordance())
 
-    assert groups["Railway transportation services"] == OTHER_TRANSPORT
+    assert groups["Railway transportation services"] == RAIL_AND_PIPELINES
     assert groups["Hotel and restaurant services (55)"] == BUILDINGS
     assert groups["Cement, lime and plaster"] == INDUSTRY

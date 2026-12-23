@@ -31,7 +31,6 @@ from dataclasses import dataclass
 import pandas as pd
 import pymrio
 
-from redworlds.engine.emission_rates import add_part, scale_emission_rates
 from redworlds.engine.io_tables import recalculate_from_final_demand
 from redworlds.engine.need import NeedCurve, need_path
 from redworlds.jobs.electricity_demand import demand_drivers
@@ -40,13 +39,7 @@ from redworlds.jobs.prepare_electricity import BASELINE_DATA
 from redworlds.jobs.prepare_materials import INCOME, POPULATION
 from redworlds.jobs.prepare_sector_co2 import BUILDINGS, load_sector_co2, record_by_region
 from redworlds.jobs.road_transport import parameter
-from redworlds.jobs.sector_groups import (
-    load_sector_concordance,
-    model_co2_by_group,
-    product_groups,
-    road_part,
-    without_road,
-)
+from redworlds.jobs.sector_groups import load_sector_concordance, set_group_co2
 
 BUILDINGS_STEP: str = "buildings"  # the step's name in the walk
 BUILDINGS_LEDGER = BASELINE_DATA / "buildings.csv"
@@ -146,11 +139,6 @@ def load_buildings_path(history: pd.DataFrame, economy: pd.DataFrame, case: str 
     return buildings_path(load_buildings_ledger(), record_by_region(load_sector_co2(), BUILDINGS), drivers, case)
 
 
-def buildings_co2_gt(mrio: pymrio.IOSystem, product_sector: dict[str, str]) -> pd.Series:
-    """Return {region: CO2 in Gt of the fuel its services and households burn}, without their road fuel."""
-    return model_co2_by_group(mrio, product_sector).xs(BUILDINGS, level="sector")
-
-
 def apply_buildings(
     world: pymrio.IOSystem,
     base: pymrio.IOSystem,
@@ -168,11 +156,6 @@ def apply_buildings(
         year: The year being built.
         product_sector: {EXIOBASE product: emitting sector}; the committed concordance if not given.
     """
+    change = path.co2.loc[year] / path.co2.loc[BASE_YEAR]
     sectors = product_sector or load_sector_concordance()
-    wanted = buildings_co2_gt(base, sectors) * path.co2.loc[year] / path.co2.loc[BASE_YEAR]
-    factors = (wanted / buildings_co2_gt(world, sectors)).to_dict()
-    in_group = [product for product, group in product_groups(sectors).items() if group == BUILDINGS]
-    products = {(region, product): factor for region, factor in factors.items() for product in in_group}
-    scaled = scale_emission_rates(without_road(world), products, factors)
-    road = road_part(world)
-    return recalculate_from_final_demand(scaled if road is None else add_part(scaled, road, 1.0))
+    return recalculate_from_final_demand(set_group_co2(world, base, BUILDINGS, change, sectors))

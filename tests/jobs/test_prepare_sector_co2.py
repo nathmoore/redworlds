@@ -96,10 +96,10 @@ def test_committed_concordance_places_other_transformation_with_fuel_supply() ->
 
 
 def test_committed_table_has_every_region_group_and_year() -> None:
-    """Seven regions times nine groups times thirteen years, and two world-only groups."""
+    """Seven regions times eleven groups times thirteen years, and two world-only groups."""
     table = load_sector_co2()
 
-    assert len(table) == 7 * 9 * 13 + 2 * 13
+    assert len(table) == 7 * 11 * 13 + 2 * 13
     assert table["year"].min() == 2011
     assert table["year"].max() == 2023
     world_2019 = table[table["year"] == 2019]["co2_mt"].sum() / 1e3

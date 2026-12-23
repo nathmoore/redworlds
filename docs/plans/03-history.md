@@ -1299,6 +1299,17 @@ Every step present, most in crude or held form. Nothing here is tuned to Medium.
     its own curve, with a ceiling that falls with density (Dargay et al. 2007; R34): the
     dial a compact-cities tape would move.
 
+#### From session S2
+
+- [x] **Task 17 · Aviation and shipping as their own step.** Step 9; level 2. *From the bench, 2026-12-23. Done the same day, tenth session.*
+  - *Does.* Air and sea transport as a sector group, domestic and international together. To 2023 the
+    record, whose international part is one figure for the world. After it, travel and freight against income
+    with a yearly fall in fuel. No new fuels unless a published frozen-policy path has them.
+  - *Done when* the sector check compares the same flights and ships on both sides, and the step has
+    a weight on the scoreboard.
+  - *Known.* The fastest-growing source in Medium after 2050: 1.3 Gt today, 3.8 Gt in 2100.
+  - *Read.* No research chunk has looked at it. One short question for a source on the forward rule, no more.
+
 #### From session S1
 
 - [x] **Task 12 · Buildings.** Step 7; level 2. *Done 2026-12-23, tenth session.* Homes and services: the fuel burnt on site, and

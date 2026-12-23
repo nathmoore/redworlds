@@ -1,5 +1,5 @@
 exiobase_product,emission_sector
-# Maps EXIOBASE 3.8.2 (pxp) products to seven broad emitting sectors, so that the baseline
+# Maps EXIOBASE 3.8.2 (pxp) products to nine broad emitting sectors, so that the baseline
 # walk's CO2 can be set beside sector inventories (docs/design/baseline_walk.md, "Checking
 # the walk"). Read by redworlds.jobs.hindcast_sectors.
 #
@@ -7,7 +7,9 @@ exiobase_product,emission_sector
 #   Power and heat          electricity generation, and steam and hot water
 #   Industry                mining of ores, manufacturing, construction, water supply
 #   Fuel supply             extraction, refining and distribution of fuels
-#   Transport               transport services sold by transport industries
+#   Transport               transport services on land: rail, buses and lorries for hire, pipelines, and agencies
+#   Aviation                air transport, domestic and international
+#   Shipping                sea and inland water transport, domestic and international
 #   Buildings and services  trade and services, where emissions are mostly heating
 #   Agriculture             crops, animals, forestry, fishing
 #   Waste                   treatment and recycling
@@ -175,9 +177,9 @@ Hotel and restaurant services (55),Buildings and services
 Railway transportation services,Transport
 Other land transportation services,Transport
 Transportation services via pipelines,Transport
-Sea and coastal water transportation services,Transport
-Inland water transportation services,Transport
-Air transport services (62),Transport
+Sea and coastal water transportation services,Shipping
+Inland water transportation services,Shipping
+Air transport services (62),Aviation
 Supporting and auxiliary transport services; travel agency services (63),Transport
 Post and telecommunication services (64),Buildings and services
 "Financial intermediation services, except insurance and pension funding services (65)",Buildings and services

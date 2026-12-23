@@ -8,7 +8,6 @@ from redworlds.engine.io_tables import CO2_STRESSOR, GHG_EXTENSION, recalculate_
 from redworlds.jobs.buildings import (
     BuildingsPath,
     apply_buildings,
-    buildings_co2_gt,
     buildings_path,
     fuel_burnt,
     heating_electricity,
@@ -16,9 +15,11 @@ from redworlds.jobs.buildings import (
     off_fuel_share,
 )
 from redworlds.jobs.prepare_materials import INCOME, POPULATION
+from redworlds.jobs.prepare_sector_co2 import BUILDINGS
 from redworlds.jobs.sector_groups import (
     ROAD_CO2_GG_PER_TJ,
     ROAD_ENERGY_ROW,
+    group_co2_gt,
     model_co2_by_group,
     road_co2_gt,
     split_road_co2,
@@ -125,8 +126,8 @@ def test_the_step_sets_each_regions_buildings_co2_and_nothing_else(world: pymrio
 
     result = apply_buildings(grown, world, path, 2030, SECTORS)
 
-    wanted = 0.8 * buildings_co2_gt(world, SECTORS)
-    assert buildings_co2_gt(result, SECTORS).to_numpy() == pytest.approx(wanted.to_numpy())
+    wanted = 0.8 * group_co2_gt(world, BUILDINGS, SECTORS)
+    assert group_co2_gt(result, BUILDINGS, SECTORS).to_numpy() == pytest.approx(wanted.to_numpy())
     assert road_co2_gt(result).to_numpy() == pytest.approx(road_co2_gt(grown).to_numpy())
     before, after = model_co2_by_group(grown, SECTORS), model_co2_by_group(result, SECTORS)
     others = before.index.get_level_values("sector") != "Buildings"

@@ -102,6 +102,10 @@ fit-road-transport:
 fit-buildings:
     uv run --python=3.13 python -m redworlds.jobs.fit_buildings
 
+# Baseline walk: fit flying and freight against income, share out international trips, write aviation_shipping_need.csv
+fit-aviation-shipping:
+    uv run --python=3.13 python -m redworlds.jobs.fit_aviation_shipping
+
 # Baseline walk: fit the crude intensity step on 2011-2019, test on 2023, print the path to 2100
 fit-intensity:
     uv run --python=3.13 python -m redworlds.jobs.fit_intensity
