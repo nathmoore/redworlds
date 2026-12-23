@@ -53,7 +53,7 @@ that one step left out, at 2025, 2050 and 2100 only: the scoreboard's weight of 
 World and regional CO2 for every
 year of every run go to ``<worlds_path>/walk_co2.csv``, with ``walk_co2.json`` beside it
 naming each run's stamp, steps and GDP source. Full snapshots are saved only for 2015,
-2019, 2025, 2050 and 2100 of run ``walk``: each is about 117 MB, and nothing yet reads the
+2019, 2025, 2040, 2050 and 2100 of run ``walk``: each is about 117 MB, and nothing yet reads the
 years between.
 
 Run ``walk`` also writes two small files beside the curve for the scoreboard:
@@ -176,7 +176,8 @@ BASE_YEAR: int = 2011
 CHECKPOINT_YEARS: tuple[int, ...] = (2015, 2019, 2025)
 SNAPSHOT_YEARS: tuple[int, ...] = (*CHECKPOINT_YEARS, *range(2030, 2101, 5))
 # Each full snapshot is about 117 MB; only these are written to disk.
-SAVED_YEARS: tuple[int, ...] = (2015, 2019, 2025, 2050, 2100)
+# 2040 and 2050 are the two years the game may open in (jobs/export_tape_table.py).
+SAVED_YEARS: tuple[int, ...] = (2015, 2019, 2025, 2040, 2050, 2100)
 # Each run holds a few worlds of about 120 MB; three at a time is comfortable in 16 GB.
 PARALLEL_RUNS: int = 3
 # The leave-one-out runs build only these years: each is a full solve on the 7-region table.
@@ -685,13 +686,20 @@ def electricity_need(inputs: WalkInputs, rule: ForwardRule, steps: tuple[str, ..
     return demand_parts(start_totals(inputs.generation), grid.drivers, grid.need_curve, rule.data_centres, extra)
 
 
-def with_forward_electricity(inputs: WalkInputs, rule: ForwardRule, steps: tuple[str, ...] = STEPS) -> WalkInputs:
+def with_forward_electricity(
+    inputs: WalkInputs,
+    rule: ForwardRule,
+    steps: tuple[str, ...] = STEPS,
+    clean_planned_for: pd.DataFrame | None = None,
+) -> WalkInputs:
     """Return the inputs with generation and capacity extended past the record.
 
     Args:
         inputs: The driver tables.
         rule: The forward rule (a case of :func:`electricity_forward.forward_rule`).
         steps: The run's steps, some of which add to the need (:func:`electricity_need`).
+        clean_planned_for: The need clean supply was planned for, where that is not this walk's own.
+            Fossil plants then take the difference.
     """
     generation, capacity = forward_electricity_tables(
         inputs.generation,
@@ -701,6 +709,7 @@ def with_forward_electricity(inputs: WalkInputs, rule: ForwardRule, steps: tuple
         rule,
         total_demand(electricity_need(inputs, rule, steps)),
         grid_inputs(inputs).fossil_capacity,
+        clean_planned_for,
     )
     return replace(inputs, generation=generation, capacity=capacity)
 

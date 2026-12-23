@@ -137,7 +137,7 @@ source at abstract or summary level and are to be confirmed.
 
 | Technology | Lands in the walk | Low | **Central (ours)** | High | Not yet researched |
 |---|---|---|---|---|---|
-| **Solar and wind**, share of generation | Step 5, electricity mix: `A`, `Y` | Ceiling 60%: 50% in 2050. Beside the IEA's Current Policies (about 55%), *Medium* (54%), Way's no-transition path | **Ceiling 75%, rate 0.12: 36% in 2035, 62% in 2050, 74% in 2100** | Ceiling 90%: 75% in 2050 (Europe and Latin America run out of fossil to replace). Beside Way's fast path (90%) and the 2011–2025 trend (70%) | Sufficiency: lower demand makes a given share easier, not quantified |
+| **Solar and wind**, share of what other clean supply leaves | Step 5, electricity mix: `A`, `Y` | Ceiling 60%: 40% of generation in 2050. Under the IEA's Current Policies (about 55%) and *Medium* (54%) | **Ceiling 75%, rate 0.12: 34% of generation in 2035, 51% in 2050, 65% in 2100.** The last quarter stays fossil, as firm power | Ceiling 90%: 65% in 2050, 77% in 2100. Under Way's fast path (90%) and near the 2011–2025 trend (70%) | Firm power, storage and plant age by region, which should replace the one number: [plan 04](../plans/04-power-pathways.md) |
 | **Solar, wind, batteries**, cost | Step 5: recipes by build year | — | **Way et al. 2022: 20% cheaper per doubling for solar, 13% for wind, 25% for batteries** | The error band in the same paper | Batteries have no step yet: the walk has annual totals only, so the ceiling stands in for storage |
 | **Nuclear** | Step 5 | — | **IEA Current Policies (2026): 48% above 2025 by 2035, twice 2025 by 2050, level after**, added where the need for electricity grows. Small reactors inside it | IEA Net Zero: 1,090 GW in 2050 | Feasibility: fission's scale-up is the analogue for fusion, not a range on fission |
 | **Electric cars** | Step 6, road transport: `Y`, `F_Y`, `A` | The IEA's Current Policies sales share held (a 40% ceiling): 29% of the fleet in 2050 and 35% in 2100 | **Sales share from each region's 2025 on an S-curve to 95%. China, Europe and South East Asia head for the IEA's 2026 figures for 2035 (90, 80 and 25%); elsewhere the speed is 0.06** | Every sale electric: 80% by 2035. Beside IEA Stated Policies (59% of sales in 2050) and Net Zero (all sales by 2035) | Cost forecasting beyond batteries |
@@ -253,7 +253,7 @@ runs. 2050 unless stated.
 
 | Choice | Size |
 |---|---|
-| Solar and wind ceiling, 60% against 90% | Power and heat's CO₂ 12.8 against 2.9 in 2050; 14.5 against 2.5 in 2100 |
+| Solar and wind ceiling, 60% against 90% | Power and heat's CO₂ 15.0 against 6.6 in 2050; 17.9 against 5.8 in 2100 |
 | Steel and cement saturating, against growing with GDP | About 4.8 in 2050 (R10's estimate; the scoreboard has the built step's weight) |
 | How fast CO₂ per unit of GDP falls after 2050 | About 3.5 in 2100 for each 0.2 points of the yearly rate |
 | Heating off fuel after 2050: low, central and high case | Buildings' CO₂ 1.4, 1.1 and 0.7 in 2100 |

@@ -8,7 +8,8 @@ record. Nothing it makes is stored: change a ledger row and the next walk sees i
 **The need** for electricity comes from ``jobs/electricity_demand.py``, as TWh by region and
 year. **The supply** is worked out here, per game region and year from 2026:
 
-- *Solar and wind* take a share of generation that follows an S-curve toward a ceiling.
+- *Solar and wind* take a share of what the other clean sources leave, on an S-curve toward a
+  ceiling. A region rich in hydro and nuclear has less left for them, and the rest is firm power.
 - *Nuclear* is a world path. What is added goes to regions by how much more electricity they need
   in the path's last year than in 2025, so a region that needs no more builds no more.
 - *Hydro* follows population; bioenergy and geothermal stay at their 2025 level.
@@ -100,7 +101,7 @@ class ForwardRule:
 
     Attributes:
         case: ``low``, ``central`` or ``high``: the ceiling on solar and wind, with its rate.
-        ceiling: Solar and wind's long-run share of generation.
+        ceiling: Solar and wind's long-run share of what the other clean sources leave.
         rate: The logistic rate per year.
         nuclear_multipliers: {year: world nuclear generation over 2025}; 2025 is 1.
         plant_life: {fossil product: years a plant lasts}.
@@ -277,6 +278,13 @@ def start_totals(generation: pd.DataFrame) -> pd.Series:
     return pd.Series({region: sum(mix.values()) for region, mix in _start_mix(generation).items()})
 
 
+def solar_wind_share_of_room(twh: Mapping[str, float]) -> float:
+    """Return solar and wind's share of what the other clean sources leave: of solar, wind and fossil together."""
+    solar_wind = sum(twh.get(product, 0.0) for product in SOLAR_WIND)
+    room = solar_wind + sum(twh.get(product, 0.0) for product in FOSSIL)
+    return solar_wind / room if room > 0.0 else 0.0
+
+
 def forward_generation(
     generation: pd.DataFrame,
     economy: pd.DataFrame,
@@ -313,8 +321,8 @@ def forward_generation(
 
     rows = []
     for region, start_twh in mixes.items():
-        start_share = sum(start_twh.get(product, 0.0) for product in SOLAR_WIND) / sum(start_twh.values())
         others = [p for p in start_twh if p not in (*SOLAR_WIND, NUCLEAR, HYDRO, *FOSSIL)]
+        start_share = solar_wind_share_of_room(start_twh)
         region_capacity = fossil_capacity[fossil_capacity["region"] == region]
         standing, new_plant = fossil_fleet(rule, region_capacity, start_twh, max(years))
         people = population[region] / population.loc[RECORD_LAST_YEAR, region]
@@ -328,7 +336,7 @@ def forward_generation(
             mix = forward_generation_mix(
                 start_twh,
                 float(demand.loc[year, region]),
-                share * float(planned.loc[year, region]),
+                share * max(float(planned.loc[year, region]) - sum(set_twh.values()), 0.0),
                 set_twh,
                 SOLAR_WIND,
                 standing.loc[year].to_dict(),
@@ -392,12 +400,16 @@ def forward_electricity_tables(
     rule: ForwardRule,
     demand: pd.DataFrame,
     fossil_capacity: pd.DataFrame,
+    clean_planned_for: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (generation, capacity) extended past the record, ready for ``WalkInputs``.
 
     The generation table is regional (the walk adds the world itself); the capacity table
-    carries world rows, as ``technology_recipes.load_capacity`` returns it.
+    carries world rows, as ``technology_recipes.load_capacity`` returns it. ``clean_planned_for``
+    is passed to :func:`forward_generation`.
     """
-    forward = forward_generation(generation, economy, technology_class, rule, demand, fossil_capacity)
+    forward = forward_generation(
+        generation, economy, technology_class, rule, demand, fossil_capacity, clean_planned_for
+    )
     capacity_ahead = forward_capacity(generation, forward, capacity)
     return extended_generation(generation, forward), extended_capacity(capacity, capacity_ahead)

@@ -7,8 +7,8 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # Clean generation is an input, the need for electricity is worked out apart
 # (data/baseline/electricity_demand.csv and the data_centres rows here), and fossil plants fill
 # the gap. Per game region and year:
-#   solar and wind     an S-curve in their share of generation, from the observed 2025 share toward
-#                      a ceiling
+#   solar and wind     an S-curve in their share of what nuclear, hydro, bioenergy, geothermal and
+#                      fusion leave, from the observed 2025 share toward a ceiling
 #   nuclear            the world's 2025 generation times a multiplier; what is added goes to regions
 #                      by how much more electricity each needs in 2050 than in 2025
 #   hydro              follows population (held per head)
@@ -32,9 +32,9 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # read off = a figure restated from a published report, cited to the page.
 # Hand-entered. Ember yearly electricity data (https://ember-energy.org), CC BY 4.0.
 # Way et al. 2022, Joule 6(9) 2057-2082, https://doi.org/10.1016/j.joule.2022.08.009, CC BY 4.0.
-electricity_mix,World,2026,solar_wind_ceiling_central,0.75,share of generation,provisional,named assumption,read off,"Plan 03 R29: just above the IEA Net Zero Roadmap 2023 update, solar and wind 71% of world generation in 2050; one value for all regions; a judgement on storage and firm power, which the record cannot fit (R27)",CC BY-SA 4.0
-electricity_mix,World,2026,solar_wind_ceiling_low,0.60,share of generation,provisional,named assumption,read off,"Plan 03 R29: the frozen-policy mix carried on (IEA WEO 2025 Current Policies about 55% in 2050, still rising); low end of the range",CC BY-SA 4.0
-electricity_mix,World,2026,solar_wind_ceiling_high,0.90,share of generation,provisional,named assumption,read off,"Plan 03 R29: studies of fully renewable systems (NREL 2022: 60-80% of US generation by 2035; Tong et al. 2021, Nature Communications); Way et al. 2022 Fast Transition 90% clean; high end of the range",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_ceiling_central,0.75,share of what other clean supply leaves,provisional,named assumption,read off,"Plan 03 R29: just above the IEA Net Zero Roadmap 2023 update, solar and wind 71% of world generation in 2050; applied since 2026-12-23 to what other clean supply leaves and not to all generation (checkpoint 2, call 3), so a region keeps a quarter of that room as firm fossil power; a judgement on storage and firm power, which the record cannot fit (R27)",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_ceiling_low,0.60,share of what other clean supply leaves,provisional,named assumption,read off,"Plan 03 R29: the frozen-policy mix carried on (IEA WEO 2025 Current Policies about 55% in 2050, still rising); low end of the range",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_ceiling_high,0.90,share of what other clean supply leaves,provisional,named assumption,read off,"Plan 03 R29: studies of fully renewable systems (NREL 2022: 60-80% of US generation by 2035; Tong et al. 2021, Nature Communications); Way et al. 2022 Fast Transition 90% clean; high end of the range",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_start_central,2025,year of the observed share each region leaves from,ready,named assumption,committed,"Ember: each region's observed 2025 solar and wind share; the same in every case",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_start_low,2025,year of the observed share each region leaves from,ready,named assumption,committed,"Ember: each region's observed 2025 solar and wind share; the same in every case",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_start_high,2025,year of the observed share each region leaves from,ready,named assumption,committed,"Ember: each region's observed 2025 solar and wind share; the same in every case",CC BY-SA 4.0

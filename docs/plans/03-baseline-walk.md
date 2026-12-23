@@ -8,6 +8,16 @@ first: the intent, where to resume, the task list and the log of sessions. Decis
 research and the record of earlier sessions are in three companion files, listed under
 [The files of this plan](#the-files-of-this-plan).
 
+## For Nathan
+
+*What needs a call from you, newest first. Work carries on with the default, so nothing here blocks.*
+
+| | Question | Default we are using |
+|---|---|---|
+| 1 | **If the game opens in 2040, how long does a tape count for?** To 2100 is 61 years, so every tape scores more than from 2050. Fifty years ends in 2090 | To 2100, because the game's temperature reading is for 2100. One setting either way |
+
+Your four answers of 2026-12-23 are in [Decided](03-decisions.md#decided).
+
 ## The sessions left
 
 To carry on, tell a session **"continue plan 03"**. It takes the first row below that is not done.
@@ -19,7 +29,7 @@ One row is one sitting.
 | **S1** | Buildings, the simple version | [12](#s1-buildings) | **Done** 2026-12-23 | Nothing |
 | **S2** | Aviation and shipping, the simple version | [17](#s2-aviation-and-shipping) | **Done** 2026-12-23 | Nothing |
 | **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Done** 2026-12-23 | Nothing |
-| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Done** 2026-12-23 | **Checkpoint 2: waiting for Nathan.** Four calls, each with a default: [the list](03-decisions.md#checkpoint-2-what-you-will-be-asked) |
+| **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Done** 2026-12-23 | Checkpoint 2, answered 2026-12-23 |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | **Next** | Checkpoint 2's answers |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | To do | Nothing |
 | **S7** | Close | [closing steps](#s7-close) | To do | **Checkpoint 3.** Is the intent met |
@@ -223,6 +233,25 @@ what the round bought. Task 3 starts the job and task 8 completes it.
 *Moved 2026-12-22 and 23:* Scoreboard 1, Scoreboard 0, the growth-only curve and the first numbers of round 1
 are in [the history file](03-history.md#scoreboard-1-moved-2026-12-23), as written. The
 latest scoreboard is below.
+
+### Scoreboard 2b, 2026-12-23: solar and wind share what is left
+
+After checkpoint 2's call 3 (run `walk`, stamp `6c21beca4ce1`). The past is unchanged: the new rule starts in 2026.
+
+| World, Gt | 2 | **2b** | Medium | Seven models |
+|---|---|---|---|---|
+| 2040 | | **36.3** | | |
+| 2050 | 31.2 | **34.4** | 33.9 | 29.3 to 38.4 |
+| 2100 | 26.8 | **31.2** | 32.9 | 25.7 to 43.6 |
+| Total 2024–2100 | 2,390 | **2,630** | 2,646 | |
+| Fossil share of power, 2050 | 17% | **26%** | about 30% | |
+| CO₂ per unit of GDP after 2050, a year | −1.54% | **−1.43%** | | band −1.4 to −1.85% |
+| Warming in 2100, CO₂ only | 2.3 °C | **2.45 °C** | 2.46 °C | |
+| Share of the fall that rests on the placeholder, 2050 | 8% | **9%** | | |
+
+**What it says.** The world total is now almost on Medium's, and that is a result and not a target: the rule was chosen because Europe with 1% fossil power
+under frozen policy could not be defended. The regions still differ. In 2050 USA and Canada is 1.7 Gt over Medium and Europe and
+Central Asia 1.0 over; South Asia is 1.3 over in 2050 and 2.2 under in 2100. After capture and removal, which start in 2050, 2100 is 30.4 Gt.
 
 ### Scoreboard 2, 2026-12-23
 

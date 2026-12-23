@@ -563,15 +563,17 @@ record each time the walk loads, so a changed number is one edit.
 
 *What makes it:*
 
-- **Clean supply is an input and fossil plant fills the gap.** Solar and wind's share of a
-  region's generation follows an S-curve from its 2025 share to a ceiling, as Way et al. 2022
-  model deployment. It does not respond to cost, to the price of fossil fuel or to the grid.
-- **One ceiling for all regions: 75%, with 60% and 90% as the range.** A named assumption.
-  No published source states a maximum share. The central value is just above the IEA's
-  net-zero mix for 2050; the low is the frozen-policy mix carried on; the high is the
-  literature on fully renewable systems (Tong et al. 2021; NREL 2022). The record cannot
-  choose between them. A region where hydro already fills much of the grid (Latin
-  America) would plausibly have a lower ceiling, which is left out.
+- **Clean supply is an input and fossil plant fills the gap.** Solar and wind take a share of what
+  hydro, nuclear and the other clean sources leave. The share follows an S-curve from the region's own in 2025 to a
+  ceiling, as Way et al. 2022 model deployment. It does not respond to cost, to the price of fossil fuel or to the grid.
+- **One ceiling on that share: 75%, with 60% and 90% as the range.** A named assumption. So a quarter of
+  what other clean supply leaves stays fossil, standing in for the firm power that runs when sun and wind do not. A region
+  rich in hydro and nuclear has less left to fill, and needs less fossil plant. Applied to all generation, as it was at first,
+  the same 75% left Europe and Latin America with almost no fossil power by 2050 under frozen policy.
+  No published source states a maximum share. The central value was read off the IEA's net-zero mix for 2050 (solar and wind 71% of all
+  generation); the high is the literature on fully renewable systems (Tong et al. 2021; NREL 2022); the low is a slower
+  world. The record cannot choose between them. What should replace one number is firm power, storage and plant age by
+  region: `docs/plans/04-power-pathways.md`.
 - **The rate is chosen, not fitted.** A logistic fitted to the world share 2011–2025 runs
   at 0.157 a year. The central rate, 0.12, is slower and puts 2035 near the IEA's Current
   Policies level; it is paired with the 75% ceiling, 0.10 with 60% and the fitted 0.155

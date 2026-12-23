@@ -18,7 +18,7 @@ bug in this page.
 **Status, 2026-12-23.** Seven of thirteen steps are built, each at least in a simple version: economy size, spending mix,
 electricity, road transport, buildings, industry, and aviation and shipping. Data centres are inside electricity. Every use of
 fuel follows the record to 2023 or is checked against it, and then a rule with a driver. The walk runs to
-2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)): 31.2 Gt in 2050 and 26.8 in 2100. Under a tenth of its fall from
+2100 (see [The walk to 2100](#the-walk-to-2100-three-runs)): 34.4 Gt in 2050 and 31.2 in 2100. Under a tenth of its fall from
 growth alone rests on the placeholder, the crude intensity step. The steps not yet built, and the named
 assumptions, are each stated in a ledger row (see
 [The steps stated, not built](#the-steps-stated-not-built)). Nothing here feeds a
@@ -256,56 +256,50 @@ Gt:
 | Year | `walk` (OECD GDP, fetched) | `walk_fallback_gdp` (committed fallback GDP) | `growth_only` (OECD GDP) | Medium, marker run |
 |---|---|---|---|---|
 | 2025 | 37.0 | 37.0 | 47.4 | |
-| 2030 | 37.0 | 37.5 | 54.9 | 39.1 |
-| 2050 | 31.2 | 32.7 | 83.9 | 33.9 |
-| 2100 | 26.8 | 25.8 | 155.2 | 32.9 |
-| Total 2024–2100 | 2,390 | 2,410 | 7,680 | 2,646 |
+| 2030 | 37.3 | 37.7 | 54.9 | 39.1 |
+| 2040 | 36.3 | 37.3 | 70.2 | |
+| 2050 | 34.4 | 36.0 | 83.9 | 33.9 |
+| 2100 | 31.2 | 30.3 | 155.2 | 32.9 |
+| Total 2024–2100 | 2,630 | 2,650 | 7,680 | 2,646 |
 
-Run 2026-12-23 with `just walk-baseline` (stamps `19e8413b98ab`, `9c0349850b34` and
-`d7e0e9d1c815`). Five changes that day moved the world. Road transport became a step of its own (34.8 Gt to 35.4
-in 2050, 44.8 to 41.3 in 2100), electric cars in three regions took the IEA's 2026 figures for 2035 (to 35.0 and
-41.1), buildings became a step of their own (to 34.3 and 36.7: the crude step had let their fuel grow with the
-economy, and heating does not), so did aviation and shipping (to 34.0 and 36.5), and then the rest of industry, heat plants and farms took rules of
-their own and refineries followed the fuel burnt (to 31.2 and 26.8). The same command makes ten more runs, each with
+Run 2026-12-23 with `just walk-baseline` (stamps `6c21beca4ce1`, `a105fad67dfc` and
+`0b528766216b`). The same command makes ten more runs, each with
 one step left out, and `just scoreboard` prints the walk against the record of 2023, by region
 against Medium, each step's weight and the physical check below. Medium's figures are harmonised to
 2023 (`data/baseline/comparison.csv`).
 
-- **The walk is level to 2030, falls to 2050 and drifts down after it.** 31.2 Gt in 2050 is 2.7 Gt under Medium's
-  marker run and inside the range of the seven models that ran Medium (29 to 38). It reaches 27 Gt in 2100, inside their range (26 to 44) and
-  near its foot, where Medium stays near 33.
-- **It sits under Medium because power does.** Fossil plants make 17% of electricity in 2050 where Medium and the IEA have about 30%. With the 60% ceiling on
-  solar and wind the walk has 36.0 Gt in 2050 and 34.0 in 2100, over Medium in both. A ceiling on what hydro and nuclear leave gives
-  34.5 and 31.2 ([below](#electricity-forward-the-three-ceilings)). The choice between them is the largest open question in the walk.
-- **CO₂ per unit of GDP falls 1.54% a year from 2050 to 2100**, inside the 1.4 to 1.85% a
+- **The walk is level to 2035 and falls slowly after it.** 34.4 Gt in 2050 and 31.2 in 2100 are inside the range of the seven models that ran
+  Medium in both years (29 to 38, and 26 to 44), and within 2 Gt of its marker run. The total to 2100 is 2,630 Gt against Medium's 2,646. Nothing
+  was tuned to land there, and two paths can agree in total for different reasons: the regions below differ more than the world does.
+- **Fossil plants make 26% of electricity in 2050,** where the IEA and Medium have about 30%. What sets it is the ceiling on solar and
+  wind, the largest single choice in the walk ([below](#electricity-forward-the-three-ceilings)).
+- **CO₂ per unit of GDP falls 1.43% a year from 2050 to 2100**, at the slow end of the 1.4 to 1.85% a
   year of published frozen-policy pathways. No rule was set to reach it.
 - **By region, on run `walk`**, in Gt for 2025, 2050 and 2100: Mainland East Asia 12.9,
-  6.5 and 2.6; Europe and Central Asia 5.9, 4.5 and 3.3; USA and Canada 5.5, 3.9 and
-  2.4; Africa and Middle East 3.7, 5.4 and 8.6; South Asia 3.8, 6.1 and 6.4; South East
-  Asia and Pacific Ocean 3.4, 3.0 and 2.3; Latin America and the Caribbean 1.7, 1.7 and 1.3.
-- **The fallback GDP path gives more CO₂ to 2050 and less by 2100,** with much the same total: 32.7 Gt in 2050 and 25.8 in 2100.
+  7.8 and 4.0; Europe and Central Asia 5.9, 4.8 and 3.6; USA and Canada 5.5, 4.3 and
+  2.9; Africa and Middle East 3.7, 5.5 and 9.1; South Asia 3.8, 6.7 and 7.4; South East
+  Asia and Pacific Ocean 3.4, 3.3 and 2.7; Latin America and the Caribbean 1.7, 2.0 and 1.7.
+- **The fallback GDP path gives more CO₂ to 2050 and less by 2100,** with much the same total: 36.0 Gt in 2050 and 30.3 in 2100.
 - **Growth alone** gives 84 Gt in 2050 and 155 in 2100, and CO₂ per unit of GDP that does
   not fall after 2050. The distance between it and run `walk` is what the steps add up to.
-- **8% of the fall from growth alone rests on the placeholder in 2050 and in 2100.** Left out one at a
-  time, the electricity mix is worth 21 Gt in 2050 and 36 in 2100, other fuel 12 and 29, buildings 6 and 18, road transport 6 and 21, the crude intensity
-  step 4 and 11, steel and cement 3 and 5, and aviation and shipping 1.5 and 3.6, of a fall of 53 and 128 Gt.
+- **9% of the fall from growth alone rests on the placeholder in 2050, and 8% in 2100.** Left out one at a
+  time, the electricity mix is worth 17 Gt in 2050 and 31 in 2100, other fuel 12 and 29, buildings 6 and 18, road transport 6 and 21, the crude intensity
+  step 4 and 11, steel and cement 3 and 5, and aviation and shipping 1.5 and 3.6, of a fall of 49 and 124 Gt.
 - **Against the record of 2023** the walk is 5% under for the world (36.9 Gt against 38.7), every large region passes its mark, and so do
   all the large sector groups. Three small ones fail: *shipping* is 27% under
   and *rail and pipelines* 16% over (0.05 Gt), both of them there in the 2011 table; *waste* is far over but tiny
   (0.1 Gt). By region, Africa and Middle East (11% under) and Europe and Central Asia (10% under)
   are the furthest out, and both were as far under in 2011, in the table itself.
-- **By region against Medium**, the walk is close in 2025 and in the poorer regions
-  throughout. The gap in 2100 is mostly in Europe and Central Asia (3.3 against
-  2.5) and USA and Canada (2.4 against 1.8), with South Asia lower (6.4 against 9.6).
+- **By region against Medium**, the richest regions are higher and South Asia is lower. In 2050 USA and Canada has 4.3 Gt against 2.6 and
+  Europe and Central Asia 4.8 against 3.8; in 2100 South Asia has 7.4 against 9.6.
 
 **Known weaknesses of this curve.** Each is stated in its step below; together:
 
 1. **The central pace of solar and wind is a choice.** It is set so that 2035 sits near the
    IEA's Current Policies level. The 2011–2025 trend alone is faster (the 90% case's rate).
-2. **Fossil power falls faster than anyone else expects.** It makes 17% of the world's electricity
-   in 2050, where the IEA and Medium have about 30%, and almost none in Europe and Central Asia or in Latin
-   America. One ceiling on solar and wind is used for every region, and in those two it adds
-   to large hydro and nuclear until nothing is left over. Leans low by 4 to 5 Gt in 2050, if they are right (the 60% case below).
+2. **One ceiling stands in for storage, firm power and geography.** Solar and wind may reach 75% of what other clean supply leaves, the
+   same in every region, and the last quarter stays fossil. Fossil power in 2050 comes out a little under the IEA's and Medium's (26% against about 30%), so it may
+   lean low by a gigatonne or so. What should replace it is [plan 04](../plans/04-power-pathways.md).
 3. **Four uses of fuel follow income on curves that lost to "nothing changes" on years held back:** industry, flying, buildings and, by a little,
    heat. They win over longer spans. All were fitted on the past, so a break with the past is not in them.
 4. **Most sectors are set to the record to 2023, so matching it there proves little.** What is still tested is power, steel and cement, fuel supply,
@@ -331,54 +325,44 @@ heat plants inside it:
 
 | Ceiling (rate) | Year | Solar and wind | Fossil | Generation, TWh | Power and heat CO₂, Gt | of which heat |
 |---|---|---|---|---|---|---|
-| 60% (0.10) | 2035 | 31% | 44% | 40,600 | 14.5 | 1.5 |
-| | 2050 | 48% | 30% | 52,000 | 12.8 | 1.5 |
-| | 2100 | 60% | 25% | 80,900 | 14.5 | 1.3 |
-| 75% (0.12), central | 2035 | 37% | 39% | 40,600 | 12.9 | 1.5 |
-| | 2050 | 61% | 17% | 52,000 | 8.2 | 1.5 |
-| | 2100 | 74% | 11% | 80,900 | 7.6 | 1.3 |
-| 90% (0.155) | 2035 | 46% | 30% | 40,600 | 10.3 | 1.5 |
-| | 2050 | 75% | 3% | 52,000 | 2.9 | 1.5 |
-| | 2100 | 83% | 2% | 80,900 | 2.5 | 1.3 |
+| 60% (0.10) | 2035 | 28% | 47% | 40,600 | 15.1 | 1.5 |
+| | 2050 | 40% | 37% | 52,000 | 15.0 | 1.5 |
+| | 2100 | 52% | 32% | 80,900 | 17.9 | 1.3 |
+| 75% (0.12), central | 2035 | 34% | 42% | 40,600 | 13.7 | 1.5 |
+| | 2050 | 51% | 26% | 52,000 | 11.3 | 1.5 |
+| | 2100 | 65% | 20% | 80,900 | 11.8 | 1.3 |
+| 90% (0.155) | 2035 | 41% | 34% | 40,600 | 11.5 | 1.5 |
+| | 2050 | 65% | 13% | 52,000 | 6.6 | 1.5 |
+| | 2100 | 77% | 8% | 80,900 | 5.8 | 1.3 |
 
 In 2025 power and heat is 13.8 Gt, of which heat 1.5 (2011: 11.3 and 1.4).
+
+**What the ceiling is a share of.** Solar and wind may reach that share of what hydro, nuclear and other clean supply *leave*. The rest of that room is fossil: it
+stands in for the firm power that runs when sun and wind do not. The 75% was read off the IEA's net-zero mix. Applied to all generation it would
+leave Europe and Central Asia with 1% fossil power in 2050 and Latin America with 1%, with no new policy, because hydro and nuclear already make a large part
+of the electricity there. On what is left, those two have 11% and 17%.
 
 Beside the published figures, which are a comparison and not a target: the IEA's Current
 Policies Scenario has electricity demand of 39,000 TWh in 2035 (ours is 40,600 of generation,
 which is larger than demand by the losses, so ours is a little lower), solar and wind at 35%
-in 2035 (ours: 37%), and in 2050 renewables near 60% and nuclear a little over 10%, which
-leaves about 30% fossil (ours: 17%). Medium's marker run has 11.1 Gt from electricity supply in
-2050 and a fossil share of 30% in 2050 and 19% in 2100. So the walk agrees with both to 2035
-and then cleans up faster. The 60% ceiling is the case that sits beside them in 2050. The ceiling
-is still the largest single choice in the walk after 2050: 12 Gt between the cases in 2100.
-
-**A ceiling on what is left.** The 75% is a share of all generation, so where hydro and nuclear already make a third, nothing is
-left for fossil plants. It was read off the IEA's *net-zero* mix, where nothing is meant to be. Tried 2026-12-23 and not in the
-walk: let solar and wind reach 75% of what hydro, nuclear and other clean supply leave. It needs no new number. World CO₂ is then 37.1 Gt in 2035, 34.5 in 2050 and
-31.2 in 2100:
-
-| Fossil share of generation | 2025 | 2050, as it is | 2050, of what is left | 2100, as it is | 2100, of what is left |
-|---|---|---|---|---|---|
-| Europe and Central Asia | 41% | 1% | 12% | 0% | 10% |
-| Latin America and the Caribbean | 35% | 1% | 18% | 2% | 17% |
-| USA and Canada | 53% | 7% | 20% | 2% | 16% |
-| World | 58% | 17% | 26% | 11% | 20% |
-
-2025 is the record; the later years are the walk's table.
+in 2035 (ours: 34%), and in 2050 renewables near 60% and nuclear a little over 10%, which
+leaves about 30% fossil (ours: 26%). Medium's marker run has 11.1 Gt from electricity supply in
+2050 and a fossil share of 30% in 2050 and 19% in 2100 (ours: 26% and 20%). The ceiling
+is still the largest single choice in the walk: 12 Gt between the cases in 2100.
 
 By region in the central case, the fossil share of generation in 2050 and 2100: Africa and
-Middle East 36% and 19%; South Asia 24% and 16%; South East Asia and Pacific Ocean 23% and 12%;
-Mainland East Asia 16% and 4%; USA and Canada 7% and 2%; Latin America and the Caribbean 1% and 2%;
-Europe and Central Asia 1% and 0% (weakness 2 above).
+Middle East 41% and 22%; South East Asia and Pacific Ocean 31% and 21%; South Asia 31% and 23%;
+Mainland East Asia 26% and 20%; USA and Canada 20% and 16%; Latin America and the Caribbean 17% and 17%;
+Europe and Central Asia 11% and 10%.
 
 **The factor on electricity bought**, against 2011: what a unit of output needs, once each
 region has bought what its people need.
 
 | Region | 2025 | 2050 | 2100 |
 |---|---|---|---|
-| Europe and Central Asia | 0.80 | 0.74 | 0.54 |
+| Europe and Central Asia | 0.80 | 0.74 | 0.53 |
 | USA and Canada | 0.79 | 0.62 | 0.45 |
-| South East Asia and Pacific Ocean | 0.98 | 0.99 | 0.69 |
+| South East Asia and Pacific Ocean | 0.98 | 0.98 | 0.69 |
 | Mainland East Asia | 1.15 | 0.94 | 0.54 |
 | Latin America and the Caribbean | 1.04 | 1.09 | 0.88 |
 | South Asia | 1.00 | 1.35 | 1.02 |
@@ -587,8 +571,8 @@ What it assumes, and which way each assumption leans:
   (`jobs/electricity_forward.py`, numbers in `data/baseline/electricity_forward.csv`). How
   much electricity a region needs is the [electricity use](#electricity-use) step's business.
   To meet it:
-  - *Solar and wind* take a share that follows an S-curve from the region's 2025 share
-    toward 75%, at a rate of 0.12 a year. They keep their 2025 split, although solar has
+  - *Solar and wind* take a share of what the other clean sources leave. It follows an S-curve from the region's 2025
+    share toward 75%, at a rate of 0.12 a year. The last quarter stays fossil: firm power for when sun and wind stop. They keep their 2025 split, although solar has
     grown about twice as fast as wind since 2015.
   - *Nuclear* follows the IEA's Current Policies for the world (48% above 2025 by 2035, twice
     2025 by 2050, level after). What is added goes to regions by how much more electricity
@@ -608,8 +592,8 @@ What it assumes, and which way each assumption leans:
   are not from a source we have read. Hours, storage and fuel prices are left out.
 - **The ceiling is a judgement, and it sets 2100.** The record since 2011 is still in the
   early, near-exponential part of the curve: a ceiling of 60, 75 or 90% fits it equally
-  well. 75% is just above the IEA's net-zero mix for 2050 (71%); 60% is roughly the
-  frozen-policy mix carried on; 90% is the literature on fully renewable systems. Each is
+  well. 75% was read off the IEA's net-zero mix for 2050 (71% of all generation), and here it is a share of what
+  hydro, nuclear and other clean supply leave; 60% is a slower world; 90% is the literature on fully renewable systems. Each is
   paired with a rate (0.10, 0.12, 0.155). The highest rate is the pace fitted on
   2011–2025; the central one is slower than that pace and was chosen to sit near the IEA's
   Current Policies level in 2035. Leans low for CO₂ against the IEA's and Medium's

@@ -26,6 +26,11 @@ share at that tape's four-year ceiling.
 
 ## What is NOT committed (large or licensed data)
 
+**Short of disk space?** The raw downloads can live on another drive. Move a folder there and leave a link of the
+same name in `data/`. The jobs that rebuild tables need the drive; the tests and the walk do not. Two things are
+best left on the machine: `worlds/`, which every run reads and writes, and `oecd/economy_gdp.csv`,
+because the walk falls back to another GDP path when that file is missing.
+
 | Directory | Why gitignored |
 |-----------|---------------|
 | `exiobase/` | EXIOBASE files are large (hundreds of MB) and licensed separately. Download — see below. |

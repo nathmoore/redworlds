@@ -29,6 +29,7 @@ from redworlds.jobs.electricity_forward import (
     load_fossil_capacity,
     nuclear_multiplier,
     nuclear_twh,
+    solar_wind_share_of_room,
 )
 from redworlds.jobs.technology_recipes import WORLD, with_world
 
@@ -103,14 +104,21 @@ def test_generation_meets_the_need_in_every_year_without_negatives() -> None:
 
 
 def test_clean_supply_follows_its_rules() -> None:
-    """Solar and wind keep their split and near the ceiling; hydro follows population; bioenergy stays."""
+    """Solar and wind keep their split and near their ceiling; hydro follows population; bioenergy stays."""
     forward = _forward()
     north, south = _mix(forward, "North", 2050), _mix(forward, "South", 2100)
 
     assert north[SOLAR] / north[WIND] == pytest.approx(2.0)
     assert north[HYDRO] == pytest.approx(11.0)
     assert north[BIOMASS] == pytest.approx(5.0)
-    assert south[SOLAR] / south.sum() == pytest.approx(0.75, abs=0.01)
+    assert solar_wind_share_of_room(south.to_dict()) == pytest.approx(0.75, abs=0.01)
+    assert south[[COAL, GAS, OIL]].sum() > 0.0
+
+
+def test_share_of_room_counts_solar_wind_and_fossil_only() -> None:
+    """North has 15 TWh of solar and wind beside 60 of fossil; hydro and nuclear do not count."""
+    assert solar_wind_share_of_room(START_2025["North"]) == pytest.approx(0.2)
+    assert solar_wind_share_of_room({HYDRO: 10.0}) == 0.0
 
 
 def test_added_need_is_met_by_fossil_plants_alone() -> None:
