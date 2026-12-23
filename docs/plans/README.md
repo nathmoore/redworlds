@@ -8,6 +8,7 @@ can pick it up and act. **They are not a record of what is outstanding.**
 | [01 — Spike sprint](01-spike-sprint.md) | Closed 2026-09-22 | First numbers out of the real model, cheapest path first |
 | [02 — Tape completion](02-tape-completion.md) | Closed 2026-09-22 | Nine tapes with real numbers and covers sized to the peg |
 | [03 — Baseline walk](03-baseline-walk.md) | Open since 2026-11-11 | Walk the 2011 table to 2025, 2050 and 2100 on explicit, sourced structural assumptions |
+| [04 — Power pathways](04-power-pathways.md) | Open, not started (2026-12-23) | Replace the one ceiling on solar and wind with storage, firm power and named pathways |
 
 ## The header
 

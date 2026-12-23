@@ -293,6 +293,16 @@ change course later.
 
 ## Decided
 
+- **Tapes swap energy, not money** (Nathan, 2026-12-23). A build that makes a TWh replaces a TWh. Until now it replaced a TWh's
+  worth of euros, and fossil power costs more per TWh than nuclear in the 2011 table for Europe, so a reactor replaced about half
+  of what it made. The conversion follows MacKay's *Sustainable Energy — Without the Hot Air*, already this project's reference for
+  sizing a tape: compare energy kWh for kWh, and where it changes form, divide by a stated efficiency (a gas boiler 90%, a heat
+  pump 3 to 4 units of heat for one of electricity, a power station about 40%). Task 36.
+- **A tape may need a concordance of its own** (Nathan, 2026-12-23), starting from the use and not from the product: how much
+  energy heats homes, in which fuels, and so what a heat pump or a lower thermostat changes. This carries on the decision in
+  principle of 2026-11-11. Home heating is the first. Task 37.
+- **A game that opens in 2040 counts to 2100** (Nathan, 2026-12-23): 2040 to 2100, 61 years, against 51 from 2050. Whether it
+  opens in 2040 is still open.
 - **Checkpoint 2, call 1: the walk is close enough, and the gap is translated at the end** (Nathan, 2026-12-23). The walk gets
   closer step by step and 4.6% under is a good place to have reached. For the game, a simple factor turns the walk's tonnes into the
   real world's: the record over the walk in the last year of the record. It is published beside the tape table as a field of its own
@@ -303,11 +313,11 @@ change course later.
   thirteen years on than twenty-three. So the opening year is one setting: the walk keeps a 2040 world beside
   the 2050 one, and the tapes can be solved on either.
 - **Checkpoint 2, call 3: solar and wind share what the other clean sources leave** (Nathan, 2026-12-23). The simple version is 75% of what
-  hydro, nuclear and the rest leave, with 60 and 90% as the range. He would rather it rested on how mature each technology is
+  hydro, nuclear and the rest leave, with 60 and 90% as the range. Nathan would rather it rested on how mature each technology is
   expected to be, on the fossil plants assumed to stay as firm power, or on the IEA's data, with several pathways side by side.
   That is an epic of its own: [plan 04](04-power-pathways.md).
 - **Checkpoint 2, call 4: no deeper for now** (Nathan, 2026-12-23). The aim is a working baseline that can be defended, an outline
-  of what it includes, and a roadmap of what it leaves out or could take further. He wants that as something to look at: a map of the
+  of what it includes, and a roadmap of what it leaves out or could take further. Nathan wants that as something to look at: a map of the
   steps, what depends on what, and what is left.
 - **Electric cars follow the IEA's latest outlook where it speaks for a region** (Nathan, 2026-12-23). The one pace
   chosen on 2026-11-16 sat near the IEA's Current Policies of the time, and its 2026 outlook moved. So

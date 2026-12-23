@@ -12,11 +12,9 @@ research and the record of earlier sessions are in three companion files, listed
 
 *What needs a call from you, newest first. Work carries on with the default, so nothing here blocks.*
 
-| | Question | Default we are using |
-|---|---|---|
-| 1 | **If the game opens in 2040, how long does a tape count for?** To 2100 is 61 years, so every tape scores more than from 2050. Fifty years ends in 2090 | To 2100, because the game's temperature reading is for 2100. One setting either way |
+Nothing is waiting. [Checkpoint 3](#s7-close), whether the intent is met, comes to you when S5b is done.
 
-Your four answers of 2026-12-23 are in [Decided](03-decisions.md#decided).
+Your answers of 2026-12-23 are in [Decided](03-decisions.md#decided).
 
 ## The sessions left
 
@@ -31,6 +29,7 @@ One row is one sitting.
 | **S3** | The rest of industry, and refineries that follow the fuel burnt | [18 and 19](#s3-the-rest-of-industry) | **Done** 2026-12-23 | Nothing |
 | **S4** | Scoreboard 2: does it hang together | [8](#s4-scoreboard-2) | **Done** 2026-12-23 | Checkpoint 2, answered 2026-12-23 |
 | **S5** | The 2050 world goes to the game | [14](#s5-the-2050-world-goes-to-the-game) | **Next** | Checkpoint 2's answers |
+| **S5b** | Tapes swap energy, not money | [36, 37](#s5b-tapes-swap-energy-not-money) | To do, straight after S5 | Nothing |
 | **S6** | The sensitivity report | [31, 15](#s6-the-sensitivity-report) | **Done** 2026-12-23, ahead of S5's end | Nothing |
 | **S7** | Close | [closing steps](#s7-close) | To do | **Checkpoint 3.** Is the intent met |
 
@@ -429,6 +428,28 @@ Done 2026-12-23: [Scoreboard 2](#scoreboard-2-2026-12-23). The card is in [the h
   - *After 2050* a tape is scaled along the baseline's own curve (the default on Q14). Re-solving at later years is on the bench.
   - *Done when* no tape reads the two scalars. This meets success criterion 3.
   - *Gate.* Q10, which is the designer's call at checkpoint 2, with the pass mark (Q2).
+
+### S5b: tapes swap energy, not money
+
+New 2026-12-23, from two decisions of the same day ([Decided](03-decisions.md#decided)).
+
+- [ ] **Task 36 · A TWh built replaces a TWh of fossil power.** `apply_build_operation` moves the same *money* out of fossil
+  electricity as the built power is worth. It moves the same *energy* instead, as the walk's own electricity step already does
+  (`engine/electricity.py`), with each technology at its own price.
+  - *The region's fossil TWh* come from the walk's own electricity tables. The table's energy account misses much of the
+    generation in combined heat and power plants, so it cannot be the measure (backlog, "BUILD tapes in Region 3").
+  - *Measured first,* as the backlog asks: TWh built against TWh replaced, and each build tape before and after.
+  - *Done when* a built TWh replaces one TWh in every world a tape is solved in, the covers are re-sized once, and
+    both exports are written again.
+- [ ] **Task 37 · Home heating, as a concordance from use to product.** One committed table: energy for heating rooms and water,
+  by fuel, for Europe and Central Asia, from Eurostat's household energy by use (`nrg_d_hhq`, open licence, 37 countries).
+  - *It serves* the gas ban now, and heat pumps and a lower thermostat when they become tapes. The gas ban moves the fuel
+    that heats, and not everything booked under gas distribution.
+  - *The sum is MacKay's:* heat needed = temperature gap × how leaky the home is; fuel = heat ÷ the heater's efficiency. A
+    thermostat tape moves the first term, insulation the second and a heat pump the third.
+  - *Done when* the gas ban reads its share of household emissions from the table, and not from the 27.4% inferred today.
+  - *Later, by the same pattern:* cooking, hot water, commuting.
+  - *Read.* R39.
 
 ### S6: the sensitivity report
 

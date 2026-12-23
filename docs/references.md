@@ -597,3 +597,44 @@ otherwise, and to be confirmed at the source before a step reads the row)
 > Abergel, T., & Delmastro, C. (2020). *Is cooling the future of heating?* International Energy
 > Agency, commentary, 13 December. https://www.iea.org/commentaries/is-cooling-the-future-of-heating.
 > Heat pumps give 3 to 4 units of heat per unit of electricity over a season (read in extract).
+
+---
+
+## Power pathways (plan 04)
+
+Sources for [`plans/04-power-pathways.md`](plans/04-power-pathways.md), read 2026-12-23 unless said otherwise. Journal
+entries were checked against the Crossref record for their DOI, and so were Tong et al. 2021 and Sepulveda et al. 2018,
+cited [above](#the-baseline-walk-plan-03). Nothing here is read by the engine yet.
+
+- IEA (2026), *World Energy Outlook 2026*, IEA, Paris. Licence: CC BY 4.0 for the report, CC BY NC SA 4.0 for Annex A.
+  The body gives storage to 2035 (p. 359) and Annex B the costs of plants and batteries to 2050 (pp. 494–497). The mix by region to 2050 is in
+  Annex A: cited and compared, not committed. https://www.iea.org/reports/world-energy-outlook-2026
+- IEA (2024), *The Future of Geothermal Energy*, IEA, Paris. Licence: CC BY 4.0. The executive summary was read.
+  https://www.iea.org/reports/the-future-of-geothermal-energy
+- Walter, D., Butler-Sloss, S., Issac, A., & Bond, K. (2026), *Harnessing the winds*, Ember. Licence: CC BY 4.0. How much of a
+  constant load solar, wind and batteries meet, on ten years of hourly weather.
+  https://ember-energy.org/latest-insights/harnessing-the-winds/. Its data is behind the Wind + Solar + Battery Atlas, whose site
+  states CC BY 4.0 and whose code repository states no licence. https://ember-labs.org/experiments/wind-solar-battery-atlas
+- IAEA (2025), *Energy, Electricity and Nuclear Power Estimates for the Period up to 2050*, Reference Data Series No. 1, 45th
+  edition. No open licence stated: cited for a few figures. https://doi.org/10.61092/iaea.gwov-o544
+- IAEA (2025), *Nuclear Power Reactors in the World*, Reference Data Series No. 2, 2025 edition. Table 8, reactors connected and
+  building times. No open licence stated. https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf
+- National Renewable Energy Laboratory, *Annual Technology Baseline*, 2025 electricity edition. Licence: CC BY 4.0, as stated on its
+  data record. Not used yet. https://data.openei.org/submissions/8759
+
+> Xu, R., Zeng, Z., Pan, M., Ziegler, A. D., Holden, J., Spracklen, D. V., Brown, L. E., He, X., Chen, D., Ye, B., Xu, H.,
+> Jerez, S., et al. (2023). A global-scale framework for hydropower development incorporating strict environmental
+> constraints. *Nature Water*, 1(1), 113–122. https://doi.org/10.1038/s44221-022-00004-1
+
+Hydro still worth building, by continent. Read in the authors' accepted version; all rights reserved.
+
+> Hoes, O. A. C., Meijer, L. J. J., van der Ent, R. J., & van de Giesen, N. C. (2017). Systematic high-resolution assessment
+> of global hydropower potential. *PLOS ONE*, 12(2), e0171844. https://doi.org/10.1371/journal.pone.0171844
+
+CC BY 4.0. The physical potential of every river, an upper bound and not a buildable amount.
+
+> Sepulveda, N. A., Jenkins, J. D., Edington, A., Mallapragada, D. S., & Lester, R. K. (2021). The design space for
+> long-duration energy storage in decarbonized power systems. *Nature Energy*, 6(5), 506–516.
+> https://doi.org/10.1038/s41560-021-00796-8
+
+How cheap long storage has to be before it replaces firm power. Read in the abstract, at second hand.
