@@ -88,8 +88,8 @@ solved on, and worlds from two walks are refused.
 station replaces less carbon as the grid gets cleaner. A share of a shopping basket grows with the
 basket. So each tape is solved in 2050, 2060 and 2100, and its effect in the years between is read off a
 straight line. (From 2040: in 2040 as well.) One curve for all tapes, the baseline's own, would not serve: the walk's world
-CO₂ falls 9% from 2050 to 2100, while the effect of a nuclear plant falls 32%, of the gas ban 52% and of buying
-less 2%.
+CO₂ falls 16% from 2040 to 2100, while the effect of a nuclear plant falls 38%, of the gas ban 66% and of buying
+less 6%.
 
 2060 is needed because the last coal power leaves Europe and Central Asia by then, and the grid changes slowly after.
 With 2050 and 2100 alone, ten reactors come out at 0.60 Gt. With 2060 and 2075 solved as well they come out at 0.52,
@@ -101,7 +101,7 @@ CO₂-equivalent row at its 2011 rates. The rebuilt row is the walked CO₂ plus
 its other gases fall with the share of its output still needed, as its CO₂ does, because a well that is
 not pumped does not leak. *This leans high, and more each decade.* Farming and waste grow with the economy
 and nothing makes them cleaner, so the world's other gases go from 12 Gt CO₂e in 2011 to 28 in 2050 and 54 in 2100.
-It favours the tapes that cut goods: CO₂ is 55% of what Buy Less abates, and 96% of what
+It favours the tapes that cut goods: CO₂ is 57% of what Buy Less abates, and 93% of what
 nuclear does. A rule for methane and nitrous oxide (step 10 of the walk) is what would settle it.
 
 **A fuel tape acts on the fuel still burnt.** In the walked world the money spent on petrol and gas grows with incomes, and
@@ -283,7 +283,7 @@ coal and gas plants with their supply chains should give.
   hourly model (Ember's; `jobs/prepare_plant_worth.py`) says a plant that runs all year replaces 0.6 TWh in Europe in 2040, 0.5 in 2050 and 0.4 by 2100: the rest
   pushes out sun and wind. That would take a reactor from 0.231 Gt to 0.097. It leans low itself, having no power lines between places. `just plant-worth` prints both;
   the tape table uses one for one until Nathan chooses ([plan 04](../plans/04-power-pathways.md), task 14).
-- **The pool is the table's.** Region 3 buys 526 TWh of fossil power in the walked 2050, under the 790 or so of the walk's own electricity
+- **The pool is the table's.** Region 3 buys 448 TWh of fossil power in the walked 2050 (580 in 2040), under the 790 or so of the walk's own electricity
   table, for the same heat-and-power reason. This caps how many covers fit (leans low) and does not change what one is worth.
 
 Changing A is non-linear after inversion. BUILD is therefore solved at 0.25, 0.5, 0.75 and
@@ -309,9 +309,9 @@ demand-response assumption lowers generation and delivery inputs to other indust
 
 The action does not add solar, change technology shares, or credit avoided curtailment.
 EXIOBASE has neither dispatch nor hourly capacity constraints, so curtailment cannot be
-derived from this model. On the walked world, the loss-only case is −0.047 Gt CO₂e over
-2050–2100; 2% demand response makes the result −0.380 Gt, and 3% makes it −0.547 Gt. The
-full grid programme is therefore usable as a provisional 2.1-brick result, with the demand-response saving as its material limitation.
+derived from this model. On the walked world, the loss-only case is −0.054 Gt CO₂e over
+2040–2100; 2% demand response makes the result −0.447 Gt, and 3% makes it −0.644 Gt. The
+full grid programme is therefore usable as a provisional 1.9-brick result, with the demand-response saving as its material limitation.
 
 ### Regions are amalgamated into 7 game regions
 
@@ -1032,7 +1032,7 @@ those and returns the cumulative delta, the annual curve and the GDP impact. Ful
 
 The shared abatement unit, the brick, is **one nuclear reactor** (Nathan, 2026-12-23; ten until then): 1.2 GW, 9.5 TWh a year.
 One plant is a thing a person can picture and be for or against, where ten are a programme. On the walked world it is worth
-**0.179 Gt CO₂e** for a game that opens in 2050 and 0.231 for one that opens in 2040. **How much of each
+**0.231 Gt CO₂e** for a game that opens in 2040 and 0.178 for one that opens in 2050. **How much of each
 intervention equals a brick is a question this engine answers**, per region.
 
 ---
@@ -1050,15 +1050,15 @@ one is a question about *how you want to act* rather than arithmetic.
 Balance here is not a per-tape dial. It is one shared anchor plus a deliberate spread.
 
 **The anchor is the golden tape.** Brick-calibrated tapes use the same reference value — one
-reactor, currently 0.179 Gt CO₂e over 2050–2100. A tape's cover magnitude is then
+reactor, currently 0.231 Gt CO₂e over 2040–2100. A tape's cover magnitude is then
 *derived* from that: 1.7 GW of geothermal, 2.5 million homes, 0.3% of a basket are
 answers to "what equals a brick?", not numbers anyone picked. They land on unrelated-looking
 figures precisely because that is what equal climate effect across unlike interventions looks
-like. A tape's supply may honestly be short: Smart Grid's cover is half the region's grid, so there are only two of them.
+like. A tape's supply may honestly be short: Smart Grid's cover is half the region's grid, and the whole of it is 1.9 bricks, so there is one.
 
-Covers are sized once, for a 2050 opening. The table also says what magnitude would be exactly one brick, for
-each tape and either opening, so a 2040 opening needs no re-sizing by hand. They are rounded to numbers that can be said aloud,
-which leaves each within 7% of a brick in 2050 and 8% in 2040.
+Covers are sized once, for a 2040 opening. The table also says what magnitude would be exactly one brick, for
+each tape and either opening. They are rounded to numbers that can be said aloud,
+which leaves each within 5% of a brick in 2040 and 6% in 2050.
 
 **The spread is what distinguishes tapes.** With expected value held equal, what makes one
 tape different from another is the *distribution* around it — how wide the outcome band is,

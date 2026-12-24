@@ -23,10 +23,10 @@ simple version kept as the thing to beat. Drop any that stop serving the intent.
 
 **Which of two worlds is the baseline?** It decides how much fossil power is left for the tapes to replace. Nothing is waiting on it: the walk uses the first until you say.
 
-| | What it says | Fossil share of the world's electricity, 2035 / 2050 / 2100 | Sits beside |
-|---|---|---|---|
-| **Keeps climbing** (in use) | Regions go on building solar and wind about as they have been | 41 / 24 / 17% | IEA Stated Policies: 23% in 2050, if announced plans happen |
-| **Frozen policy** | No new policy, so every region slows to one low speed | 46 / 32 / 18% | IEA Current Policies: 31% in 2050. CMIP7 *Medium*: 30%, then 19% in 2100 |
+| | What it says | Fossil share of the world's electricity, 2035 / 2050 / 2100 | World CO₂, Gt, 2040 / 2050 / 2100 | Sits beside |
+|---|---|---|---|---|
+| **Keeps climbing** (in use) | Regions go on building solar and wind about as they have been | 41 / 24 / 17% | 35.1 / 33.3 / 29.3 | IEA Stated Policies: 23% in 2050, if announced plans happen |
+| **Frozen policy** | No new policy, so every region slows to one low speed | 46 / 32 / 18% | 37.4 / 35.8 / 29.4 | IEA Current Policies: 31% in 2050. CMIP7 *Medium*: 30%, then 19% in 2100; 33.9 Gt and 32.9 |
 
 *For the first:* it predicts the last few years best, and you chose on 2026-11-15 to keep solar and wind climbing. *For the second, which the agent would pick:* the baseline is
 meant to be a world where nobody does anything new, everything else in the walk is set beside *Medium*, and it lands near the published figures by region too (Africa and the
@@ -46,6 +46,17 @@ in 2040, 0.5 in 2050 and 0.4 by 2100. The rest pushes out sun and wind that had 
 certainly too kind to building. *Until then:* one for one.
 
 **And which piece deserves depth next?** The agent's order: power lines between places (task 6), which would sharpen the choice above, then the hardest hours (task 10).
+
+## Where to pick this up
+
+Round 1 is done and everything is run, exported and written up on walk `f0b8d63131bb` (2026-12-24). Three things can go next, none waiting on the choices above:
+
+1. **Methane and nitrous oxide after 2011** (in the [backlog](../backlog.md), and it needs a plan of its own). The most useful: 43% of what *Buy Less* is worth rests on gases that have no rule.
+2. **Task 6, power lines between places.** It sharpens what a TWh is worth. The atlas on disk has yearly results for each place and no hours, so it needs hourly weather or another source first.
+3. **Tasks 7 and 8,** nuclear and new geothermal in more depth. Smaller, and useful to the pathways alone.
+
+When Nathan has chosen: for *Frozen policy*, copy the low values of `solar_wind_speed` and `solar_wind_own_pace` into the central rows and swap the first two rows of
+`power_pathways.csv`. For the hourly model, pass `worth_by_year` to `solve_over_window` in the export. Then `just walk-baseline`, `just sensitivity`, both exports, the covers, and the figures in the docs.
 
 ---
 

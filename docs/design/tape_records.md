@@ -289,8 +289,8 @@ uses, but if this ceiling ever needs to bind, forging is where to look first.
 
 ## 7. The nine tapes
 
-Solved figures come from the baseline walk's worlds of 2050, 2060 and 2100 (walk `6c21beca4ce1`), for a game
-that opens in 2050. The export carries both flat and real-curve cumulatives. `ready` means
+Solved figures come from the baseline walk's worlds of 2040, 2050, 2060 and 2100 (walk `f0b8d63131bb`), for a game
+that opens in 2040. The export carries both flat and real-curve cumulatives. `ready` means
 usable; `provisional` means usable for the MVP with a named material limitation and expected
 revision; `held` means no score because the mechanism is unsettled.
 
@@ -304,14 +304,14 @@ revision; `held` means no score because the mechanism is unsettled.
 | **Columns** | households only | households, NPISH, government | households only |
 | **Ceiling** | 25% of the basket | 4 extra years of life per product | 140 M teleworkable workers |
 | **Basis** | Behavioural. The gap between Region 3 discretionary spend per head and that of the region's own lower-middle income decile — a level people in the region already live at | Physical, from replacement cycles. Adding N years removes `N/(life+N)` of annual replacement demand; four years roughly doubles a short-lived product's life and is about as far as a repair culture reaches | Dingel & Neiman (2020) and Sostero et al. (2020) both find 37% of jobs teleworkable in the US and EU; shaded to ~35% for the region's middle-income economies |
-| **Cumulative at the ceiling, real curve** | **−15.1 Gt CO₂e** | **−9.2 Gt** | **−3.2 Gt** |
-| **Cover, about one brick** | 0.3% of the basket | 0.041 of a year, 15 days | 13 M people, three days a week |
-| **Copies** (whole bricks in the ceiling) | 84 | 51 | 18 |
+| **Cumulative at the ceiling, real curve** | **−18.3 Gt CO₂e** | **−11.0 Gt** | **−4.1 Gt** |
+| **Cover, about one brick** | 0.3% of the basket | 0.044 of a year, 16 days | 13 M people, three days a week |
+| **Copies** (whole bricks in the ceiling) | 79 | 47 | 17 |
 | **Status** | ready | ready | provisional: commuting share, teleworkability and rebound |
 
 **A cross-check worth keeping.** Basket A was estimated at "~1.4% of the basket per brick"
 from the literature, before the table was run, for a brick of about 1 Gt. The 2011 table said
-1.34%. On the walked world it is 1.7% for each Gt, so a brick of 0.179 Gt is 0.3%.
+1.34%. On the walked world it is 1.4% for each Gt, so a brick of 0.231 Gt is 0.3%.
 
 **Why the lifetimes tape is the heaviest of the three per product.** Clothing and textiles
 are a large share of household spend and are replaced every few years, so a repair-and-reuse
@@ -323,9 +323,9 @@ The cover is solved separately from the +4-year ceiling using the committed mean
 Scaling the ceiling would understate it: `N/(life+N)` is concave, so the cover is non-linear
 in years and a second solve is the only honest route to it.
 
-**The cover is 0.041 of a year, fifteen days, and reads 0.99 bricks.** Because the magnitude is in years, sizing it
+**The cover is 0.044 of a year, sixteen days, and reads 0.98 bricks.** Because the magnitude is in years, sizing it
 is a re-solve and not a division. **The basket does not change with the magnitude** —
-the same eight rows, cut less deeply. At fifteen days a 4-year product loses 1.0% of its
+the same eight rows, cut less deeply. At sixteen days a 4-year product loses 1.1% of its
 replacement demand, a 7-year 0.6%, an 11-year 0.4%, a 12-year 0.3%. The mean lives are still
 approximate and remain an open evidence task.
 
@@ -339,45 +339,45 @@ household CO₂e and 54.23% of direct household CO₂. This replaces the old 32.
 proxy; the remaining limitations are the commuting, teleworkability and rebound assumptions.
 
 **Remote work has the fewest copies of the three** because its ceiling is derived from a sourced
-teleworkable share and does not treat all road travel as commuting, and because fewer cars burn petrol each year after 2050.
+teleworkable share and does not treat all road travel as commuting, and because fewer cars burn petrol each year after 2040.
 
 ### BUILD, SWAP and Smart Grid — solved
 
-| Tape | Shock at one cover or full ceiling | Cumulative 2050–2100, real curve | Ceiling / status |
+| Tape | Shock at one cover or full ceiling | Cumulative 2040–2100, real curve | Ceiling / status |
 |---|---|---:|---|
-| `eca_nuclear` | 1 reactor, 9.5 TWh/yr; 10-year build | **−0.179 Gt CO₂e** | 650 reactors; 52 copies |
-| `eca_geothermal` | 1.7 GW, 11.9 TWh/yr; 6-year build | **−0.181 Gt CO₂e** | **provisional:** 180 TWh/yr; 15 copies |
-| `eca_fusion` | 1.4-plant nuclear proxy, 2× capex and 20-year build | **−0.182 Gt CO₂e** | 650 plants; 38 copies; shared with nuclear, not additive |
-| `eca_electric_vehicle_transition` | 80% of household petrol, diesel and forecourt-margin demand | **−14.7 Gt CO₂e** | **provisional:** 320 M cars; cover 4 M; 82 copies |
-| `eca_ban_gas_supply` | 90% of household mains-gas demand, including apportioned `F_Y` | **−6.6 Gt CO₂e** | **provisional:** 95 M homes; cover 2.5 M; 36 copies |
-| `eca_smart_grid` | full regional grid; losses 6.2% → 4%, plus 2% demand response | **−0.38 Gt CO₂e** | **provisional:** cover half the grid; 2 copies |
+| `eca_nuclear` | 1 reactor, 9.5 TWh/yr; 10-year build | **−0.231 Gt CO₂e** | 650 reactors; 42 copies |
+| `eca_geothermal` | 1.7 GW, 11.9 TWh/yr; 6-year build | **−0.237 Gt CO₂e** | **provisional:** 180 TWh/yr; 15 copies |
+| `eca_fusion` | 1.3-plant nuclear proxy, 2× capex and 20-year build | **−0.230 Gt CO₂e** | 650 plants; 32 copies; shared with nuclear, not additive |
+| `eca_electric_vehicle_transition` | 80% of household petrol, diesel and forecourt-margin demand | **−18.8 Gt CO₂e** | **provisional:** 320 M cars; cover 4 M; 81 copies |
+| `eca_ban_gas_supply` | 90% of household mains-gas demand, including apportioned `F_Y` | **−8.8 Gt CO₂e** | **provisional:** 95 M homes; cover 2.5 M; 38 copies |
+| `eca_smart_grid` | full regional grid; losses 6.2% → 4%, plus 2% demand response | **−0.45 Gt CO₂e** | **provisional:** cover half the grid; 1 copy (the whole grid is 1.9 bricks) |
 
-**A power station's copies stop where the fossil power does.** In 2050 the region has 526 TWh a year of
-fossil power left in the walked world, and 496 in 2060. One reactor replaces 1.8% of it, and 1.9% in 2060, so 52 fit,
-well under the 650 that could be built. Nuclear has 52 copies and fusion 38, and they draw on the same fossil power, so
+**A power station's copies stop where the fossil power does.** In 2040 the region has 580 TWh a year of
+fossil power left in the walked world, 448 in 2050 and 404 in 2100. One reactor replaces 1.6% of it in 2040 and 2.3% in 2100, so 42 fit,
+well under the 650 that could be built. Nuclear has 42 copies and fusion 32, and they draw on the same fossil power, so
 they do not stack.
 
 **Geothermal counts for something only since a build replaces energy and not money.** Euro for euro, its whole ceiling was worth less than a reactor is now.
 Its own emissions still count against it: EXIOBASE books fuel burnt inside the geothermal
-sector, 129 g a kWh, and the walk leaves it at its 2011 rate. That is 1.5 Mt a year for one cover, beside the 5.8 it saves.
+sector, 129 g a kWh, and the walk leaves it at its 2011 rate. That is 1.5 Mt a year for one cover, beside the 7.4 it saves in all in 2040.
 
-The BUILD construction humps are 0.09 Mt CO₂e/yr for nuclear and fusion and 0.16 Mt/yr
+The BUILD construction humps are 0.11 Mt CO₂e/yr for nuclear and fusion and 0.19 Mt/yr
 for geothermal. Nuclear's ten-year construction total is about 0.5% of
 its operating abatement through the real curve. Its
-result lands at the top of the contract's range (0.05–0.18 Gt for one reactor): that range took 0.3 t of CO₂ for each MWh replaced, and the
+result from 2050, 0.178 Gt, lands at the top of the contract's range for that opening (0.05–0.18 Gt for one reactor): that range took 0.3 t of CO₂ for each MWh replaced, and the
 table's coal and gas plants, with their supply chains, give twice that.
 
 The gas result moves mains gas's share of `impacts.F_Y`: 30.4% of CO₂ and 29.4% of CO₂e in 2011, from Eurostat's survey of what homes use
 energy for ([`assumptions.md`](assumptions.md#home-heating-starts-from-the-use)). The survey leaves out Russia and Central Asia, so the score is
 still provisional.
 
-Smart Grid does not move the generation mix. Its loss-only sensitivity is −0.047 Gt CO₂e;
-the 2% central demand-response assumption raises that to −0.380 Gt (2.1 bricks), and 3%
-produces −0.547 Gt (3.1 bricks). Solar and curtailment credit are excluded because this
+Smart Grid does not move the generation mix. Its loss-only sensitivity is −0.054 Gt CO₂e;
+the 2% central demand-response assumption raises that to −0.447 Gt (1.9 bricks), and 3%
+produces −0.644 Gt (2.8 bricks). Solar and curtailment credit are excluded because this
 MRIO has no dispatch or capacity constraints from which to derive them.
 
 The EV sign is a result, not a target. On the 2011 table the electricity cost households more than the fuel it
-replaced, and with an earlier estimate of road fuel's share the tape backfired. On the walked 2050 the grid is much cleaner
+replaced, and with an earlier estimate of road fuel's share the tape backfired. On the walked 2040 the grid is much cleaner
 and the tape abates 5 Mt a year per cover, 1.2 t a car. **One brick is 3.9 M cars** of the 320 M-car
 ceiling. Two things to know before quoting it: the ceiling counts today's cars, and 70% of the region's cars are electric already
 in the walked 2050; and the walk leaves households burning more petrol than their cars would
@@ -393,7 +393,7 @@ diagnostic in `assumptions.md`.
 
 ## 8. Balance, and why we do it in the open
 
-Brick-calibrated tapes use the same value — one reactor, currently 0.179 Gt CO₂e —
+Brick-calibrated tapes use the same value — one reactor, currently 0.231 Gt CO₂e —
 so that building, swapping and reducing all feel like real choices. Honest modelling does
 not always cooperate: a meaningful physical cover may come out several times that value or
 fail to reach it.
@@ -433,8 +433,8 @@ are currently round numbers. All of them are in [`../backlog.md`](../backlog.md)
 
 ## 10. The golden tape, under scrutiny
 
-The reference value is one "brick": one nuclear reactor, currently 0.179 Gt CO₂e over
-2050–2100, and 0.231 for a game that opens in 2040. (It was ten reactors until 2026-12-23.) Brick-calibrated cover magnitudes derive from it. The anchor is what makes a
+The reference value is one "brick": one nuclear reactor, currently 0.231 Gt CO₂e over
+2040–2100, and 0.178 for a game that opens in 2050. (It was ten reactors until 2026-12-23.) Brick-calibrated cover magnitudes derive from it. The anchor is what makes a
 reactor comparable to a percentage of a shopping basket, so a great deal rests on "the same
 brick" being a well-defined quantity.
 
@@ -460,7 +460,7 @@ says whether the region could do it.
 ### 10.2 Sizing on a flat curve systematically favours REDUCE over BUILD
 
 Early covers were sized on `cumulative_full_flat` — fully
-deployed from 2050. Covers are now sized on the real curve, and this is why. Scores use the real deployment curves, which differ sharply by wing:
+deployed from the opening year. Covers are now sized on the real curve, and this is why. Scores use the real deployment curves, which differ sharply by wing:
 consumption changes ramp in over about ten years, while a BUILD tape contributes nothing
 until its plants are finished and then ramps over five more.
 

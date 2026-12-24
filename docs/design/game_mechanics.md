@@ -127,7 +127,7 @@ For the first scored playtest these results are generated offline by
 `just export-tapes`. The JSON schema is
 [`data/tech_choices/tape_table.schema.json`](../../data/tech_choices/tape_table.schema.json).
 The file carries both CO₂e and CO₂ in the walked worlds' tonnes, the opening year, its
-`brick_co2e_t` peg (one reactor: 0.179 Gt from 2050), flat and real-curve cumulatives, how each tape's effect changes to 2100, and
+`brick_co2e_t` peg (one reactor: 0.231 Gt from 2040), flat and real-curve cumulatives, how each tape's effect changes to 2100, and
 all nine tape records.
 Status has three meanings:
 

@@ -1,6 +1,6 @@
 # How it all fits together
 
-*Updated 2026-12-23.* One page for the whole engine: what each part does, what feeds it, how deep it goes and what comes next. The detail is in
+*Updated 2026-12-24.* One page for the whole engine: what each part does, what feeds it, how deep it goes and what comes next. The detail is in
 [How we predict the future](design/how_we_predict_the_future.md) and [Assumptions](design/assumptions.md).
 
 Red Worlds takes the real economy of 2011 and walks it forward, one named change at a time, to the world a game is played in. Then it plays one change
@@ -128,7 +128,7 @@ record or a result has none.
 - **Fed by:** Cars and trucks; Heating buildings; Flying and shipping; Other industry and farms; Steel and cement
 - **What it does:** They emit only for the fuel still being burnt. What is left is one crude yearly rate, which also covers cleaner steel and cement plants.
 - **Rests on:** Fitted on 2011 to 2019 and tested on 2023.
-- **Leans:** Low, by about 0.9 Gt in 2050. This is the only placeholder left, and carries 9% of the fall.
+- **Leans:** Low, by about 0.9 Gt in 2050. This is the only placeholder left, and carries 8% of the fall.
 - **Next:** A rate with a reason: methane leaks, refinery efficiency, clean steel.
 - **Step:** `crude_intensity`
 
@@ -175,9 +175,9 @@ record or a result has none.
 - **Level:** 2
 - **Fed by:** The saved worlds
 - **What it does:** Nuclear, geothermal and fusion. Concrete and steel come first and emit. Then each TWh made replaces a TWh of fossil power.
-- **Rests on:** Published costs of building, by material. One reactor is the unit every tape is sized to: 0.18 Gt from 2050 to 2100.
-- **Leans:** High where the grid already has a lot of solar and wind, because it matters when a plant runs.
-- **Next:** What a TWh replaces by season and hour (plan 04, task 14).
+- **Rests on:** Published costs of building, by material. One reactor is the unit every tape is sized to: 0.23 Gt from 2040 to 2100.
+- **Leans:** High. An hourly model says a plant that runs all year replaces only about half a TWh for each TWh by 2050, and then a reactor is worth 0.10 Gt.
+- **Next:** Nathan chooses whether the tapes count that (plan 04, task 14). Then power lines between places, which would sharpen it.
 
 #### Swapping things
 
@@ -202,8 +202,8 @@ record or a result has none.
 #### The tape table
 
 - **Fed by:** Building things; Swapping things; Using less
-- **What it does:** One file with everything the game needs: what each tape saves each year, how much of it equals one reactor, and how many fit in the region. One for a 2050 opening and one for 2040.
-- **Rests on:** Each tape solved in the opening year, 2060 and 2100, with straight lines between.
+- **What it does:** One file with everything the game needs: what each tape saves each year, how much of it equals one reactor, and how many fit in the region. The game opens in 2040; a table for 2050 is one command away.
+- **Rests on:** Each tape solved in 2040, 2050, 2060 and 2100, with straight lines between.
 - **Leans:** Nothing is adjusted to match the real world. The factor that would do it, 1.05, is in the file and applied to nothing.
 - **Next:** More regions than Europe and Central Asia, and tapes that affect each other.
 
@@ -212,23 +212,24 @@ record or a result has none.
 - **Fed by:** The tape table
 - **What it does:** Reads the table and scores a play. It is a separate, private project.
 - **Rests on:** A test runs the game's own scoring on the table: totals agree on all nine tapes, for both openings.
-- **Leans:** Up to 4% out on a yearly line, until it reads how each tape's effect changes over time.
-- **Next:** Reading the opening year and the yearly effect from the table.
+- **Leans:** Its code still starts at 2050, so a 2040 tape's yearly line is drawn ten years late. Totals are right.
+- **Next:** Reading the opening year from the table, then how each tape's effect changes over time.
 
 ## Progress
 
 | State | What | Where |
 |---|---|---|
 | Done | The walk to 2100: every use of fuel has a rule with a driver, and 2023 lands 4.6% under the record | [Plan 03](plans/03-baseline-walk.md), closed 2026-12-23 |
-| Done | Nine tapes solved on the walked worlds, for a 2050 or a 2040 opening, sized to one reactor | [Tape records](design/tape_records.md) |
+| Done | Nine tapes solved on the walked worlds, sized to one reactor, for a game that opens in 2040 | [Tape records](design/tape_records.md) |
 | Done | Storage sets how far solar and wind can go | [Plan 04](plans/04-power-pathways.md), task 1 |
 | Done | Hydro, bioenergy, geothermal and nuclear grow by region | Plan 04, task 2 |
 | Done | Each region builds solar and wind nearer its own pace | Plan 04, task 3 |
 | Done | How many fossil plants are kept, and how much they run: a report | Plan 04, task 4 |
 | Done | Five named power pathways side by side, each beside a published one | Plan 04, task 5 |
-| Now | A new full run on the changed power rules, and the tapes solved again | Plan 04 |
-| Next | Nathan picks the baseline pathway: keeps climbing (24% fossil in 2050) or frozen policy (32%) | Plan 04, checkpoint A |
-| Later | What a TWh from a new plant replaces, by season and hour | Plan 04, task 14 |
+| Done | A new full run on the changed power rules, and the tapes solved again: 33.3 Gt in 2050, 29.3 in 2100 | Plan 04 |
+| Done | What a TWh from a new plant really replaces: a report | Plan 04, task 14 |
+| Now | Nathan picks the baseline pathway: keeps climbing (24% fossil in 2050) or frozen policy (32%) | Plan 04, checkpoint A |
+| Next | Power lines between places, so the hourly model wastes less than it does alone | Plan 04, task 6 |
 | Later | Methane and nitrous oxide after 2011, which every tape's score rests on | [Backlog](backlog.md) |
 | Later | Cars and trucks apart; industry by what it makes; buildings by floor area and boiler age | Backlog |
 

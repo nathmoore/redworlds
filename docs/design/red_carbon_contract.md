@@ -43,8 +43,8 @@ one-off baseline-construction step, not a per-player nightly tick. See §7.
 The game collapsed "how much of the intervention" into the tape itself. **Every tape is
 pre-sized to deliver the same expected abatement at a reference play**, so the player's
 choice between tapes is a real choice and no wing is a trap. The common currency is
-cumulative tCO₂e 2040–2100, pegged to **one nuclear reactor of 1.2 GW: 0.179 Gt CO₂e**, at 620 g
-CO₂e/kWh, or 0.231 Gt for a game that opens in 2040. All greenhouse gases count (Nathan, 2026-12-23).
+cumulative tCO₂e 2040–2100, pegged to **one nuclear reactor of 1.2 GW: 0.231 Gt CO₂e**, at 760 g
+CO₂e/kWh in 2040 and 640 in 2050; or 0.178 Gt for a game that opens in 2050. All greenhouse gases count (Nathan, 2026-12-23).
 
 *Until 2026-12-23 the brick was a block of ten reactors,* put at about 1 Gt from a plausible range of 0.5–1.8 Gt, which rested on
 ~300 g/kWh of marginal grid intensity in 2050. A tenth of that range is 0.05–0.18 Gt. (`DECISIONS.md` 2026-06-24, 2026-07-10, 2026-08-06.)
@@ -199,21 +199,21 @@ bricks are on one basis. Per-tape record, in tonnes:
 ```jsonc
 { "eca_nuclear": {
     "region_id": 3, "wing": "build",
-    "annual_delta_construction_co2e_t": 9.4e4,    // per build year, in the opening year's world
-    "annual_delta_operating_co2e_t": -5.93e6,     // per operating year at full deployment, opening year's world
+    "annual_delta_construction_co2e_t": 1.12e5,   // per build year, in the opening year's world
+    "annual_delta_operating_co2e_t": -7.18e6,     // per operating year at full deployment, opening year's world
     "effect_profile": [                           // the operating effect against the opening year's,
-      { "year": 2050, "co2e": 1.0, "co2": 1.0 },  //   every five years; straight lines between
-      ... { "year": 2100, "co2e": 0.75, "co2": 0.75 } ],
+      { "year": 2040, "co2e": 1.0, "co2": 1.0 },  //   every five years; straight lines between
+      ... { "year": 2100, "co2e": 0.62, "co2": 0.62 } ],
     "deltas_by_deployment_co2e_t": { "0.25": ..., "0.5": ..., "0.75": ..., "1.0": ... },  // A-matrix tapes only
-    "fossil_power_share_displaced": { "2050": 0.018, ... },  // power stations only: per cover
+    "fossil_power_share_displaced": { "2040": 0.016, ... },  // power stations only: per cover
     "gdp_impact_full": ...,
     "build_years_reference": 10,                  // the years it was scored with; 0 = ramps from the first year
     "deployment_curve": "build_default",
     "cover_magnitude": { "reactors": 1, "twh_per_year": 9.5 },
-    "cumulative_curve_co2e_t": -1.788e8,          // at the solved deployment, on the real curve
-    "cumulative_at_cover_co2e_t": -1.788e8, "bricks_at_cover": 1.0,
+    "cumulative_curve_co2e_t": -2.309e8,          // at the solved deployment, on the real curve
+    "cumulative_at_cover_co2e_t": -2.309e8, "bricks_at_cover": 1.0,
     "one_brick": { "magnitude": 1.0, "unit": "reactors", "within_regional_ceiling": true },
-    "copies": 52,
+    "copies": 42,
     "provenance": "jobs/export_tape_table.py @ <commit>" } }
 ```
 
@@ -225,7 +225,7 @@ File-level fields:
 |---|---|
 | `opening_year`, `window_end_year` | The window |
 | `baseline` | The stamp of the walk and the years solved. Two tables with one stamp are comparable |
-| `brick_co2e_t` | What one reactor delivers in this window: 0.179 Gt from 2050, 0.231 from 2040 |
+| `brick_co2e_t` | What one reactor delivers in this window: 0.231 Gt from 2040, 0.178 from 2050 |
 | `deployment_curves`, `scoring_rule` | What each curve name means, and how to rebuild any J-curve from the table alone |
 | `real_world_factor` | Recorded CO₂ over walked CO₂ in 2023, for the world and each region. **Applied to nothing in the table** |
 | `intensity_scalar_2050` | Retired. Always 1.0, kept so that a reader which multiplies by it stays right |
