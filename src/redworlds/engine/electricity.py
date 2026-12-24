@@ -410,6 +410,19 @@ def logistic_speed(start_share: float, end_share: float, ceiling: float, years: 
     return float(np.log(start_gap / end_gap)) / years
 
 
+def fitted_logistic_speed(shares: Mapping[int, float], ceiling: float) -> float:
+    """Return the yearly rate of the S-curve toward ``ceiling`` that best fits {year: share}.
+
+    Least squares on ``log(share / (ceiling - share))``, which is a straight line in time on such a curve. Every
+    year counts, where :func:`logistic_speed` reads only the two ends.
+    """
+    if len(shares) < 2 or not all(0.0 < share < ceiling for share in shares.values()):
+        raise ValueError(f"a speed needs two or more shares, each between 0 and the ceiling, {ceiling}")
+    years = np.array(sorted(shares), dtype=float)
+    share = np.array([shares[int(year)] for year in years])
+    return float(np.polyfit(years - years[0], np.log(share / (ceiling - share)), 1)[0])
+
+
 def logistic_share(start_share: float, ceiling: float, rate: float, years: float) -> float:
     """Return a share ``years`` after a start, on an S-curve (logistic) toward a ceiling.
 

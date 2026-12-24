@@ -88,6 +88,8 @@ def test_each_mover_moves_its_own_dial_only() -> None:
 
     _, storage = solar_wind_moved(inputs, rule, "low", ("ceiling", "battery_hours"))
     assert (storage.ceiling, storage.rate, max(storage.battery_hours.values())) == (0.60, rule.rate, 0.9)
+    _, speed = solar_wind_moved(inputs, rule, "low", ("rate", "own_pace"))
+    assert (speed.rate, speed.own_pace, speed.ceiling) == (0.10, 0.0, rule.ceiling)
     _, fusion = fusion_moved(inputs, rule, "high")
     assert (fusion.fusion.gw_2100, fusion.ceiling, fusion.data_centres) == (350.0, rule.ceiling, rule.data_centres)
     _, centres = data_centres_moved(inputs, rule, "high")

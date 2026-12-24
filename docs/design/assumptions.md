@@ -660,7 +660,14 @@ record each time the walk loads, so a changed number is one edit.
   turns out to be about what two hours of battery allow. Firm power and plant age by region are still to come.
 - **The rate is chosen, not fitted.** A logistic fitted to the world share 2011–2025 runs
   at 0.157 a year. The central rate, 0.12, is slower and puts 2035 near the IEA's Current
-  Policies level. The low case has 0.10 and the high case the fitted 0.155. One rate for every region, so a region that starts low catches up later.
+  Policies level. The low case has 0.10 and the high case the fitted 0.155. 
+- **Each region builds halfway between that shared rate and its own** (since 2026-12-23, [plan 04](../plans/04-power-pathways.md), task 3). Its own is the
+  logistic fitted to its share from 2015 to 2025: 0.13 a year in Europe and in USA and Canada, 0.16 in the two southern Asian regions, 0.20 in Mainland East
+  Asia, 0.21 in Africa and the Middle East, 0.24 in Latin America. Carried on alone, a region's own rate overshoots, because early growth looks faster than it
+  lasts; the shared one undershoots. Fitted on seven years and asked for the next three, from five starting years, halfway misses by 0.8 points of
+  share, the shared rate by 1.4 and the region's own by 1.3. Halfway is a round number, not a fit. The test looks three years ahead and we use it for 75,
+  so it says nothing on whether policy or cheap gas slows a region later. *It lowers fossil power*: 24% of the world's electricity in 2050 against 28% with
+  one rate, where the IEA has 31% (Current Policies) and 23% (Stated Policies). The low case has the shared low rate alone.
 - **Nuclear follows the IEA's Current Policies world growth** (48% above 2025 by 2035, twice
   2025 by 2050, level after; read from the 2026 outlook's text, which gives "about 4% a year" and
   "more than doubles"). Half of the added part goes to regions by the nuclear they made in 2025, and half by how

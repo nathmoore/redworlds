@@ -13,6 +13,7 @@ import pytest
 from redworlds.engine.electricity import (
     electricity_use_factor,
     fading_growth,
+    fitted_logistic_speed,
     forward_generation_mix,
     implied_prices,
     install_recipe,
@@ -303,6 +304,15 @@ def test_fading_growth_halves_and_levels_off() -> None:
     assert fading_growth(2.0, 10.0, 1000.0) == pytest.approx(20.0 / 0.693147, rel=1e-5)
     with pytest.raises(ValueError, match="half-life"):
         fading_growth(2.0, 0.0, 10.0)
+
+
+def test_a_fitted_speed_recovers_the_curve_it_was_drawn_from() -> None:
+    """Shares on a curve at 0.2 a year give 0.2 back; a share at the ceiling has no speed."""
+    shares = {2015 + years: logistic_share(0.05, 0.75, 0.2, years) for years in range(11)}
+
+    assert fitted_logistic_speed(shares, 0.75) == pytest.approx(0.2)
+    with pytest.raises(ValueError, match="between 0 and the ceiling"):
+        fitted_logistic_speed(shares | {2026: 0.75}, 0.75)
 
 
 def test_logistic_share_holds_a_start_it_cannot_move() -> None:

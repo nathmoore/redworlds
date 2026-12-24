@@ -10,7 +10,8 @@ year. **The supply** is worked out here, per game region and year from 2026:
 
 - *Solar and wind* take a share of what the other clean sources leave, on an S-curve toward a
   ceiling. The ceiling is what they can supply with that year's hours of battery
-  (:func:`usable_share`), so it rises as storage is built. A region rich in hydro and nuclear has less
+  (:func:`usable_share`), so it rises as storage is built. The speed is part shared by all and part the
+  region's own (:func:`solar_wind_rate`). A region rich in hydro and nuclear has less
   left for them, and the rest is firm power.
 - *Nuclear* is a world path. Half of what is added goes where nuclear plants already are, and half where the
   need for electricity grows by the path's last year (:func:`nuclear_twh`).
@@ -43,7 +44,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from redworlds.engine.electricity import fading_growth, forward_generation_mix, logistic_share
+from redworlds.engine.electricity import (
+    fading_growth,
+    fitted_logistic_speed,
+    forward_generation_mix,
+    logistic_share,
+)
 from redworlds.engine.plant_stock import standing_capacity
 from redworlds.jobs.electricity_demand import DataCentreRule
 from redworlds.jobs.prepare_electricity import BASELINE_DATA
@@ -125,7 +131,9 @@ class ForwardRule:
         case: ``low``, ``central`` or ``high``: solar and wind's ceiling and rate, and the battery hours.
         ceiling: The most that is built, as a share of what the other clean sources leave, however
             much storage there is. 1 where nothing but storage holds solar and wind back.
-        rate: The logistic rate per year.
+        rate: The logistic rate per year that every region shares.
+        own_pace: Weight on the region's own rate, fitted to its record; the shared one has the rest.
+        own_pace_since: The first year of the record that rate is fitted to.
         battery_hours: {year: hours of average use the world's batteries hold}.
         usable: {region: {battery hours: share of the need solar and wind can meet}}.
         nuclear_multipliers: {year: world nuclear generation over 2025}; 2025 is 1.
@@ -140,6 +148,8 @@ class ForwardRule:
     case: str
     ceiling: float
     rate: float
+    own_pace: float
+    own_pace_since: int
     battery_hours: dict[int, float]
     usable: UsableShares
     nuclear_multipliers: dict[int, float]
@@ -225,6 +235,8 @@ def forward_rule(
         case=case,
         ceiling=_value(ledger, f"solar_wind_ceiling_{case}"),
         rate=_value(ledger, f"solar_wind_speed_{case}"),
+        own_pace=_value(ledger, f"solar_wind_own_pace_{case}"),
+        own_pace_since=int(_value(ledger, "solar_wind_own_pace_since")),
         battery_hours=_by_year(ledger, f"battery_hours_{case}"),
         usable=load_usable_solar_wind() if usable is None else usable,
         nuclear_multipliers={RECORD_LAST_YEAR: 1.0} | _by_year(ledger, "nuclear_multiplier"),
@@ -256,6 +268,28 @@ def usable_share(rule: ForwardRule, region: str, year: int) -> float:
     shares = rule.usable.get(region, rule.usable[WORLD])
     levels = sorted(shares)
     return min(rule.ceiling, float(np.interp(hours, levels, [shares[level] for level in levels])))
+
+
+def solar_wind_rate(rule: ForwardRule, generation: pd.DataFrame, region: str) -> float:
+    """Return a region's yearly rate toward solar and wind's ceiling: part its own record's, part the shared one.
+
+    Early growth looks faster than it lasts, so a region's own rate overshoots when it is carried on, and the shared
+    one hides real differences. ``rule.own_pace`` is the weight between them. A region with no solar and wind in some
+    year of the record, or one already past what its batteries allow, has no rate to fit and takes the shared one.
+    """
+    if rule.own_pace == 0.0:
+        return rule.rate
+    ceiling = usable_share(rule, region, RECORD_LAST_YEAR)
+    record = generation[
+        (generation["region"] == region) & generation["year"].between(rule.own_pace_since, RECORD_LAST_YEAR)
+    ]
+    shares = {
+        int(year): solar_wind_share_of_room(rows.set_index("variable")["value"].astype(float).to_dict())
+        for year, rows in record.groupby("year")
+    }
+    if not all(0.0 < share < ceiling for share in shares.values()):
+        return rule.rate
+    return rule.own_pace * fitted_logistic_speed(shares, ceiling) + (1.0 - rule.own_pace) * rule.rate
 
 
 def nuclear_multiplier(rule: ForwardRule, year: int) -> float:
@@ -405,6 +439,7 @@ def forward_generation(
     rows = []
     for region, start_twh in mixes.items():
         start_share = solar_wind_share_of_room(start_twh)
+        rate = solar_wind_rate(rule, generation, region)
         region_capacity = fossil_capacity[fossil_capacity["region"] == region]
         standing, new_plant = fossil_fleet(rule, region_capacity, start_twh, max(years))
         for year in years:
@@ -412,7 +447,7 @@ def forward_generation(
             set_twh = {NUCLEAR: float(nuclear.loc[year, region]) + fusion_here} | {
                 product: float(steady[product].loc[year, region]) for product in others if product in start_twh
             }
-            share = logistic_share(start_share, usable_share(rule, region, year), rule.rate, year - RECORD_LAST_YEAR)
+            share = logistic_share(start_share, usable_share(rule, region, year), rate, year - RECORD_LAST_YEAR)
             mix = forward_generation_mix(
                 start_twh,
                 float(demand.loc[year, region]),

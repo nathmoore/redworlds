@@ -10,6 +10,8 @@ References:
   - docs/plans/04-power-pathways.md — tasks 1 to 5
 """
 
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 
@@ -24,6 +26,7 @@ from redworlds.jobs.electricity_forward import (
     ForwardRule,
     forward_rule,
     load_forward_ledger,
+    solar_wind_rate,
     usable_share,
 )
 from redworlds.jobs.prepare_usable_solar_wind import usable_source
@@ -70,6 +73,22 @@ def ceiling_table(rule: ForwardRule, regions: list[str], years: tuple[int, ...] 
     return table
 
 
+def pace_table(inputs: WalkInputs, rule: ForwardRule, year: int = 2050) -> pd.DataFrame:
+    """Return each region's speed for solar and wind, and the fossil share each choice of speed gives in ``year``.
+
+    The columns are the shared speed, the region's own, and the rule's mix of the two.
+    """
+    choices = {"shared": 0.0, "own": 1.0, "used": rule.own_pace}
+    regions = sorted(set(inputs.generation["region"]))
+    columns = {}
+    for name, weight in choices.items():
+        chosen = replace(rule, own_pace=weight)
+        speeds = {region: solar_wind_rate(chosen, inputs.generation, region) for region in regions}
+        columns["speed", name] = pd.Series(speeds)
+        columns[f"fossil {year}", name] = mix_table(case_generation(inputs, chosen), (year,)).loc[year, "Fossil"]
+    return pd.DataFrame(columns).reindex([*regions, WORLD])
+
+
 def case_generation(inputs: WalkInputs, rule: ForwardRule) -> pd.DataFrame:
     """Return the record's generation with one case's forward years after it."""
     return with_forward_electricity(inputs, rule).generation
@@ -88,6 +107,8 @@ def main() -> None:
         print(ceiling_table(rule, [*sorted(set(inputs.generation["region"])), WORLD]).round(2).to_string())
         print("\nShare of generation, %, and TWh:")
         print(shares.assign(**{TOTAL: mix[TOTAL].round(0).astype(int)}).to_string())
+    print("\nHow fast each region builds solar and wind (a year), and its fossil share for each choice, central case:")
+    print(pace_table(inputs, forward_rule(ledger)).round(2).to_string())
     need = total_demand(electricity_need(inputs, forward_rule(ledger)))
     print(f"\nNeed, world, TWh: {need.sum(axis='columns').loc[[RECORD_LAST_YEAR, *REPORT_YEARS]].round(0).to_dict()}")
 

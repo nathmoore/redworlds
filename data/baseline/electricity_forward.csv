@@ -22,8 +22,8 @@ step,region,year,variable,value,unit,status,kind,tier,source,licence
 # region World means every game region, with one value. year is the year a value applies
 # from, or the year a multiplier is reached (straight line between, level after the last).
 # Solar and wind's S-curve has three dials, each in three cases (low, central, high): start (the
-# year of the observed share each region leaves from), speed (the logistic rate per year) and
-# ceiling. The curve heads for the lower of two things: that ceiling, the most that is built; and what
+# year of the observed share each region leaves from), speed (the logistic rate per year, mixed with the
+# region's own by the weight solar_wind_own_pace) and ceiling. The curve heads for the lower of two things: that ceiling, the most that is built; and what
 # solar and wind can supply with the year's battery_hours, by region, from usable_solar_wind_world.csv or
 # the fetched table (redworlds.jobs.prepare_usable_solar_wind). battery_hours is hours of the world's average
 # use, straight line between the years, level after the last. The walk uses central. Fusion and data
@@ -56,6 +56,10 @@ electricity_mix,World,2026,solar_wind_start_high,2025,year of the observed share
 electricity_mix,World,2026,solar_wind_speed_central,0.12,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: chosen, not fitted. A logistic fitted to the world solar and wind share 2011-2025 (Ember) gives 0.157 a year at a 75% ceiling; 0.11 puts 2035 at the IEA WEO 2025 Current Policies level (about 36-39%); 0.12 keeps 2035 near that level while growth continues in Way et al. 2022's form",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_speed_low,0.10,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: paired with the 60% ceiling; 50% of generation in 2050, beside the IEA Current Policies and Medium levels; chosen, not fitted",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_speed_high,0.155,logistic rate per year,provisional,named assumption,committed,"Plan 03 R27: the logistic fitted to the world solar and wind share 2011-2025 (Ember) at a 90% ceiling: the observed pace kept up",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_own_pace_central,0.5,weight on the region's own rate,placeholder,named assumption,committed,"Halfway between the shared rate and the region's own. Fitted on seven years and asked for the next three, from five starting years 2018-2022, halfway misses by 0.8 points; the shared rate alone by 1.4 and the region's own alone by 1.3 (Ember; plan 04, task 3)",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_own_pace_low,0,weight on the region's own rate,placeholder,named assumption,committed,"People stop building: every region slows to the shared low rate",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_own_pace_high,0.5,weight on the region's own rate,placeholder,named assumption,committed,"As central, with the faster shared rate",CC BY-SA 4.0
+electricity_mix,World,2026,solar_wind_own_pace_since,2015,year,provisional,background,committed,"Each region's own rate is the logistic fitted to its share from this year to 2025 (Ember), toward what 2025's batteries allow",CC BY-SA 4.0
 electricity_mix,World,2026,solar_wind_split_held_at,2025,year,placeholder,background,committed,"Solar and wind divide their combined share in each region's 2025 proportions (Ember); R27 proposes no split, though solar has grown about twice as fast as wind since 2015",CC BY-SA 4.0
 electricity_mix,World,2026,other_clean_pace_from,2013,middle of a five-year average,provisional,background,committed,"Hydro, bioenergy and geothermal go on adding what each region added a year between 2011-2015 and 2021-2025 (Ember). Five-year averages, because a dry year moves hydro more than a year's building does",CC BY-SA 4.0
 electricity_mix,World,2026,other_clean_pace_to,2023,middle of a five-year average,provisional,background,committed,"As above: the average of 2021-2025",CC BY-SA 4.0

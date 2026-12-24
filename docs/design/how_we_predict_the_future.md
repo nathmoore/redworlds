@@ -616,7 +616,8 @@ What it assumes, and which way each assumption leans:
   much electricity a region needs is the [electricity use](#electricity-use) step's business.
   To meet it:
   - *Solar and wind* take a share of what the other clean sources leave. It follows an S-curve from the region's 2025
-    share, at a rate of 0.12 a year, toward what they can supply with that year's batteries: 0.9 hours of average use in 2035, 1.8 in 2050
+    share, at a rate halfway between one shared by all (0.12 a year) and the region's own since 2015 (0.13 in Europe to
+    0.24 in Latin America), toward what they can supply with that year's batteries: 0.9 hours of average use in 2035, 1.8 in 2050
     and 4 in 2100, which allow about 72, 74 and 79%. Each region has its own figures, 72 to 77% in 2050. The rest stays fossil: firm power for when
     sun and wind stop. They keep their 2025 split, although solar has
     grown about twice as fast as wind since 2015.
@@ -963,7 +964,7 @@ that reads them.
 
 | Named assumption | Start | Speed | Ceiling | In the walk |
 |---|---|---|---|---|
-| Solar and wind, share of what other clean supply leaves | Each region's 2025 share | 0.12 a year (0.10 to 0.155) | What batteries allow: 74% in 2050, 79% in 2100 (60% throughout, to 89% in 2100) | Yes, step 5 |
+| Solar and wind, share of what other clean supply leaves | Each region's 2025 share | Halfway between 0.12 a year (0.10 to 0.155) and the region's own | What batteries allow: 74% in 2050, 79% in 2100 (60% throughout, to 89% in 2100) | Yes, step 5 |
 | Electric cars, share of sales (trucks take the same curve) | Each region's 2025 share: 53% in Mainland East Asia, 26% in Europe and Central Asia, 10% or under elsewhere | To the IEA's 2035 share where it gives one: 90% in Mainland East Asia, 80% in Europe and Central Asia, 25% in South East Asia and Pacific Ocean. Elsewhere 0.06 a year. Low: 0.25 to a 40% level; high: 0.25 | 95% (40 to 100%) | Yes, step 6 |
 | Heating off fuel | 2051 | 0.8% a year of what still burns fuel (0.3 to 1.5) | All heating (not reached by 2100) | Yes, step 7 |
 | Cooling | – | – | – | Inside the curve of electricity against income; no dials of its own ([step 7](#7-buildings)) |

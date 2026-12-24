@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from redworlds.engine.electricity import logistic_share
 from redworlds.jobs.electricity_demand import DataCentreRule
 from redworlds.jobs.electricity_forward import (
     CASES,
@@ -35,6 +36,7 @@ from redworlds.jobs.electricity_forward import (
     nuclear_multiplier,
     nuclear_twh,
     record_pace,
+    solar_wind_rate,
     solar_wind_share_of_room,
     steady_clean_twh,
     usable_share,
@@ -49,6 +51,8 @@ RULE = ForwardRule(
     case="central",
     ceiling=1.0,
     rate=0.12,
+    own_pace=0.0,
+    own_pace_since=2015,
     battery_hours={2025: 0.0},
     usable={WORLD: {0.0: 0.75}},
     nuclear_multipliers={2025: 1.0, 2035: 1.5, 2050: 2.0},
@@ -128,6 +132,24 @@ def test_clean_supply_follows_its_rules() -> None:
     assert south[BIOMASS] == pytest.approx(5.0)
     assert solar_wind_share_of_room(south.to_dict()) == pytest.approx(0.75, abs=0.01)
     assert south[[COAL, GAS, OIL]].sum() > 0.0
+
+
+def test_a_region_builds_halfway_between_its_own_pace_and_the_shared_one() -> None:
+    """North's share follows an S-curve at 0.2 a year toward 0.75; half of that and half of 0.12 is 0.16."""
+    shares = {year: logistic_share(0.05, 0.75, 0.2, year - 2015) for year in range(2015, 2026)}
+    record = pd.DataFrame(
+        [
+            {"region": region, "year": year, "variable": product, "value": twh}
+            for year, share in shares.items()
+            for region, solar in (("North", share), ("South", 0.0))
+            for product, twh in ((SOLAR, solar), (COAL, 1.0 - solar))
+        ]
+    )
+    halfway = replace(RULE, own_pace=0.5)
+
+    assert solar_wind_rate(halfway, record, "North") == pytest.approx(0.16)
+    assert solar_wind_rate(RULE, record, "North") == RULE.rate
+    assert solar_wind_rate(halfway, record, "South") == RULE.rate  # no solar or wind, so no pace of its own
 
 
 def test_share_of_room_counts_solar_wind_and_fossil_only() -> None:
@@ -264,6 +286,7 @@ def test_committed_ledger_has_its_shape_and_its_cases() -> None:
     central = forward_rule(ledger)
     assert central.rate == pytest.approx(0.12)
     assert central.nuclear_multipliers == {2025: 1.0, 2035: 1.48, 2050: 2.0}
+    assert [rule.own_pace for rule in rules] == [0.0, 0.5, 0.5]
     assert central.nuclear_to_plants == 0.5
     assert central.clean_pace == CleanPace(early=2013, late=2023, halves_every=25.0)
     assert central.plant_life == {COAL: 45, GAS: 35, OIL: 35}

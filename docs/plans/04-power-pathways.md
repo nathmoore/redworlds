@@ -19,6 +19,22 @@ simple version kept as the thing to beat. Drop any that stop serving the intent.
 
 ---
 
+## For Nathan: one choice, nothing is waiting on it
+
+**How fast do solar and wind grow in the baseline?** It decides how much fossil power is left for the tapes to replace.
+
+| | Fossil share of the world's electricity in 2050 | Sits beside |
+|---|---|---|
+| One slow speed everywhere (the rule until task 3) | 28% | Between the IEA's two |
+| **Halfway to each region's own speed (in use now)** | 24% | IEA Stated Policies, 23%: announced plans happen |
+| Slowed to match a frozen policy | 31% | IEA Current Policies, 31%; CMIP7 *Medium*, 30% |
+
+*Why halfway is in use:* it predicts the last few years best, and you chose on 2026-11-15 to keep solar and wind climbing as they have been. *Why you
+might not want it:* the baseline is meant to be a world with no new policy, and the sources that describe that world have more fossil power. It is one row to
+change. This is question 1 [below](#questions-and-what-we-do-meanwhile), and checkpoint A.
+
+---
+
 ## Is 75% arbitrary?
 
 Partly. It was a judgement, placed just above a published figure.
@@ -172,7 +188,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 - [x] **2 · The other clean sources grow.** *Done 2026-12-23; the result is in the [log](#session-log).* Hydro follows its own record and slows toward what is left to build. Bioenergy and
   geothermal follow theirs. New nuclear goes first where plants already are. *Done when:* each source has a path by region, and the 3,450 TWh gap is closed or explained.
   *Default:* fit on Ember; use the IEA and IAEA only to compare.
-- [ ] **3 · A pace for each region.** Fit solar and wind's speed on each region's 2015–2025. *Done when:* all seven speeds are printed beside the one we use, with
+- [x] **3 · A pace for each region.** *Done 2026-12-23, with a halfway pace and not the default below; the result is in the [log](#session-log).* Fit solar and wind's speed on each region's 2015–2025. *Done when:* all seven speeds are printed beside the one we use, with
   what each does to 2050. *Default:* use a region's own speed only where it predicts the last three years better than the shared one.
 - [ ] **4 · Plants kept, plants run.** Hold firm plant at today's 2.1 GW for each GW of average use, met by hydro, nuclear, batteries and fossil. Report how many
   fossil plants that keeps and how many hours they run. *Done when:* no region is short, and the hours are printed. *Default:* it reports and does not change the mix.
@@ -211,7 +227,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 
 | | Question | Default | If the answer is different | To undo |
 |---|---|---|---|---|
-| 1 | **For Nathan, at checkpoint A.** Should the baseline follow frozen policy strictly (31% fossil in 2050), or keep solar and wind climbing as they have been (26%)? | Keep them climbing, as decided 2026-11-15 | 5 points of fossil power in 2050. The 60% and 75% runs, 11 points apart, differ by 3.9 Gt of world CO₂ | Easy: one row |
+| 1 | **For Nathan, at checkpoint A.** Should the baseline follow frozen policy strictly (31% fossil in 2050), or keep solar and wind climbing as they have been (24% since task 3)? | Keep them climbing, as decided 2026-11-15 | 7 points of fossil power in 2050. The 60% and 75% runs, 11 points apart, differ by 3.9 Gt of world CO₂ | Easy: one row |
 | 2 | How is the atlas data used, when its code repository states no licence? | **Settled by the rule we have** (`AGENTS.md`, sources, rule 2), 2026-12-23: treat it as not open. The download and the table made from it stay out of git, as the OECD's growth file does. The repo carries a stand-in: the world's average, six rounded figures of our own arithmetic. (Ember's own report prints only one of them, 90% at about 12 hours, so it could not serve alone, as first written here) | If Ember adds a licence, the table can be committed | Easy |
 | 3 | Does storage keep growing after 2050? No frozen-policy source says | Yes, slowly: 4 hours in 2100, our own assumption | Each doubling of hours is worth about 4 to 6 points | Easy |
 | 4 | May a region's dials differ because it has cheap gas? | Yes, through its own record, not by hand | One speed for all, as now | Easy |
@@ -295,6 +311,28 @@ nearest overall and is the easiest to explain. So the comparison is not an indep
 *Does the pace predict?* Fitted on 2011–2020 and asked for 2021–2025, it halves the error for bioenergy (65 TWh against 120 for "no change"), ties for geothermal, and
 is a little worse for hydro (342 against 301), because those years were dry and China built less. We keep it for hydro because no change for 75 years is the stranger claim.
 Mainland East Asia's hydro reaches 2,670 TWh in 2100, nearly twice today's: the figure here most likely to be too high.
+
+**Task 3, done, and not as the default had it.** The default was to give a region its own speed only where that beat the shared one. Testing it showed something better:
+a region's own speed overshoots (in six of seven), the shared one undershoots (in all seven), and halfway between them beats both. Fitted on seven years and asked for the next three, from
+five starting years, the mean miss is 1.35 points of share for the shared speed, 1.38 for the region's own and 0.76 for halfway. It holds with five or seven
+years of record and with any of our ceilings; with ten years of record, a quarter of the way does as well.
+
+| Region | Shared | Its own | Used | Fossil share in 2050: shared | own | used | IEA, Current Policies |
+|---|---|---|---|---|---|---|---|
+| Africa and Middle East | 0.12 | 0.21 | 0.17 | 46% | 25% | 32% | 59% |
+| South East Asia and Pacific Ocean | 0.12 | 0.16 | 0.14 | 32% | 26% | 29% | 51% |
+| South Asia | 0.12 | 0.16 | 0.14 | 34% | 28% | 30% | 29% |
+| Mainland East Asia | 0.12 | 0.20 | 0.16 | 25% | 21% | 22% | 24% |
+| USA and Canada | 0.12 | 0.14 | 0.13 | 21% | 19% | 20% | 35% |
+| Latin America and the Caribbean | 0.12 | 0.24 | 0.18 | 21% | 19% | 19% | 15% |
+| Europe and Central Asia | 0.12 | 0.13 | 0.13 | 18% | 17% | 17% | 21% |
+| World | | | | 28% | 22% | 24% | 31% |
+
+*What it does not do.* Finding 2 hoped a pace for each region would explain the three regions where the IEA has far more fossil power. **It does the opposite**: every region's record is
+faster than the shared speed, so the gap widens, most of all in Africa and the Middle East (32% against 59%). The IEA expects those regions to slow down, for cheap gas
+and policy, and nothing in their record shows it yet. A three-year test cannot say who is right about 2050.
+
+*In its favour:* solar and wind reach 35% of the world's electricity in 2035, where the IEA's text puts Current Policies. With the one speed it was 31%, below what 0.12 was chosen to give.
 
 
 *2026-12-23.* Plan written with one session of research. It set out to replace a guess and found that the guess has a cause (finding 1), and that the

@@ -97,7 +97,7 @@ class Variant:
 
 
 def solar_wind_moved(inputs: WalkInputs, rule: ForwardRule, case: str, dials: tuple[str, ...]) -> Settings:
-    """Move solar and wind's named dials (``ceiling``, ``battery_hours``, ``rate``) to a case and leave the others."""
+    """Move solar and wind's named dials, such as ``ceiling`` or ``rate``, to a case and leave the others."""
     moved = forward_rule(load_forward_ledger(), case)
     return inputs, replace(rule, **{dial: getattr(moved, dial) for dial in dials})
 
@@ -152,9 +152,9 @@ NEED_MOVERS: dict[str, Callable[..., Settings]] = {
 def variants() -> tuple[Variant, ...]:
     """Return every assumption at its low and high case."""
     supply: dict[str, Callable[..., Settings]] = {
-        "Solar and wind": partial(solar_wind_moved, dials=("ceiling", "battery_hours", "rate")),
+        "Solar and wind": partial(solar_wind_moved, dials=("ceiling", "battery_hours", "rate", "own_pace")),
         "Solar and wind: how far storage lets them go": partial(solar_wind_moved, dials=("ceiling", "battery_hours")),
-        "Solar and wind: the speed alone": partial(solar_wind_moved, dials=("rate",)),
+        "Solar and wind: the speed alone": partial(solar_wind_moved, dials=("rate", "own_pace")),
         "Solar and wind: how fast they get cheaper": learning_moved,
         "Fusion": fusion_moved,
     }
