@@ -40,11 +40,12 @@ FIRST_YEAR: int = 2011
 LAST_YEAR: int = 2025
 CARRY_FORWARD_YEARS: int = 2
 
-# Installed capacity is kept, from the first year Ember reports it, for two uses: the technologies
-# that get a recipe from outside the table (engine/technology.py), and the fossil plants whose
-# age says how long they stand (engine/plant_stock.py).
+# Installed capacity is kept, from the first year Ember reports it, for three uses: the technologies
+# that get a recipe from outside the table (engine/technology.py), the fossil plants whose
+# age says how long they stand (engine/plant_stock.py), and the clean plants that run when sun and wind do not.
 RECIPE_SOURCES: tuple[str, ...] = ("Wind", "Solar")
 FOSSIL_SOURCES: tuple[str, ...] = ("Coal", "Gas", "Other fossil")
+CLEAN_FIRM_SOURCES: tuple[str, ...] = ("Hydro", "Nuclear", "Bioenergy", "Other renewables")
 CAPACITY_FIRST_YEAR: int = 2000
 CAPACITY_IPCC_VARIABLE: dict[str, str] = {
     "Electricity by wind": "Capacity|Electricity|Wind",
@@ -52,6 +53,10 @@ CAPACITY_IPCC_VARIABLE: dict[str, str] = {
     "Electricity by coal": "Capacity|Electricity|Coal",
     "Electricity by gas": "Capacity|Electricity|Gas",
     "Electricity by petroleum and other oil derivatives": "Capacity|Electricity|Oil",
+    "Electricity by hydro": "Capacity|Electricity|Hydro",
+    "Electricity by nuclear": "Capacity|Electricity|Nuclear",
+    "Electricity by biomass and waste": "Capacity|Electricity|Biomass",
+    "Electricity by Geothermal": "Capacity|Electricity|Geothermal",
 }
 
 SOURCE_NOTE: str = "Ember yearly electricity data"
@@ -277,8 +282,17 @@ def main() -> None:
         "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
         "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.\n" + KIND_TIER_NOTE,
     )
+    write_with_header(
+        capacity_ledger(regional_capacity(ember, load_country_regions(), sources, CLEAN_FIRM_SOURCES)),
+        BASELINE_DATA / "clean_firm_capacity.csv",
+        "Installed hydro, nuclear, bioenergy and geothermal plant by game region and year, from 2000.\n"
+        "Read by the report on plants kept and plants run (just power-pathways); the walk does not read it.\n"
+        "Geothermal is Ember's 'other renewables', and its capacity is missing for most countries.\n"
+        "Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,\n"
+        "by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.\n" + KIND_TIER_NOTE,
+    )
     world = generation.groupby("year")["twh"].sum()
-    print(f"Wrote {BASELINE_DATA}/electricity_generation, _observed and _capacity.csv, and fossil_capacity.csv")
+    print(f"Wrote {BASELINE_DATA}/electricity_generation, _observed and _capacity.csv, and the two plant tables")
     first, last = world.loc[FIRST_YEAR], world.loc[LAST_YEAR]
     print(f"World generation: {first:,.0f} TWh in {FIRST_YEAR}, {last:,.0f} TWh in {LAST_YEAR}")
 

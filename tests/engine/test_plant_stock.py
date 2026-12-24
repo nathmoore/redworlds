@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from redworlds.engine.plant_stock import fossil_by_fuel, standing_capacity
+from redworlds.engine.plant_stock import fossil_by_fuel, plants_kept, standing_capacity
 
 
 def test_plants_of_unknown_age_retire_evenly_over_one_life() -> None:
@@ -53,3 +53,9 @@ def test_less_needed_runs_every_plant_less_and_more_needed_builds_new() -> None:
 def test_new_plant_shares_must_sum_to_one() -> None:
     with pytest.raises(ValueError, match="sum to one"):
         fossil_by_fuel(1.0, {"coal": 1.0}, {"gas": 0.5})
+
+
+def test_plants_are_kept_for_the_hardest_hours_or_for_what_they_make() -> None:
+    """15 GW needed and 10 from elsewhere keeps 5 GW standing, unless 7 are running anyway."""
+    assert plants_kept(15.0, 10.0, fleet=3.0) == pytest.approx(5.0)
+    assert plants_kept(15.0, 10.0, fleet=7.0) == pytest.approx(7.0)

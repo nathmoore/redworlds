@@ -1,0 +1,736 @@
+step,region,year,variable,value,unit,ipcc_variable,status,kind,tier,source,licence
+# Installed hydro, nuclear, bioenergy and geothermal plant by game region and year, from 2000.
+# Read by the report on plants kept and plants run (just power-pathways); the walk does not read it.
+# Geothermal is Ember's 'other renewables', and its capacity is missing for most countries.
+# Derived from Ember yearly electricity data (https://ember-energy.org), CC BY 4.0,
+# by redworlds.jobs.prepare_electricity. Do not edit by hand; re-run the job.
+# kind: background follows a published path or the table as it stands. tier: committed = own row,
+# or computed from data committed here; read off = restated from a published report.
+electricity,Africa and Middle East,2000,Electricity by hydro,25.35,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2000,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2000,Electricity by biomass and waste,0.78,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2000,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by hydro,25.46,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by biomass and waste,0.81,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2001,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by hydro,26.06,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by biomass and waste,0.84,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2002,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by hydro,27.96,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by biomass and waste,0.85,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2003,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by hydro,29.92,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by biomass and waste,0.86,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2004,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by hydro,31.04,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by biomass and waste,0.94,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2005,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by hydro,31.91,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by biomass and waste,0.87,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2006,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by hydro,32.97,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by biomass and waste,0.89,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2007,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by hydro,33.17,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by biomass and waste,0.94,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2008,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by hydro,35.0,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by biomass and waste,0.99,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2009,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by hydro,36.51,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by nuclear,1.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by biomass and waste,1.08,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2010,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by hydro,36.92,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by biomass and waste,1.16,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2011,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by hydro,38.58,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by biomass and waste,1.29,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2012,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by hydro,40.21,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by biomass and waste,1.36,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2013,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by hydro,41.39,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by biomass and waste,1.44,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2014,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by hydro,41.43,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by biomass and waste,1.53,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2015,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by hydro,42.6,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by biomass and waste,1.61,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2016,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by hydro,45.01,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by biomass and waste,1.73,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2017,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by hydro,46.54,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by biomass and waste,1.85,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2018,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by hydro,47.46,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by nuclear,2.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by biomass and waste,1.86,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2019,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by hydro,48.29,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by nuclear,4.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by biomass and waste,1.88,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2020,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by hydro,48.81,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by nuclear,4.34,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by biomass and waste,1.98,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2021,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by hydro,50.9,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by nuclear,5.74,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by biomass and waste,1.99,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2022,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by hydro,52.86,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by nuclear,7.12,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by biomass and waste,2.22,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2023,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by hydro,54.87,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by nuclear,8.51,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by biomass and waste,2.31,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2024,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by hydro,58.86,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by nuclear,8.51,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by biomass and waste,2.31,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Africa and Middle East,2025,Electricity by Geothermal,0.04,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by hydro,238.23,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by nuclear,174.07,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by biomass and waste,8.03,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2000,Electricity by Geothermal,1.64,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by hydro,239.06,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by nuclear,175.13,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by biomass and waste,8.83,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2001,Electricity by Geothermal,1.79,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by hydro,240.43,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by nuclear,176.3,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by biomass and waste,9.26,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2002,Electricity by Geothermal,1.92,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by hydro,241.97,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by nuclear,175.03,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by biomass and waste,10.56,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2003,Electricity by Geothermal,2.34,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by hydro,243.91,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by nuclear,176.62,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by biomass and waste,11.97,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2004,Electricity by Geothermal,2.52,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by hydro,246.42,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by nuclear,175.71,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by biomass and waste,15.02,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2005,Electricity by Geothermal,2.72,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by hydro,247.33,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by nuclear,175.01,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by biomass and waste,16.74,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2006,Electricity by Geothermal,3.05,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by hydro,250.22,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by nuclear,173.92,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by biomass and waste,17.11,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2007,Electricity by Geothermal,2.96,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by hydro,252.3,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by nuclear,173.79,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by biomass and waste,18.41,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2008,Electricity by Geothermal,3.13,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by hydro,254.89,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by nuclear,174.22,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by biomass and waste,21.26,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2009,Electricity by Geothermal,3.35,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by hydro,257.89,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by nuclear,173.43,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by biomass and waste,23.21,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2010,Electricity by Geothermal,3.51,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by hydro,261.07,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by nuclear,173.81,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by biomass and waste,26.37,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2011,Electricity by Geothermal,3.77,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by hydro,267.38,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by nuclear,165.92,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by biomass and waste,27.77,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2012,Electricity by Geothermal,3.99,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by hydro,272.37,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by nuclear,165.7,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by biomass and waste,28.63,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2013,Electricity by Geothermal,4.49,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by hydro,274.88,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by nuclear,167.36,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by biomass and waste,29.23,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2014,Electricity by Geothermal,4.46,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by hydro,279.69,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by nuclear,166.65,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by biomass and waste,30.37,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2015,Electricity by Geothermal,4.85,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by hydro,284.32,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by nuclear,167.29,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by biomass and waste,31.17,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2016,Electricity by Geothermal,5.15,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by hydro,287.1,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by nuclear,166.25,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by biomass and waste,32.57,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2017,Electricity by Geothermal,5.3,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by hydro,289.58,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by nuclear,167.18,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by biomass and waste,35.48,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2018,Electricity by Geothermal,5.43,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by hydro,292.38,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by nuclear,167.05,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by biomass and waste,36.86,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2019,Electricity by Geothermal,5.52,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by hydro,296.58,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by nuclear,160.79,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by biomass and waste,36.84,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2020,Electricity by Geothermal,5.53,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by hydro,297.28,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by nuclear,160.99,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by biomass and waste,37.18,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2021,Electricity by Geothermal,5.35,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by hydro,300.75,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by nuclear,154.13,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by biomass and waste,38.7,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2022,Electricity by Geothermal,4.62,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by hydro,304.78,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by nuclear,150.63,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by biomass and waste,39.07,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2023,Electricity by Geothermal,4.71,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by hydro,303.49,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by nuclear,151.26,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by biomass and waste,40.29,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2024,Electricity by Geothermal,4.7,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by hydro,300.15,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by nuclear,135.63,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by biomass and waste,40.49,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Europe and Central Asia,2025,Electricity by Geothermal,4.71,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by hydro,130.41,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by nuclear,4.28,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by biomass and waste,5.4,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2000,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by hydro,132.23,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by nuclear,4.28,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by biomass and waste,6.24,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2001,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by hydro,134.56,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by biomass and waste,6.75,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2002,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by hydro,136.5,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by biomass and waste,7.18,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2003,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by hydro,139.7,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by biomass and waste,7.27,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2004,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by hydro,141.97,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by biomass and waste,7.76,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2005,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by hydro,144.69,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by biomass and waste,8.27,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2006,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by hydro,148.05,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by biomass and waste,8.93,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2007,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by hydro,148.97,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by biomass and waste,9.51,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2008,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by hydro,150.76,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by nuclear,4.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by biomass and waste,11.33,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2009,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by hydro,153.78,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by nuclear,4.62,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by biomass and waste,13.35,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2010,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by hydro,157.62,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by nuclear,4.62,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by biomass and waste,14.35,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2011,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by hydro,162.73,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by nuclear,4.62,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by biomass and waste,15.36,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2012,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by hydro,167.96,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by nuclear,4.61,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by biomass and waste,17.19,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2013,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by hydro,171.41,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by nuclear,5.12,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by biomass and waste,18.06,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2014,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by hydro,175.09,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by nuclear,5.33,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by biomass and waste,18.73,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2015,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by hydro,192.94,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by biomass and waste,19.66,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2016,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by hydro,194.4,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by biomass and waste,20.35,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2017,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by hydro,195.9,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by biomass and waste,20.64,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2018,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by hydro,197.73,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by biomass and waste,20.77,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2019,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by hydro,198.85,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by biomass and waste,21.33,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2020,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by hydro,199.17,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by biomass and waste,21.95,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2021,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by hydro,201.13,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by biomass and waste,22.83,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2022,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by hydro,201.42,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by biomass and waste,23.55,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2023,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by hydro,200.53,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by biomass and waste,23.96,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2024,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by hydro,201.18,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by nuclear,5.35,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by biomass and waste,24.89,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Latin America and the Caribbean,2025,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by hydro,82.33,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by nuclear,21.14,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by biomass and waste,1.23,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2000,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by hydro,85.91,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by nuclear,21.14,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by biomass and waste,1.27,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2001,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by hydro,89.39,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by nuclear,25.77,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by biomass and waste,1.83,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2002,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by hydro,98.22,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by nuclear,26.5,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by biomass and waste,1.99,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2003,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by hydro,108.56,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by nuclear,28.15,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by biomass and waste,2.05,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2004,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by hydro,120.11,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by nuclear,29.28,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by biomass and waste,2.14,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2005,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by hydro,132.42,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by nuclear,29.82,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by biomass and waste,2.69,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2006,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by hydro,147.77,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by nuclear,31.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by biomass and waste,3.18,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2007,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by hydro,170.45,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by nuclear,31.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by biomass and waste,3.46,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2008,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by hydro,190.09,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by nuclear,31.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by biomass and waste,4.79,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2009,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by hydro,206.72,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by nuclear,33.68,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by biomass and waste,2.56,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2010,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by hydro,222.35,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by nuclear,36.43,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by biomass and waste,2.91,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2011,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by hydro,237.26,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by nuclear,38.43,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by biomass and waste,3.7,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2012,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by hydro,267.05,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by nuclear,40.52,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by biomass and waste,4.62,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2013,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by hydro,290.92,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by nuclear,45.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by biomass and waste,5.39,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2014,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by hydro,304.86,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by nuclear,54.03,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by biomass and waste,6.35,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2015,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by hydro,313.99,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by nuclear,61.9,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by biomass and waste,8.15,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2016,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by hydro,323.05,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by nuclear,63.49,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by biomass and waste,10.0,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2017,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by hydro,330.98,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by nuclear,71.02,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by biomass and waste,11.1,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2018,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by hydro,336.47,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by nuclear,75.86,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by biomass and waste,13.81,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2019,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by hydro,347.46,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by nuclear,77.01,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by biomass and waste,17.87,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2020,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by hydro,363.33,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by nuclear,79.4,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by biomass and waste,19.48,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2021,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by hydro,376.54,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by nuclear,83.07,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by biomass and waste,20.25,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2022,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by hydro,379.46,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by nuclear,83.48,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by biomass and waste,21.17,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2023,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by hydro,386.2,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by nuclear,87.85,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by biomass and waste,21.44,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2024,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by hydro,391.03,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by nuclear,88.55,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by biomass and waste,21.62,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,Mainland East Asia,2025,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by hydro,30.84,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by nuclear,3.32,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by biomass and waste,0.62,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2000,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by hydro,32.1,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by nuclear,3.18,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by biomass and waste,0.69,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2001,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by hydro,32.23,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by nuclear,3.18,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by biomass and waste,0.75,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2002,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by hydro,35.5,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by nuclear,3.18,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by biomass and waste,0.88,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2003,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by hydro,37.85,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by nuclear,3.23,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by biomass and waste,1.03,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2004,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by hydro,40.24,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by nuclear,3.82,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by biomass and waste,1.22,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2005,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by hydro,42.35,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by nuclear,4.36,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by biomass and waste,1.5,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2006,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by hydro,44.35,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by nuclear,4.58,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by biomass and waste,1.8,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2007,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by hydro,45.19,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by nuclear,4.58,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by biomass and waste,2.49,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2008,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by hydro,45.42,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by nuclear,5.02,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by biomass and waste,2.78,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2009,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by hydro,46.62,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by nuclear,5.24,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by biomass and waste,3.4,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2010,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by hydro,48.41,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by nuclear,5.57,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by biomass and waste,3.91,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2011,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by hydro,49.29,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by nuclear,5.57,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by biomass and waste,4.15,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2012,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by hydro,50.82,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by nuclear,5.57,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by biomass and waste,4.41,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2013,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by hydro,52.25,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by nuclear,6.57,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by biomass and waste,5.3,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2014,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by hydro,54.14,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by nuclear,6.57,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by biomass and waste,5.74,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2015,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by hydro,54.8,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by nuclear,6.53,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by biomass and waste,9.21,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2016,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by hydro,57.01,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by nuclear,7.92,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by biomass and waste,9.73,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2017,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by hydro,60.26,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by nuclear,7.92,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by biomass and waste,10.5,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2018,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by hydro,61.29,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by nuclear,7.92,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by biomass and waste,10.59,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2019,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by hydro,62.01,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by nuclear,7.92,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by biomass and waste,10.88,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2020,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by hydro,63.52,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by nuclear,9.07,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by biomass and waste,10.9,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2021,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by hydro,64.92,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by nuclear,10.4,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by biomass and waste,10.94,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2022,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by hydro,65.53,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by nuclear,11.1,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by biomass and waste,10.99,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2023,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by hydro,67.32,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by nuclear,11.8,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by biomass and waste,11.46,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2024,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by hydro,68.93,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by nuclear,12.4,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by biomass and waste,11.49,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South Asia,2025,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by hydro,49.62,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by nuclear,45.25,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by biomass and waste,3.11,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2000,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by hydro,54.54,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by nuclear,45.91,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by biomass and waste,3.27,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2001,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by hydro,55.35,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by nuclear,45.91,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by biomass and waste,3.31,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2002,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by hydro,56.07,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by nuclear,45.74,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by biomass and waste,3.38,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2003,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by hydro,57.01,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by nuclear,47.12,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by biomass and waste,3.67,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2004,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by hydro,57.96,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by nuclear,49.58,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by biomass and waste,4.18,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2005,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by hydro,58.63,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by nuclear,49.47,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by biomass and waste,4.81,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2006,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by hydro,58.67,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by nuclear,49.47,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by biomass and waste,5.34,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2007,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by hydro,59.87,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by nuclear,47.94,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by biomass and waste,5.54,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2008,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by hydro,62.93,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by nuclear,48.85,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by biomass and waste,6.45,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2009,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by hydro,66.67,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by nuclear,48.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by biomass and waste,6.78,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2010,Electricity by Geothermal,0.0,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by hydro,69.46,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by nuclear,48.96,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by biomass and waste,7.32,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2011,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by hydro,74.13,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by nuclear,46.15,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by biomass and waste,6.36,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2012,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by hydro,77.58,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by nuclear,44.26,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by biomass and waste,6.88,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2013,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by hydro,80.33,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by nuclear,44.26,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by biomass and waste,7.67,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2014,Electricity by Geothermal,0.02,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by hydro,83.97,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by nuclear,42.05,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by biomass and waste,8.56,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2015,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by hydro,86.24,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by nuclear,41.48,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by biomass and waste,9.09,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2016,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by hydro,86.28,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by nuclear,39.13,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by biomass and waste,9.26,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2017,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by hydro,87.81,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by nuclear,38.04,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by biomass and waste,10.21,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2018,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by hydro,91.28,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by nuclear,33.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by biomass and waste,10.88,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2019,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by hydro,93.72,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by nuclear,33.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by biomass and waste,11.47,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2020,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by hydro,96.09,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by nuclear,33.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by biomass and waste,12.93,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2021,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by hydro,97.72,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by nuclear,33.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by biomass and waste,15.19,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2022,Electricity by Geothermal,0.01,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by hydro,98.35,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by nuclear,33.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by biomass and waste,15.83,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2023,Electricity by Geothermal,0.02,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by hydro,100.59,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by nuclear,33.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by biomass and waste,16.09,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2024,Electricity by Geothermal,0.02,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by hydro,100.68,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by nuclear,33.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by biomass and waste,16.98,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,South East Asia and Pacific Ocean,2025,Electricity by Geothermal,0.02,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by hydro,149.4,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by nuclear,108.47,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by biomass and waste,8.42,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2000,Electricity by Geothermal,1.31,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by hydro,148.84,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by nuclear,108.77,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by biomass and waste,8.73,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2001,Electricity by Geothermal,1.25,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by hydro,151.79,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by nuclear,109.27,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by biomass and waste,8.93,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2002,Electricity by Geothermal,1.25,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by hydro,152.25,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by nuclear,109.82,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by biomass and waste,9.3,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2003,Electricity by Geothermal,1.22,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by hydro,151.9,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by nuclear,112.44,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by biomass and waste,9.58,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2004,Electricity by Geothermal,1.1,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by hydro,152.92,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by nuclear,113.34,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by biomass and waste,9.57,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2005,Electricity by Geothermal,1.08,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by hydro,154.05,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by nuclear,113.68,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by biomass and waste,9.86,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2006,Electricity by Geothermal,1.09,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by hydro,154.72,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by nuclear,113.62,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by biomass and waste,10.51,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2007,Electricity by Geothermal,1.11,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by hydro,155.85,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by nuclear,114.1,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by biomass and waste,10.65,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2008,Electricity by Geothermal,1.11,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by hydro,156.72,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by nuclear,113.66,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by biomass and waste,10.92,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2009,Electricity by Geothermal,1.11,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by hydro,157.41,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by nuclear,113.83,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by biomass and waste,11.16,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2010,Electricity by Geothermal,1.11,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by hydro,157.75,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by nuclear,114.08,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by biomass and waste,11.34,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2011,Electricity by Geothermal,1.12,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by hydro,157.8,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by nuclear,115.26,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by biomass and waste,12.15,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2012,Electricity by Geothermal,1.1,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by hydro,158.24,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by nuclear,113.27,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by biomass and waste,13.23,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2013,Electricity by Geothermal,1.11,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by hydro,158.69,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by nuclear,112.6,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by biomass and waste,13.83,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2014,Electricity by Geothermal,1.12,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by hydro,162.6,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by nuclear,112.7,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by biomass and waste,14.35,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2015,Electricity by Geothermal,1.12,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by hydro,163.8,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by nuclear,113.6,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by biomass and waste,14.34,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2016,Electricity by Geothermal,1.12,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by hydro,164.3,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by nuclear,113.66,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by biomass and waste,14.4,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2017,Electricity by Geothermal,1.12,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by hydro,165.12,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by nuclear,112.77,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by biomass and waste,14.19,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2018,Electricity by Geothermal,1.12,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by hydro,165.02,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by nuclear,111.46,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by biomass and waste,13.48,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2019,Electricity by Geothermal,1.06,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by hydro,165.02,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by nuclear,109.01,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by biomass and waste,13.37,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2020,Electricity by Geothermal,1.06,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by hydro,167.14,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by nuclear,108.64,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by biomass and waste,12.95,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2021,Electricity by Geothermal,1.06,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by hydro,167.89,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by nuclear,107.75,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by biomass and waste,12.76,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2022,Electricity by Geothermal,1.03,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by hydro,167.8,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by nuclear,108.38,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by biomass and waste,12.52,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2023,Electricity by Geothermal,0.99,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by hydro,167.65,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by nuclear,109.5,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by biomass and waste,12.54,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2024,Electricity by Geothermal,0.89,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by hydro,168.28,GW,Capacity|Electricity|Hydro,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by nuclear,109.56,GW,Capacity|Electricity|Nuclear,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by biomass and waste,12.39,GW,Capacity|Electricity|Biomass,ready,background,committed,Ember yearly electricity data,CC BY 4.0
+electricity,USA and Canada,2025,Electricity by Geothermal,0.89,GW,Capacity|Electricity|Geothermal,ready,background,committed,Ember yearly electricity data,CC BY 4.0

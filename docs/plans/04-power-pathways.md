@@ -114,7 +114,7 @@ Five questions, each a part that can start crude and be swapped later
 | How much *can* solar and wind supply here? | `usable_share(region, year)` | 75% | A table: hours of batteries to share | Grids between countries, long storage, real demand hour by hour |
 | How fast *does* it get built? | `logistic_share` | One speed everywhere | A speed per region, from its own record | Fuel prices, policy, public support |
 | What clean firm supply is there? | `clean_firm_twh` | Population, a world multiplier, flat | A path for each source, capped by what the region has | Costs, building times, dry years |
-| Which fossil plants are *kept*? | `firm_capacity_gw` | Not asked | A fixed amount of firm plant per unit of use | Hardest hours by region, plant ages |
+| Which fossil plants are *kept*? | `firm_power.firm_table` | Not asked | A fixed amount of firm plant per unit of use | Hardest hours by region, plant ages |
 | How much do they *run*? | `forward_generation_mix` | What is left | What is left, checked against plants kept | Fuel prices |
 
 **The seam.** In `jobs/electricity_forward.py`, `forward_generation` calls `logistic_share(start_share, rule.ceiling, rule.rate, …)`. The
@@ -190,7 +190,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
   *Default:* fit on Ember; use the IEA and IAEA only to compare.
 - [x] **3 · A pace for each region.** *Done 2026-12-23, with a halfway pace and not the default below; the result is in the [log](#session-log).* Fit solar and wind's speed on each region's 2015–2025. *Done when:* all seven speeds are printed beside the one we use, with
   what each does to 2050. *Default:* use a region's own speed only where it predicts the last three years better than the shared one.
-- [ ] **4 · Plants kept, plants run.** Hold firm plant at today's 2.1 GW for each GW of average use, met by hydro, nuclear, batteries and fossil. Report how many
+- [x] **4 · Plants kept, plants run.** *Done 2026-12-24, with each region's own ratio and not 2.1; the result is in the [log](#session-log).* Hold firm plant at today's 2.1 GW for each GW of average use, met by hydro, nuclear, batteries and fossil. Report how many
   fossil plants that keeps and how many hours they run. *Done when:* no region is short, and the hours are printed. *Default:* it reports and does not change the mix.
 - [ ] **5 · Four pathways, side by side.** *Done when:* one command prints each pathway's mix, by region, in 2035, 2050 and 2100, beside its
   published relative. This is the electricity rule alone, seconds and not a full solve.
@@ -204,7 +204,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 - [ ] **7 · Nuclear and small reactors.** Start, speed and ceiling by region, checked against the fastest years on record. *Default:* the IEA's Current Policies pace.
 - [ ] **8 · New geothermal.** The fifth pathway. *Default:* none in the baseline.
 - [ ] **9 · Plant ages from Global Energy Monitor.** *Done when:* retirements by region come from real start years. *Default:* the ages built from Ember's yearly capacity.
-- [ ] **10 · The hardest hours.** Replace the flat 2.1 with a figure per region, starting with the USA. *Default:* 2.1.
+- [ ] **10 · The hardest hours.** Replace today's plant per unit of use (task 4) with what the hardest hours need, starting with the USA. *Default:* today's ratio.
 
 - [ ] **14 · What a new plant really replaces.** Raised by Nathan, 2026-12-23. A tape that builds power replaces one TWh of fossil power with each TWh it makes
   (plan 03, task 36). In life it depends on *when* the plant runs and on what is already there. Nuclear runs day and night, all year, so it replaces fossil
@@ -333,6 +333,24 @@ faster than the shared speed, so the gap widens, most of all in Africa and the M
 and policy, and nothing in their record shows it yet. A three-year test cannot say who is right about 2050.
 
 *In its favour:* solar and wind reach 35% of the world's electricity in 2035, where the IEA's text puts Current Policies. With the one speed it was 31%, below what 0.12 was chosen to give.
+
+*2026-12-24.*
+
+**Task 4, done.** `just power-pathways` now also prints how many fossil plants each region keeps and how much they run (`jobs/firm_power.py`). It reports and changes nothing.
+
+*Not 2.1.* That figure set the IEA's plant against the IEA's demand. On Ember's figures the world has 1.77 GW of firm plant for each GW of average use, and
+the regions 1.58 (Mainland East Asia) to 2.15 (Latin America). Each region keeps its own.
+
+| World | 2025 | 2035 | 2050 | 2100 |
+|---|---|---|---|---|
+| Fossil plants the walk has, for what they make, GW | 4,600 | 4,500 | 3,500 | 3,600 |
+| Fossil plants to keep, if batteries count in full, GW | 4,600 | 5,100 | 5,100 | 4,600 |
+| Fossil plants to keep, if batteries do not count, GW | 4,600 | 6,000 | 7,900 | 14,200 |
+| Share of the year they run | 45% | 32 to 37% | 18 to 28% | 11 to 35% |
+
+*What it says.* In 2050 the world makes a third less fossil power than today and still needs more fossil plants standing. The IEA's Current Policies have 5,700 GW in 2050, inside our range. So
+the walk is 1,600 to 4,400 GW short of backup plant that year: it counts what those plants burn (almost nothing) and not that somebody has to build and keep them. Six of the seven
+regions are short; Mainland East Asia is not, if batteries count. By 2100 the answer depends almost wholly on what a battery is worth in a still winter week, which is task 10.
 
 
 *2026-12-23.* Plan written with one session of research. It set out to replace a guess and found that the guess has a cause (finding 1), and that the

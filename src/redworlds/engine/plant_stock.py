@@ -61,6 +61,17 @@ def _close_oldest(built: Mapping[int, float], amount: float) -> dict[int, float]
     return result
 
 
+def plants_kept(firm_needed: float, other_firm: float, fleet: float) -> float:
+    """Return the fossil plant a region keeps: what it runs anyway, or more where firm plant would fall short.
+
+    Args:
+        firm_needed: Firm plant needed in all, so that the hardest hours are covered.
+        other_firm: Firm plant that is not fossil.
+        fleet: Fossil plant the region has for the electricity it makes with it.
+    """
+    return max(fleet, firm_needed - other_firm)
+
+
 def fossil_by_fuel(
     needed: float, standing: Mapping[str, float], new_plant_shares: Mapping[str, float]
 ) -> dict[str, float]:

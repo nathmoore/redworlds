@@ -1,7 +1,8 @@
 """Report: the electricity rule's mix by region, for each case, in seconds and with no walk.
 
 ``just forward-electricity`` walks the whole table to read power's CO2. This reads the rule alone: what
-generates each region's electricity in 2035, 2050 and 2100, and the hours of battery and the ceiling behind it. It
+generates each region's electricity in 2035, 2050 and 2100, the hours of battery and the ceiling behind it, how fast
+each region builds, and how many fossil plants are kept beside how many run. It
 is where a change to the rule is looked at first.
 
 Run with ``just power-pathways``.
@@ -29,9 +30,16 @@ from redworlds.jobs.electricity_forward import (
     solar_wind_rate,
     usable_share,
 )
+from redworlds.jobs.firm_power import firm_table, load_clean_firm_capacity
 from redworlds.jobs.prepare_usable_solar_wind import usable_source
 from redworlds.jobs.technology_recipes import WORLD
-from redworlds.jobs.walk_baseline import WalkInputs, electricity_need, load_walk_inputs, with_forward_electricity
+from redworlds.jobs.walk_baseline import (
+    WalkInputs,
+    electricity_need,
+    grid_inputs,
+    load_walk_inputs,
+    with_forward_electricity,
+)
 
 REPORT_YEARS: tuple[int, ...] = (2035, 2050, 2100)
 OTHER_CLEAN: str = "Other clean"
@@ -89,6 +97,21 @@ def pace_table(inputs: WalkInputs, rule: ForwardRule, year: int = 2050) -> pd.Da
     return pd.DataFrame(columns).reindex([*regions, WORLD])
 
 
+def kept_table(inputs: WalkInputs, rule: ForwardRule) -> pd.DataFrame:
+    """Return firm plant in GW, and how much of the year fossil plants run in %, by year and region."""
+    firm = firm_table(
+        case_generation(inputs, rule),
+        rule,
+        grid_inputs(inputs).fossil_capacity,
+        load_clean_firm_capacity(),
+        REPORT_YEARS,
+    )
+    runs = [column for column in firm.columns if column.startswith("runs_")]
+    firm[runs] *= 100
+    by_year = firm.drop(columns="fossil_twh").swaplevel().sort_index(level="year", sort_remaining=False)
+    return by_year.round(0).astype(int)
+
+
 def case_generation(inputs: WalkInputs, rule: ForwardRule) -> pd.DataFrame:
     """Return the record's generation with one case's forward years after it."""
     return with_forward_electricity(inputs, rule).generation
@@ -109,6 +132,8 @@ def main() -> None:
         print(shares.assign(**{TOTAL: mix[TOTAL].round(0).astype(int)}).to_string())
     print("\nHow fast each region builds solar and wind (a year), and its fossil share for each choice, central case:")
     print(pace_table(inputs, forward_rule(ledger)).round(2).to_string())
+    print("\nPlants kept and plants run, GW and % of the year, central case (jobs/firm_power.py):")
+    print(kept_table(inputs, forward_rule(ledger)).to_string())
     need = total_demand(electricity_need(inputs, forward_rule(ledger)))
     print(f"\nNeed, world, TWh: {need.sum(axis='columns').loc[[RECORD_LAST_YEAR, *REPORT_YEARS]].round(0).to_dict()}")
 

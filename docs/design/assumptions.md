@@ -685,6 +685,9 @@ record each time the walk loads, so a changed number is one edit.
   capacity was added since 2000 (Ember); what stood in 2000 is taken to be evenly aged.
   Plants run at their 2025 hours, all less when less is needed. New ones are split between
   coal, gas and oil like the region's additions since 2015.
+- **Backup plants are counted in a report and not built in the walk** (2026-12-24, [plan 04](../plans/04-power-pathways.md), task 4). If each region keeps as much
+  firm plant for its use as in 2025, the world needs 5,100 to 7,900 GW of fossil plant in 2050, by whether batteries count, and the walk has 3,500. The rest
+  would seldom run, so little CO₂ is missing; the steel, concrete and money are.
 - **Extra need burns fossil fuel.** Clean supply is planned for the walk's own need. A need
   handed in beside it moves fossil generation one for one
   (`electricity_forward.forward_generation`, `clean_planned_for`).

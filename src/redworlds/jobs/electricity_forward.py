@@ -135,6 +135,7 @@ class ForwardRule:
         own_pace: Weight on the region's own rate, fitted to its record; the shared one has the rest.
         own_pace_since: The first year of the record that rate is fitted to.
         battery_hours: {year: hours of average use the world's batteries hold}.
+        battery_hours_per_gw: Hours a battery gives at full power; read by the report in ``jobs/firm_power.py``.
         usable: {region: {battery hours: share of the need solar and wind can meet}}.
         nuclear_multipliers: {year: world nuclear generation over 2025}; 2025 is 1.
         nuclear_to_plants: Share of the added nuclear that goes where plants are; the rest follows need.
@@ -151,6 +152,7 @@ class ForwardRule:
     own_pace: float
     own_pace_since: int
     battery_hours: dict[int, float]
+    battery_hours_per_gw: float
     usable: UsableShares
     nuclear_multipliers: dict[int, float]
     nuclear_to_plants: float
@@ -238,6 +240,7 @@ def forward_rule(
         own_pace=_value(ledger, f"solar_wind_own_pace_{case}"),
         own_pace_since=int(_value(ledger, "solar_wind_own_pace_since")),
         battery_hours=_by_year(ledger, f"battery_hours_{case}"),
+        battery_hours_per_gw=_value(ledger, "battery_hours_per_gw"),
         usable=load_usable_solar_wind() if usable is None else usable,
         nuclear_multipliers={RECORD_LAST_YEAR: 1.0} | _by_year(ledger, "nuclear_multiplier"),
         nuclear_to_plants=_value(ledger, "new_nuclear_where_plants_are"),

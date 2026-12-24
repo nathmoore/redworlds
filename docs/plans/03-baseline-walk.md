@@ -15,6 +15,14 @@ research and the record of earlier sessions are in three companion files, listed
 > **Unticked boxes below are history, not work.** This plan is closed: do not treat it as a to-do list or try to finish it. What it left
 > open is in [`../backlog.md`](../backlog.md) § *The baseline walk: what it leaves out*, and electricity carries on in [plan 04](04-power-pathways.md).
 
+**For Nathan: four things, none of them blocking** (kept current by plan 04's sessions; 2026-12-24).
+
+1. **How clean is a world with no new policy?** Fossil plants make 24% of the world's electricity in 2050 at the pace now in use; the IEA has 31% if policy stays as it is
+   and 23% if announced plans happen. The choice is set out at the top of [plan 04](04-power-pathways.md). *Until then:* 24%.
+2. **Does the game open in 2040 or 2050?** *Until then:* both tables are kept.
+3. **Smart Grid:** five years to build, or working from the first year? **And are the suggested roundings of the tins right?** *Until then:* from the first year, and as suggested.
+4. **May the commits be pushed?** *Until then:* they are only on Nathan's machine.
+
 **Deferred topics.** What else was in play, one line each, written to be pasted into a new conversation:
 
 - Methane and nitrous oxide after 2011: every tape is measured in CO₂e, and these gases have no rule yet, which favours tapes that cut goods.

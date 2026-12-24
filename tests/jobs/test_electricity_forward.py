@@ -54,6 +54,7 @@ RULE = ForwardRule(
     own_pace=0.0,
     own_pace_since=2015,
     battery_hours={2025: 0.0},
+    battery_hours_per_gw=3.0,
     usable={WORLD: {0.0: 0.75}},
     nuclear_multipliers={2025: 1.0, 2035: 1.5, 2050: 2.0},
     nuclear_to_plants=0.5,
