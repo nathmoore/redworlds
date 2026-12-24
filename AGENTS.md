@@ -126,7 +126,7 @@ just prepare-spending      # rebuild the income-elasticity table from the Bjelle
 just hindcast-electricity  # baseline walk: electricity-only run against the cached world
 just hindcast-walk         # baseline walk: every built step, against observed CO2
 just hindcast-sectors      # baseline walk: where the remaining gap sits, by sector and region
-just power-pathways        # what generates each region's electricity in each case, from the rule alone: a second
+just power-pathways        # five named pathways for electricity, by region, from the rule alone: seconds
 just walkthrough           # docs/walkthrough.md as a web page, in data/exports/
 just prepare-sector-co2    # rebuild data/baseline/sector_co2.csv from the raw CEDS download
 just prepare-materials     # rebuild the steel and cement record from the raw downloads

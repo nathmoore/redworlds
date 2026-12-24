@@ -1,9 +1,12 @@
-"""Report: the electricity rule's mix by region, for each case, in seconds and with no walk.
+"""Report: the electricity rule's mix by region, for each named pathway, in seconds and with no walk.
 
 ``just forward-electricity`` walks the whole table to read power's CO2. This reads the rule alone: what
 generates each region's electricity in 2035, 2050 and 2100, the hours of battery and the ceiling behind it, how fast
 each region builds, and how many fossil plants are kept beside how many run. It
 is where a change to the rule is looked at first.
+
+A **pathway** is one setting of the rule's dials, named in ``data/baseline/power_pathways.csv``. The first is the walk's
+own. Each stands beside a published path, as a comparison and not a target.
 
 Run with ``just power-pathways``.
 
@@ -12,13 +15,13 @@ References:
 """
 
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from redworlds.jobs.electricity_demand import total_demand
 from redworlds.jobs.electricity_forward import (
-    CASES,
     FOSSIL,
     HYDRO,
     NUCLEAR,
@@ -31,7 +34,8 @@ from redworlds.jobs.electricity_forward import (
     usable_share,
 )
 from redworlds.jobs.firm_power import firm_table, load_clean_firm_capacity
-from redworlds.jobs.prepare_usable_solar_wind import usable_source
+from redworlds.jobs.prepare_electricity import BASELINE_DATA
+from redworlds.jobs.prepare_usable_solar_wind import UsableShares, usable_source
 from redworlds.jobs.technology_recipes import WORLD
 from redworlds.jobs.walk_baseline import (
     WalkInputs,
@@ -41,6 +45,7 @@ from redworlds.jobs.walk_baseline import (
     with_forward_electricity,
 )
 
+PATHWAYS_FILE = BASELINE_DATA / "power_pathways.csv"
 REPORT_YEARS: tuple[int, ...] = (2035, 2050, 2100)
 OTHER_CLEAN: str = "Other clean"
 GROUPS: dict[str, tuple[str, ...]] = {
@@ -113,29 +118,71 @@ def kept_table(inputs: WalkInputs, rule: ForwardRule) -> pd.DataFrame:
 
 
 def case_generation(inputs: WalkInputs, rule: ForwardRule) -> pd.DataFrame:
-    """Return the record's generation with one case's forward years after it."""
+    """Return the record's generation with one rule's forward years after it."""
     return with_forward_electricity(inputs, rule).generation
 
 
+def load_pathways(path: Path = PATHWAYS_FILE) -> pd.DataFrame:
+    """Load the named pathways, one row each by name; the first is the one the walk uses."""
+    return pd.read_csv(path, comment="#").set_index("pathway")
+
+
+def pathway_rule(ledger: pd.DataFrame, settings: pd.Series, usable: UsableShares | None = None) -> ForwardRule:
+    """Return the forward rule for one pathway: a case for each dial, and nuclear's own path where it gives one."""
+    speed, storage, ceiling = (
+        forward_rule(ledger, str(settings[dial]), usable=usable) for dial in ("speed", "storage", "ceiling")
+    )
+    nuclear = {
+        year: float(settings[f"nuclear_{year}"]) for year in (2035, 2050) if pd.notna(settings[f"nuclear_{year}"])
+    }
+    central = forward_rule(ledger, usable=usable)
+    return replace(
+        central,
+        rate=speed.rate,
+        own_pace=speed.own_pace,
+        battery_hours=storage.battery_hours,
+        ceiling=ceiling.ceiling,
+        nuclear_multipliers=central.nuclear_multipliers | nuclear,
+    )
+
+
 def main() -> None:
-    """Print each case's ceiling and mix."""
+    """Print the pathways side by side, then the one in use in full."""
     inputs = load_walk_inputs()
     ledger = load_forward_ledger()
+    pathways = load_pathways()
+    rules = {str(name): pathway_rule(ledger, settings) for name, settings in pathways.iterrows()}
+    mixes = {name: mix_table(case_generation(inputs, rule)) for name, rule in rules.items()}
+    in_use = next(iter(rules))
     print(f"What solar and wind can supply is read from {usable_source()}.")
-    for case in CASES:
-        rule = forward_rule(ledger, case)
-        mix = mix_table(case_generation(inputs, rule))
-        shares = (100 * mix.drop(columns=TOTAL)).round(0).astype(int)
-        print(f"\n=== {case} ===\nThe most of what other clean supply leaves that solar and wind can reach:")
-        print(ceiling_table(rule, [*sorted(set(inputs.generation["region"])), WORLD]).round(2).to_string())
-        print("\nShare of generation, %, and TWh:")
-        print(shares.assign(**{TOTAL: mix[TOTAL].round(0).astype(int)}).to_string())
-    print("\nHow fast each region builds solar and wind (a year), and its fossil share for each choice, central case:")
-    print(pace_table(inputs, forward_rule(ledger)).round(2).to_string())
-    print("\nPlants kept and plants run, GW and % of the year, central case (jobs/firm_power.py):")
-    print(kept_table(inputs, forward_rule(ledger)).to_string())
-    need = total_demand(electricity_need(inputs, forward_rule(ledger)))
+
+    world = pd.concat({name: mix.xs(WORLD, level="region").loc[list(REPORT_YEARS)] for name, mix in mixes.items()})
+    print(f"\n=== The pathways side by side ('{in_use}' is the walk's) ===\nWorld, share of generation, %:")
+    print(_percent(world.drop(columns=TOTAL)).to_string())
+    print("\nBeside a published path, 2050, %:")
+    ours = world.xs(2050, level=1)[["Solar and wind", "Fossil"]]
+    theirs = pathways[["relative_solar_wind_2050", "relative_fossil_2050"]]
+    print((100 * ours.join(theirs)).round(0).join(pathways["relative"]).to_string(na_rep="-"))
+    print("\nFossil share by region, %:")
+    fossil = pd.DataFrame({name: mix["Fossil"] for name, mix in mixes.items()})
+    print(_percent(fossil.loc[list(REPORT_YEARS)]).to_string())
+
+    rule, mix = rules[in_use], mixes[in_use]
+    print(f"\n=== {in_use} ===\nThe most of what other clean supply leaves that solar and wind can reach:")
+    print(ceiling_table(rule, [*sorted(set(inputs.generation["region"])), WORLD]).round(2).to_string())
+    print("\nShare of generation, %, and TWh:")
+    print(_percent(mix.drop(columns=TOTAL)).assign(**{TOTAL: mix[TOTAL].round(0).astype(int)}).to_string())
+    print("\nHow fast each region builds solar and wind (a year), and its fossil share for each choice:")
+    print(pace_table(inputs, rule).round(2).to_string())
+    print("\nPlants kept and plants run, GW and % of the year (jobs/firm_power.py):")
+    print(kept_table(inputs, rule).to_string())
+    need = total_demand(electricity_need(inputs, rule))
     print(f"\nNeed, world, TWh: {need.sum(axis='columns').loc[[RECORD_LAST_YEAR, *REPORT_YEARS]].round(0).to_dict()}")
+
+
+def _percent(shares: pd.DataFrame) -> pd.DataFrame:
+    """Return shares as whole per cent."""
+    return (100 * shares).round(0).astype(int)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+pathway,speed,storage,ceiling,nuclear_2035,nuclear_2050,why,relative,relative_solar_wind_2050,relative_fossil_2050,source
+# Named pathways for the supply of electricity after 2025: each is one setting of the dials in
+# data/baseline/electricity_forward.csv, compared by `just power-pathways` (redworlds.jobs.power_pathways).
+# The first is the one the walk uses. The others show what else could happen, and are read by the report alone.
+#
+# speed, storage, ceiling: which case (low, central, high) of that file each dial takes. speed moves the shared rate and the
+#   weight on a region's own.
+# nuclear_2035, nuclear_2050: world nuclear generation over 2025; empty = that file's.
+# relative: a published path it sits beside, with that path's shares of world generation in 2050. A comparison, never a target
+#   or an input; a few figures are cited, whatever the source's licence. Shares are our arithmetic on its tables.
+# Hand-entered. The settings are this project's own, CC BY-SA 4.0.
+Keeps climbing,central,central,central,,,"Each region goes on building at a pace halfway between its own record and one shared by all","IEA Stated Policies",0.50,0.23,"IEA World Energy Outlook 2026, table A.3a (CC BY-NC-SA 4.0), cited"
+Frozen policy,low,central,central,,,"No new policy: every region slows to one shared speed, the lowest. Batteries grow as the IEA's Current Policies has them","IEA Current Policies",0.44,0.31,"IEA World Energy Outlook 2026, table A.3a (CC BY-NC-SA 4.0), cited. CMIP7 Medium: 0.54 and 0.30 (plan 03, R27)"
+Fast storage,high,high,high,,,"The world's pace of 2011-2025 kept up, and four hours of battery by 2050","Way et al. 2022, fast transition",0.90,0.00,"Way et al. 2022, https://doi.org/10.1016/j.joule.2022.08.009 (CC BY 4.0), as read in plan 03, R27"
+Nuclear-heavy,central,central,central,1.74,2.75,"Nuclear is built at the pace of the IEA's net-zero path: 31 GW a year to 2035, then to between the IAEA's high case (2.6 times today's GW) and the IEA's net zero (2.9)","IAEA high case, for nuclear only",,,"IAEA Reference Data Series No. 1, 2025 edition, table 5; IEA World Energy Outlook 2026, table A.3; both cited"
+Gas stays,low,low,low,,,"Building slows and stops at 60% of what other clean supply leaves, batteries stop at 2035's hours, and gas fills the rest","US EIA reference case",,0.42,"US Energy Information Administration, reference case (public domain), as read in plan 03, R27"

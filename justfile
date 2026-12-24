@@ -118,7 +118,7 @@ fit-intensity:
 forward-electricity:
     uv run --python=3.13 python -m redworlds.jobs.forward_electricity
 
-# What generates each region's electricity in each case, from the rule alone: about a second
+# Five named pathways for electricity side by side, by region, from the rule alone: seconds
 power-pathways:
     uv run --python=3.13 python -m redworlds.jobs.power_pathways
 

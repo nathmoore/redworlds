@@ -19,19 +19,20 @@ simple version kept as the thing to beat. Drop any that stop serving the intent.
 
 ---
 
-## For Nathan: one choice, nothing is waiting on it
+## For Nathan: checkpoint A, one choice
 
-**How fast do solar and wind grow in the baseline?** It decides how much fossil power is left for the tapes to replace.
+**Which of two worlds is the baseline?** It decides how much fossil power is left for the tapes to replace. Nothing is waiting on it: the walk uses the first until you say.
 
-| | Fossil share of the world's electricity in 2050 | Sits beside |
-|---|---|---|
-| One slow speed everywhere (the rule until task 3) | 28% | Between the IEA's two |
-| **Halfway to each region's own speed (in use now)** | 24% | IEA Stated Policies, 23%: announced plans happen |
-| Slowed to match a frozen policy | 31% | IEA Current Policies, 31%; CMIP7 *Medium*, 30% |
+| | What it says | Fossil share of the world's electricity, 2035 / 2050 / 2100 | Sits beside |
+|---|---|---|---|
+| **Keeps climbing** (in use) | Regions go on building solar and wind about as they have been | 41 / 24 / 17% | IEA Stated Policies: 23% in 2050, if announced plans happen |
+| **Frozen policy** | No new policy, so every region slows to one low speed | 46 / 32 / 18% | IEA Current Policies: 31% in 2050. CMIP7 *Medium*: 30%, then 19% in 2100 |
 
-*Why halfway is in use:* it predicts the last few years best, and you chose on 2026-11-15 to keep solar and wind climbing as they have been. *Why you
-might not want it:* the baseline is meant to be a world with no new policy, and the sources that describe that world have more fossil power. It is one row to
-change. This is question 1 [below](#questions-and-what-we-do-meanwhile), and checkpoint A.
+*For the first:* it predicts the last few years best, and you chose on 2026-11-15 to keep solar and wind climbing. *For the second, which the agent would pick:* the baseline is
+meant to be a world where nobody does anything new, everything else in the walk is set beside *Medium*, and it lands near the published figures by region too (Africa and the
+Middle East 54%, where the IEA has 59% and the first has 32%). By 2100 the two meet. Changing it is two rows and a new run.
+
+**And at the same checkpoint: which piece deserves depth?** The agent's order: what a TWh from a new plant really replaces (task 14), then the hardest hours (task 10).
 
 ---
 
@@ -140,7 +141,7 @@ Start, speed and ceiling, as in [How the walk models technology change](../desig
 
 ## The pathways
 
-Each is one setting of the same dials. **Only the first is the baseline.** The rest are for the sensitivity report, and show the room a tape has.
+*As planned; what was built, with its names and settings, is in the [log](#session-log), task 5.* Each is one setting of the same dials. **Only the first is the baseline.** The rest are for the sensitivity report, and show the room a tape has.
 
 | Pathway | Batteries, hours of use: 2035, 2050, 2100 | Solar and wind | Nuclear in 2050 | Fossil | Published relative |
 |---|---|---|---|---|---|
@@ -192,7 +193,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
   what each does to 2050. *Default:* use a region's own speed only where it predicts the last three years better than the shared one.
 - [x] **4 · Plants kept, plants run.** *Done 2026-12-24, with each region's own ratio and not 2.1; the result is in the [log](#session-log).* Hold firm plant at today's 2.1 GW for each GW of average use, met by hydro, nuclear, batteries and fossil. Report how many
   fossil plants that keeps and how many hours they run. *Done when:* no region is short, and the hours are printed. *Default:* it reports and does not change the mix.
-- [ ] **5 · Four pathways, side by side.** *Done when:* one command prints each pathway's mix, by region, in 2035, 2050 and 2100, beside its
+- [x] **5 · Four pathways, side by side.** *Done 2026-12-24, and there are five; the result is in the [log](#session-log).* *Done when:* one command prints each pathway's mix, by region, in 2035, 2050 and 2100, beside its
   published relative. This is the electricity rule alone, seconds and not a full solve.
 
 **Checkpoint A (Nathan):** which pathway is the baseline, and which piece deserves depth.
@@ -227,7 +228,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 
 | | Question | Default | If the answer is different | To undo |
 |---|---|---|---|---|
-| 1 | **For Nathan, at checkpoint A.** Should the baseline follow frozen policy strictly (31% fossil in 2050), or keep solar and wind climbing as they have been (24% since task 3)? | Keep them climbing, as decided 2026-11-15 | 7 points of fossil power in 2050. The 60% and 75% runs, 11 points apart, differ by 3.9 Gt of world CO₂ | Easy: one row |
+| 1 | **For Nathan, at checkpoint A.** Should the baseline follow frozen policy strictly (31% fossil in 2050), or keep solar and wind climbing as they have been (24% since task 3)? Set out at the [top](#for-nathan-checkpoint-a-one-choice). | Keep them climbing, as decided 2026-11-15 | 7 points of fossil power in 2050. The 60% and 75% runs, 11 points apart, differ by 3.9 Gt of world CO₂ | Easy: one row |
 | 2 | How is the atlas data used, when its code repository states no licence? | **Settled by the rule we have** (`AGENTS.md`, sources, rule 2), 2026-12-23: treat it as not open. The download and the table made from it stay out of git, as the OECD's growth file does. The repo carries a stand-in: the world's average, six rounded figures of our own arithmetic. (Ember's own report prints only one of them, 90% at about 12 hours, so it could not serve alone, as first written here) | If Ember adds a licence, the table can be committed | Easy |
 | 3 | Does storage keep growing after 2050? No frozen-policy source says | Yes, slowly: 4 hours in 2100, our own assumption | Each doubling of hours is worth about 4 to 6 points | Easy |
 | 4 | May a region's dials differ because it has cheap gas? | Yes, through its own record, not by hand | One speed for all, as now | Easy |
@@ -351,6 +352,26 @@ the regions 1.58 (Mainland East Asia) to 2.15 (Latin America). Each region keeps
 *What it says.* In 2050 the world makes a third less fossil power than today and still needs more fossil plants standing. The IEA's Current Policies have 5,700 GW in 2050, inside our range. So
 the walk is 1,600 to 4,400 GW short of backup plant that year: it counts what those plants burn (almost nothing) and not that somebody has to build and keep them. Six of the seven
 regions are short; Mainland East Asia is not, if batteries count. By 2100 the answer depends almost wholly on what a battery is worth in a still winter week, which is task 10.
+
+**Task 5, done. Round 1 is complete.** The pathways are rows in `data/baseline/power_pathways.csv`, each a setting of the same dials, and `just power-pathways` prints them
+beside their published relatives, by region.
+
+| World, 2050 | Solar and wind | Nuclear | Fossil | Published relative |
+|---|---|---|---|---|
+| **Keeps climbing** (the walk's) | 52% | 11% | 24% | IEA Stated Policies: 50% and 23% fossil |
+| **Frozen policy** | 45% | 11% | 32% | IEA Current Policies: 44% and 31% |
+| **Fast storage** | 57% | 11% | 20% | Way et al. 2022, fast transition: 90% and none |
+| **Nuclear-heavy** | 49% | 15% | 23% | IAEA high case, for nuclear only |
+| **Gas stays** | 38% | 11% | 38% | US EIA reference case: 42% fossil |
+
+*Why five.* The plan had the baseline as "frozen policy". Task 3's pace moved the baseline beside Stated Policies, so frozen policy became a pathway of its own. Its speed is the
+low case that was in the ledger already (0.10 a year), not one fitted to the IEA. It came out a point from the IEA's world figures.
+
+*More nuclear hardly lowers fossil power here.* It is 1.4 times as much nuclear for one point less fossil, because solar and wind take a share of what nuclear leaves: more nuclear leaves them less.
+Real grids may do better, since nuclear runs when the sun does not. That is the same gap as task 14, and it leans against nuclear as a pathway. A nuclear *tape* is not
+touched by it: that replaces fossil power one for one.
+
+*Fast storage is not Way's fast path.* Theirs has solar and wind at 90% in 2050, which needs far more than the four hours of battery here.
 
 
 *2026-12-23.* Plan written with one session of research. It set out to replace a guess and found that the guess has a cause (finding 1), and that the

@@ -1000,6 +1000,7 @@ eighth, in `data/baseline/technology_costs.csv`.
 | `data/baseline/aviation_shipping.csv` | The yearly fall in fuel for the same flying and freight, to 2050 and after | Written here, resting on the IEA's *World Energy Outlook 2025* and the fit above | CC BY-SA 4.0 | by hand |
 | `data/baseline/other_fuel_need.csv` | How the CO₂ of industry other than steel and cement moves with income, and its yearly fall | Fitted on CEDS v_2025_03_18, the Maddison Project 2023 and UN population | CC BY 4.0; CC BY 3.0 IGO | `just fit-other-fuel` |
 | `data/baseline/fossil_capacity.csv` | Installed coal, gas and oil GW from 2000 | Ember | CC BY 4.0 | `just prepare-electricity` |
+| `data/baseline/power_pathways.csv` | Five named pathways for electricity supply and the published path each sits beside | Our own | CC BY-SA 4.0 | By hand; `just power-pathways` compares them |
 | `data/baseline/clean_firm_capacity.csv` | Installed hydro, nuclear, bioenergy and geothermal GW from 2000, for the report on plants kept | Ember | CC BY 4.0 | `just prepare-electricity` |
 | `data/baseline/technology_cards.csv` | Market status and deployment in three IEA scenarios, eighteen technologies. Not yet read by any step | IEA, *Energy Technology Perspectives 2026*, chapter 3 | CC BY 4.0 | by hand |
 | `data/baseline/held_steps.csv` | Steps held at a past year from a stated year; a held row wins over a forward rule. Empty at present | Written here | CC BY-SA 4.0 | by hand |
