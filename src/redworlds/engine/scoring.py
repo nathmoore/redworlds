@@ -5,7 +5,7 @@ against a do-nothing baseline. This is a static comparative in the sense of Wieb
 (2018): one Leontief solve for the shocked world, the annual emissions difference against
 the baseline, and that difference spread across the window through a deployment curve.
 
-The window opens in 2050 and ends in 2100 unless a caller says otherwise. The same tape does not
+The window opens in 2040 and ends in 2100 unless a caller says otherwise. The same tape does not
 move the same carbon in every year, so it is solved in the worlds of a few years and
 :func:`change_over_window` draws straight lines between them.
 
@@ -30,7 +30,7 @@ import pymrio
 from redworlds.engine.io_tables import GHG_EXTENSION, GHG_STRESSOR
 
 # The default window. The opening year is the game's choice, so every function here takes it.
-WINDOW_START: int = 2050
+WINDOW_START: int = 2040
 WINDOW_END: int = 2100
 
 # The game charts the J-curve in five-year blocks, not year by year
@@ -46,7 +46,7 @@ def deployment_curve(
     """Return the default SWAP/REDUCE ramp across the scoring window.
 
     Deployment reaches 10%, 20%, ... 100% in the first ten years and stays there. Its
-    multipliers sum to 46.5 over the 51 years 2050–2100, or 0.912 of a flat curve.
+    multipliers sum to 56.5 over the 61 years 2040–2100, or 0.926 of a flat curve.
     """
     if ramp_years <= 0:
         raise ValueError(f"ramp_years must be positive; got {ramp_years}")
@@ -62,9 +62,9 @@ def build_deployment_curves(
     """Return separate construction and operating curves for a BUILD tape.
 
     Construction is flat for ``build_years``. Operation is zero until completion, then
-    reaches 20%, 40%, ... 100% over five years. Over 2050–2100, a ten-year build's operating
-    curve sums to 39, or 0.765 of a 51-year flat solve; for fusion's twenty years it sums to 29,
-    or 0.569. These are the sizing corrections documented in tape_records.md §9.2.
+    reaches 20%, 40%, ... 100% over five years. Over 2040–2100, a ten-year build's operating
+    curve sums to 49, or 0.803 of a 61-year flat solve; for fusion's twenty years it sums to 39,
+    or 0.639. These are the sizing corrections documented in tape_records.md §9.2.
     """
     if build_years <= 0:
         raise ValueError(f"build_years must be positive; got {build_years}")

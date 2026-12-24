@@ -38,8 +38,8 @@ final_demand_categories = ["Final consumption expenditure by households"]
 max_reducible_fraction = 0.25
 deployment_curve = "reduce_default"
 build_years_reference = 0
-# A brick is what one reactor delivers. Every cover is sized once, for a game that opens in 2050, to deliver about
-# one brick (0.179 Gt CO2e) on the baseline walk's world, and rounded to a number that can be said aloud. The
+# A brick is what one reactor delivers. Every cover is sized once, for a game that opens in 2040, to deliver about
+# one brick (0.231 Gt CO2e) on the baseline walk's world, and rounded to a number that can be said aloud. The
 # export says what magnitude would be exactly one brick for either opening.
 cover_magnitude = { basket_fraction = 0.003 }
 ceiling_cover_key = "basket_fraction"
@@ -74,9 +74,9 @@ matrix_target = ["Y"]
 max_reducible_fraction = 1.0
 deployment_curve = "reduce_default"
 build_years_reference = 0
-# Fifteen days. Demand removed is N / (life + N), so sizing it is a solve and not a division. The basket does not
+# Sixteen days. Demand removed is N / (life + N), so sizing it is a solve and not a division. The basket does not
 # change with N: the same eight rows, cut less deeply.
-cover_magnitude = { extra_years_of_life = 0.041 }
+cover_magnitude = { extra_years_of_life = 0.044 }
 cover_calibration = "brick"
 # No ceiling_cover_key: demand removed is N / (life + N), so the cover is NOT the ceiling
 # (+4 yr) scaled down. Going from one to the other needs a second solve with weights
@@ -252,7 +252,7 @@ matrix_target = ["GFCF_construction_phase", "A_post_build_energy_mix"]
 budget_musd_2026_purchaser = 20_000
 build_years_reference = 20
 deployment_curve = "build_default"
-cover_magnitude = { plants = 1.4, gw = 1.7, capacity_factor = 0.9, twh_per_year = 13.2 }
+cover_magnitude = { plants = 1.3, gw = 1.56, capacity_factor = 0.9, twh_per_year = 12.3 }
 ceiling_cover_key = "plants"
 regional_ceiling = 650
 regional_ceiling_unit = "plants commissioned in a ten-year mobilisation"
@@ -306,7 +306,7 @@ direct_emissions_share_co2e = 0.5365000495
 direct_emissions_share_co2 = 0.5422926887
 deployment_curve = "swap_default"
 # The solve is linear in the fleet, so a brick is a plain share of the ceiling. The ceiling counts today's cars;
-# in the walked 2050 many of them are electric already, and the tape converts only the fuel still burnt.
+# in the walked worlds of 2040 and after many of them are electric already, and the tape converts only the fuel still burnt.
 cover_magnitude = { cars = 4_000_000, tonnes_saved_per_car_year = 1.2 }
 ceiling_cover_key = "cars"
 cover_calibration = "brick"

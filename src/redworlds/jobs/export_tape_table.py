@@ -1,7 +1,7 @@
 """Solve the committed tapes and write the deterministic table consumed by Red Carbon.
 
-**The game opens in 2050, and this job can price a 2040 opening too.** The opening year is one argument
-(``just export-tapes 2040``). Every tape is solved on the baseline walk's world of that year, and
+**The game opens in 2040, and this job can price a 2050 opening too.** The opening year is one argument
+(``just export-tapes 2050``). Every tape is solved on the baseline walk's world of that year, and
 again in the later worlds of ``opening_world.solve_years``, so that its effect can change between the
 opening and 2100. Every figure in the table is in the walked worlds' own tonnes.
 
@@ -81,7 +81,7 @@ SCHEMA_VERSION: int = 2
 # whenever the walk is re-run: a brick that silently re-based itself would re-scale every
 # other tape's copies with nothing failing. `test_the_brick_is_the_peg` asserts the two agree,
 # so a genuine change to nuclear breaks the build and the constant is updated deliberately.
-BRICK_TONNES: dict[int, float] = {2050: 1.788e8, 2040: 2.306e8}
+BRICK_TONNES: dict[int, float] = {2040: 2.309e8, 2050: 1.785e8}
 SOLVABLE_STATUSES: tuple[str, ...] = ("ready", "provisional")
 # An intensity scalar turned 2011 tonnes into 2050 tonnes until the tapes were solved on the walked world.
 # The field stays, at 1.0, so that a reader which still multiplies by it gets the right answer.

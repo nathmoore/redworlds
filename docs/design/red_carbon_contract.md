@@ -18,22 +18,22 @@ copied here.
 
 ## 1. The time window and the score
 
-- **In-game "now" is 2050** (it may move to 2040, and tapes would then count from 2040 to 2100; the tape table can be made for either, §4.4). The 1.5°C and 2°C budgets have expired; the game opens at a
+- **In-game "now" is 2040** (Nathan, 2026-12-24; 2050 until then). Tapes count from 2040 to 2100. The table can be made for a 2050 opening too (§4.4). The 1.5°C and 2°C budgets have expired; the game opens at a
   3.2°C-in-2100 reading. (Game repo: `DECISIONS.md` 2026-04-30; `TECHNICAL_IMPLEMENTATION.md`.)
-- **The score is cumulative CO₂ abated 2050–2100**, one point per tonne, for a single
+- **The score is cumulative CO₂ abated 2040–2100**, one point per tonne, for a single
   intervention ("tape") scored against a do-nothing baseline. Civic effects reach the score
   only by changing the carbon (a delayed build, a rebound, non-adoption), never as a
   multiplier. (`DECISIONS.md` 2026-06-25.)
 - **Temperature is derived, not modelled:** `ΔT ≈ 0.45 °C per 1000 Gt CO₂` (TCRE, Allen et
   al. 2022). The game displays "homes saved" as a monotonic lookup from cumulative CO₂. Red
   Worlds returns tonnes; the game does the rest.
-- **Every tape covers the full 50-year window.** BUILD tapes carry a J-curve: construction
+- **Every tape covers the full 61-year window.** BUILD tapes carry a J-curve: construction
   emissions in years 1–N (there is no budget headroom to absorb them), then clean output in
-  years N+1–50. No stacking time blocks per day.
+  years N+1–61. No stacking time blocks per day.
 
 **What this replaces in this repo:** the "Baseline year 2027, advance one simulation year
 per night" model in `assumptions.md` and `architecture.md`. The nightly `apply_growth` job
-still has a role (building the 2050 baseline and the 2050→2100 trajectory), but it is a
+still has a role (building the opening year's baseline and the trajectory to 2100), but it is a
 one-off baseline-construction step, not a per-player nightly tick. See §7.
 
 ---
@@ -43,7 +43,7 @@ one-off baseline-construction step, not a per-player nightly tick. See §7.
 The game collapsed "how much of the intervention" into the tape itself. **Every tape is
 pre-sized to deliver the same expected abatement at a reference play**, so the player's
 choice between tapes is a real choice and no wing is a trap. The common currency is
-cumulative tCO₂e 2050–2100, pegged to **one nuclear reactor of 1.2 GW: 0.179 Gt CO₂e**, at 620 g
+cumulative tCO₂e 2040–2100, pegged to **one nuclear reactor of 1.2 GW: 0.179 Gt CO₂e**, at 620 g
 CO₂e/kWh, or 0.231 Gt for a game that opens in 2040. All greenhouse gases count (Nathan, 2026-12-23).
 
 *Until 2026-12-23 the brick was a block of ten reactors,* put at about 1 Gt from a plausible range of 0.5–1.8 Gt, which rested on
@@ -172,7 +172,7 @@ From the game's `TECHNICAL_IMPLEMENTATION.md`, `MAINFRAME_PLAY_MODEL.md` §11 an
   "jcurve": [{ "year": 2050, "value": ... }, ... { "year": 2100, "value": ... }],
                                              // annual delta vs baseline, 5-year blocks are enough
   "gdp_impact": ...,                         // REDUCE books a contraction; others ~0
-  "baseline_cumulative_t": ...,              // do-nothing 2050–2100 for the region (or world)
+  "baseline_cumulative_t": ...,              // do-nothing 2040–2100 for the region (or world)
   "emissions_unit": "kg CO2-eq",
   "progress": [ { "step": "load_baseline" }, { "step": "apply_shock" }, { "step": "solve" } ]
 }
@@ -191,7 +191,7 @@ fraction, runs the deployment curve (its own port of `engine/scoring.cumulative_
 computes the score server-side.
 
 **One table for each opening year** (schema version 2, 2026-12-23): `just export-tapes` writes the table for a
-2050 opening, `just export-tapes 2040` for a 2040 one. The year is in the file's name and in the
+2040 opening, `just export-tapes 2050` for a 2050 one. The year is in the file's name and in the
 file. The window ends in 2100 either way. Each tape is solved on the baseline walk's worlds: the opening
 year's, then 2050's (from a 2040 opening), 2060's and 2100's. All tonnes are the walked worlds' own, so tonne fields and
 bricks are on one basis. Per-tape record, in tonnes:

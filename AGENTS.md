@@ -139,7 +139,7 @@ just fit-other-fuel        # baseline walk: fit industry's fuel per person again
 just fit-intensity         # baseline walk: fit the crude intensity step on 2011-2019, test on 2023
 just forward-electricity   # baseline walk: electricity forward at the three solar-and-wind ceilings
 just walk-baseline         # baseline walk to 2100: the CO2 curve of three runs, seven cached snapshots
-just export-tapes          # solve the tapes on the walked 2050 world; `just export-tapes 2040` for 2040
+just export-tapes          # solve the tapes for a game that opens in 2040; `just export-tapes 2050` for 2050
 just scoreboard            # baseline walk: the curve beside CMIP7 Medium and the IEA (after walk-baseline)
 just sensitivity           # baseline walk: what each named assumption is worth, low and high, one at a time
 just ledger                # baseline walk: check every input table's shape; print steps and named assumptions

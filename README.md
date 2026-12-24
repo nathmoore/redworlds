@@ -24,12 +24,12 @@ see what you think.
 
 ## How it works
 
-The game is set in 2050. A player picks one large-scale intervention in one of seven
+The game opens in 2040. A player picks one large-scale intervention in one of seven
 world regions, and Red Worlds answers: *how much carbon does that avoid, over the fifty
 years to 2100, compared with not doing it?*
 
 That last clause matters more than anything else here. Every number is a **difference
-against a baseline**, never a forecast of the world in 2050.
+against a baseline**, never a forecast of the world in 2040.
 
 ### The method, in one idea
 

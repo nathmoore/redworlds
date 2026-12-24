@@ -248,7 +248,7 @@ def test_solves_a_swap_tape_with_a_closed_budget(game_world, test_baskets) -> No
         stressor=TEST_STRESSOR,
     )
     assert result.gdp_impact == pytest.approx(0.0, abs=1e-9)
-    assert result.cumulative_curve == pytest.approx(result.annual_delta * 46.5)
+    assert result.cumulative_curve == pytest.approx(result.annual_delta * 56.5)
 
 
 def test_a_swap_record_can_keep_the_flat_respend_and_rejects_an_unknown_rule(game_world, test_baskets) -> None:

@@ -37,8 +37,9 @@ and for each tape the annual difference that a shock makes, accumulated over the
 through a deployment curve. Temperature is not modelled; the game derives it from cumulative
 CO₂ (about 0.45 °C per 1000 Gt, Allen et al. 2022).
 
-**The opening year is one argument.** The game opens in 2050. It may move to 2040, and then a tape counts
-from 2040 to 2100 (decided 2026-12-23): 61 years in place of 51. `just export-tapes 2040` gives that table.
+**The game opens in 2040, and the opening year is one argument** (Nathan, 2026-12-24; it was 2050 until then). A tape counts
+from 2040 to 2100: 61 years, where a 2050 opening has 51. `just export-tapes` gives that table and `just export-tapes 2050` the other.
+*To undo:* set `WINDOW_START` in `engine/scoring.py` back to 2050, and size the covers in `options.toml` to that year's brick.
 
 ### The baseline is CMIP7 Medium, built once from 2011 EXIOBASE data
 

@@ -33,9 +33,9 @@ plain language. [Assumptions](design/assumptions.md) is the place to start.
 
 ## What this project does
 
-Each day a Red Carbon player plays one large-scale intervention (a "tape") in 2050.
+Each day a Red Carbon player plays one large-scale intervention (a "tape") in 2040.
 Red Worlds applies it to an EXIOBASE input-output world and returns the cumulative CO₂
-abated over 2050–2100, against a baseline in which nothing was done.
+abated over 2040–2100, against a baseline in which nothing was done.
 
 The three action types differ in what happens to the money:
 

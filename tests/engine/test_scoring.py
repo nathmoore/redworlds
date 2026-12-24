@@ -33,9 +33,9 @@ def halved_food_mrio(test_mrio):
     return recalculate_from_final_demand(cut)
 
 
-def test_window_is_fifty_years() -> None:
-    """The scoring window is the game's 2050–2100 window."""
-    assert (WINDOW_START, WINDOW_END) == (2050, 2100)
+def test_the_window_runs_from_the_opening_year_to_2100() -> None:
+    """The scoring window is the game's: it opens in 2040 (Nathan, 2026-12-24) and counts to 2100."""
+    assert (WINDOW_START, WINDOW_END) == (2040, 2100)
 
 
 def test_annual_delta_of_identical_systems_is_zero(test_mrio) -> None:
@@ -62,8 +62,8 @@ def test_cumulative_delta_flat_curve(test_mrio, halved_food_mrio) -> None:
     result = cumulative_delta(delta, [1.0] * WINDOW_LENGTH)
 
     assert result["co2_delta_cumulative"] == pytest.approx(WINDOW_LENGTH * delta)
-    assert [point["year"] for point in result["jcurve"]] == list(range(2050, 2101, 5))
-    assert len(result["jcurve"]) == 11
+    assert [point["year"] for point in result["jcurve"]] == list(range(2040, 2101, 5))
+    assert len(result["jcurve"]) == 13
     assert all(point["value"] == pytest.approx(delta) for point in result["jcurve"])
 
 
@@ -98,20 +98,20 @@ def test_cumulative_delta_build_is_two_phases_summed() -> None:
         {"year": h["year"], "value": h["value"] + d["value"]}
         for h, d in zip(hump["jcurve"], displacement["jcurve"], strict=True)
     ]
-    assert (jcurve[0]["year"], jcurve[-1]["year"]) == (2050, 2100)
+    assert (jcurve[0]["year"], jcurve[-1]["year"]) == (2040, 2100)
     assert jcurve[0]["value"] > 0.0
     assert jcurve[-1]["value"] < 0.0
-    assert total == pytest.approx(10 * 2.0e8 - 41 * 1.0e9)
+    assert total == pytest.approx(10 * 2.0e8 - 51 * 1.0e9)
 
 
 def test_default_deployment_curve_matches_documented_fraction() -> None:
     curve = deployment_curve()
     assert curve[:3] == pytest.approx((0.1, 0.2, 0.3))
     assert curve[-1] == 1.0
-    assert sum(curve) / WINDOW_LENGTH == pytest.approx(0.912, abs=0.0005)
+    assert sum(curve) / WINDOW_LENGTH == pytest.approx(0.926, abs=0.0005)
 
 
-@pytest.mark.parametrize("build_years, expected", [(10, 0.765), (20, 0.569)])
+@pytest.mark.parametrize("build_years, expected", [(10, 0.803), (20, 0.639)])
 def test_build_operating_curve_matches_documented_fraction(build_years: int, expected: float) -> None:
     construction, operating = build_deployment_curves(build_years)
     assert sum(construction) == build_years
@@ -120,23 +120,23 @@ def test_build_operating_curve_matches_documented_fraction(build_years: int, exp
     assert sum(operating) / WINDOW_LENGTH == pytest.approx(expected, abs=0.0005)
 
 
-def test_curves_cover_a_window_that_opens_in_2040() -> None:
-    """The opening year is a parameter: 2040 to 2100 is 61 years, with the same ramps at its start."""
-    curve = deployment_curve(start_year=2040)
-    construction, operating = build_deployment_curves(10, start_year=2040)
+def test_curves_cover_a_window_that_opens_in_2050() -> None:
+    """The opening year is a parameter: 2050 to 2100 is 51 years, with the same ramps at its start."""
+    curve = deployment_curve(start_year=2050)
+    construction, operating = build_deployment_curves(10, start_year=2050)
 
-    assert len(curve) == len(construction) == len(operating) == 61
+    assert len(curve) == len(construction) == len(operating) == 51
     assert curve[:3] == pytest.approx((0.1, 0.2, 0.3))
     assert sum(construction) == 10
     assert operating[9:12] == pytest.approx((0.0, 0.2, 0.4))
-    assert [point["year"] for point in cumulative_delta(-1.0, curve, 2040)["jcurve"]] == list(range(2040, 2101, 5))
+    assert [point["year"] for point in cumulative_delta(-1.0, curve, 2050)["jcurve"]] == list(range(2050, 2101, 5))
 
 
 def test_change_over_window_is_straight_between_solved_years() -> None:
     """The multiplier is 1 at the opening, right at each solved year, and on a line between them."""
     change = change_over_window({2050: -20.0, 2060: -10.0, 2100: -5.0})
 
-    assert len(change) == WINDOW_LENGTH
+    assert len(change) == 51
     assert change[0] == 1.0
     assert change[5] == pytest.approx(0.75)
     assert change[10] == pytest.approx(0.5)

@@ -412,7 +412,7 @@ def test_the_brick_is_the_peg(opening_year: int) -> None:
 
     assert nuclear["bricks_at_cover"] == pytest.approx(1.0, abs=0.02)
     assert nuclear["one_brick"]["magnitude"] == pytest.approx(1.0, abs=0.02)
-    if opening_year == WINDOW_START:  # red_carbon_contract.md §2 gives its range for 2050 to 2100
+    if opening_year == 2050:  # red_carbon_contract.md §2 gives its range for 2050 to 2100
         assert 0.05e9 <= -nuclear["cumulative_at_cover_co2e_t"] <= 0.18e9
 
 
@@ -422,7 +422,7 @@ def test_every_brick_calibrated_cover_lands_on_the_peg() -> None:
 
     So each should measure about one brick, and none may be a physical ceiling that falls short of one.
     """
-    tapes = _real_table(2050)["tapes"]
+    tapes = _real_table(WINDOW_START)["tapes"]
 
     for key, tape in tapes.items():
         assert tape["cover_calibration"] == "brick", key

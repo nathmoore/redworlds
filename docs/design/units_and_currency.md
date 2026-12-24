@@ -127,7 +127,7 @@ on later ones, so its tonnes are already that world's and no factor is applied
 | Emissions, all-GHG | **kg CO₂ eq** | EXIOBASE `impacts`, characterised GWP100 row |
 | Emissions, CO₂ only | **Gg** | EXIOBASE `impacts`, a different row **in different units** |
 | Energy | TWh/yr, and kWh/day/person for ceilings | the tape records |
-| Time | years, window 2050–2100 inclusive (51 years); 61 from a 2040 opening | `engine/scoring.py` |
+| Time | years, window 2040–2100 inclusive (61 years); 51 from a 2050 opening | `engine/scoring.py` |
 
 > ⚠ **The two emissions rows differ by 10⁶.** The all-GHG row is in kg CO₂ eq; the CO₂-only
 > row is in Gg. Reading the second the way you read the first gives an answer a million times

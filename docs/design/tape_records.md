@@ -469,9 +469,9 @@ Delivered cumulative, as a fraction of the flat figure, for an effect that holds
 | Curve | Fraction of flat |
 |---|---|
 | Flat | 1.000 |
-| REDUCE / SWAP, full by year 10 | 0.912 |
-| BUILD, 10 build years | **0.765** |
-| BUILD, 20 build years (fusion) | **0.569** |
+| REDUCE / SWAP, full by year 10 | 0.926 |
+| BUILD, 10 build years | **0.803** |
+| BUILD, 20 build years (fusion) | **0.639** |
 
 **A BUILD tape sized to the same flat brick therefore delivers about 16% less than a REDUCE tape**, and a 20-year
 build about 38% less. A plant that opens later also joins a cleaner grid, which the solves in 2060 and 2100 add. The flat
