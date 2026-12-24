@@ -32,7 +32,20 @@ simple version kept as the thing to beat. Drop any that stop serving the intent.
 meant to be a world where nobody does anything new, everything else in the walk is set beside *Medium*, and it lands near the published figures by region too (Africa and the
 Middle East 54%, where the IEA has 59% and the first has 32%). By 2100 the two meet. Changing it is two rows and a new run.
 
-**And at the same checkpoint: which piece deserves depth?** The agent's order: what a TWh from a new plant really replaces (task 14), then the hardest hours (task 10).
+**A second choice: is a TWh worth a TWh?** Your point of 2026-12-23, now measured (task 14). In Europe a plant that runs all year replaces 0.6 TWh of fossil power for each TWh it makes
+in 2040, 0.5 in 2050 and 0.4 by 2100. The rest pushes out sun and wind that had it covered.
+
+| One tin, 2040 to 2100 | One for one (in use) | By the hourly model |
+|---|---|---|
+| One reactor, which is the brick | 0.231 Gt | 0.097 Gt |
+| Fusion, 1.3 plants | 0.230 Gt | 0.094 Gt |
+| Geothermal, 1.7 GW | 0.237 Gt | 0.053 Gt |
+
+*If you say yes,* the brick shrinks to 42% and every other tin with it: about 1.7 million cars, 1 million homes, a week of longer life for things. Geothermal becomes the weakest build.
+*The model leans low:* it has no power lines between places and no hydro that waits its turn, so the truth is between the two columns. The agent would use it, because one for one is
+certainly too kind to building. *Until then:* one for one.
+
+**And which piece deserves depth next?** The agent's order: power lines between places (task 6), which would sharpen the choice above, then the hardest hours (task 10).
 
 ---
 
@@ -207,7 +220,7 @@ Taken from the top. A task that will not finish is cut to its crudest form and m
 - [ ] **9 · Plant ages from Global Energy Monitor.** *Done when:* retirements by region come from real start years. *Default:* the ages built from Ember's yearly capacity.
 - [ ] **10 · The hardest hours.** Replace today's plant per unit of use (task 4) with what the hardest hours need, starting with the USA. *Default:* today's ratio.
 
-- [ ] **14 · What a new plant really replaces.** Raised by Nathan, 2026-12-23. A tape that builds power replaces one TWh of fossil power with each TWh it makes
+- [x] **14 · What a new plant really replaces.** *First version done 2026-12-24, as a report; whether the tapes use it is for Nathan ([top](#for-nathan-checkpoint-a-one-choice)). The result is in the [log](#session-log).* Raised by Nathan, 2026-12-23. A tape that builds power replaces one TWh of fossil power with each TWh it makes
   (plan 03, task 36). In life it depends on *when* the plant runs and on what is already there. Nuclear runs day and night, all year, so it replaces fossil
   power at night and in winter too. Solar comes at midday and in summer: the first of it replaces fossil power, and later, on a grid already full of
   solar, more of it is thrown away or pushes out other clean power. Hydro and batteries can choose their hours. So the answer differs by technology, season and region,
@@ -372,6 +385,27 @@ Real grids may do better, since nuclear runs when the sun does not. That is the 
 touched by it: that replaces fossil power one for one.
 
 *Fast storage is not Way's fast path.* Theirs has solar and wind at 90% in 2050, which needs far more than the four hours of battery here.
+
+**Task 14, a first version, as a report.** `jobs/prepare_plant_worth.py` reads the same hourly model as task 1. Put a plant that meets a tenth of the need beside the solar, wind and battery a place
+already has, and see how much less fossil power it burns. World average, TWh of fossil power replaced for each TWh made:
+
+| Hours of battery | Solar and wind at 0% | 20% | 40% | 60% | 70% | 80% |
+|---|---|---|---|---|---|---|
+| 0 | 1.00 | 0.93 | 0.81 | 0.58 | 0.45 | out of reach |
+| 2 | 1.00 | 0.97 | 0.84 | 0.66 | 0.52 | 0.36 |
+| 4 | 1.00 | 0.98 | 0.87 | 0.71 | 0.58 | 0.41 |
+| 12 | 1.00 | 0.99 | 0.94 | 0.83 | 0.73 | 0.58 |
+
+Shares are of what hydro, nuclear and other clean supply leave. *A second view agrees on the direction:* the Nuclear-heavy pathway made 2,060 TWh more nuclear power in 2050 and burnt about 640 TWh less
+fossil, 0.3 for one, because there planners build less sun and wind.
+
+`just plant-worth` solves the three power-station tapes both ways (figures at the [top](#for-nathan-checkpoint-a-one-choice)). *Not done:* by season and hour, and tapes that *add* a use of electricity, which
+would lean the same way (some of the new power for cars would be sun and wind thrown away today).
+
+**The new walk** (`f0b8d63131bb`), after tasks 1 to 5: 35.1 Gt in 2040, 33.3 in 2050 and 29.3 in 2100, and 2,547 Gt from 2024 to 2100. Before, 36.3, 34.4, 31.2 and 2,627. *Medium* has 33.9, 32.9 and 2,646.
+2023 is unchanged, 4.6% under the record.
+
+**The game opens in 2040** (Nathan). `just export-tapes` writes that table; the 2050 one is `just export-tapes 2050`.
 
 
 *2026-12-23.* Plan written with one session of research. It set out to replace a guess and found that the guess has a cause (finding 1), and that the

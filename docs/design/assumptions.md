@@ -279,9 +279,10 @@ coal and gas plants with their supply chains should give.
 
 - **The money that is freed is not re-spent.** Fossil purchases fall by more euros than the new plant's cost, and buyers keep
   the difference. Leans high, by a few per cent. Much of the price gap is itself the table's: it books heat-and-power plants' generation under heat.
-- **One for one is a starting value.** What a TWh replaces depends on when the plant runs and what is already on the grid. A
-  record can say otherwise (`fossil_replaced_per_twh`), and [plan 04](../plans/04-power-pathways.md), task 14, is where a better figure comes from. Leans
-  high for a plant that joins a grid already full of solar and wind.
+- **One for one is a starting value, and it leans high.** What a TWh replaces depends on when the plant runs and what is already on the grid. An
+  hourly model (Ember's; `jobs/prepare_plant_worth.py`) says a plant that runs all year replaces 0.6 TWh in Europe in 2040, 0.5 in 2050 and 0.4 by 2100: the rest
+  pushes out sun and wind. That would take a reactor from 0.231 Gt to 0.097. It leans low itself, having no power lines between places. `just plant-worth` prints both;
+  the tape table uses one for one until Nathan chooses ([plan 04](../plans/04-power-pathways.md), task 14).
 - **The pool is the table's.** Region 3 buys 526 TWh of fossil power in the walked 2050, under the 790 or so of the walk's own electricity
   table, for the same heat-and-power reason. This caps how many covers fit (leans low) and does not change what one is worth.
 

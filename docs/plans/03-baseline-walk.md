@@ -15,12 +15,14 @@ research and the record of earlier sessions are in three companion files, listed
 > **Unticked boxes below are history, not work.** This plan is closed: do not treat it as a to-do list or try to finish it. What it left
 > open is in [`../backlog.md`](../backlog.md) § *The baseline walk: what it leaves out*, and electricity carries on in [plan 04](04-power-pathways.md).
 
-**For Nathan: three things, none of them blocking** (kept current by plan 04's sessions; 2026-12-24).
+**For Nathan: four things, none of them blocking** (kept current by plan 04's sessions; 2026-12-24).
 
 1. **How clean is a world with no new policy?** Fossil plants make 24% of the world's electricity in 2050 at the pace now in use; the IEA has 31% if policy stays as it is
    and 23% if announced plans happen. A second pathway, *Frozen policy*, gives 32%, and the agent would pick it. Both are at the top of [plan 04](04-power-pathways.md). *Until then:* 24%.
-2. **Smart Grid:** five years to build, or working from the first year? **And are the suggested roundings of the tins right?** *Until then:* from the first year, and as suggested.
-3. **May the commits be pushed?** *Until then:* they are only on Nathan's machine.
+2. **Is a TWh from a new plant worth a TWh of fossil power?** An hourly model says about half, and then a reactor, which is the brick, is worth 0.10 Gt and not 0.23, and every tin
+   shrinks with it. The table is at the top of [plan 04](04-power-pathways.md); the agent would use it. *Until then:* one for one.
+3. **Smart Grid:** five years to build, or working from the first year? **And are the suggested roundings of the tins right?** *Until then:* from the first year, and as suggested.
+4. **May the commits be pushed?** *Until then:* they are only on Nathan's machine.
 
 *Answered 2026-12-24:* the game opens in **2040**. The 2050 table is still one command away; how to undo it is in [`assumptions.md`](../design/assumptions.md).
 

@@ -176,6 +176,7 @@ def solve_over_window(
     inputs: TapeInputs,
     base: pymrio.IOSystem | None = None,
     end_year: int = WINDOW_END,
+    replaced_per_twh: Mapping[int, float] | None = None,
 ) -> tuple[TapeResult, TapeResult | None, dict[int, float]]:
     """Solve one tape in each world and score it over the window.
 
@@ -186,6 +187,8 @@ def solve_over_window(
         base: The 2011 table the walk started from, to restate a fuel tape's figures for each world
             (``opening_world.record_in_world``). Left out, records are used as they stand.
         end_year: Last year of the window.
+        replaced_per_twh: For a power station, {year: TWh of fossil power each TWh it makes replaces} in
+            each world (``jobs/plant_worth_report.py``). Left out, the record's own figure, or one for one.
 
     Returns:
         The scored result and the scored cover, as :func:`solve_tape`; and for a power station,
@@ -198,6 +201,8 @@ def solve_over_window(
     covers: dict[int, TapeResult] = {}
     for year, world in worlds.items():
         restated = record if base is None else record_in_world(record, world, base, region, fuels)
+        if replaced_per_twh is not None:
+            restated = {**restated, "fossil_replaced_per_twh": replaced_per_twh[year]}
         samples = BUILD_DEPLOYMENT_SAMPLES if year == opening_year else (1.0,)
         results[year], cover = solve_tape(world, restated, inputs, samples)
         if cover is not None:

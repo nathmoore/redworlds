@@ -1,0 +1,61 @@
+region,battery_hours,share,replaced
+# TWh of fossil power that one TWh from a plant running all year replaces, world average, by hours of battery (one hour is one
+# hour of average use) and by the share of the need solar and wind already meet (of what other clean supply leaves).
+# A stand-in: a table by region is read where redworlds.jobs.prepare_plant_worth has built one, and this one where not.
+# Our own arithmetic, rounded to two places, on Ember's Wind + Solar + Battery Atlas
+# (https://ember-labs.org/experiments/wind-solar-battery-atlas; its site states CC BY 4.0, its code repository no licence).
+World,0,0,1.00
+World,0,0.1,0.98
+World,0,0.2,0.93
+World,0,0.3,0.86
+World,0,0.4,0.81
+World,0,0.5,0.71
+World,0,0.6,0.58
+World,0,0.7,0.45
+World,1,0,1.00
+World,1,0.1,0.99
+World,1,0.2,0.95
+World,1,0.3,0.88
+World,1,0.4,0.83
+World,1,0.5,0.75
+World,1,0.6,0.63
+World,1,0.7,0.49
+World,1,0.8,0.33
+World,2,0,1.00
+World,2,0.1,1.00
+World,2,0.2,0.97
+World,2,0.3,0.90
+World,2,0.4,0.84
+World,2,0.5,0.77
+World,2,0.6,0.66
+World,2,0.7,0.52
+World,2,0.8,0.36
+World,4,0,1.00
+World,4,0.1,1.00
+World,4,0.2,0.98
+World,4,0.3,0.94
+World,4,0.4,0.87
+World,4,0.5,0.81
+World,4,0.6,0.71
+World,4,0.7,0.58
+World,4,0.8,0.41
+World,8,0,1.00
+World,8,0.1,1.00
+World,8,0.2,0.99
+World,8,0.3,0.97
+World,8,0.4,0.92
+World,8,0.5,0.86
+World,8,0.6,0.78
+World,8,0.7,0.67
+World,8,0.8,0.51
+World,8,0.9,0.30
+World,12,0,1.00
+World,12,0.1,1.00
+World,12,0.2,0.99
+World,12,0.3,0.97
+World,12,0.4,0.94
+World,12,0.5,0.90
+World,12,0.6,0.83
+World,12,0.7,0.73
+World,12,0.8,0.58
+World,12,0.9,0.35

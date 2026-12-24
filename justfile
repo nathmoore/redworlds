@@ -150,6 +150,14 @@ technology-recipes:
 hindcast-electricity:
     uv run --python=3.13 python -m redworlds.jobs.hindcast_electricity
 
+# What a TWh from a plant that runs all year replaces, by region, from Ember's hourly model (fetched, not committed)
+prepare-plant-worth:
+    uv run --python=3.13 python -m redworlds.jobs.prepare_plant_worth
+
+# The power-station tapes solved twice: one TWh for one, and by the hourly model
+plant-worth opening="2040":
+    uv run --python=3.13 python -m redworlds.jobs.plant_worth_report {{opening}}
+
 # Solve every tape on the walked world of the year the game opens in, 2040 (or 2050 if asked), and write the game's table
 export-tapes opening="2040":
     uv run --python=3.13 python -m redworlds.jobs.export_tape_table {{opening}}
